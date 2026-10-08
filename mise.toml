@@ -280,9 +280,10 @@ dir = "spike"
 # still ran. Templating it puts the same filter on both halves.
 # `[filter]`, not `<filter>`: angle brackets mark a REQUIRED arg, which makes a bare
 # `mise run test` fail with "Missing required arg".
+# The doc half takes its filters after `--`: cargo's own TESTNAME is one positional, libtest's is many.
 usage = 'arg "[filter]" var=#true help="substring(s) selecting trials; bare runs everything"'
 run = [
-  "cargo test --workspace --doc -q {{ usage.filter | join(sep=' ') }}",
+  "cargo test --workspace --doc -q -- {{ usage.filter | join(sep=' ') }}",
   "cargo nextest run --workspace --no-fail-fast {{ usage.filter | join(sep=' ') }}",
 ]
 
