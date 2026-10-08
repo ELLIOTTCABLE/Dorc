@@ -2844,7 +2844,6 @@ Plain-English "read" that must NOT be tagged or renamed (a host read, not the op
 | "perishing" and its forms, used as jargon | no term: the jargon retires. Plain English and standard compiler-engineering terminology, usually but not always a phrase with the word "invalidation". Never a capitalised or tagged form (no "Invalidation", no MInvalidation). Where it becomes "invalidation", it nearly always needs a precise subject; for how "perishing" was used, the human believes that is probably "routing invalidation", unchecked | not yet investigated |
 | `reaches`, the world relation from an MKey to an MReferent | MRefers to (one instance is an MReference); the fence field is `mRefersTo` | the notes `30Y`, `30Ya` with its two strawman directories, `312d`, `312e`, `312f`, `314`, `314a`, and `315` |
 | `unrelated` | KNOWN_UNSPOKEN | `30U` § 7, `compare-consumer-map`, `ANALYZER-NEEDS:an-compare-chokepoint`. The design-of-record documents keep `unrelated` until the model is ruled (4.2-supersessions-pending-in-prior-documents names them) |
-| "truth predicate" (and the identifiers `true_<Species>`) | no term: written "the `isTrue` predicates" or plain local prose; the identifier is `isTrue` (cited elsewhere as `<Kind>.isTrue`) | the notes `312d`, `312e`, `312f`, `314`, `314a`, and `315`, and one translation line of § 3.2 until its rewrite |
 
 ### § 6.2-undecided-whether-a-name-is-dead
 
