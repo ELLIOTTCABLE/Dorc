@@ -486,6 +486,21 @@ pub const PINS: &[Pin] = &[
         },
         state: PinState::Reserved,
     },
+    Pin {
+        name: "p-x-symlinked-spelling-recognizes-its-dependency",
+        trigger: "a ruling on how an absolute operand spelled THROUGH a symlinked directory meets the \
+                  physical cwd `compose::invocation_cwd` reads from `getcwd`: load matching is \
+                  lexical (`core::loadpath`), so today a pre-source's key and the key its \
+                  dependent's `.` resolves to differ and the dependency goes unrecognized. Target: \
+                  such an operand composes like its relative spelling",
+        horizon: Horizon::Unscheduled {
+            marker: "end-of-r31",
+            why: "the intended behaviour is an open design question with no scheduled stage, and \
+                  the kernel/language work it would ride is still in flight; this boundary is \
+                  where the census should force it",
+        },
+        state: PinState::Live,
+    },
 ];
 
 /// The pin registered under `name`.

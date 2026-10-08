@@ -159,5 +159,11 @@ path = "tests/sh_parity.rs"
 name = "region_artifacts"
 path = "tests/region_artifacts.rs"
 
+# Absolute vs relative operand spellings through the spawned harness: a real `getcwd` and real disk
+# reads, which the in-process kernels' own spelling tests cannot pair.
+[[test]]
+name = "operand_spellings"
+path = "tests/operand_spellings.rs"
+
 [lints]
 workspace = true
