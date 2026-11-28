@@ -11,10 +11,8 @@
 > corrected by the second, and no review read this wording. Grades: +SURE / ~SUSPECT / -GUESS /
 > --WONDER.
 >
-> The run's models, tables, and review reports are on the unfolded branch
-> `ai/r31-identity-order-conductor` (tip `1a1a683e`, "(AI dsn) Adjudicate the second review,
-> rewrite the report to answer it, and map the series"). Most of that branch is not kept. A
-> count below cannot be re-checked without it. What the run found in the corpus itself (rulings
+> The run's models, tables, and review reports were not kept. A count below cannot be
+> re-checked. What the run found in the corpus itself (rulings
 > never re-acked, positions that disagree, things with no acked name) is recorded separately and
 > is not here.
 

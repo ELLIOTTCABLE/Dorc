@@ -36,19 +36,6 @@ and `specs/311w-identity.tests.assay.md`, and they are committed. The design con
 `notes/312f` § 14; its § 15 indexes the held work by the ruling likely to close it.
 The next design-moving item is taken after a rewind.
 
-The identity dependency-order run (Fable conductor, autonomous; 2026-10-04/05) is complete and
-UNFOLDED. Its one branch, `ai/r31-identity-order-conductor` (worktree
-`.tmp/trees/r31-identity-order-conductor`), holds its report and corpus
-evidence under the docID after `313`, its ledger as § 4 of `notes/313e`, both crosscheck rounds
-with their adjudications, and its models as quarry (`30Z:form-strawmen-are-quarry-never-seed`).
-It edits nothing under `specs/` or `spike/` and rules nothing. What held of it is on `ai/main`
-as `notes/314` and `notes/315`; the branch does not fold as it stands, since its `314` and
-`314a` are other documents than those of `ai/main`. The report's standing: the order of design sittings
-it gives is unacked, its two reviews overturned much of its first drafts, and nothing measured
-chooses between amending the mechanised specification in place, growing a new document, and
-the floor-and-freeze fallback. `notes/313` and the specification's held holes stay unreconciled
-until the human rules.
-
 The assay progress lane (`notes/30Yg`, Fable conductor, worktree
 `.tmp/trees/r30-alloy-praxis-conductor` kept) folded into `ai/main` the evening of 2026-09-29
 with both gate legs green, in two folds: a `--check`/`--write` reports itself on stderr as

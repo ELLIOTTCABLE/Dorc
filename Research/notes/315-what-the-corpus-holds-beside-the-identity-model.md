@@ -9,8 +9,8 @@
 > specification and the built engine each chose.
 >
 > Provenance. Five scouts read the corpus, a synthesiser merged them, and a drafter checked
-> 274 quotes against their sources by script. That checked extraction is on the unfolded branch
-> `ai/r31-identity-order-conductor` and is mostly not kept. This note is written from it without
+> 274 quotes against their sources by script. That checked extraction was not kept. This note is
+> written from it without
 > re-opening the sources. A quote in “curly marks” was carried from the checked extraction or
 > from the conductor's own read of the passage. An entry marked `[extracted]` rests on a scout's
 > reading and carries no checked quote; open its source before leaning on it. Two errors a
