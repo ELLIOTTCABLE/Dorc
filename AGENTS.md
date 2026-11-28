@@ -12,7 +12,7 @@ Follow this pattern to get bootstrapped on the codebase and design, *no matter w
 
     > Depending on your task, if a human is in-the-loop while you're onboarding, you might stop after reading the Research/README, and consult the human or your prompt for directions on how to proceed. There may be a set of *specific* `plans/` documents relating to your task.
 
-  B. `plans/` are mildly-actively kept scanned for currency/correctness (there's annotations from later work marking where they're deeply incorrect); but `notes/` are *not*. if you fall back to reading `notes/`, note that you're reading historical thoughts verbatim with inaccuracies.
+  B. the tiers run `specs/` → `plans/` → `notes/`. root `specs/` is the specification tier, mechanized and checked (`specs/AGENTS.md`); each spec's header states its own standing against older documents. `plans/` are mildly-actively kept scanned for currency/correctness (there's annotations from later work marking where they're deeply incorrect); but `notes/` are *not*. if you fall back to reading `notes/`, note that you're reading historical thoughts verbatim with inaccuracies.
   C. the per-turn  `notes/` are the noisiest/lowest-value, only dive into them when something leads you there, not prospectively; and amongst them, prioritize later turns (i.e. when digging into "spike 09x,", choose the higest "x" first.)
 
 (If you're a top-level conductor, or review-agent, skilling-up on significant context is usually worthwhile, subject to the specific instructions in your prompt of course - you may be told not to. If you're a subagent focused on implementation, a more focused read of the specifically-relevant documents is usually sufficient.)
