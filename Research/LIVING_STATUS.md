@@ -31,18 +31,19 @@
 ## IN FLIGHT (2026-10-07)
 
 The world-side naming sittings (`notes/314a`, Opus conductor) closed 2026-10-07 with everything
-folded into `ai/main`. Owed to CI only: the locks of `specs/311-identity.assay.md` and
-`specs/311w-identity.tests.assay.md` are mostly unmeasured after the test split, the `isTrue`
-rename, and the adapter change that surfaces Alloy warnings; the official pass re-solves them.
+folded into `ai/main`. CI's official pass re-solved the locks of `specs/311-identity.assay.md`
+and `specs/311w-identity.tests.assay.md`, and they are committed. The design content stopped at
+`notes/312f` § 14; its § 15 indexes the held work by the ruling likely to close it.
 The next design-moving item is taken after a rewind.
 
 The identity dependency-order run (Fable conductor, autonomous; 2026-10-04/05) is complete and
 UNFOLDED. Its one branch, `ai/r31-identity-order-conductor` (worktree
-`.tmp/trees/r31-identity-order-conductor`, on this `ai/main` tip), holds its report and corpus
+`.tmp/trees/r31-identity-order-conductor`), holds its report and corpus
 evidence under the docID after `313`, its ledger as § 4 of `notes/313e`, both crosscheck rounds
 with their adjudications, and its models as quarry (`30Z:form-strawmen-are-quarry-never-seed`).
-It edits nothing under `specs/` or `spike/` and rules nothing. Folding it is the human's; until
-then `ai/main` does not carry the report. The report's standing: the order of design sittings
+It edits nothing under `specs/` or `spike/` and rules nothing. What held of it is on `ai/main`
+as `notes/314` and `notes/315`; the branch does not fold as it stands, since its `314` and
+`314a` are other documents than those of `ai/main`. The report's standing: the order of design sittings
 it gives is unacked, its two reviews overturned much of its first drafts, and nothing measured
 chooses between amending the mechanised specification in place, growing a new document, and
 the floor-and-freeze fallback. `notes/313` and the specification's held holes stay unreconciled
@@ -61,15 +62,9 @@ path, carrying the `HEAD` commit; `--write` refuses uncommitted document or shar
 lists the flags; the official tier has an eight-hour batch cap and is not resumable by ruling;
 preflight is sized from the tier's heap; the tooling binary builds under `--profile tooling` so
 no workspace build can replace a running tooling exe (`spike/AGENTS.md`
-`tooling-runs-under-its-own-profile`). The adapter's digest moved with the counters, so the
-committed 311 lock (`(test new) Lock the specs for the first time`, written by the human's
-1 h 34 m official pass on the pre-lane binary) no longer matches any key; the 311 mechanization
-conductor owns regenerating it from scratch on the landed adapter, together with its own spec
-changes [human-typed]. Posed, unfixed: `30Yg:finding-gate-e2e-harness-uplift-race` (the
+`tooling-runs-under-its-own-profile`). Posed, unfixed: `30Yg:finding-gate-e2e-harness-uplift-race` (the
 completion gate's concurrent steps can re-uplift `dorc-harness.exe` under the e2e tests once in
-a while), `30Yg:finding-fmt-runs-a-jvm` (two hk steps racing on the tooling exe after a
-tooling-source edit; an hk `depends` would close it), and
-`30Yg:open-respawn-parse-eats-wall-budget`. The lane's second tune, from the 311
+a while) and `30Yg:open-respawn-parse-eats-wall-budget`. The lane's second tune, from the 311
 mechanization conductor's needs list (a shared world module for books; an instance text form;
 two lints), is not yet started; its three small chafes (`--help`, deferral notes naming their
 measurement, `expect` on report rows) landed here.
@@ -84,9 +79,7 @@ The assay build closed 2026-09-28 and its hot-loop lane 2026-09-29, every lane f
 records is still a pass. The tiers are `--hot` (120 CPU s per command, deferring what last timed
 out or is large), `--gate` (600 s; the default and the `assay-lock` completion step) and
 `--official` (1800 s and 4096 MB, from scratch); exit 4 means no mismatch but rows unmeasured or
-owed a run at the ceiling, which the official tier answers. The 311 specification's lock is
-schema 1: its first `--check` re-solves every row, and a row that times out against it reads as
-unmeasured (exit 4) until a definite result or an `--official` run records it. Pre-commit's hk
+owed a run at the ceiling, which the official tier answers. Pre-commit's hk
 `assay` step runs `--staged` (compile, parse, and a key-diff warning); `mise run alloy --
 --timeout <s> <dir>` runs a directory bounded. Every heavy task
 (`alloy`, the three gates, the four `bless` tasks, the three `verify:*` lanes) runs under the
