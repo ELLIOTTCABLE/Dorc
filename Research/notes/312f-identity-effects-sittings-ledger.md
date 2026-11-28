@@ -839,3 +839,58 @@ follow; the open asks are last.
   stays a legitimate outcome of the exercise.
 - Carried from § 14.1 and still open: the per-scheme placement for `_tmp` § 3.3; path 2 and the
   time slice; confirming or correcting the human's reading of Alloy time.
+
+## § 15-the-held-work-indexed-by-the-ruling-likely-to-close-it
+
+2026-11-28. A new conductor (Fable) over `aa4d184d`, after a full read of 311 and of this
+ledger. **[TYPED]** index the held work here, short, pointers only. Every item below is already
+recorded where its slug points: a `hole_` predicate or an UNACKED READING mark in 311, or a hold
+in `notes/312cg`. The grouping is the conductors' suspicion of which items one ruling closes
+together. It is not a merge and not a schedule, and nothing here is ruled or owed. The group
+that § 14.1 and § 14.3 cite as § 3.3 is the third effect-side group below.
+
+The identity side, expected to be quick:
+
+- Declarer-owned truth sentences. Likely one ruling: a declaration that makes things one thing
+  owes the sentence that they are one thing, and its declarer owns it.
+  `hole_cell_keys_under_same_parents_refer_differently`,
+  `hole_composite_keys_with_same_parts_refer_differently`, mark
+  `312d:ask-composite-parts-by-walk`; measured by
+  `314:abl-the-cell-and-composite-sentences-close-their-holes`.
+- Readings to ack or replace, likely in one pass: the marks
+  `312d:ask-unique-name-ranges-over-the-scheme`,
+  `312d:ask-route-for-any-path-without-identified-in`, `312d:ask-mismatched-supply-reads-unknown`,
+  `312d:ask-catalog-sort-declaration`, `312d:enc-primary-owner-is-sort-owner`,
+  `312d:ask-contradiction-reads-unknown`, `312d:enc-one-instance-is-one-atom-for-now`,
+  `312d:enc-observers-are-the-vantage-ambients`, `312d:enc-lends-truth-is-routing`,
+  `312d:enc-vantage-is-the-entry-chain`, and `312d:enc-support-functions`.
+
+The effect side. The parent of every group is what each statement means when true: the world
+relations `holds`, `owns`, `affects`, and `passes` are the mechanizer's choice (marks
+`312d:ask-world-relations-for-effects` and `312d:ask-aliases-nothing-else-world-reading`; the
+five questions of `312d` § 17.1).
+
+- Exclusive holding: `hole_two_separated_things_reach_one_thing_beneath`,
+  `hole_world_scoped_top_aliases_into_a_store`.
+- What a write affects, and who owns each step: `hole_a_write_affects_through_a_third_thing`;
+  `312cg:hold-exclusion-keyed-on-the-container`, `law_exclusion_readings_agree`, and mark
+  `312d:ask-both-exclusion-readings-are-mechanized`; `312cg:hold-within-sort-finished-record-gloss`;
+  `312cg:hold-cross-world-entry-cost`; mark `312d:ask-may-read-is-declared-per-key`;
+  `312cg:hole-predict-read-set-closure`.
+- Routes, naming, and what an MKey MRefers to at each line: the item of § 12;
+  `hole_unclosed_traversal_without_a_key_catalog`, `hole_natural_key_catalog_off_the_route`,
+  `hole_a_route_off_the_catalog_reaches_the_thing`; § 13.2; `314:ord-instants-before-truth-sentences`;
+  the held items of `notes/314a` § 1 and § 2 on MSites, MExecutions, and text order against
+  execution order.
+- The region test: `312cg:hold-region-against-region-floor`,
+  `hole_region_closure_with_unknown_leaf_pair`, mark `312d:ask-alias-closure-instance-scope`.
+- Separation under one MParent costs a shared key space: `312cg:hold-cells-sparing-or-freshness`,
+  `312cg:hold-stdlib-key-space-over-the-boots-children`. The item of § 12 has the same shape.
+
+The fallback of § 12 sorts each item by what a wrong answer costs. The nine holes are soundness
+items: each is an exclusion on a soundness law. As the conductors who filed them graded it, not
+verified again here, the value-only items are the item of § 12, the shared-key-space group,
+`312cg:hold-cross-world-entry-cost`, and `312cg:hole-predict-read-set-closure`.
+
+`314` § 6 records that nothing measured chose between amending the mechanised specification in
+place, growing a new document and porting into it, and the fallback of § 12. No path is ruled.

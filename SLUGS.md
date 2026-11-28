@@ -60,6 +60,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## why/AGENTS:a-voice-set-is-its-own-leaf
 - defined: spike/crates/why/AGENTS.md:23 — — a speech ACT and the VOICES performing it are
 
+## abl-the-cell-and-composite-sentences-close-their-holes
+- defined: —
+- cited: 312f 314 (2)
+
 ## why/AGENTS:absence-carries-its-cause
 - defined: spike/crates/why/AGENTS.md:18 — — every absence names WHOSE it is (carrier-lacks vs
 
@@ -600,11 +604,11 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-alias-closure-instance-scope
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## ask-aliases-nothing-else-world-reading
 - defined: —
-- cited: 311 312d (4)
+- cited: 311 312d 312f (5)
 
 ## ask-amendment-acks
 - defined: —
@@ -630,11 +634,11 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-both-exclusion-readings-are-mechanized
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## ask-catalog-sort-declaration
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## 28E:ask-cell-human-description
 - defined: Research/notes/28E-why-surface-design-sitting.md:124 — — why-surfaces badly want "what is this cell
@@ -646,7 +650,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-composite-parts-by-walk
 - defined: —
-- cited: 311 312d 312e (4)
+- cited: 311 312d 312e 312f (5)
 
 ## ask-confluence-carve-choice
 - defined: —
@@ -654,7 +658,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-contradiction-reads-unknown
 - defined: —
-- cited: 311 312d (4)
+- cited: 311 312d 312f (5)
 
 ## 28L:ask-de-passthrough-lane-ownership
 - defined: Research/notes/28L-loom-final-conduct-ledger.md:152 — — the 16 pure `sm {{detail}}` codes can never be
@@ -697,11 +701,11 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-may-read-is-declared-per-key
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## ask-mismatched-supply-reads-unknown
 - defined: —
-- cited: 311 312d (2)
+- cited: 311 312d 312f (3)
 
 ## 30Xc:ask-one-home-precedence
 - defined: Research/notes/30Xc-macos-burn-down-ledger.md:225 — — where a test already has a one-home rule (receipt state lives in
@@ -742,7 +746,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-route-for-any-path-without-identified-in
 - defined: —
-- cited: 311 312d (4)
+- cited: 311 312d 312f (5)
 
 ## ask-shared-lexical-rulebook
 - defined: —
@@ -772,7 +776,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-unique-name-ranges-over-the-scheme
 - defined: —
-- cited: 311 312d (4)
+- cited: 311 312d 312f (5)
 
 ## ask-unresolvable-ambient-load-posture
 - defined: —
@@ -790,7 +794,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-world-relations-for-effects
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## 311b:assessment-entry-changes-and-catalog-store-lifetimes
 - defined: Research/notes/311b-index-identity-scope-and-committee-speech-ledger.md:521
@@ -2178,27 +2182,27 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## enc-lends-truth-is-routing
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## enc-observers-are-the-vantage-ambients
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## enc-one-instance-is-one-atom-for-now
 - defined: —
-- cited: 311 312d 312e (4)
+- cited: 311 312d 312e 312f (5)
 
 ## enc-primary-owner-is-sort-owner
 - defined: —
-- cited: 311 312d 312f 315 (5)
+- cited: 311 312d 312f 315 (6)
 
 ## enc-support-functions
 - defined: —
-- cited: 311 312d 315 (5)
+- cited: 311 312d 312f 315 (6)
 
 ## enc-vantage-is-the-entry-chain
 - defined: —
-- cited: 311 312d (3)
+- cited: 311 312d 312f (4)
 
 ## entity-algebra-rebuild
 - defined: Research/notes/24U-round24-closeout.md:109 — (né queue-item-3b; ruled by `24C:rul-selector-pre-stdlib`)
@@ -2582,10 +2586,6 @@ row's `near:` line refreshes only when that row's other lines change.
 ## finding-file-identity-has-multiple-subjects
 - defined: —
 - cited: 30Ta (1)
-
-## finding-fmt-runs-a-jvm
-- defined: —
-- cited: 30Yg Research/LIVING_STATUS (3)
 
 ## 26L:finding-future-values-remain-future
 - defined: Research/notes/26L-native-orchestration-and-contingent-progression.md:434
@@ -3972,13 +3972,29 @@ row's `near:` line refreshes only when that row's other lines change.
 ## spike/AGENTS:hk-drives-the-hooks
 - defined: spike/AGENTS.md:1182 — — `hk.pkl` is the one home for every hook step; `mise run
 
+## hold-cells-sparing-or-freshness
+- defined: —
+- cited: 312cg 312f 315 (12)
+
+## hold-cross-world-entry-cost
+- defined: —
+- cited: 312cg 312f 315 (5)
+
+## hold-exclusion-keyed-on-the-container
+- defined: —
+- cited: 312cg 312e 312f 315 (6)
+
 ## hold-region-against-region-floor
 - defined: —
-- cited: 312cg 312ch 315 (13)
+- cited: 312cg 312ch 312f 315 (14)
 
 ## hold-stdlib-key-space-over-the-boots-children
 - defined: —
-- cited: 312cg 312ch 315 (16)
+- cited: 312cg 312ch 312f 315 (17)
+
+## hold-within-sort-finished-record-gloss
+- defined: —
+- cited: 312cg 312f (2)
 
 ## hole-app-auth
 - defined: —
@@ -3999,6 +4015,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## hole-fence-never-fill
 - defined: —
 - cited: 30Z 312d (5)
+
+## hole-predict-read-set-closure
+- defined: —
+- cited: 312cg 312f (4)
 
 ## hole-probe-path-transport-divergence
 - defined: —
@@ -5383,6 +5403,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## spike/AGENTS:oracles-may-lie
 - defined: spike/AGENTS.md:91 — — judgments, not facts: the system has coherence checks,
 - cited: 26C 271 275 27D (4)
+
+## ord-instants-before-truth-sentences
+- defined: —
+- cited: 312f 314 (2)
 
 ## ord-name-a-relation-before-any-choice-that-reads-it
 - defined: —
