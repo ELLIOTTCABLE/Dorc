@@ -28,7 +28,7 @@
 
 ---
 
-## IN FLIGHT (2026-10-07)
+## IN FLIGHT
 
 The world-side naming sittings (`notes/314a`, Opus conductor) closed 2026-10-07 with everything
 folded into `ai/main`. CI's official pass re-solved the locks of `specs/311-identity.assay.md`
