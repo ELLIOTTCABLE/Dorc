@@ -58,3 +58,24 @@ one sig bob__twirl_wobbles_on_the_sprocket_heap extends Wobble {} { speaker = bo
 #} frob -c 'x y' {gizmo}
 #= this.argv[2] in gizmo.~class
 ```
+
+A book whose loop lines are not sites.
+
+```sh
+# loops.sh
+. ./alice_kit.sh
+
+   spin /tmp/sprocket
+#} spin {gizmo}
+#= this.cmd = spin
+for release in r2 r3; do
+   twirl "/tmp/$release"
+#} twirl release_path
+#= this.argv[0] = release_path
+   for knob in a b; do
+      frob -c 'x y' /tmp/gadget
+#} frob -c 'x y' {gizmo}
+#= some this.sitesBefore
+   done
+done
+```

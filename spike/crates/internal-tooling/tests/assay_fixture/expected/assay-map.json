@@ -41,6 +41,7 @@
     [[1, "widgets.assay.md", 57]],
     [[1, "widgets.assay.md", 57]],
     [[1, "widgets.assay.md", 57]],
+    [[1, "widgets.assay.md", 72]],
     [[1, "assay", 0]],
     [[1, "widgets.assay.md", 48]],
     [[1, "assay", 0]]
@@ -89,5 +90,21 @@
     [[1, "widgets.assay.md", 57]],
     [[1, "widgets.assay.md", 40]],
     [[1, "widgets.assay.md", 40]]
+  ],
+  "book_loops.als": [
+    [[1, "assay", 0]],
+    [[1, "assay", 1]],
+    [[1, "widgets.assay.md", 65]],
+    [[1, "widgets.assay.md", 68]],
+    [[1, "widgets.assay.md", 72]],
+    [[1, "widgets.assay.md", 76]],
+    [[1, "widgets.assay.md", 68]],
+    [[1, "widgets.assay.md", 72]],
+    [[1, "widgets.assay.md", 76]],
+    [[1, "widgets.assay.md", 68]],
+    [[1, "widgets.assay.md", 72]],
+    [[1, "widgets.assay.md", 76]],
+    [[1, "widgets.assay.md", 65]],
+    [[1, "widgets.assay.md", 65]]
   ]
 }}

@@ -284,6 +284,34 @@ fn an_unscoped_run_that_twins_no_check_refuses() {
 }
 
 #[test]
+fn a_loop_head_that_carries_a_command_refuses_and_its_done_adds_nothing() {
+    // `while`'s condition is a command assay would have to site on a structure line; the refusal
+    // is the root cause, so the `done` it leaves unopened is not a second finding.
+    let out = fresh_dir("assay_structure_beside_a_command");
+    let run = assay(
+        &fixture()
+            .join("negative")
+            .join("structure_beside_a_command.assay.md"),
+        &out,
+    );
+    let report = String::from_utf8_lossy(&run.stdout);
+    assert_eq!(run.status.code(), Some(2), "{report}");
+    let json: serde_json::Value = serde_json::from_str(&report).expect("the report should be JSON");
+    let hits: Vec<(&String, &serde_json::Value)> = json["lints"]
+        .as_object()
+        .expect("the lints should be listed")
+        .iter()
+        .filter(|(_, rows)| rows.as_array().is_some_and(|r| !r.is_empty()))
+        .collect();
+    assert_eq!(hits.len(), 1, "{report}");
+    let (lint, rows) = hits[0];
+    assert_eq!(lint, "structure-line-is-bare", "{report}");
+    assert_eq!(rows[0]["text"], "while twirl /tmp/sprocket; do", "{report}");
+    assert_eq!(rows[0]["line"], 5, "{report}");
+    assert!(!out.exists(), "a refusal must write no module");
+}
+
+#[test]
 fn two_commands_of_one_label_in_a_module_refuse() {
     let hit = refused_with("twin_label", "label-is-unique-in-module");
     assert_eq!(hit["label"], "k");

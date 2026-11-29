@@ -50,6 +50,8 @@ pub(crate) enum Lint {
     OpensAreAcyclic,
     FenceHeader,
     NoStrayComments,
+    StructureLineIsBare,
+    LoopIsWellFormed,
     ThisOnAtomlessLine,
     ParentIsAKnownSig,
     UnscopedRunIsAPremiseTwin,
@@ -60,7 +62,7 @@ pub(crate) enum Lint {
 }
 
 impl Lint {
-    const ALL: [Self; 15] = [
+    const ALL: [Self; 17] = [
         Self::JoinKeyCoherence,
         Self::MapWordCount,
         Self::MapLineFollowsCommand,
@@ -69,6 +71,8 @@ impl Lint {
         Self::OpensAreAcyclic,
         Self::FenceHeader,
         Self::NoStrayComments,
+        Self::StructureLineIsBare,
+        Self::LoopIsWellFormed,
         Self::ThisOnAtomlessLine,
         Self::ParentIsAKnownSig,
         Self::UnscopedRunIsAPremiseTwin,
@@ -88,6 +92,8 @@ impl Lint {
             Self::OpensAreAcyclic => "opens-are-acyclic",
             Self::FenceHeader => "fence-header",
             Self::NoStrayComments => "no-stray-comments",
+            Self::StructureLineIsBare => "structure-line-is-bare",
+            Self::LoopIsWellFormed => "loop-is-well-formed",
             Self::ThisOnAtomlessLine => "this-on-atomless-line",
             Self::ParentIsAKnownSig => "parent-is-a-known-sig",
             Self::UnscopedRunIsAPremiseTwin => "unscoped-run-is-a-premise-twin",
