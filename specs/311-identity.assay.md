@@ -1107,7 +1107,10 @@ corroboration and contradiction included, is 1.5-token-and-the-two-warrants's.
 Arity: at most one MScheme per MSort. Declared by: the MSort's owner, on the primary MScheme.
 Default: none; the floor of 1.3-scheme-a-way-of-writing supplies an unwarranted identity
 primary MScheme. Consumer: identity (3.1-identity-of-a-key). Danger:
-`:guarantees-unique-referent`, `:guarantees-unique-name`, and `:root`, per matched shape.
+`:guarantees-unique-referent`, `:guarantees-unique-name`, `:root`, and the closure
+`:identified-in nothing-else`, per matched shape. The closure is the thing's end of the store's
+`:aliases-nothing-else` (`notes/316` § 3); 3.2-compare-one-chokepoint-four-answers reads it where
+two MKeys are different numbers of levels below the level their chains share.
 
 ```alloy
 sig DeclaresIdentifiedIn extends Spoken { onShape: one MShape, inSort: one MSort }
@@ -1136,6 +1139,17 @@ pred isTrue[d: DeclaresIdentifiedIn, i: Instant] {
 pred isTrue[d: DeclaresRoot, i: Instant] {
    all a, b: keysOfShape[d.rootedShape] | a.mValue = b.mValue implies a.mRefersTo[i] = b.mRefersTo[i]
 }
+
+sig ClosesIdentifiedIn extends Spoken { closedShape: one MShape }
+
+fact { all d: ClosesIdentifiedIn | d.speaker = d.closedShape.ofScheme.schemeOwner }
+
+pred identifiedInClosed[l: MLevel] { some ClosesIdentifiedIn & InForce & closedShape.(l.shape) }
+
+pred isTrue[d: ClosesIdentifiedIn, i: Instant] {
+   all k: keysOfShape[d.closedShape] | some k.mRefersTo[i] implies
+      owns.(k.mRefersTo[i]) in (k.mParent & MKey).mRefersTo[i]
+}
 ```
 
 <!-- prose-translation -->
@@ -1145,6 +1159,10 @@ pred isTrue[d: DeclaresRoot, i: Instant] {
 > `:identified-in` M is true when every MKey of the shape that MRefers to an MReferent MRefers to one held by an MReferent that some MKey of M MRefers to.
 > P's owner declares `:root` per matched shape, absent by default: the shape declares no MParent, so it carries no `:identified-in`, and thereby claims global comparability.
 > `:root` is true when it is `:guarantees-unique-referent` over the whole world: two MKeys of the shape with equal MValues MRefer to one MReferent, or both MRefer to none.
+> P's owner declares `:identified-in nothing-else` per matched shape, absent by default.
+> `:identified-in nothing-else` is true when one condition holds for every MKey of the shape that MRefers to an MReferent.
+> The condition is that no MReferent owns that MReferent, other than the MReferent that the MKey's MParent MRefers to.
+> Where the MKey's MParent is an MWorld, the condition is that no MReferent owns that MReferent.
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > For a `:root` shape, the world is the store: the shape's MWorld (1.8-fully-qualified-key-topic-and-derivation).
