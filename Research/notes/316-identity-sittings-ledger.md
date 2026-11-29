@@ -990,5 +990,25 @@ ruled.
 - **[HUMAN]** an intuition, not an instruction: the two ends may hold an epistemic split that
   cannot be collapsed into one result, as UNKNOWN and KNOWN_UNSPOKEN are kept apart, and the
   engine may need that state admitted to it.
+- **[CONDUCTOR]** three candidates were put under that ack, each walked on strawmen: keep the
+  total sentence; a negative scoped to named MSorts; a closure about the acts of the speaker's
+  own machinery (what a write to the thing writes; what the thing's MState is read from), under
+  which an effect carried by a third party's undescribed reaction has no false statement behind
+  it. Not acked.
+- **[HUMAN]** the intuition restated: mirror the richer distinction inside the Alloy, so that a
+  statement's evaluation flows a result richer than true or false to a higher level, where
+  product statements say how each result is handled, and only then is a world valid or invalid.
+  The repeated fight over "is this true, when another thing is not yet defined" reads as the
+  wrong question.
+- **[TYPED]** ""it is fixed but unknowable" is an *admitted* class of statement in our universe";
+  "that's precisely what the flag is for"; "unknowables must be recognized, painted into a corner
+  as the only option (they're extremely expensive, not the first thing to reach for), then
+  minimized, and carefully locked behind a flag and ergonomic choices that minimize their
+  blast-radius." Not a ruling that this closure is in that class.
+- **[TYPED]** "the spec must handle unknowables"; ""that's hard to specify" isn't an acceptable
+  limitation. such worlds must be explored by the checker".
+- **[TYPED]** "total-sentence and scoped-negatives aren't mutually exclusive choose-one options,
+  they're complementary within gradual-enhancement": a qualified negative lets an author who
+  would otherwise license no sparing make a strictly narrower promise.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
