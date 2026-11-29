@@ -1423,7 +1423,7 @@ run kill_unstale_route_is_untouched_closes_traversal {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: MSite, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+         and some s: MSite, k: MKey, l: s.sitesBefore | not routingInvalidatedBy[l, k] and atMostClosed[l]
             and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
@@ -1437,7 +1437,7 @@ run kill_unstale_route_is_untouched_closes_may_write {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: MSite, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+         and some s: MSite, k: MKey, l: s.sitesBefore | not routingInvalidatedBy[l, k] and atMostClosed[l]
             and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
@@ -1505,7 +1505,7 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig pia__pid_4821_at_site_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_1 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__pid_4821_at_site_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_3 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_1 and atSite = this and markedReads = k_pid_at_site_1 and dependsOn = proc_web }
-#= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no earlier }
+#= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no executionsBefore }
 #= MExecution = x_at_the_first_kill + x_at_the_reboot + x_at_the_second_kill
 #= persistencePremises and (let f = atSite.this | identity[f.topic] = k_pid_at_site_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
 
@@ -1513,13 +1513,13 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #} reboot
 #= one sig rob__reboot_writes_the_boot extends DeclaresMayWrite {} { speaker = rob and writeSite = this and writeEntry = k_boot }
 #= one sig rob__reboot_writes_nothing_else extends ClosesMayWrite {} { speaker = rob and closedSite = this }
-#= one sig x_at_the_reboot extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill }
+#= one sig x_at_the_reboot extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill }
 #= atMostClosed[this] and atMostEntries[this] = k_boot and some k_boot.mParent & MRootWorld
 
    kill -0 4821
 #} kill dash_0 pid_4821
 #= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_3 and atSite = this and markedReads = k_pid_at_site_3 and dependsOn = proc_web }
-#= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill + x_at_the_reboot }
+#= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill + x_at_the_reboot }
 #= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill] and not staleAt[this, k_boot] and no k_boot.mRefersTo[x_at_the_second_kill] and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
 ```
 
@@ -1723,13 +1723,13 @@ run hole_an_invalidation_rule_reads_a_key_that_has_moved_witness {
 run kill_unstale_key_refers_as_at_the_probe_without_the_token_rule {
    persistencePremises and outsideThePersistenceHoles
    some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
-      and (no l: e.ofSite.above | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+      and (no l: e.ofSite.sitesBefore | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
    persistencePremises and outsideThePersistenceHoles
    some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
-      and (no l: e.ofSite.above | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+      and (no l: e.ofSite.sitesBefore | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
 } for 5 but 4 Int, 13 Claim expect 1
 ```
 
@@ -1740,7 +1740,7 @@ run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
 > In each witness, that MKey is not stale at the MSite of that MExecution.
 > A satisfiable witness says that the persistence law is false without the exclusion of that hole.
 > Each of the two kills asks outside the persistence holes.
-> In the first kill, no MSite above the MSite of that MExecution invalidates the MKey by the routing rule or by the lifecycle rule.
+> In the first kill, no MSite before the MSite of that MExecution in the book invalidates the MKey by the routing rule or by the lifecycle rule.
 > In the second kill, no such MSite invalidates the MKey by the token rule or by the lifecycle rule.
 > A satisfiable kill says that the persistence law rests on the rule that the kill removes.
 > No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.

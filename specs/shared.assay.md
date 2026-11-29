@@ -36,14 +36,14 @@ fact { all f: Foundation | f in InForce iff f in MSite.speech }
 ## § 2-the-order-of-sites
 
 ```alloy
-fact { all l: MSite | l not in l.^above }
+fact { all l: MSite | l not in l.^sitesBefore }
 
-fact { all l: MSite | l.above.above in l.above }
+fact { all l: MSite | l.sitesBefore.sitesBefore in l.sitesBefore }
 ```
 
 <!-- prose-translation -->
-> No MSite is above itself, directly or through other MSites.
-> Every MSite above an MSite above an MSite is above that MSite.
+> No MSite is before itself in the book, directly or through other MSites.
+> Where a first MSite is before a second in the book, and the second is before a third, the first is before the third.
 
 ## § 3-the-null-outcome-and-the-default-scope
 
