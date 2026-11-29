@@ -81,3 +81,106 @@ understanding of my acks." Commit "(AI dsn fix) Make a cell's declarer answer fo
   this sitting only scouted the prior work for it.
 - **[TYPED]** on the token item of `312f` § 12: "It seems trivially false that a primary-key's
   mapping "doesn't have provenance.""
+
+## § 3-logical-time-indexed
+
+2026-11-29, a successor conductor (Fable 5.2), the human present for the direction and away for
+the build.
+
+### § 3.1-the-direction
+
+- Four encodings were put: time kept in prose; Alloy's native `var` time; the harness's lines as
+  instants; a plain index of the probe and MExecutions. The conductor recommended the fourth.
+- **[TYPED]** "Ack several (preferably many) granular commits, ack an approach that is more
+  granular than lines, but nack builders. This is main-context, Fable work; you do it yourself."
+- **[TYPED]** "You may edit under specs."
+- **[TYPED]** on locks: "I would gently lean towards a single lock-pass for this; there's a lot of
+  incomplete/unacked/held work, so to some extent, there isn't really a healthy, complete spec to
+  carefully stepwise-mutate."
+- **[TYPED]** on what the build may raise: "Where this process yields *actual design questions*
+  about epistemics and Dorc's language-design, that will need to be tabled/holed along with
+  everything else that's pending. Endeavour to minimize that, as much as possible, though; this
+  is already a mountain of owed work."
+- **[CONDUCTOR]**, put and not answered: every engine answer is computed from knowledge taken at
+  the probe and consumed at one later position, so a law about staleness spans exactly two
+  instants.
+
+### § 3.2-the-edits
+
+- "(AI dsn new) Index what a key refers to by instant, every law asked at each":
+  `311:1.11.3-instants-and-their-order` declares the probe and the MExecutions with a
+  hand-written strict total order. `mRefersTo` gains the instant. Every truth predicate, the two
+  conjunctions over them, the engine's axiom, and the five holes that read `mRefersTo` take an
+  instant; every law and twin is asked at each instant. No engine definition changed: the walk,
+  `compare()`, the writeset, the region test, and the three invalidation rules are as they were.
+  The sig names `Instant` and `ProbeInstant` are fence names; no model term was minted.
+- "(AI dsn new) State persistence across instants, red until one new hole names the gap", then
+  "(AI dsn fix) Drop four hole exclusions the persistence law holds without":
+  `311:3.6-a-key-not-stale-refers-as-at-the-probe`. Two named premises: each MSite executes at
+  most once in line order; no MKey moves where no line writes
+  (`314a:rul-host-state-changes-only-at-book-actions`). One law: an MKey with a known chain that
+  is not stale at the line of an MExecution MRefers there to what it MRefers to at the probe.
+  One new hole: `hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name`.
+- "(AI dsn new) Kill persistence by each invalidation rule; the reboot book's world now changes":
+  three kills and the hole's witness in `311w`; the reboot book pins three MExecutions, and its
+  pid MKeys MRefer to nothing after the reboot.
+
+### § 3.3-measurements
+
+AI-run, Windows, glucose, each solved fresh.
+
+- The index alone, hot tier: of the specification's 31 commands, 25 returned a definite result
+  and each equals the committed lock; 6 timed out at 120 s (the store-on-the-chain sparing law
+  and its twin, the exclusion-readings law, the region law, the DISJOINT law of `compare()`, and
+  the untouched-route law). Primary variables grew by about 6 %.
+- The tests document after every edit of § 3.2, hot tier: of 99 commands, 80 returned a definite
+  result that equals the committed lock; none returned a definite result that differs. Four rows
+  are new to the lock (the new hole's witness, two of the three new kills, and
+  `kill_same_is_sound_declares_cell`), and one row of the lock is gone (the cell hole's witness),
+  so the committed lock predates § 1.3's edit. Eight timed out at 120 s, among them every command
+  of the two stage-five books that name the index and the list file, and seven were deferred.
+- The persistence law, at 5 atoms and 13 statements, about 270 s: no counterexample outside three
+  holes (the new one, the region hole, and the one-thing-beneath hole); its twin is satisfiable.
+  The hole's witness is satisfiable. With the token rule removed the law has a counterexample,
+  and with the routing rule removed it has one. The kill that removes the lifecycle rule did not
+  finish in 500 s.
+- `fnd-nine-statements-starved-the-first-green` — at 9 statements the law had no counterexample
+  and its twin had no instance. At 13 the twin has an instance, and that instance was a
+  counterexample to the law as it then stood.
+- The law was first asked outside seven more holes, each added for a counterexample met while
+  the new hole had a narrower shape. Asked again with each removed, and then with four removed
+  together, it has no counterexample; those four were dropped.
+
+### § 3.4-readings-and-findings-unacked
+
+All **[CONDUCTOR]**. Each reading is marked UNACKED in `311:3.6`.
+
+- `read-six-species-speak-about-the-probe` — the persistence premises hold the closing act,
+  `alias nothing-else`, the `looked-up-in` record and its closure, the verdict fact, and `:yields`
+  true at the probe only; a completion record at the MExecutions of its line; every other
+  statement at every instant. Held at every instant, a vouch is false at each instant after its
+  topic moves, and the premise then removes every world in which a fact's key moves. A supplied
+  MParent was tried at the probe only: the law then has a counterexample in which an MKey comes
+  to MRefer to a thing in a store that is not its MParent's.
+- `read-the-law-is-asked-of-known-chains` — an MKey with no identity or no known chain has no
+  MKey above it and no MTraversal member, so no rule can make it stale; every consumer already
+  declines it.
+- `read-only-the-reference-is-indexed` — `holds`, `owns`, `affects`, and `passes` are timeless,
+  so each reads as "at some instant".
+- `fnd-nothing-says-what-a-reference-rests-on` (+SURE of the counterexamples) — with every
+  statement true, the world may move any MKey across any MExecution whose line writes anything.
+  The rules of `311:3.3` invalidate an MKey only for a write to an MTraversal member or to an
+  MKey above its identity. The hole holds the difference: a move after a line that wrote none of
+  those. Shapes the solver returned inside it: an MKey of a store moves when the line writes
+  that MKey's own MReferent; an MKey that MRefers to nothing at the probe comes to MRefer, its
+  closing act being true of nothing; a natural MKey moves to a thing that a written thing holds;
+  a write to a keyless thing beneath a whole-marked entry affects the store. This is the token
+  item of `312f` § 12 as worlds. No statement in the model closes it; a closure of that kind
+  would say that an MKey's reference rests on nothing else.
+- `fnd-an-mkey-scoped-in-a-world-is-never-stale` (+SURE of the fences) — the lifecycle rule reads
+  the MKeys strictly above an identity, and the token rule the same. An MKey scoped directly in
+  an MWorld, with no MTraversal member, is stale after no line, a line with an unclosed at-most
+  set included. The translation of `311:3.3` says that such a writeset touches "every
+  MRoot-adjacent MKey". The case is inside the new hole.
+- ~SUSPECT, from the fences and the unfinished kill: the token rule invalidates every MKey that
+  the lifecycle rule invalidates.
