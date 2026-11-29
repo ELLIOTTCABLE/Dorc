@@ -32,7 +32,7 @@ const HARNESS: &str = "module assay
 sig Shword { class: set Class }
 sig Class {}
 abstract sig Claim {}
-sig MSite { above: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
+sig MSite { sitesBefore: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
 ";
 
 /// The corpus book's null command, a word of assay's own (`30Y` § 2.3).
@@ -1107,7 +1107,7 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         0,
         &format!(
             "one sig site_1 extends MSite {{}}\n\
-             fact {{ site_1.cmd = {NULL_WORD} and no site_1.argv and no site_1.above }}\n\
+             fact {{ site_1.cmd = {NULL_WORD} and no site_1.argv and no site_1.sitesBefore }}\n\
              fact {{ {} }}",
             speech("site_1", &claim_atoms)
         ),
@@ -1463,16 +1463,16 @@ fn emit_book(
         } else {
             format!("{me}.argv = {}", argv.join(" + "))
         };
-        let above = if atoms.is_empty() {
-            format!("no {me}.above")
+        let sites_before = if atoms.is_empty() {
+            format!("no {me}.sitesBefore")
         } else {
-            format!("{me}.above = {}", atoms.join(" + "))
+            format!("{me}.sitesBefore = {}", atoms.join(" + "))
         };
         let cmd = row.names.first().map_or("", String::as_str);
         shapes.push(block(
             file,
             row.cmd.line,
-            &format!("fact {{ {me}.cmd = {cmd} and {argv} and {above} }}"),
+            &format!("fact {{ {me}.cmd = {cmd} and {argv} and {sites_before} }}"),
         ));
         let set: Vec<String> = match atoms.last() {
             None => std::mem::take(&mut in_force),
