@@ -1112,7 +1112,7 @@ Default: none; the floor of 1.3-scheme-a-way-of-writing supplies an unwarranted 
 primary MScheme. Consumer: identity (3.1-identity-of-a-key). Danger:
 `:guarantees-unique-referent`, `:guarantees-unique-name`, `:root`, and the closure
 `:identified-in nothing-else`, per matched shape. The closure is the thing's end of the store's
-`:aliases-nothing-else` (`notes/316` § 3); 3.2-compare-one-chokepoint-four-answers reads it where
+`:aliases-nothing-else`; 3.2-compare-one-chokepoint-four-answers reads it where
 two MKeys are different numbers of levels below the level their chains share.
 
 ```alloy
@@ -2333,7 +2333,7 @@ run law_different_sorts_never_same_premise {
 > MKeys of different MSorts never read SAME by the walk.
 > The premise twin of `law_different_sorts_never_same` asks for a world where two MKeys of different MSorts have known chains in one MWorld.
 
-Scope: the second command of the walk's DISJOINT law runs at eleven statements because the six that every other command shares cannot seat two legs of unequal length beneath a shared MKey. By hand count such a world holds ten in force at once (two `:primary-of`, one `:identified-in`, one `:guarantees-unique-name`, one `:identified-in nothing-else`, one cell declaration, three supplied MParents, and one `:aliases-nothing-else`), so eleven is that count plus one. The count is not yet measured (`notes/316` § 5).
+Scope: the second command of the walk's DISJOINT law runs at eleven statements because the six that every other command shares cannot seat two legs of unequal length beneath a shared MKey. By hand count such a world holds ten in force at once (two `:primary-of`, one `:identified-in`, one `:guarantees-unique-name`, one `:identified-in nothing-else`, one cell declaration, three supplied MParents, and one `:aliases-nothing-else`), so eleven is that count plus one.
 
 UNACKED READING, temporary (`312d:ask-contradiction-reads-unknown`, `312d:enc-one-instance-is-one-atom-for-now`,
 and the laws' premise): 311 says a contradiction is "refuse both and attribute both authors",
