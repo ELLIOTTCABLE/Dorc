@@ -1010,5 +1010,28 @@ ruled.
 - **[TYPED]** "total-sentence and scoped-negatives aren't mutually exclusive choose-one options,
   they're complementary within gradual-enhancement": a qualified negative lets an author who
   would otherwise license no sparing make a strictly narrower promise.
+- **[CONDUCTOR]** the restated shape, put and not acked: a closure keeps its total meaning; each
+  statement gets one of three results (true; false where its author could have known; false
+  where nobody could have known); the laws say that a wrong answer rests on a false statement,
+  and that a wrong answer resting only on the third result needs the flag. The acts-of-own-
+  machinery reading is withdrawn as a meaning and kept as the candidate test for "could have
+  known". Two sizes of work were put: every law assumes only what its answer rested on
+  (`312d:enc-support-functions`; `312d` § 18.1); the effects laws carry fault and horizon.
+- **[TYPED]** on the cost: "ack that building the flag into the spec would be expensive in LoC. I
+  don't see a way around that, though; because otherwise every law we're writing is vaguely
+  inherently false/meaningless." **[CONDUCTOR]** narrowed, unanswered: the identity laws test
+  real worlds today, since their own warrants are sayable; the effects laws are the hollow ones.
+- **[HUMAN]** not rulings, a direction on the horizon. Four states were named: fully described
+  and in accordance; fully described and in disagreement, which fails fast; partly described,
+  which the flag is about; not described at all. The horizon is what can happen at any time,
+  unexpectedly: a third party with randomness in it, the wallclock included, such as a scheduled
+  job whose hour has no correlation with anything the book can observe. **[TYPED]** ""Anything
+  undescribed is horizon" is a precise inversion of our stance on gradual-enhancement, so
+  definitely not true. We *must* behave correctly/safely when undescribed-but-deterministic,
+  *could-be-described-someday-soon*, things happen." Where the line falls for deferred and
+  wallclock-shaped effects (a `sleep`; an author who takes a deferred effect of their own thing
+  out of the horizon on purpose) is open product design, so the specification's architecture
+  cannot rest on it. The conductor's "the third-thing hole is mostly this horizon" is doubted by
+  the human and is withdrawn.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."

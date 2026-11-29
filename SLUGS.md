@@ -2206,7 +2206,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## enc-support-functions
 - defined: —
-- cited: 311 312d 312f 315 (6)
+- cited: 311 312d 312f 315 316 (7)
 
 ## enc-vantage-is-the-entry-chain
 - defined: —
