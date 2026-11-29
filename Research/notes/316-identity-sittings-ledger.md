@@ -955,5 +955,8 @@ ruled.
   in the spec.' Potentially that should be extracted into a shared helper or a shared law of some
   sort, so that it enforces a consistent mental-model of how "warrant pairs" work in every case
   for end-users?"
+- **[HUMAN]** a soft ack of the joint form, with the specification edit held until its
+  consequences for users are walked: failure modes, a fallible author on the enhancement curve,
+  and authors unaware of one another.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
