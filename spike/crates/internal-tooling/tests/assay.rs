@@ -285,8 +285,7 @@ fn an_unscoped_run_that_twins_no_check_refuses() {
 
 #[test]
 fn a_loop_head_that_carries_a_command_refuses_and_its_done_adds_nothing() {
-    // `while`'s condition is a command assay would have to site on a structure line; the refusal
-    // is the root cause, so the `done` it leaves unopened is not a second finding.
+    // root cause only: the `done` the refused head leaves unopened is no second finding
     let out = fresh_dir("assay_structure_beside_a_command");
     let run = assay(
         &fixture()

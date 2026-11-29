@@ -134,24 +134,22 @@ fn command(number: usize, line: usize, text: String) -> Command {
     }
 }
 
-/// A book's logical lines as they arrive: its commands, and the loops open around them.
 #[derive(Debug, Default)]
 struct Reader {
     commands: Vec<Command>,
     under: Under,
-    /// Each open loop head's line, and how many commands came before it.
+    /// open heads: (line, commands before it)
     heads: Vec<(usize, usize)>,
-    /// Set by a refused structure line, after which no loop's shape can be judged.
+    /// a refused line may have opened a loop, so loops go unjudged after one
     structure_unknown: bool,
 }
 
-/// What a `#}` or `#=` line would belong to.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 enum Under {
     #[default]
     Nothing,
     LastCommand,
-    /// A line already refused, whose map and statements add nothing to its finding.
+    /// its map and statements would only repeat the refusal
     Refusal,
 }
 
@@ -161,7 +159,7 @@ impl Reader {
         self.under = match shape {
             Shape::Command => Under::LastCommand,
             Shape::LoopHead | Shape::Done => Under::Nothing,
-            Shape::Mixed => Under::Refusal,
+            Shape::Refused => Under::Refusal,
         };
         match shape {
             Shape::Command => {
@@ -176,7 +174,7 @@ impl Reader {
                 Some(_) => {}
                 None => self.malformed(file, line, "head", findings),
             },
-            Shape::Mixed => {
+            Shape::Refused => {
                 self.structure_unknown = true;
                 findings
                     .push(Finding::new(Lint::StructureLineIsBare, file, line).with("text", text));
@@ -216,18 +214,15 @@ impl Reader {
     }
 }
 
-/// What one logical line of a book is (`notes/30Y` § 2.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Shape {
     Command,
-    /// `for NAME in WORDS; do`, carrying no command of its own.
     LoopHead,
     Done,
-    /// Control structure beside a command, or in a shape assay does not admit.
-    Mixed,
+    Refused,
 }
 
-/// The words the product's parser reads as reserved in command position.
+/// mirrors the syntax crate's private reserved-word set
 const RESERVED: [&str; 13] = [
     "if", "then", "elif", "else", "fi", "case", "esac", "in", "for", "while", "until", "do", "done",
 ];
@@ -238,14 +233,14 @@ fn shape(text: &str) -> Shape {
     } else if is_loop_head(text) {
         Shape::LoopHead
     } else if carries_structure(text) {
-        Shape::Mixed
+        Shape::Refused
     } else {
         Shape::Command
     }
 }
 
-/// A head alone is an unterminated loop to any parser, so it is closed with a `done` of its own
-/// and must then parse cleanly as one loop with nothing in its body.
+/// a head alone is an unterminated loop to the parser: close it with a `done`, then demand one
+/// clean loop with an empty body
 fn is_loop_head(text: &str) -> bool {
     let ends_in_do = text
         .strip_suffix("do")
@@ -268,7 +263,6 @@ fn is_loop_head(text: &str) -> bool {
         && matches!(&ast.node(*body).kind, NodeKind::List { items } if items.is_empty())
 }
 
-/// Whether the line, read alone, holds control structure anywhere a command could stand.
 fn carries_structure(text: &str) -> bool {
     let ast = dorc_syntax::parse(text).value;
     structural(&ast, ast.node(ast.root()), text)
@@ -397,12 +391,11 @@ mod tests {
 
     #[test]
     fn only_a_bare_for_head_and_a_bare_done_are_structure_lines() {
-        // The certainty boundary: structure beside a command, or in a shape assay does not admit,
-        // is refused rather than guessed at.
+        // the certainty boundary: any other structure is refused, never guessed at
         assert_eq!(shape("for release in r2 r3; do"), Shape::LoopHead);
         assert_eq!(shape("for x in;do"), Shape::LoopHead);
         assert_eq!(shape("done"), Shape::Done);
-        for mixed in [
+        for refused in [
             "if test -s x; then",
             "while test -s x; do",
             "for x in a b; do frob x; done",
@@ -415,14 +408,13 @@ mod tests {
             "done >/tmp/log",
             "case x in",
         ] {
-            assert_eq!(shape(mixed), Shape::Mixed, "{mixed}");
+            assert_eq!(shape(refused), Shape::Refused, "{refused}");
         }
         for command in ["echo done", "ln -sfn \"/srv/$release\" /srv/current"] {
             assert_eq!(shape(command), Shape::Command, "{command}");
         }
     }
 
-    /// Each finding's lint, line, and what it says is missing, if anything.
     fn findings(body: &str) -> Vec<(Lint, usize, Option<String>)> {
         let lines: Vec<&str> = body.lines().collect();
         let mut findings = Vec::new();
