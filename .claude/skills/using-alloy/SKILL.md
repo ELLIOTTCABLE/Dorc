@@ -358,9 +358,16 @@ only reliable reviewer in the loop, and it can only review what is asked of it.
 - Read the counterexample before touching anything. Rebuild it by hand from the printed instance;
   it is always small enough.
 - Never rely on an Analyzer option, and never propose one as a fix.
-- Never write the pre-6 idiom: no `sig Time` or `sig State`, no `util/ordering[Time]`, no
-  `Time`-indexed fields. Training data is dominated by it, half of one 2024 cohort reached for it
-  under Alloy 6, and it forfeits `var`, the temporal operators, and the trace semantics.
+- Never model a behaviour with the pre-6 idiom: no `sig Time` or `sig State` under
+  `util/ordering`, no `Time`-indexed fields standing in for a transition system. Training data is
+  dominated by it, half of one 2024 cohort reached for it under Alloy 6, and it forfeits `var`,
+  the temporal operators, and the trace semantics. The test is what the claims are about. Claims
+  about what a system can do next (events, reachability, liveness) want `var`. Claims that compare
+  a few named points of one finite history, such as a measurement at one point against its use at
+  a later one, want those points as atoms: a plain signature with a hand-written order, and only
+  the relation that changes indexed by it. Temporal logic has no names for two states to compare
+  (the `let` trap above), and a model of this second kind often has no transition relation to
+  write at all.
 
 ## Quick orientation
 
