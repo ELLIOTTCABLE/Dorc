@@ -2686,6 +2686,7 @@ fun warrantsOn[k: MLevel]: set Spoken {
    + (DeclaresUniqueName & InForce & nameShape.(k.shape))
    + (DeclaresRoot & InForce & rootedShape.(k.shape))
    + (DeclaresIdentifiedIn & InForce & onShape.(k.shape))
+   + (ClosesIdentifiedIn & InForce & closedShape.(k.shape))
    + (SuppliesParent & InForce & forKey.k)
    + (DeclaresAliasesNothingElse & InForce & store.k)
 }
@@ -2727,6 +2728,7 @@ run law_disjoint_by_two_tops_rests_on_one_scheme_owner_premise {
 > The third part is the lends and sentinels that made instances one.
 > The fourth part is the MCorrespondences.
 > The support of a DISJOINT is the warrants at every level of the two chains.
+> The warrants at a level include each `:identified-in nothing-else` on the shape of that level's MKey.
 > A DISJOINT by the two-tops way rests on one MScheme's owner's `:guarantees-unique-name` declarations.
 > The premise twin of `law_disjoint_by_two_tops_rests_on_one_scheme_owner` asks for a world where the walk separates two MKeys by the two-tops way.
 
