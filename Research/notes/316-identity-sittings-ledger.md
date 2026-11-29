@@ -979,5 +979,16 @@ ruled.
   correct move here. Ack." Not acked: the conductor's wording of how far the promise narrows (a
   closure silent about a thing whose describer has closed no list). No rule is yet stated that
   the conductor has shown sound for every chain.
+- **[CONDUCTOR]** three meanings were put for one closure: alone and total, as mechanized; every
+  edge on either end's list; the same with silence about a thing whose describer has closed no
+  list. **[HUMAN]** objection to the third: an existing warrant would change what it says of a
+  thing when a later oracle describes that thing. Conceded by the conductor: the second and third
+  are sayable only as what a law assumes of a pair, never as what one author signs.
+- **[TYPED]** "Hard ack that a warrant can only have one meaning when it is written, and that
+  meaning cannot change later. That's not a product-decision, that's just language and
+  communication fundamentals."
+- **[HUMAN]** an intuition, not an instruction: the two ends may hold an epistemic split that
+  cannot be collapsed into one result, as UNKNOWN and KNOWN_UNSPOKEN are kept apart, and the
+  engine may need that state admitted to it.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
