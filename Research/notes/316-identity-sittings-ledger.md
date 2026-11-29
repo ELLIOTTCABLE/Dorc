@@ -822,3 +822,51 @@ Every finding is a hand derivation from the fences; nothing was run.
   the two ends: "you can almost always either make a global statement from a parent, or an
   individual statement from a child, that mean the same thing. we've been leaning towards keeping
   both, because there's significant performance/ergonomics implications in many cases."
+
+## § 4-the-closure-named-the-adjudicator-kept-the-placement-row-tabled
+
+The same sitting. Nothing in this section is ruled: the human's lines are leans and reactions,
+and no plan below has an ack. Hand derivations only.
+
+- The name. **[CONDUCTOR]** proposed the closure as one fused word. **[TYPED]** "Our nothing-else
+  is usually lexical, not naming; so I'm guessing this becomes a meaningful arg to
+  `:identified-in nothing-else`, yes?" Taken: the closure is the closing argument of the cell's
+  entry verb, and on a `:root` arm it stands alone. Its truth as put: what the arm names exists by
+  the construction of the place the arm filed it, and of nowhere else; "by construction" as
+  `:aliases-nothing-else` reads, since "nothing else lists it" is false of every exported thing
+  and no author can know it. `:sole-parent` was set aside: every MKey has one MParent already, so
+  the word reads as a tautology about the key.
+- OPEN, the store's closure's spelling. **[HUMAN]** it is unclear why the model has the fused
+  `:aliases-nothing-else` and not an `:aliases` entry with a `nothing-else` closure; is there a
+  constructive reason that no enumerating form exists? **[CONDUCTOR]** no constructive reason was found: the name predates the entry-and-closure
+  pattern, and an enumerating entry has no consumer, because a silent store already collides with
+  everything. An enumerated list with a closure would be new capability for stores that
+  re-present others. Nothing is changed.
+- **[HUMAN]** whether the closure sits on an arm or at a body's tail is no footgun: one statement
+  for each item against one statement when done is natural to any developer.
+- `fnd-one-adjudicator-is-a-firewall`. **[CONDUCTOR]** first proposed that, at unequal depth, the
+  closure replace the requirement that one definition adjudicate the split (two tops of one
+  MScheme, or the one-top condition); unequal-depth pairs would then separate with no shared
+  MScheme. **[TYPED]** "Less speech, earlier novice users, incomplete work, **cannot** result,
+  ever, in a DISJOINT instead of e.g. unknown. DISJOINT is maximally dangerous and needs maximal
+  surety." Retracted by the conductor: silence never gave DISJOINT under that rule, but the
+  requirement is what confines an author with a wrong model of ownership (directories own files)
+  to pairs inside a key space that one owner adjudicated, and the rule let that author's false
+  closure spare a stranger's fact. The plan as adjusted, unacked: DISJOINT keeps today's
+  adjudication at every depth and today's leg closures, and gains one conjunct where the legs
+  differ in length, `:identified-in nothing-else` on the shallower top; the shared level's own
+  store closure stands in for it only where one speaker owns both. Strictly fewer DISJOINT answers
+  than today. **[TYPED]** "This is firming up, I see fewer and fewer fallacies."
+- `fnd-a-placement-is-a-quiet-knife`, tabled. **[CONDUCTOR]** an author who files a leaf beneath
+  a store that the standard library warrants gets DISJOINT against things beneath sibling stores
+  from that bare `:identified-in` line, with no closure of the author's own. A wrong placement
+  (an unresolved symlink, state kept apart from the operand, an environment variable that
+  redirects the store) is then the one false statement behind a wrong sparing, while every
+  `nothing-else` in the chain is true, and an explanation that points at the write list sends the
+  repair to the wrong line. The seat is right: where a tool keeps its state is the tool author's
+  knowledge. A closure demanded of the leaf adds nothing, since it is false exactly when the
+  placement is. Put as product work and not model work: the explanation renders a placement as a
+  claimed link of its own; the shortest spelling of a placement hands the operand to the parent
+  MSort's own lookup, so that the party who knows mounts and symlinks resolves it; the teaching
+  says that a placement is a claim. **[TYPED]** "I'll tentatively accept your lean that this
+  isn't spec-work." Tabled, open.
