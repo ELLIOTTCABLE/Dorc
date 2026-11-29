@@ -155,11 +155,11 @@ module assay
 sig Shword { class: set Class }
 sig Class {}
 abstract sig Claim {}
-sig MSite { above: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
+sig MSite { sitesBefore: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
 ```
 
 - Names: no harness field is an Alloy 6 reserved word (`before` is one, a past-time operator,
-  hence `above`), and no sig that opens the harness reuses a harness field name, since Alloy
+  hence `sitesBefore`), and no sig that opens the harness reuses a harness field name, since Alloy
   refuses a join through a name two sigs share, forward over a union and reverse alike.
   `Claim` is abstract so that no atom exists outside the claim base the shared tier declares;
   otherwise the adversary mints bare claims in every speech set.
@@ -292,9 +292,9 @@ A book fence compiles as follows.
 
 - Literals, classes, introduced names, and class memberships are `words.als`'s, shared by every
   book in the document; a book module declares none.
-- Each line whose `#=` holds an outcome is a `MSite` atom with `cmd`, `argv`, and `above` (the
-  lines above it). Every `#=` declaration is emitted at module level. Every `#=` world fact is
-  emitted as a fact, verbatim.
+- Each line whose `#=` holds an outcome is a `MSite` atom with `cmd`, `argv`, and `sitesBefore`
+  (the sites above it in the book's text). Every `#=` declaration is emitted at module level.
+  Every `#=` world fact is emitted as a fact, verbatim.
 - **`mech-speech-is-per-line-data`** [ACKED] — each line's `speech` is the union of the claims
   the `.` lines above it load plus every claim declared on a line at or above it. A later load
   displacing an earlier one is the analyzer's load model's to define and is not modelled at v0;
@@ -649,8 +649,8 @@ fact { w.a_path.reaches = w.inode_x.reaches and w.d_path.reaches = w.inode_z.rea
 fact { w.inode_x.worldParent = w.fs_1 and w.inode_z.worldParent = w.fs_2 and w.fs_1.worldParent = w.boot_1 and w.fs_2.worldParent = w.boot_1 }
 one sig site_2, site_3 extends MSite {}
 one sig carl__the_file_at_d_path_has_the_mode extends Verdict {} { of = site_3 }
-fact { site_2.cmd = chmod site_2.argv = 0->g_dash_w + 1->a_path no site_2.above }
-fact { site_3.cmd = chmod site_3.argv = 0->g_plus_w + 1->d_path site_3.above = site_2 }
+fact { site_2.cmd = chmod site_2.argv = 0->g_dash_w + 1->a_path no site_2.sitesBefore }
+fact { site_3.cmd = chmod site_3.argv = 0->g_plus_w + 1->d_path site_3.sitesBefore = site_2 }
 fact { site_2.speech = tessa_fs + simon_fs + stdlib_boot + carl_chmod }
 fact { site_3.speech = site_2.speech + carl__the_file_at_d_path_has_the_mode }
 check site_2 { (site_2 in Ran) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
