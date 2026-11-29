@@ -2070,8 +2070,11 @@ pred oneTopWay[x, y: MKey, tx, ty: MLevel] {
 
 pred separatedAt[x, y: MKey, a, b: MLevel] {
    x != a and y != b
-   let tx = topBelow[x, a], ty = topBelow[y, b] |
+   let tx = topBelow[x, a], ty = topBelow[y, b] {
       twoTopsWay[tx, ty] or oneTopWay[x, y, tx, ty] or oneTopWay[y, x, ty, tx]
+      height[x] < height[y] implies identifiedInClosed[tx]
+      height[y] < height[x] implies identifiedInClosed[ty]
+   }
    all s: legStores[x, a] + legStores[y, b] | aliasesNothingElse[s]
 }
 
@@ -2162,6 +2165,7 @@ pred axiomaticByContractExcept[except: set Spoken, i: Instant] {
    all d: DeclaresYields & InForce - except | d.isTrue[i]
    all d: DeclaresIdentifiedIn & InForce - except | d.isTrue[i]
    all d: DeclaresRoot & InForce - except | d.isTrue[i]
+   all d: ClosesIdentifiedIn & InForce - except | d.isTrue[i]
    all d: SuppliesParent & InForce - except | d.isTrue[i]
    all d: DeclaresUniqueReferent & InForce - except | d.isTrue[i]
    all d: DeclaresUniqueName & InForce - except | d.isTrue[i]
@@ -2266,8 +2270,13 @@ run law_different_sorts_never_same_premise {
 > Two tops: both tops are MKeys of one MScheme, each carrying `:guarantees-unique-name`, with differing MValues.
 > One top: exactly one MKey is its own top.
 > In the one-top way, the `resolve()` body of that MKey's primary MScheme declares `:identified-in` the MSort of the other side's top, for some other shape.
-> Step 4: the pair reads DISJOINT iff one of the two ways holds and every store strictly below A is `:aliases-nothing-else` (2.3-aliases-nothing-else-the-store-warrant).
+> Step 4: the pair reads DISJOINT iff three conditions hold.
+> The first condition is that one of the two ways holds.
+> The second condition is that every store strictly below A is `:aliases-nothing-else` (2.3-aliases-nothing-else-the-store-warrant).
 > The stores strictly below A are those down to either leaf's MParent.
+> The third condition applies where one MKey is fewer levels below A than the other MKey.
+> The third condition is that the top on the side of that MKey carries `:identified-in nothing-else` (2.2-primary-of-and-identified-in).
+> The statements that the first premise of each law holds true include every `:identified-in nothing-else` in force.
 > Separation is decided once, at A.
 > Otherwise, MKeys of different MSorts read KNOWN_UNSPOKEN, and MKeys of one MSort read UNKNOWN.
 > Here, two MKeys are of different MSorts in three cases (1.4-key-and-its-two-views).
