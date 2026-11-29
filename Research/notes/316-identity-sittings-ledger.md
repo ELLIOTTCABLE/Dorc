@@ -120,7 +120,7 @@ the build.
   most once in line order; no MKey moves where no line writes
   (`314a:rul-host-state-changes-only-at-book-actions`). One law: an MKey with a known chain that
   is not stale at the line of an MExecution MRefers there to what it MRefers to at the probe.
-  One new hole: `hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name`.
+  One new hole: `hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`.
 - "(AI dsn new) Kill persistence by each invalidation rule; the reboot book's world now changes":
   three kills and the hole's witness in `311w`; the reboot book pins three MExecutions, and its
   pid MKeys MRefer to nothing after the reboot.
