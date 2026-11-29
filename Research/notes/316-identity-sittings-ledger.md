@@ -870,3 +870,37 @@ and no plan below has an ack. Hand derivations only.
   MSort's own lookup, so that the party who knows mounts and symlinks resolves it; the teaching
   says that a placement is a claim. **[TYPED]** "I'll tentatively accept your lean that this
   isn't spec-work." Tabled, open.
+
+## § 5-the-closure-applied-unmeasured
+
+- **[TYPED]** "Ack the overall plan of adding the missing warrant/nothing-else. I will not be
+  able to thoroughly review your changes; please keep them surgical and minimal."
+  **[HUMAN]** no rebase and no solver run for now: a sibling's work on the same document is in
+  flight on `ai/main`, and the machine is spoken for.
+- Applied on `ai/r31-identity-sittings-conductor`, over "(AI dsn new) Kill persistence by each
+  invalidation rule; the reboot book's world now changes", one commit for each step:
+  `ClosesIdentifiedIn`, per shape, spoken by the shape's MScheme's owner, true when nothing owns
+  the MKey's MReferent other than its MParent's MReferent
+  (`311:2.2-primary-of-and-identified-in`); one conjunct in the walk's separation, that where one
+  MKey is fewer levels below the shared level, that side's top carries the closure
+  (`311:3.2-compare-one-chokepoint-four-answers`); `hole_world_scoped_top_aliases_into_a_store`
+  deleted with its witness and every exclusion of it, in both documents;
+  `kill_disjoint_is_sound_closes_identified_in`; a second command of the walk's DISJOINT law at
+  eleven statements, `law_disjoint_is_sound_at_unequal_depth`, with a twin that asks for legs of
+  unequal length beneath a shared MKey; the closure in `warrantsOn`; the non-normative index's
+  OPEN cell filled. The adjudication of the split (two tops, or the one-top condition) and the
+  leg closures are as they were.
+- Left out on purpose, each additive later: the shared level's own `:aliases-nothing-else`
+  standing in for the closure (it needs a speaker fact that species lacks); a cell's MKey as the
+  shallower top (it has no shape, so such a pair declines); the respelling of
+  `:aliases-nothing-else`.
+- Checked: both documents compile and parse with no lint and no Alloy warning; the added
+  normative sentences carry no hard finding of the STE linter. Not checked: no command was
+  solved. **[CONDUCTOR]** predictions, written before any run: the three DISJOINT laws and the
+  region law have no counterexample without the exclusion; the new kill is satisfiable at eight
+  statements; the eleven-statement command has no counterexample and a satisfiable twin, and its
+  cost is unknown. A red is a new shape, to be held as a hole and put to the human, not repaired.
+  Unknown: which books expect DISJOINT across legs of unequal length; each such book goes red
+  and is a question of whether its describers can say the closure.
+- Owed before this folds: the rebase over the sibling's work, which edits the same hole lists;
+  the measurement above; both locks, every key of which this change moves.
