@@ -70,5 +70,14 @@ understanding of my acks." Commit "(AI dsn fix) Make a cell's declarer answer fo
   regenerating the lock, for now." The other tactics of `notes/313` stay tabled.
 - **[TYPED]** on how any later change lands: "I would lean minimum-churn, so probably
   edit-in-place, yes; but we're not there yet."
+- **[TYPED]** on how time is encoded, a possibility and not a ruling: "it's possible that the
+  suggested 'step-indexed' ltime encoding is appropriate for the current problem,
+  entirely-besides the earlier reasoning, to *reserve* `var` time for wallclock, against the
+  specification encoding future wallclock concepts that are tabled." The standing direction on
+  the encoding is split: `30Y` § 4 and the `using-alloy` skill name Alloy 6's `var`;
+  `312d:str-static-over-lines-not-temporal` and `314a:rul-host-state-changes-only-at-book-actions`
+  name structure.
+- **[HUMAN]** the analysis, planning, and execution of the time work go to a later conductor;
+  this sitting only scouted the prior work for it.
 - **[TYPED]** on the token item of `312f` § 12: "It seems trivially false that a primary-key's
   mapping "doesn't have provenance.""

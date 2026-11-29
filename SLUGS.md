@@ -7403,6 +7403,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/AGENTS.md:460 — — two unrelated planes both reach
 - cited: 28P 30Nd (2)
 
+## rul-host-state-changes-only-at-book-actions
+- defined: —
+- cited: 314a 316 (2)
+
 ## 28S:rul-human-census-hook-gated
 - defined: Research/notes/28S-authorship-arc-close-ledger.md:32 — — `.githooks/commit-msg` refuses an `AI`/`AIa`-labelled
 
@@ -9073,7 +9077,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## str-static-over-lines-not-temporal
 - defined: —
-- cited: 312d 312e (2)
+- cited: 312d 312e 316 (3)
 
 ## strain-coreference-crosskind
 - defined: —
