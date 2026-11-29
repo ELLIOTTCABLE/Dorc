@@ -958,5 +958,26 @@ ruled.
 - **[HUMAN]** a soft ack of the joint form, with the specification edit held until its
   consequences for users are walked: failure modes, a fallible author on the enhancement curve,
   and authors unaware of one another.
+- The walk, as put: the engine's computation is the same under either form, so no plan changes;
+  the verb author's at-most list stays a promise judged alone; a survival's explanation already
+  lists both closures. **[TYPED]** on two possible speakers diffusing responsibility: "I do not
+  read that as being an ergonomic cost, pending doc choices that are vastly far down the road."
+- **[CONDUCTOR]** `fnd-the-joint-form-still-skips-an-end-nobody-described` — where a write changes
+  a thing that has no describer (a configuration file and the daemon that loads it), the edge can
+  be on the writer's list alone, the writer cannot know it, and the premise discards the world.
+  Put as one book at four stages of the reader's describer: no oracle; an open list; a closed
+  list that names the file; a closed list that omits it. The mechanized text checks none of the
+  first three, and the joint form as first worded misses the first and, until the entry exists,
+  the second.
+- **[TYPED]** the bar for a finding: ""This fails" isn't a counterexample to force product
+  change; "this fails and there's an obvious way it could be ergonomically prevented without
+  introducing additional failure elsewhere or requiring prohibitive gradual-enhancement cliffs",
+  however, *is*." **[TYPED]** on range: "Our analysis, i.e. the spec and the adversary, *must* be
+  able to range over the gradual-enhancement reality"; ""I haven't yet described <this half>" is
+  very much a real state in the world that Dorc should behave correctly in".
+- **[TYPED]** the ruling of direction: "narrowing the promise, thus widening the checking, is the
+  correct move here. Ack." Not acked: the conductor's wording of how far the promise narrows (a
+  closure silent about a thing whose describer has closed no list). No rule is yet stated that
+  the conductor has shown sound for every chain.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
