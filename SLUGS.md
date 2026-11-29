@@ -17,6 +17,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/cli/AGENTS.md:336 — (`30X` §5) — a loom's replay is a POSIX shell session: its `$` lines
 - cited: 30Xa (1)
 
+## a-changed-write-needs-a-reload-nobody-declared
+- defined: —
+- cited: 317 Research/GOTCHAS (2)
+
 ## aid/AGENTS:a-chrome-line-is-one-section
 - defined: spike/crates/aid/AGENTS.md:120 — (né a-chrome-line-is-one-span; amended at the W4 span fold per
 - aka: a-chrome-line-is-one-span
@@ -2159,6 +2163,10 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## oracle/AGENTS:effect-check-falsification-first
 - defined: spike/crates/oracle/AGENTS.md:36 — — proven-mutation ⇒ fails fast and lifts
+
+## effects-land-after-the-command-returns
+- defined: —
+- cited: 317 Research/GOTCHAS Research/notes/312b-exercises/a-copy-takes-the-originals-name (3)
 
 ## spike/AGENTS:emit-never-class
 - defined: spike/AGENTS.md:722 — — `test -a`/`-o`, and bare `set -o pipefail` on
@@ -7405,7 +7413,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-host-state-changes-only-at-book-actions
 - defined: —
-- cited: 311 314a 316 (4)
+- cited: 311 314a 316 317 (5)
 
 ## 28S:rul-human-census-hook-gated
 - defined: Research/notes/28S-authorship-arc-close-ledger.md:32 — — `.githooks/commit-msg` refuses an `AI`/`AIa`-labelled
