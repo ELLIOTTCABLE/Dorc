@@ -30,15 +30,19 @@ open w_311_dash_identity
 
 ```alloy
 run kill_natural_same_is_sound_unique_referent {
-   axiomaticByDifferentialTest
-   some d: DeclaresUniqueReferent & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | naturalKeyAnswer[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresUniqueReferent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | naturalKeyAnswer[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 6 but 4 Int expect 1
 
 run kill_natural_disjoint_is_sound_unique_name {
-   axiomaticByDifferentialTest
-   some d: DeclaresUniqueName & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresUniqueName & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 6 but 4 Int expect 1
 ```
 
@@ -47,50 +51,65 @@ run kill_natural_disjoint_is_sound_unique_name {
 > Each kill in this section asks with the engine's axioms holding.
 > With one `:guarantees-unique-referent` false and every other statement in force true, a false SAME licensed before the primary MScheme is reachable.
 > With one `:guarantees-unique-name` false and every other statement in force true, a false DISJOINT licensed before the primary MScheme is reachable.
+> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
 
 ### § 2.6-tests-of-may-write-the-writeset
 
 ```alloy
 run hole_two_separated_things_reach_one_thing_beneath_witness {
-   hole_two_separated_things_reach_one_thing_beneath and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_two_separated_things_reach_one_thing_beneath[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run hole_a_write_affects_through_a_third_thing_witness {
-   hole_a_write_affects_through_a_third_thing and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_a_write_affects_through_a_third_thing and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run kill_sparing_is_sound_closes_may_write {
-   noStoreIsAmongItsOwnContents and outsideTheSparingHoles and axiomaticByDifferentialTest
-   some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some l: Line, f: VerdictFact & InForce |
-         spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
+      some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some l: Line, f: VerdictFact & InForce |
+            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   }
 } for 4 but 4 Int, 10 Claim expect 1
 
 run kill_sparing_is_sound_verdict_fact {
-   noStoreIsAmongItsOwnContents and outsideTheSparingHoles and axiomaticByDifferentialTest
-   some d: VerdictFact & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some l: Line | spared[l, d] and some (World.lineWrites[l]).*affects & d.dependsOn
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
+      some d: VerdictFact & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some l: Line | spared[l, d] and some (World.lineWrites[l]).*affects & d.dependsOn
+   }
 } for 4 but 4 Int, 10 Claim expect 1
 
 run kill_sparing_is_sound_closes_may_read {
-   noStoreIsAmongItsOwnContents and outsideTheSparingHoles and axiomaticByDifferentialTest
-   some d: ClosesMayRead & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some l: Line, f: VerdictFact & InForce |
-         spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
+      some d: ClosesMayRead & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some l: Line, f: VerdictFact & InForce |
+            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   }
 } for 4 but 4 Int, 10 Claim expect 1
 
 run kill_sparing_is_sound_finishes_entailment {
-   noStoreIsAmongItsOwnContents and outsideTheSparingHoles and axiomaticByDifferentialTest
-   some d: FinishesEntailment & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some l: Line, f: VerdictFact & InForce |
-         spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
+      some d: FinishesEntailment & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some l: Line, f: VerdictFact & InForce |
+            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   }
 } for 4 but 4 Int, 10 Claim expect 1
 
 run kill_sparing_is_sound_supplies_parent {
-   noStoreIsAmongItsOwnContents and outsideTheSparingHoles and axiomaticByDifferentialTest
-   some d: SuppliesParent & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some l: Line, f: VerdictFact & InForce |
-         spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
+      some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some l: Line, f: VerdictFact & InForce |
+            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+   }
 } for 4 but 4 Int, 10 Claim, 5 MLevel expect 1
 ```
 
@@ -103,6 +122,7 @@ run kill_sparing_is_sound_supplies_parent {
 > An unsatisfiable kill says that no sparing rests on that statement alone.
 > The kill by a supplied MParent instance asks over worlds of five levels.
 > Its witness needs a store on the read MKey's chain beside the two MWorlds.
+> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
 
 #### § 2.6.2-a-book-stage-five-the-index-given-whole
 
@@ -139,11 +159,11 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = fs_1 }
-#= one sig k_index extends MKey {} { mValue = apt_lists and scheme = sm_AptIndex and no cellSort and shape = index_shape and no yielded and at = v0 and mRefersTo = the_index }
-#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = status_inode }
-#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = status_inode }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
+#= one sig k_index extends MKey {} { mValue = apt_lists and scheme = sm_AptIndex and no cellSort and shape = index_shape and no yielded and at = v0 and mRefersTo = Instant -> the_index }
+#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
+#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = Instant -> status_inode }
 #= Speaker = stdlib + tessa + anna + deb
 #= MSort = sm_Boot + sm_Filesystem + sm_File + sm_PkgIndex
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path + sm_AptIndex
@@ -180,7 +200,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig anna__the_package_index_entails_nothing_else extends FinishesEntailment {} { speaker = anna and finishedSort = sm_PkgIndex and finishedShape = index_shape }
 #= one sig anna__update_writes_the_index extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_index }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
-#= axiomaticByContract and axiomaticByDifferentialTest and atMostClosed[this] and wholeWriteEntries[this] = k_index
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_index
 
    dpkg -s nginx
 #} dpkg dash_s nginx
@@ -213,6 +233,8 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 > Line 2, `dpkg -s nginx`, against line 1: `compare()` answers KNOWN_UNSPOKEN for the index against the status file's path.
 > At line 2, the fact's readset is not ⊤, and line 1's writeset against it is not ⊤.
 > At line 2, the fact is not spared past line 1.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 2.6.3-a-book-stage-five-the-list-file-named
 
@@ -245,12 +267,12 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = fs_1 }
-#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = status_inode }
-#= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = list_inode }
-#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = status_inode }
-#= one sig k_list_path extends MKey {} { mValue = var_lib_apt_lists_release and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_list_inode and at = v0 and mRefersTo = list_inode }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
+#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
+#= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> list_inode }
+#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = Instant -> status_inode }
+#= one sig k_list_path extends MKey {} { mValue = var_lib_apt_lists_release and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_list_inode and at = v0 and mRefersTo = Instant -> list_inode }
 #= Speaker = stdlib + tessa + anna + deb
 #= MSort = sm_Boot + sm_Filesystem + sm_File
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path
@@ -284,7 +306,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
 #= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_list_path }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
-#= axiomaticByContract and axiomaticByDifferentialTest and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
 #} dpkg dash_s nginx
@@ -315,6 +337,8 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > Line 1 invalidates the status path's MResolution and its MToken.
 > The status path is stale at the fact's site.
 > At line 2, the fact is not spared past line 1.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 2.6.4-a-book-stage-five-the-list-file-named-in-the-route
 
@@ -339,10 +363,10 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= one sig status_inode, list_inode extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = status_inode }
-#= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = list_inode }
-#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = status_inode }
-#= one sig k_list_path extends MKey {} { mValue = var_lib_apt_lists_release and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_list_inode and at = v0 and mRefersTo = list_inode }
+#= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
+#= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> list_inode }
+#= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = Instant -> status_inode }
+#= one sig k_list_path extends MKey {} { mValue = var_lib_apt_lists_release and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_list_inode and at = v0 and mRefersTo = Instant -> list_inode }
 #= Speaker = tessa + anna + deb
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
@@ -361,7 +385,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
 #= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_list_path }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
-#= axiomaticByContract and axiomaticByDifferentialTest and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
 #} dpkg dash_s nginx
@@ -393,6 +417,8 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > At line 2, line 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's site.
 > At line 2, the fact's readset is ⊤.
 > At line 2, the fact is not spared past line 1.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 2.6.5-a-book-two-volumes-of-one-issuer
 
@@ -416,8 +442,8 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_volumes extends MRootWorld {} { rootShape = volume_id_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = volume_a }
-#= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = volume_b }
+#= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_a }
+#= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_b }
 #= Speaker = petra + ravi
 #= MSort = sm_Volume
 #= MScheme = sm_VolumeId
@@ -436,7 +462,7 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
 #= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeLine = this and writeEntry = k_vol_0b2 }
 #= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedLine = this }
-#= axiomaticByContract and axiomaticByDifferentialTest and atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and worldOf[k_vol_0b2] = w_volumes
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and worldOf[k_vol_0b2] = w_volumes
 
    aws ec2 describe-volumes --volume-ids vol-0a1
 #} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
@@ -470,32 +496,40 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > At line 2, the read id is not stale at the fact's site.
 > At line 2, the fact is spared past line 1.
 > No MReferent that line 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 ### § 2.9-tests-of-the-traversal-and-the-region-test
 
 ```alloy
 run hole_region_closure_with_unknown_leaf_pair_witness {
-   hole_region_closure_with_unknown_leaf_pair and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_region_closure_with_unknown_leaf_pair and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run kill_region_disjoint_is_sound_closes_looked_up_in {
-   noStoreIsAmongItsOwnContents
-   not hole_region_closure_with_unknown_leaf_pair
-   not hole_composite_keys_with_same_parts_refer_differently
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: ClosesLookedUpIn & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo & (D.mRefersTo + D.mRefersTo.passes)
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: ClosesLookedUpIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
+   }
 } for 5 but 4 Int expect 1
 
 run kill_region_disjoint_is_sound_alias_nothing_else {
-   noStoreIsAmongItsOwnContents
-   not hole_region_closure_with_unknown_leaf_pair
-   not hole_composite_keys_with_same_parts_refer_differently
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: EmitsAliasNothingElse & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo & (D.mRefersTo + D.mRefersTo.passes)
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: EmitsAliasNothingElse & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
+   }
 } for 5 but 4 Int expect 1
 ```
 
@@ -505,6 +539,7 @@ run kill_region_disjoint_is_sound_alias_nothing_else {
 > With one `looked-up-in nothing-else` false and every other statement in force true, a false DISJOINT of the region test is reachable.
 > One more kill asks whether the law also dies with one `alias nothing-else` false.
 > An unsatisfiable kill says that no DISJOINT of the region test rests on that closure alone.
+> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
 
 ### § 2.10-tests-of-places-the-upward-lookup
 
@@ -539,11 +574,11 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig fs_1, dir_a, dir_b, inode_a extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = fs_1 }
-#= one sig k_dir_a extends MKey {} { mValue = ino_2 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = dir_a }
-#= one sig k_dir_b extends MKey {} { mValue = ino_3 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = dir_b }
-#= one sig k_ino_a extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_a }
-#= one sig k_srv_a_path extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_a and at = v0 and mRefersTo = inode_a }
+#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
+#= one sig k_dir_a extends MKey {} { mValue = ino_2 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_a }
+#= one sig k_dir_b extends MKey {} { mValue = ino_3 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_b }
+#= one sig k_ino_a extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_a }
+#= one sig k_srv_a_path extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_a and at = v0 and mRefersTo = Instant -> inode_a }
 #= Speaker = tessa + dan + rick + carl
 #= MSort = sm_Filesystem + sm_File + sm_Directory
 #= MScheme = sm_FsId + sm_Inode + sm_Path + sm_DirInode
@@ -579,7 +614,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig dan__writing_a_directory_entails_nothing_else extends FinishesEntailment {} { speaker = dan and finishedSort = sm_Directory and finishedShape = dir_shape }
 #= one sig rick__rm_writes_srv_b extends DeclaresMayWrite {} { speaker = rick and writeLine = this and writeEntry = k_dir_b }
 #= one sig rick__rm_writes_nothing_else extends ClosesMayWrite {} { speaker = rick and closedLine = this }
-#= axiomaticByContract and axiomaticByDifferentialTest and atMostClosed[this] and wholeWriteEntries[this] = k_dir_b and entailmentFinished[k_dir_b]
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_dir_b and entailmentFinished[k_dir_b]
 
    cmp -s ./golden.conf /srv/a/app.conf
 #} cmp dash_s golden_conf srv_a_app_conf
@@ -615,6 +650,8 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > This world is inside the held hole for the region test.
 > Line 1 invalidates the path's MResolution and the inode's MToken.
 > The path is stale at line 2, the fact's readset is ⊤, and the fact is not spared past line 1.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 ## § 3-tests-of-composition-and-laws
 
@@ -622,101 +659,131 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 
 ```alloy
 run hole_world_scoped_top_aliases_into_a_store_witness {
-   hole_world_scoped_top_aliases_into_a_store and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_world_scoped_top_aliases_into_a_store[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run hole_composite_keys_with_same_parts_refer_differently_witness {
-   hole_composite_keys_with_same_parts_refer_differently and axiomaticByContract and axiomaticByDifferentialTest
+   some i: Instant {
+      hole_composite_keys_with_same_parts_refer_differently[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+   }
 } for 6 but 4 Int expect 1
 
 run kill_compare_same_is_sound_corresponds {
-   not hole_composite_keys_with_same_parts_refer_differently
-   axiomaticByDifferentialTest
-   some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | compare[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | compare[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_compare_disjoint_is_sound_corresponds {
-   noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   not hole_composite_keys_with_same_parts_refer_differently
-   axiomaticByDifferentialTest
-   some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_unique_referent {
-   axiomaticByDifferentialTest
-   some d: DeclaresUniqueReferent & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresUniqueReferent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 6 but 4 Int expect 1
 
 run kill_same_is_sound_yields {
-   axiomaticByDifferentialTest
-   some d: DeclaresYields & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresYields & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_declares_cell {
-   axiomaticByDifferentialTest
-   some d: DeclaresCell & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresCell & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 6 but 4 Int expect 1
 
 run kill_disjoint_is_sound_unique_name {
-   noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: DeclaresUniqueName & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresUniqueName & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_disjoint_is_sound_aliases_nothing_else {
-   noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: DeclaresAliasesNothingElse & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresAliasesNothingElse & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 6 but 4 Int, 9 Claim expect 1
 
 run kill_same_is_sound_identified_in {
-   axiomaticByDifferentialTest
-   some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_disjoint_is_sound_identified_in {
-   noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_root {
-   axiomaticByDifferentialTest
-   some d: DeclaresRoot & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: DeclaresRoot & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_supplies_parent {
-   axiomaticByDifferentialTest
-   some d: SuppliesParent & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_disjoint_is_sound_supplies_parent {
-   noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   axiomaticByDifferentialTest
-   some d: SuppliesParent & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo & y.mRefersTo
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      axiomaticByDifferentialTest[i]
+      some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_closes_lends {
-   axiomaticByDifferentialTest
-   some d: ClosesLends & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+   some i: Instant {
+      axiomaticByDifferentialTest[i]
+      some d: ClosesLends & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo[i] != y.mRefersTo[i]
+   }
 } for 5 but 4 Int expect 1
 
 run kill_nobody_spoke_declines_unique_referent {
@@ -746,6 +813,7 @@ run kill_nobody_spoke_declines_unique_referent {
 > Two kills try one supplied MParent instance false against the SAME law and the DISJOINT law of the walk.
 > One kill tries one wrapper's completion sentinel false against the SAME law of the walk.
 > An unsatisfiable kill says that no SAME or DISJOINT of the walk rests on that statement alone.
+> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
 
 #### § 3.2.2-a-book-two-files-in-one-filesystem
 
@@ -782,13 +850,13 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = fs_1 }
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_17 }
-#= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_42 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = inode_42 }
-#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = inode_17 }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
+#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_42 }
+#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = Instant -> inode_42 }
+#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = stdlib + tessa + carl
 #= MSort = sm_Boot + sm_Filesystem + sm_File
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path
@@ -817,7 +885,7 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= one sig tessa__ino_17_at_line_3_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_3 and instance = k_fs_1 and seat = DeclarationSeat }
 #= one sig tessa__ino_42_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_42 and instance = k_fs_1 and seat = DeclarationSeat }
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[f.topic] = w_boot)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[f.topic] = w_boot)
 
    cmp -s ./golden.conf /srv/b/app.conf
 #} cmp dash_s golden_conf srv_b_app_conf
@@ -853,6 +921,8 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 > At line 1, the path's identity is the inode key its lookup emitted, and its MFullyQualifiedKey ends at the boot's MWorld.
 > Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
 > Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: `compare()` answers SAME, the natural-key license answers UNKNOWN, and the two facts are about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.2.3-a-book-a-hardlink-under-a-false-unique-name
 
@@ -883,11 +953,11 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = fs_1 }
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_a extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_mirror extends MKey {} { mValue = srv_mirror_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v0 and mRefersTo = inode_17 }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
+#= one sig k_ino_17_at_line_1, k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_mirror extends MKey {} { mValue = srv_mirror_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = stdlib + tessa + carl
 #= MSort = sm_Boot + sm_Filesystem + sm_File
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path
@@ -916,7 +986,7 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= one sig tessa__ino_17_at_line_1_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_1 and instance = k_fs_1 and seat = DeclarationSeat }
 #= one sig tessa__ino_17_at_line_2_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_2 and instance = k_fs_1 and seat = DeclarationSeat }
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a and atLine = this and markedReads = k_srv_a and dependsOn = inode_17 }
-#= axiomaticByContractExcept[tessa__a_path_names_one_inode] and axiomaticByDifferentialTest and not tessa__a_path_names_one_inode.isTrue and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1)
+#= (all i: Instant | axiomaticByContractExcept[tessa__a_path_names_one_inode, i] and axiomaticByDifferentialTest[i] and not tessa__a_path_names_one_inode.isTrue[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1)
 
    cmp -s ./golden.conf /srv/mirror/app.conf
 #} cmp dash_s golden_conf srv_mirror_app_conf
@@ -941,6 +1011,8 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 > At line 1, the path's identity is the inode key its lookup emitted.
 > Line 2, `cmp` against `/srv/mirror/app.conf`, against line 1: `compare()` answers SAME and the two facts are about one MTopic.
 > At line 2, the natural-key license answers DISJOINT.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.2.4-a-book-nested-pid-namespaces
 
@@ -976,11 +1048,11 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= one sig docker_exec extends Wrapper {} { wrapperOwner = dora }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_PidNamespace->k_ns_0 }
 #= one sig v1 extends MVantage {} { route = r1 and enteredFrom = v0 and through = docker_exec and ambient = sm_PidNamespace->k_ns_1 }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_ns_0 extends MKey {} { mValue = ns_4026531836 and scheme = sm_PidNsId and no cellSort and shape = initial_namespace_shape and no yielded and at = v0 and mRefersTo = ns_0 }
-#= one sig k_ns_1 extends MKey {} { mValue = ns_4026532201 and scheme = sm_PidNsId and no cellSort and shape = nested_namespace_shape and no yielded and at = v0 and mRefersTo = ns_1 }
-#= one sig k_pid_4821 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = proc_web }
-#= one sig k_pid_1 extends MKey {} { mValue = pid_1 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v1 and mRefersTo = proc_web }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_ns_0 extends MKey {} { mValue = ns_4026531836 and scheme = sm_PidNsId and no cellSort and shape = initial_namespace_shape and no yielded and at = v0 and mRefersTo = Instant -> ns_0 }
+#= one sig k_ns_1 extends MKey {} { mValue = ns_4026532201 and scheme = sm_PidNsId and no cellSort and shape = nested_namespace_shape and no yielded and at = v0 and mRefersTo = Instant -> ns_1 }
+#= one sig k_pid_4821 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = Instant -> proc_web }
+#= one sig k_pid_1 extends MKey {} { mValue = pid_1 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v1 and mRefersTo = Instant -> proc_web }
 #= Speaker = stdlib + pia + dora
 #= MSort = sm_Boot + sm_PidNamespace + sm_Process
 #= MScheme = sm_BootId + sm_PidNsId + sm_Pid
@@ -1009,7 +1081,7 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= one sig dora__docker_exec_lends_the_containers_pid_namespace extends DeclaresLends {} { speaker = dora and lendingWrapper = docker_exec and lentSort = sm_PidNamespace and lentInstance = k_ns_1 }
 #= one sig dora__guest_pid_1_is_host_pid_4821 extends DeclaresCorresponds {} { speaker = dora and keyX = k_pid_1 and keyY = k_pid_4821 }
 #= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_4821 and atLine = this and markedReads = k_pid_4821 and dependsOn = proc_web }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_pid_4821 and worldOf[f.topic] = w_boot)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_pid_4821 and worldOf[f.topic] = w_boot)
 
    docker exec web kill -0 1
 #} docker exec web kill dash_0 pid_1
@@ -1048,6 +1120,8 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 > Line 2, `kill -0 1` inside the container, against line 1: the MFullyQualifiedKey walk answers UNKNOWN.
 > At line 2, `compare()` answers SAME.
 > At line 2, the two facts are not about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.2.5-a-book-two-files-scoped-in-the-route
 
@@ -1074,11 +1148,11 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 #= one sig inode_17, inode_42 extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_17 }
-#= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_42 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = inode_42 }
-#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = inode_17 }
+#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_42 }
+#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = Instant -> inode_42 }
+#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
@@ -1093,7 +1167,7 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0 and no f.topic.mParent)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0 and no f.topic.mParent)
 
    cmp -s ./golden.conf /srv/b/app.conf
 #} cmp dash_s golden_conf srv_b_app_conf
@@ -1128,6 +1202,8 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 > Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
 > Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: the MFullyQualifiedKey walk and `compare()` answer UNKNOWN.
 > At line 3, the natural-key license answers UNKNOWN, and the two facts are not about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.2.6-a-book-two-cells-of-one-unit
 
@@ -1151,9 +1227,9 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= one sig unit_nginx, active_state, enabled_state extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_nginx_at_line_1, k_nginx_at_line_3 extends MKey {} { mValue = nginx_service and scheme = sm_UnitName and no cellSort and shape = unit_name_shape and no yielded and at = v0 and mRefersTo = unit_nginx }
-#= one sig k_active_at_line_1, k_active_at_line_3 extends MKey {} { mValue = nginx_at_active and no scheme and cellSort = sm_UnitActive and no shape and no yielded and at = v0 and mRefersTo = active_state }
-#= one sig k_enabled extends MKey {} { mValue = nginx_at_enabled and no scheme and cellSort = sm_UnitEnabled and no shape and no yielded and at = v0 and mRefersTo = enabled_state }
+#= one sig k_nginx_at_line_1, k_nginx_at_line_3 extends MKey {} { mValue = nginx_service and scheme = sm_UnitName and no cellSort and shape = unit_name_shape and no yielded and at = v0 and mRefersTo = Instant -> unit_nginx }
+#= one sig k_active_at_line_1, k_active_at_line_3 extends MKey {} { mValue = nginx_at_active and no scheme and cellSort = sm_UnitActive and no shape and no yielded and at = v0 and mRefersTo = Instant -> active_state }
+#= one sig k_enabled extends MKey {} { mValue = nginx_at_enabled and no scheme and cellSort = sm_UnitEnabled and no shape and no yielded and at = v0 and mRefersTo = Instant -> enabled_state }
 #= Speaker = sven
 #= MSort = sm_Unit + sm_UnitActive + sm_UnitEnabled
 #= MScheme = sm_UnitName
@@ -1174,7 +1250,7 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= one sig sven__the_active_cell_at_line_3_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_active_at_line_3 and instance = k_nginx_at_line_3 and seat = BindSeat }
 #= one sig sven__the_enabled_cell_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_enabled and instance = k_nginx_at_line_1 and seat = BindSeat }
 #= one sig sven__nginx_is_active extends VerdictFact {} { speaker = sven and topic = k_active_at_line_1 and atLine = this and markedReads = k_active_at_line_1 and dependsOn = active_state }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_active_at_line_1 and f.topic.mParent = k_nginx_at_line_1 and worldOf[f.topic] = r0)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_active_at_line_1 and f.topic.mParent = k_nginx_at_line_1 and worldOf[f.topic] = r0)
 
    systemctl is-enabled nginx.service
 #} systemctl is_enabled nginx_service
@@ -1207,6 +1283,8 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 > The active cell's identity is its own MKey, its MParent is the unit's MKey, and its chain ends at the MRoute.
 > Line 2, `is-enabled`, against line 1: `compare()` answers KNOWN_UNSPOKEN, and the two facts are not about one MTopic.
 > Line 3, `is-active` again, against line 1: `compare()` answers SAME, and the two facts are about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.2.7-a-book-one-configuration-from-two-files-in-two-orders
 
@@ -1234,10 +1312,10 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 #= one sig inode_a, inode_b, merged_a_over_b, merged_b_over_a extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_ino_a extends MKey {} { mValue = ino_7 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_a }
-#= one sig k_ino_b extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_b }
-#= one sig k_a_over_b_at_line_1, k_a_over_b_at_line_3 extends MKey {} { mValue = merge_a_b and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = merged_a_over_b }
-#= one sig k_b_over_a extends MKey {} { mValue = merge_b_a and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = merged_b_over_a }
+#= one sig k_ino_a extends MKey {} { mValue = ino_7 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_a }
+#= one sig k_ino_b extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_b }
+#= one sig k_a_over_b_at_line_1, k_a_over_b_at_line_3 extends MKey {} { mValue = merge_a_b and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_a_over_b }
+#= one sig k_b_over_a extends MKey {} { mValue = merge_b_a and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_b_over_a }
 #= part = k_a_over_b_at_line_1->base_role->k_ino_a + k_a_over_b_at_line_1->overlay_role->k_ino_b + k_a_over_b_at_line_3->base_role->k_ino_a + k_a_over_b_at_line_3->overlay_role->k_ino_b + k_b_over_a->base_role->k_ino_b + k_b_over_a->overlay_role->k_ino_a
 #= Speaker = tessa + cora
 #= MSort = sm_File + sm_MergedConfig
@@ -1256,7 +1334,7 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 #= one sig cora__the_merge_key_is_primary_of_the_merged_config extends DeclaresPrimaryOf {} { speaker = cora and primaryScheme = sm_MergeKey and ofSort = sm_MergedConfig }
 #= one sig cora__a_merged_config_is_a_composite extends DeclaresComposite {} { speaker = cora and compositeSort = sm_MergedConfig }
 #= one sig cora__a_over_b_is_valid extends VerdictFact {} { speaker = cora and topic = k_a_over_b_at_line_1 and atLine = this and markedReads = k_a_over_b_at_line_1 and dependsOn = merged_a_over_b }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_a_over_b_at_line_1 and worldOf[f.topic] = r0)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_a_over_b_at_line_1 and worldOf[f.topic] = r0)
 
    cfg --base ./b.toml --overlay ./a.toml
 #} cfg dash_dash_base b_toml dash_dash_overlay a_toml
@@ -1290,44 +1368,56 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 > Line 3, `a.toml` under `b.toml` again, against line 1: the walk over the composite MKeys answers UNKNOWN.
 > The composites are SAME by their parts, role by role.
 > `compare()` answers SAME, and the two facts are about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 ### § 3.3-tests-of-invalidation-three-mutator-species
 
 ```alloy
 run hole_unclosed_traversal_without_a_key_catalog_witness {
-   hole_unclosed_traversal_without_a_key_catalog and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_unclosed_traversal_without_a_key_catalog and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run hole_natural_key_catalog_off_the_route_witness {
-   hole_natural_key_catalog_off_the_route and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_natural_key_catalog_off_the_route[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run hole_a_route_off_the_catalog_reaches_the_thing_witness {
-   hole_a_route_off_the_catalog_reaches_the_thing and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
+   some i: Instant {
+      hole_a_route_off_the_catalog_reaches_the_thing[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+   }
 } for 6 but 4 Int expect 1
 
 run kill_unstale_route_is_untouched_closes_traversal {
-   noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-   not hole_unclosed_traversal_without_a_key_catalog
-   not hole_natural_key_catalog_off_the_route
-   not hole_a_route_off_the_catalog_reaches_the_thing
-   not hole_region_closure_with_unknown_leaf_pair
-   axiomaticByDifferentialTest
-   some d: ClosesTraversal & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
-         and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo + k.mRefersTo)
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+      not hole_unclosed_traversal_without_a_key_catalog
+      not hole_natural_key_catalog_off_the_route[i]
+      not hole_a_route_off_the_catalog_reaches_the_thing[i]
+      not hole_region_closure_with_unknown_leaf_pair
+      axiomaticByDifferentialTest[i]
+      some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+            and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+   }
 } for 6 but 4 Int, 9 Claim expect 1
 
 run kill_unstale_route_is_untouched_closes_may_write {
-   noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-   not hole_unclosed_traversal_without_a_key_catalog
-   not hole_natural_key_catalog_off_the_route
-   not hole_a_route_off_the_catalog_reaches_the_thing
-   not hole_region_closure_with_unknown_leaf_pair
-   axiomaticByDifferentialTest
-   some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d] and not d.isTrue
-      and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
-         and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo + k.mRefersTo)
+   some i: Instant {
+      noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+      not hole_unclosed_traversal_without_a_key_catalog
+      not hole_natural_key_catalog_off_the_route[i]
+      not hole_a_route_off_the_catalog_reaches_the_thing[i]
+      not hole_region_closure_with_unknown_leaf_pair
+      axiomaticByDifferentialTest[i]
+      some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+            and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+   }
 } for 6 but 4 Int, 9 Claim expect 1
 ```
 
@@ -1338,6 +1428,7 @@ run kill_unstale_route_is_untouched_closes_may_write {
 > The law dies with one traversal's closing act false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.
 > In each such world, a line that invalidates no MResolution of an MKey writes something that a route to that MKey's MReferents passes through.
+> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
 
 #### § 3.3.2-a-book-a-reboot-between-two-reads
 
@@ -1366,8 +1457,8 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = the_boot }
-#= one sig k_pid_at_line_1, k_pid_at_line_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = proc_web }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
+#= one sig k_pid_at_line_1, k_pid_at_line_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = Instant -> proc_web }
 #= Speaker = stdlib + pia + rob
 #= MSort = sm_Boot + sm_Process
 #= MScheme = sm_BootId + sm_Pid
@@ -1389,7 +1480,7 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig pia__pid_4821_at_line_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_1 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__pid_4821_at_line_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_3 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_1 and atLine = this and markedReads = k_pid_at_line_1 and dependsOn = proc_web }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_pid_at_line_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_pid_at_line_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
 
    reboot
 #} reboot
@@ -1424,6 +1515,8 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > The reboot is a lifecycle write to an MKey on both pids' chains.
 > Both pid MKeys are stale at line 3.
 > `compare()` at line 3 answers UNKNOWN.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 ### § 3.4-tests-of-entry-and-lends
 
@@ -1454,10 +1547,10 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 #= one sig sudo extends Wrapper {} { wrapperOwner = wanda }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { enteredFrom = v0 and through = sudo }
-#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_17 }
-#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = inode_17 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = inode_17 }
+#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl + wanda
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
@@ -1473,7 +1566,7 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig wanda__sudo_lends_nothing_else extends ClosesLends {} { speaker = wanda and closedWrapper = sudo }
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
 
    sudo cmp -s ./golden.conf /srv/a/app.conf
 #} sudo cmp dash_s golden_conf srv_a_app_conf
@@ -1500,6 +1593,8 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the MRoute.
 > Line 2, `cmp` through `sudo`, against line 1: the entered MVantage inherits, and its MRoute is the caller's.
 > `compare()` answers SAME, the two facts are about one MTopic, and Wanda's sentinel is in the SAME's support.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
 
 #### § 3.4.3-a-book-one-file-across-sudo-without-the-flag
 
@@ -1525,10 +1620,10 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 #= one sig sudo extends Wrapper {} { wrapperOwner = wanda }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { route = r1 and enteredFrom = v0 and through = sudo }
-#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = inode_17 }
-#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = inode_17 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = inode_17 }
-#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = inode_17 }
+#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl + wanda
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
@@ -1544,7 +1639,7 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig wanda__sudo_lends_nothing_else extends ClosesLends {} { speaker = wanda and closedWrapper = sudo }
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= axiomaticByContract and axiomaticByDifferentialTest and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
 
    sudo cmp -s ./golden.conf /srv/a/app.conf
 #} sudo cmp dash_s golden_conf srv_a_app_conf
@@ -1566,3 +1661,5 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the host's MRoute.
 > Line 2, `cmp` through `sudo`, against line 1: the entered MVantage does not inherit, and its MRoute is the second MRoute.
 > `compare()` answers UNKNOWN, and the two facts are not about one MTopic.
+> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.

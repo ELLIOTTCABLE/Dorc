@@ -129,7 +129,9 @@ strongest ordinary world, two MKeys scoped in one MParent-Store with a known cha
 run bookScope {} for 6 but 4 Int
 
 run world_exists {
-   some k: MKey | knownChain[k] and some k.mRefersTo
+   some i: Instant {
+      some k: MKey | knownChain[k] and some k.mRefersTo[i]
+   }
 } for 6 but 4 Int expect 1
 
 run chains_meet_in_a_store {
@@ -140,7 +142,7 @@ run chains_meet_in_a_store {
 
 <!-- prose-translation -->
 > A book's ceiling in this document is six atoms of every kind the specification owns, and integers of four bits.
-> Some MKey has a known MFullyQualifiedKey and MRefers to an MReferent.
+> At some instant, some MKey has a known MFullyQualifiedKey and MRefers to an MReferent.
 > Two MKeys can share one MParent-Store, each with a known MFullyQualifiedKey.
 
 ## § 1-the-model-objects
@@ -185,7 +187,8 @@ Examples of an MReferent: an inode, a database row, a package record, a kernel p
 
 #### § 1.1.1-state-and-value
 
-State and time are not in the fences: no fence holds an MState, and the sentences that say what
+State is not in the fences, and time is there only as the instants of
+1.11.3-instants-and-their-order, which index what an MKey MRefers to: no fence holds an MState, and the sentences that say what
 an MReferent survives are read by the invalidation rules of 3.3-invalidation-three-mutator-species,
 which withdraw authority and never compute a successor. The value plane (`notes/275`) is outside
 this model. What is normative here is normative as prose. The first sentence below is about the
@@ -297,7 +300,7 @@ pred isPrimary[s: MScheme] { some primaryOf[s] or floor[s] }
 
 fact { all s: MShape | floor[s.ofScheme] implies no identifiedIn[s] and not isRoot[s] }
 
-pred isTrue[d: DeclaresPrimaryOf] {}
+pred isTrue[d: DeclaresPrimaryOf, i: Instant] {}
 ```
 
 <!-- prose-translation -->
@@ -309,7 +312,7 @@ pred isTrue[d: DeclaresPrimaryOf] {}
 > An MScheme that declares neither `:primary-of` nor `:yields` is the floor.
 > The floor is the primary MScheme of an MSort that nobody named.
 > No shape of the floor carries `:identified-in` or `:root`.
-> A `:primary-of` declaration claims nothing about the world.
+> A `:primary-of` declaration claims nothing about the world at any instant.
 
 #### § 1.3.1-a-primary-scheme-and-its-sort
 
@@ -352,7 +355,7 @@ sig MKey extends MLevel {
    mParent: lone MLevel,
    yielded: lone MKey,
    at: one MVantage,
-   mRefersTo: lone MReferent
+   mRefersTo: Instant -> lone MReferent
 }
 
 fact { all k: MKey | some k.scheme iff no k.cellSort }
@@ -394,8 +397,8 @@ pred isNaturalKey[k: MKey] { not isPrimaryKey[k] }
 > An MKey whose shape yields nothing carries no emitted MKey.
 > Every MKey was resolved from one MVantage (1.10-vantage-route-placeholder-witness).
 > No MKey is its own yield, directly or through others.
-> An MKey MRefers to one MReferent, or to none (2.2-primary-of-and-identified-in).
-> By definition, an MKey cannot MRefer to two MReferents.
+> At each instant, an MKey MRefers to one MReferent, or to none (2.2-primary-of-and-identified-in, 1.11.3-instants-and-their-order).
+> By definition, an MKey cannot MRefer to two MReferents at one instant.
 > Everything that an MKey MRefers to is an MReferent.
 > MKey-Primary is an MKey of the primary MScheme on a shape that yields nothing, or a cell's MKey (1.9-cell-a-singleton-sort).
 > It is meaningful only relative to its MParent-Store.
@@ -432,19 +435,19 @@ fact {
       not guaranteesUniqueReferent[s] and not guaranteesUniqueName[s]
 }
 
-pred withinOneParent[a, b: MKey] {
+pred withinOneParent[a, b: MKey, i: Instant] {
    some a.mParent & b.mParent
-   or (a.mParent + b.mParent in MKey and some a.mParent.mRefersTo and a.mParent.mRefersTo = b.mParent.mRefersTo)
+   or (a.mParent + b.mParent in MKey and some a.mParent.mRefersTo[i] and a.mParent.mRefersTo[i] = b.mParent.mRefersTo[i])
 }
 
-pred isTrue[d: DeclaresUniqueReferent] {
+pred isTrue[d: DeclaresUniqueReferent, i: Instant] {
    all a, b: keysOfShape[d.referentShape] |
-      withinOneParent[a, b] and a.mValue = b.mValue implies a.mRefersTo = b.mRefersTo
+      withinOneParent[a, b, i] and a.mValue = b.mValue implies a.mRefersTo[i] = b.mRefersTo[i]
 }
 
-pred isTrue[d: DeclaresUniqueName] {
+pred isTrue[d: DeclaresUniqueName, i: Instant] {
    all a: keysOfShape[d.nameShape], b: MKey |
-      b.scheme = a.scheme and withinOneParent[a, b] and some a.mRefersTo and a.mRefersTo = b.mRefersTo
+      b.scheme = a.scheme and withinOneParent[a, b, i] and some a.mRefersTo[i] and a.mRefersTo[i] = b.mRefersTo[i]
          implies a.mValue = b.mValue
 }
 ```
@@ -460,6 +463,8 @@ pred isTrue[d: DeclaresUniqueName] {
 > Two MKeys are within one MParent when they have one MParent, or when their MParents MRefer to one MReferent.
 > `:guarantees-unique-referent` is true when, within one MParent, equal MKeys of the shape MRefer to one MReferent, or both MRefer to none: the lookup is a function.
 > `:guarantees-unique-name` is true when, within one MParent, one MReferent that an MKey of the shape MRefers to has one MKey of the lookup.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 
 UNACKED READING, temporary (`312d:ask-unique-name-ranges-over-the-scheme`): 311's "one MReferent
 has one MKey" does not say whether the one MKey ranges over the warranted shape or over the
@@ -535,8 +540,8 @@ fact {
    }
 }
 
-pred isTrue[s: SuppliesParent] {
-   isPrimaryKey[s.forKey] implies s.forKey.mRefersTo in s.instance.mRefersTo.holds
+pred isTrue[s: SuppliesParent, i: Instant] {
+   isPrimaryKey[s.forKey] implies s.forKey.mRefersTo[i] in s.instance.mRefersTo[i].holds
 }
 ```
 
@@ -566,7 +571,9 @@ pred isTrue[s: SuppliesParent] {
 > Where the supplied MKey is not of the declared MSort, the MKey has no MParent.
 > In each of these three cases, the MKey's MFullyQualifiedKey is unknown from that level.
 > A supplied MParent-Store instance is true when the MReferent the MKey-Primary MRefers to is held by the MReferent the instance MRefers to.
-> A supplied MParent-Catalog instance claims nothing in this model.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
+> A supplied MParent-Catalog instance claims nothing at any instant in this model.
 > That the catalog is on the route to the MKey's MReferent is a held hole (3.3-invalidation-three-mutator-species).
 
 UNACKED READING, temporary (`312d:ask-route-for-any-path-without-identified-in`,
@@ -616,10 +623,10 @@ pred traversalClosed[k: MKey] { some ClosesTraversal & InForce & closedFor.k }
 
 fun mTraversal[k: MKey]: set MLevel { crossed[k] + (traversalClosed[k] implies none else k.mParent) }
 
-pred isTrue[d: EmitsCrossed] {}
+pred isTrue[d: EmitsCrossed, i: Instant] {}
 
-pred isTrue[d: ClosesTraversal] {
-   let k = d.closedFor | passes.(k.mRefersTo) in crossed[k].mRefersTo
+pred isTrue[d: ClosesTraversal, i: Instant] {
+   let k = d.closedFor | passes.(k.mRefersTo[i]) in crossed[k].mRefersTo[i]
 }
 ```
 
@@ -629,6 +636,8 @@ pred isTrue[d: ClosesTraversal] {
 > The emission is an at-most set, and an emitted member licenses nothing alone.
 > The lookup's owner closes the emission by an explicit act.
 > The closing act is true when every MReferent the route to the MKey's MReferent in fact passes through is one that an emitted member MRefers to.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A lookup that emits no member and no closing act has its MParent-Catalog, given whole, as its MTraversal.
 > A lookup that emits members without the closing act has those members and its MParent-Catalog, given whole.
 > A lookup that emits the closing act has exactly the members it emitted as its MTraversal.
@@ -738,9 +747,9 @@ fact { all k: MKey | some k.cellSort implies some cellParentSort[k.cellSort] }
 
 fact { all disj a, b: MKey | some a.cellSort & b.cellSort and some a.mParent & b.mParent implies a = b }
 
-pred isTrue[d: DeclaresCell] {
-   all a, b: MKey | a.cellSort = d.theCell and b.cellSort = d.theCell and withinOneParent[a, b]
-      implies a.mRefersTo = b.mRefersTo
+pred isTrue[d: DeclaresCell, i: Instant] {
+   all a, b: MKey | a.cellSort = d.theCell and b.cellSort = d.theCell and withinOneParent[a, b, i]
+      implies a.mRefersTo[i] = b.mRefersTo[i]
 }
 ```
 
@@ -750,6 +759,8 @@ pred isTrue[d: DeclaresCell] {
 > Under any one MParent instance it has exactly one MKey.
 > A cell's identity is its MParent's plus its MSort (3.1-identity-of-a-key, 3.2-compare-one-chokepoint-four-answers).
 > A cell declaration is true when two MKeys of the cell MSort that are within one MParent MRefer to one MReferent, or both MRefer to none (1.5-token-and-the-two-warrants).
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 
 Example: `active` is held in the service manager's memory in the boot, and a reboot collides with it through its may-read set. `enabled` is held in a symlink in a filesystem, and survives a reboot only where its MParent is not itself scoped in the boot (3.3-invalidation-three-mutator-species).
 
@@ -793,10 +804,10 @@ fact { all k: MKey | k.yielded.at in k.at }
 
 fact { all f: VerdictFact | f.underObservers = MSort.(f.topic.at.ambient) }
 
-pred shellResolvesInTheAmbientInstance {
+pred shellResolvesInTheAmbientInstance[i: Instant] {
    all v: MVantage | no v.through implies
       all k: MKey | k.at = v and isNaturalKey[k] and some k.mParent & v.ambient[catalogSortOf[k.scheme]] implies
-         k.mRefersTo in k.mParent.mRefersTo.passes
+         k.mRefersTo[i] in k.mParent.mRefersTo[i].passes
 }
 ```
 
@@ -813,7 +824,7 @@ pred shellResolvesInTheAmbientInstance {
 > When the shell runs under no wrapper, the ambient MParent instances rest on the engine's axiom about where the shell resolves.
 > Differential test discharges that axiom, and nobody speaks it.
 > The axiom concerns every MKey of a secondary MScheme that the engine scoped in an ambient instance under no wrapper.
-> The axiom holds when every such MKey MRefers to what a route through that instance's MReferent passes to.
+> The axiom holds at an instant when every such MKey MRefers, at that instant, to what a route through that instance's MReferent passes to.
 
 #### § 1.10.1-placeholder-and-witness
 
@@ -887,6 +898,37 @@ command is executed even when it names no command (POSIX.1-2024, XCU 2.9.1, Simp
 > In a loaded file, an MSite can have one MExecution each time the shell loads the file.
 > When the book runs again, its MSites have new MExecutions.
 
+#### § 1.11.3-instants-and-their-order
+
+The index of everything in the world stratum that can change while a book runs. Today one
+relation carries it: what an MKey MRefers to (1.4-key-and-its-two-views). At an MExecution, the
+world is the world immediately before the shell executes the MSite. The order is logical: it
+holds no duration, and it is written by hand so that a command can ask about a book of fewer
+MExecutions than its scope allows. The names `Instant` and `ProbeInstant` are fence names only;
+no model term is minted for them.
+
+```alloy
+abstract sig Instant {}
+
+one sig ProbeInstant extends Instant {}
+
+sig MExecution extends Instant { ofSite: one Line, earlier: set MExecution }
+
+fact { all e: MExecution | e not in e.earlier }
+
+fact { all e: MExecution | e.earlier.earlier in e.earlier }
+
+fact { all disj a, b: MExecution | a in b.earlier or b in a.earlier }
+```
+
+<!-- prose-translation -->
+> An instant is the probe, or one MExecution.
+> There is exactly one probe.
+> Each MExecution is an MExecution of one MSite, which the fences hold as a line.
+> No MExecution is earlier than itself.
+> Where a first MExecution is earlier than a second, and the second is earlier than a third, the first is earlier than the third.
+> Of two different MExecutions, one is earlier than the other.
+
 ## § 2-the-model-relations
 
 Each relation states its arity, who declares it, its default, which consumer reads it, and which
@@ -919,7 +961,7 @@ fun catalogSortOf[s: MScheme]: lone MSort { (DeclaresCatalogSort & InForce & for
 
 fact { all s: MScheme | lone catalogSortOf[s] }
 
-pred isTrue[d: DeclaresCatalogSort] {}
+pred isTrue[d: DeclaresCatalogSort, i: Instant] {}
 
 fun yieldsTo[s: MShape]: lone MScheme { (DeclaresYields & InForce & fromShape.s).intoScheme }
 
@@ -927,8 +969,8 @@ fact { all s: MShape | lone yieldsTo[s] }
 
 fact { all s: MShape | some yieldsTo[s] implies no identifiedIn[s] and not isRoot[s] }
 
-pred isTrue[d: DeclaresYields] {
-   all k: keysOfShape[d.fromShape] | some k.yielded implies k.mRefersTo = k.yielded.mRefersTo
+pred isTrue[d: DeclaresYields, i: Instant] {
+   all k: keysOfShape[d.fromShape] | some k.yielded implies k.mRefersTo[i] = k.yielded.mRefersTo[i]
 }
 
 fun naturalKeyAnswer[x, y: MKey]: one Answer {
@@ -940,23 +982,31 @@ fun naturalKeyAnswer[x, y: MKey]: one Answer {
 }
 
 check law_natural_same_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest implies
-      all x, y: MKey | naturalKeyAnswer[x, y] = SAME implies x.mRefersTo = y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | naturalKeyAnswer[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_natural_same_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest
-   some disj x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = SAME and some x.mRefersTo
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some disj x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = SAME and some x.mRefersTo[i]
+   }
 }
 
 check law_natural_disjoint_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest implies
-      all x, y: MKey | naturalKeyAnswer[x, y] = DISJOINT implies no x.mRefersTo & y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | naturalKeyAnswer[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_natural_disjoint_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest
-   some x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo and some y.mRefersTo
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+   }
 }
 ```
 
@@ -965,16 +1015,19 @@ run law_natural_disjoint_is_sound_premise {
 > S's owner declares `:yields`.
 > A shape yields into at most one T.
 > Where S's own MKeys are looked up is S's MParent-Catalog, of one MSort, which S's owner declares.
-> That declaration claims nothing about the world.
+> That declaration claims nothing about the world at any instant.
 > A shape that yields carries no `:identified-in` and no `:root`.
 > `:yields` is true when, for every MKey of the shape whose lookup emitted an MKey, the two MRefer to one MReferent, or both MRefer to none.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
+> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
 > S's lookup warrants (1.5-token-and-the-two-warrants) govern what equality and inequality of S's MKeys license before the primary MScheme is reached.
 > Within one MParent-Catalog, two MKeys of S read SAME by the one-level rule (3.2-compare-one-chokepoint-four-answers).
 > Within one MParent-Catalog, two MKeys of S read DISJOINT by the two-tops way (3.2-compare-one-chokepoint-four-answers).
 > Within one MParent-Catalog, two MKeys of S read UNKNOWN otherwise.
 > S's lookup warrants never license across MParent-Catalogs: two MKeys not in one MParent-Catalog read UNKNOWN.
 > A SAME licensed before the primary MScheme is reached is never false while every statement in force is true and the engine's axioms hold.
-> Each premise twin in this section asks for a world where every statement in force is true and the engine's axioms hold.
+> Each premise twin in this section asks for a world and one instant of that world where every statement in force is true and the engine's axioms hold.
 > The premise twin of `law_natural_same_is_sound` asks for a world where a natural MKey reads SAME with another MKey by the natural-key license and MRefers to an MReferent.
 > A DISJOINT licensed before the primary MScheme is reached is never false while every statement in force is true and the engine's axioms hold.
 > The premise twin of `law_natural_disjoint_is_sound` asks for a world where the natural-key license reads a natural MKey DISJOINT with an MKey, and each MRefers to an MReferent.
@@ -1041,13 +1094,13 @@ pred isRoot[s: MShape] { some DeclaresRoot & InForce & rootedShape.s }
 
 fact { all s: MShape | isRoot[s] implies no identifiedIn[s] }
 
-pred isTrue[d: DeclaresIdentifiedIn] {
-   all k: keysOfShape[d.onShape] | some k.mRefersTo implies
-      some r: keysOfSort[d.inSort].mRefersTo | k.mRefersTo in r.holds
+pred isTrue[d: DeclaresIdentifiedIn, i: Instant] {
+   all k: keysOfShape[d.onShape] | some k.mRefersTo[i] implies
+      some r: keysOfSort[d.inSort].mRefersTo[i] | k.mRefersTo[i] in r.holds
 }
 
-pred isTrue[d: DeclaresRoot] {
-   all a, b: keysOfShape[d.rootedShape] | a.mValue = b.mValue implies a.mRefersTo = b.mRefersTo
+pred isTrue[d: DeclaresRoot, i: Instant] {
+   all a, b: keysOfShape[d.rootedShape] | a.mValue = b.mValue implies a.mRefersTo[i] = b.mRefersTo[i]
 }
 ```
 
@@ -1058,6 +1111,8 @@ pred isTrue[d: DeclaresRoot] {
 > `:identified-in` M is true when every MKey of the shape that MRefers to an MReferent MRefers to one held by an MReferent that some MKey of M MRefers to.
 > P's owner declares `:root` per matched shape, absent by default: the shape declares no MParent, so it carries no `:identified-in`, and thereby claims global comparability.
 > `:root` is true when it is `:guarantees-unique-referent` over the whole world: two MKeys of the shape with equal MValues MRefer to one MReferent, or both MRefer to none.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > For a `:root` shape, the world is the store: the shape's MWorld (1.8-fully-qualified-key-topic-and-derivation).
 
 UNACKED READING, temporary (`312d:enc-primary-owner-is-sort-owner`): 311 has `:identified-in`
@@ -1084,8 +1139,8 @@ sig DeclaresAliasesNothingElse extends Spoken { store: one MKey }
 
 pred aliasesNothingElse[l: MLevel] { some DeclaresAliasesNothingElse & InForce & store.l }
 
-pred isTrue[d: DeclaresAliasesNothingElse] {
-   let s = d.store.mRefersTo |
+pred isTrue[d: DeclaresAliasesNothingElse, i: Instant] {
+   let s = d.store.mRefersTo[i] |
       all r: s.holds | s in owns.r and owns.r in s
 }
 ```
@@ -1094,6 +1149,8 @@ pred isTrue[d: DeclaresAliasesNothingElse] {
 > A store is `:aliases-nothing-else` when nothing identified in it is, by the store's own construction, also identified in another store.
 > Every MReferent the store holds, the store owns, and no other store owns.
 > The store gives its own MKeys to no other store's MReferents.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > The warrant is declared per store, on the MKey that names it, and is absent by default.
 
 Examples where it holds: a DNS zone for its records, a dpkg database for its packages, a network namespace for its `net/*` knobs, a disk filesystem for its inodes. Examples where it never holds: a client NFS mount, an NSS view of LDAP, a chroot, a nested pid namespace, an overlay, a front over another daemon, a relabelling of part of its MParent's state. State spanning several files is a may-read matter (2.5-may-read-the-readset). A hardlink is a `:guarantees-unique-name` failure on the path MScheme. The path MScheme yielding the inode dissolves it.
@@ -1169,15 +1226,15 @@ fun readset[f: VerdictFact]: set MKey { f.markedReads }
 
 pred readsetIsTop[f: VerdictFact] { no f.markedReads or some k: f.markedReads | readsetMemberIsTop[k] }
 
-pred isTrue[d: DeclaresMayRead] {}
+pred isTrue[d: DeclaresMayRead, i: Instant] {}
 
-pred isTrue[d: ClosesMayRead] {
-   all k: keysOfSort[d.readSort] | some k.mRefersTo implies
-      affects.(k.mRefersTo) in k.mRefersTo.*holds + (^holds).(k.mRefersTo) + compositeMayRead[k].mRefersTo
+pred isTrue[d: ClosesMayRead, i: Instant] {
+   all k: keysOfSort[d.readSort] | some k.mRefersTo[i] implies
+      affects.(k.mRefersTo[i]) in k.mRefersTo[i].*holds + (^holds).(k.mRefersTo[i]) + compositeMayRead[k].mRefersTo[i]
 }
 
-pred isTrue[f: VerdictFact] {
-   some f.markedReads implies f.dependsOn in f.markedReads.mRefersTo
+pred isTrue[f: VerdictFact, i: Instant] {
+   some f.markedReads implies f.dependsOn in f.markedReads.mRefersTo[i]
 }
 ```
 
@@ -1192,6 +1249,8 @@ pred isTrue[f: VerdictFact] {
 > A fact's readset is the marked reads of the body that answered it.
 > For a verdict fact, the vouch closes the marked reads (`KNOBS:kCONTRACT-RUNGS`).
 > The vouch is true when the measured answer depended on no MReferent outside what the marked reads MRefer to.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A body that marks no read has readset ⊤.
 > May-read entries are not in a readset.
 > A write collides with K through the may-read entries (2.6-may-write-the-writeset, rule 4).
@@ -1314,18 +1373,18 @@ pred spared[l: Line, f: VerdictFact] { sparedBy[l, f, writesetsAgainst[l]] }
 
 pred sparedAtTest[l: Line, f: VerdictFact] { sparedBy[l, f, writesetsAtTest[l]] }
 
-pred isTrue[d: DeclaresMayWrite] {}
+pred isTrue[d: DeclaresMayWrite, i: Instant] {}
 
-pred isTrue[d: ClosesMayWrite] {
+pred isTrue[d: ClosesMayWrite, i: Instant] {
    let l = d.closedLine |
-      World.lineWrites[l] in atMostEntries[l].mRefersTo + wholeWriteEntries[l].mRefersTo.passes
+      World.lineWrites[l] in atMostEntries[l].mRefersTo[i] + wholeWriteEntries[l].mRefersTo[i].passes
 }
 
-pred isTrue[d: DeclaresEntails] {}
+pred isTrue[d: DeclaresEntails, i: Instant] {}
 
-pred isTrue[d: FinishesEntailment] {
-   all k: MKey | sortOfKey[k] = d.finishedSort and k.shape = d.finishedShape and some k.mRefersTo implies
-      (k.mRefersTo).affects in k.mRefersTo.*holds + entailed[k].mRefersTo
+pred isTrue[d: FinishesEntailment, i: Instant] {
+   all k: MKey | sortOfKey[k] = d.finishedSort and k.shape = d.finishedShape and some k.mRefersTo[i] implies
+      (k.mRefersTo[i]).affects in k.mRefersTo[i].*holds + entailed[k].mRefersTo[i]
 }
 
 pred sparingIsSound {
@@ -1333,48 +1392,56 @@ pred sparingIsSound {
       no (World.lineWrites[l]).*affects & f.dependsOn
 }
 
-pred hole_two_separated_things_reach_one_thing_beneath {
+pred hole_two_separated_things_reach_one_thing_beneath[i: Instant] {
    some disj x, y: MKey | tabledCompare[x, y] = DISJOINT
-      and some x.mRefersTo.*(holds + passes) & y.mRefersTo.*(holds + passes)
+      and some x.mRefersTo[i].*(holds + passes) & y.mRefersTo[i].*(holds + passes)
 }
 
 pred hole_a_write_affects_through_a_third_thing {
    some disj a, b, c: MReferent | b in a.affects and c in b.affects and c not in a.affects
 }
 
-pred outsideTheSparingHoles {
-   not hole_world_scoped_top_aliases_into_a_store
+pred outsideTheSparingHoles[i: Instant] {
+   not hole_world_scoped_top_aliases_into_a_store[i]
    not hole_region_closure_with_unknown_leaf_pair
-   not hole_composite_keys_with_same_parts_refer_differently
-   not hole_two_separated_things_reach_one_thing_beneath
+   not hole_composite_keys_with_same_parts_refer_differently[i]
+   not hole_two_separated_things_reach_one_thing_beneath[i]
    not hole_a_write_affects_through_a_third_thing
 }
 
 check law_sparing_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-      and outsideTheSparingHoles implies
-      sparingIsSound
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and outsideTheSparingHoles[i] implies
+         sparingIsSound
+   }
 } for 4 but 4 Int, 10 Claim
 
 run law_sparing_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-   outsideTheSparingHoles
-   some l: Line, f: VerdictFact & InForce |
-      spared[l, f] and some World.lineWrites[l] and some f.dependsOn and some atMostEntries[l]
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      outsideTheSparingHoles[i]
+      some l: Line, f: VerdictFact & InForce |
+         spared[l, f] and some World.lineWrites[l] and some f.dependsOn and some atMostEntries[l]
+   }
 }
 
 check law_sparing_is_sound_with_a_store_on_the_chain {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-      and outsideTheSparingHoles implies
-      sparingIsSound
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and outsideTheSparingHoles[i] implies
+         sparingIsSound
+   }
 } for 4 but 4 Int, 14 Claim, 5 MLevel
 
 run law_sparing_is_sound_with_a_store_on_the_chain_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-   outsideTheSparingHoles
-   some l: Line, f: VerdictFact & InForce, r: readset[f] |
-      spared[l, f] and some World.lineWrites[l] and some f.dependsOn and some atMostEntries[l]
-         and some identity[r].^mParent & MKey
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      outsideTheSparingHoles[i]
+      some l: Line, f: VerdictFact & InForce, r: readset[f] |
+         spared[l, f] and some World.lineWrites[l] and some f.dependsOn and some atMostEntries[l]
+            and some identity[r].^mParent & MKey
+   }
 }
 
 check law_exclusion_readings_agree {
@@ -1425,14 +1492,19 @@ run law_exclusion_readings_agree_premise {
 > The second kind is an MReferent that a route through a whole-marked entry's MReferent passes to.
 > A finished record is true when writing each covered MReferent affects only it, what it holds, and the MReferents the entailment names.
 > The covered MReferents are those an MKey MRefers to whose MSort and shape are the record's.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A held hole: two MKeys that `compare()` reads DISJOINT MRefer to two MReferents that have one MReferent beneath both.
 > That MReferent is beneath both by holding or by route, directly or through others.
+> Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > A held hole: a write to one MReferent affects a third MReferent through a second, and does not affect the third directly.
 > The sparing holes are five: the world-scoped-top hole, the region hole, the composite hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
 > A world is outside the sparing holes when it is outside each of the five.
 > A sparing is never false while every statement in force is true and the engine's axioms hold and no store is among its own contents.
 > Under those premises, for every sparing, no MReferent the line writes affects, directly or through others, an MReferent the fact's answer depended on.
 > The sparing law is asked outside the sparing holes.
+> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
+> Each premise twin in this section asks for a world and for one instant of that world.
 > Two commands ask the same law.
 > The first command asks it over worlds of four levels.
 > The second command asks it over worlds of five levels and fourteen statements, where a spared fact's read MKey can have a store on its chain.
@@ -1485,13 +1557,15 @@ pred corresponds[x, y: MKey] {
    some d: DeclaresCorresponds & InForce | (d.keyX = x and d.keyY = y) or (d.keyX = y and d.keyY = x)
 }
 
-pred isTrue[d: DeclaresCorresponds] { d.keyX.mRefersTo = d.keyY.mRefersTo }
+pred isTrue[d: DeclaresCorresponds, i: Instant] { d.keyX.mRefersTo[i] = d.keyY.mRefersTo[i] }
 ```
 
 <!-- prose-translation -->
 > MKey X inside MParent A `:corresponds` to MKey Y inside MParent B: they denote the same MReferent.
 > The owner of the transition between A and B declares it, and that owner is neither MKey's MScheme owner.
 > A MCorrespondence is true when the two MKeys MRefer to one MReferent, or both MRefer to none.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 
 Examples: the container manager knows guest pid 1 is host pid 4821. `sudo -u alice` knows inner "me" is outer "alice". A mount line's oracle knows MKeys under the mountpoint are MKeys under the export on the named server, from this MVantage.
 
@@ -1523,9 +1597,9 @@ pred sameTopic[f, g: VerdictFact] {
    all p: topicObservers[g] | some o: topicObservers[f] | tabledCompare[o, p] = SAME
 }
 
-pred isTrue[d: DeclaresObserverIndependence] {
+pred isTrue[d: DeclaresObserverIndependence, i: Instant] {
    all f: VerdictFact | sortOfKey[f.topic] = d.independentSort implies
-      no f.dependsOn & {o: f.underObservers | sortOfKey[o] = d.ofObserver}.mRefersTo
+      no f.dependsOn & {o: f.underObservers | sortOfKey[o] = d.ofObserver}.mRefersTo[i]
 }
 ```
 
@@ -1537,6 +1611,8 @@ pred isTrue[d: DeclaresObserverIndependence] {
 > That fact stands for another fact only when `compare()` answers SAME for the two MKeys.
 > That fact stands for another fact only when every observer instance of either fact has an observer instance of the other that `compare()` answers SAME for.
 > `:observer-independence` of O is true when no answer about a K-cell depended on the O-instance it was taken under.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> The O-instance is the MReferent that the MKey of the observer MRefers to at that instant.
 
 UNACKED READING, temporary (`312d:enc-observers-are-the-vantage-ambients`): 311 says a cell is
 "measured under a lent MKey of O"; the fence takes every ambient instance of the topic's
@@ -1572,8 +1648,8 @@ fact { all d: EmitsAliasNothingElse | d.speaker = d.atLevel.scheme.schemeOwner }
 
 pred aliasClosed[m: MKey] { some EmitsAliasNothingElse & InForce & atLevel.m }
 
-pred isTrue[d: EmitsAliasNothingElse] {
-   no c: MKey - d.atLevel | c.scheme = d.atLevel.scheme and some c.mRefersTo and c.mRefersTo = d.atLevel.mRefersTo
+pred isTrue[d: EmitsAliasNothingElse, i: Instant] {
+   no c: MKey - d.atLevel | c.scheme = d.atLevel.scheme and some c.mRefersTo[i] and c.mRefersTo[i] = d.atLevel.mRefersTo[i]
 }
 
 fun sortOfKey[k: MKey]: lone MSort { primaryOf[identity[k].scheme] + identity[k].cellSort }
@@ -1621,21 +1697,25 @@ pred hole_region_closure_with_unknown_leaf_pair {
 }
 
 check law_region_disjoint_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-      and not hole_region_closure_with_unknown_leaf_pair
-      and not hole_composite_keys_with_same_parts_refer_differently
-      and not hole_world_scoped_top_aliases_into_a_store implies
-      all D, x: MKey | regionTest[D, x] = DISJOINT implies
-         no x.mRefersTo & (D.mRefersTo + D.mRefersTo.passes)
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and not hole_region_closure_with_unknown_leaf_pair
+         and not hole_composite_keys_with_same_parts_refer_differently[i]
+         and not hole_world_scoped_top_aliases_into_a_store[i] implies
+         all D, x: MKey | regionTest[D, x] = DISJOINT implies
+            no x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
+   }
 } for 6 but 4 Int
 
 run law_region_disjoint_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-   not hole_region_closure_with_unknown_leaf_pair
-   not hole_composite_keys_with_same_parts_refer_differently
-   not hole_world_scoped_top_aliases_into_a_store
-   some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo and some D.mRefersTo.passes
-      and (some l: levelsOf[x] | some traversalMembers[l])
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] and some D.mRefersTo[i].passes
+         and (some l: levelsOf[x] | some traversalMembers[l])
+   }
 }
 ```
 
@@ -1643,6 +1723,8 @@ run law_region_disjoint_is_sound_premise {
 > An entry's author marks it given whole.
 > A lookup may emit a closure, `alias nothing-else`, for a level it resolved (1.5-token-and-the-two-warrants).
 > That closure is true when no other MKey of that level's MScheme MRefers to the level's MReferent.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A lookup's MTraversal members are the routing MKeys it emitted, and its MParent-Catalog where the emission is not closed.
 > The MTraversals of x are those `identity(x)` produced, at every lookup toward the primary MKey and at every level of x's MFullyQualifiedKey (1.7-resolution-and-its-traversal, 3.1-identity-of-a-key).
 > The routes of 2.10-places-the-upward-lookup are also MTraversals of x.
@@ -1668,6 +1750,8 @@ run law_region_disjoint_is_sound_premise {
 > Under those premises, a DISJOINT of the region test is never false.
 > Such a DISJOINT for D and x is false when x MRefers to D's MReferent, or to an MReferent that a route through D's MReferent passes to.
 > The region law is asked outside that hole, outside the composite hole, and outside the world-scoped-top hole (3.2-compare-one-chokepoint-four-answers).
+> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
+> Each premise twin in this section asks for a world and for one instant of that world.
 > The premise twin of `law_region_disjoint_is_sound` asks for a world where the region test reads DISJOINT for D and x.
 > In that world, x MRefers to an MReferent, D's MReferent passes to an MReferent, and a level of x has MTraversal members.
 > The twin also asks for the region law's premises, outside the three holes.
@@ -1731,15 +1815,15 @@ pred lookedUpInClosed[x: MKey, G: MSort] { some ClosesLookedUpIn & InForce & clo
 
 fun beneathFor[P: MKey]: set MKey { entailmentFinished[P] implies entailed[P] else entailed[P] + beneath[P] }
 
-pred isTrue[d: DeclaresPlaces] {}
+pred isTrue[d: DeclaresPlaces, i: Instant] {}
 
-pred isTrue[d: RecordsLookedUpIn] {
-   d.placedKey.mRefersTo in d.inKey.mRefersTo.passes
+pred isTrue[d: RecordsLookedUpIn, i: Instant] {
+   d.placedKey.mRefersTo[i] in d.inKey.mRefersTo[i].passes
 }
 
-pred isTrue[d: ClosesLookedUpIn] {
-   all g: keysOfSort[d.routeSort] | some d.closedKey.mRefersTo and d.closedKey.mRefersTo in g.mRefersTo.passes implies
-      some r: placedIn[d.closedKey, d.routeSort] | r.mRefersTo = g.mRefersTo
+pred isTrue[d: ClosesLookedUpIn, i: Instant] {
+   all g: keysOfSort[d.routeSort] | some d.closedKey.mRefersTo[i] and d.closedKey.mRefersTo[i] in g.mRefersTo[i].passes implies
+      some r: placedIn[d.closedKey, d.routeSort] | r.mRefersTo[i] = g.mRefersTo[i]
 }
 ```
 
@@ -1750,6 +1834,8 @@ pred isTrue[d: ClosesLookedUpIn] {
 > The record is true when the MKey's MReferent is one that a route through G:key's MReferent passes to.
 > The placing lookup emits a closure `looked-up-in nothing-else`, scoped to routes of MSort G.
 > The closure is true when every G-thing a route to the MKey's MReferent passes through is one a record names.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > The `looked-up-in` records of every invocation accumulate: x's routes of MSort G are every G:key recorded for x.
 > The store's end of the same relation is G's enumeration of its members.
 > The may-write entailment of 2.6-may-write-the-writeset carries that enumeration into the writeset.
@@ -1803,7 +1889,7 @@ pred compositeSame[x, y: MKey] {
 
 fun compositeMayRead[k: MKey]: set MKey { mayReadEntries[k] + mayReadEntries[Role.(k.part)] }
 
-pred isTrue[d: DeclaresComposite] {}
+pred isTrue[d: DeclaresComposite, i: Instant] {}
 ```
 
 <!-- prose-translation -->
@@ -1812,7 +1898,7 @@ pred isTrue[d: DeclaresComposite] {}
 > Two composite MKeys of one MCompositeSort are SAME when they name the same roles and their parts are SAME role by role.
 > The may-read set of a MCompositeSort is the union of its parts' may-read sets.
 > The MCompositeSort's owner, the author holding the roles, declares it.
-> Declaring a MCompositeSort claims nothing about the world.
+> Declaring a MCompositeSort claims nothing about the world at any instant.
 
 UNACKED READING, temporary (`312d:ask-composite-parts-by-walk`): 311 says the identity "is its
 owner's function of its named parts"; the fence fixes that function as parts SAME role by role
@@ -1971,100 +2057,116 @@ fun tabledWalk[x, y: MKey]: one Answer { Tables.walkTable[x][y] }
 
 fun tabledCompare[x, y: MKey]: one Answer { Tables.compareTable[x][y] }
 
-pred hole_world_scoped_top_aliases_into_a_store {
+pred hole_world_scoped_top_aliases_into_a_store[i: Instant] {
    some x, s: MKey | some x.mParent & MWorld and some s.mParent & x.mParent and s != x
-      and some x.mRefersTo and x.mRefersTo in s.mRefersTo.^holds
+      and some x.mRefersTo[i] and x.mRefersTo[i] in s.mRefersTo[i].^holds
 }
 
-pred hole_composite_keys_with_same_parts_refer_differently {
-   some disj a, b: CompositeKey | compositeSame[a, b] and a.mRefersTo != b.mRefersTo
+pred hole_composite_keys_with_same_parts_refer_differently[i: Instant] {
+   some disj a, b: CompositeKey | compositeSame[a, b] and a.mRefersTo[i] != b.mRefersTo[i]
 }
 
 check law_compare_same_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest
-      and not hole_composite_keys_with_same_parts_refer_differently implies
-      all x, y: MKey | compare[x, y] = SAME implies x.mRefersTo = y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all x, y: MKey | compare[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_compare_same_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest
-   not hole_composite_keys_with_same_parts_refer_differently
-   some disj x, y: MKey | compare[x, y] = SAME and walkOfKeys[x, y] != SAME and some x.mRefersTo
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some disj x, y: MKey | compare[x, y] = SAME and walkOfKeys[x, y] != SAME and some x.mRefersTo[i]
+   }
 }
 
 check law_compare_disjoint_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-      and not hole_world_scoped_top_aliases_into_a_store
-      and not hole_composite_keys_with_same_parts_refer_differently implies
-      all x, y: MKey | compare[x, y] = DISJOINT implies no x.mRefersTo & y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and not hole_world_scoped_top_aliases_into_a_store[i]
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all x, y: MKey | compare[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_compare_disjoint_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   not hole_composite_keys_with_same_parts_refer_differently
-   some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo and some y.mRefersTo
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+   }
 }
 
-pred axiomaticByContractExcept[except: set Spoken] {
-   all d: DeclaresPrimaryOf & InForce - except | d.isTrue
-   all d: DeclaresYields & InForce - except | d.isTrue
-   all d: DeclaresIdentifiedIn & InForce - except | d.isTrue
-   all d: DeclaresRoot & InForce - except | d.isTrue
-   all d: SuppliesParent & InForce - except | d.isTrue
-   all d: DeclaresUniqueReferent & InForce - except | d.isTrue
-   all d: DeclaresUniqueName & InForce - except | d.isTrue
-   all d: DeclaresAliasesNothingElse & InForce - except | d.isTrue
-   all d: DeclaresMayRead & InForce - except | d.isTrue
-   all d: ClosesMayRead & InForce - except | d.isTrue
-   all d: VerdictFact & InForce - except | d.isTrue
-   all d: DeclaresMayWrite & InForce - except | d.isTrue
-   all d: ClosesMayWrite & InForce - except | d.isTrue
-   all d: DeclaresEntails & InForce - except | d.isTrue
-   all d: FinishesEntailment & InForce - except | d.isTrue
-   all d: EmitsCrossed & InForce - except | d.isTrue
-   all d: ClosesTraversal & InForce - except | d.isTrue
-   all d: EmitsAliasNothingElse & InForce - except | d.isTrue
-   all d: DeclaresPlaces & InForce - except | d.isTrue
-   all d: RecordsLookedUpIn & InForce - except | d.isTrue
-   all d: ClosesLookedUpIn & InForce - except | d.isTrue
-   all d: DeclaresCell & InForce - except | d.isTrue
-   all d: DeclaresCorresponds & InForce - except | d.isTrue
-   all d: DeclaresObserverIndependence & InForce - except | d.isTrue
-   all d: DeclaresComposite & InForce - except | d.isTrue
-   all d: DeclaresCatalogSort & InForce - except | d.isTrue
-   all d: DeclaresLends & InForce - except | d.isTrue
-   all d: ClosesLends & InForce - except | d.isTrue
+pred axiomaticByContractExcept[except: set Spoken, i: Instant] {
+   all d: DeclaresPrimaryOf & InForce - except | d.isTrue[i]
+   all d: DeclaresYields & InForce - except | d.isTrue[i]
+   all d: DeclaresIdentifiedIn & InForce - except | d.isTrue[i]
+   all d: DeclaresRoot & InForce - except | d.isTrue[i]
+   all d: SuppliesParent & InForce - except | d.isTrue[i]
+   all d: DeclaresUniqueReferent & InForce - except | d.isTrue[i]
+   all d: DeclaresUniqueName & InForce - except | d.isTrue[i]
+   all d: DeclaresAliasesNothingElse & InForce - except | d.isTrue[i]
+   all d: DeclaresMayRead & InForce - except | d.isTrue[i]
+   all d: ClosesMayRead & InForce - except | d.isTrue[i]
+   all d: VerdictFact & InForce - except | d.isTrue[i]
+   all d: DeclaresMayWrite & InForce - except | d.isTrue[i]
+   all d: ClosesMayWrite & InForce - except | d.isTrue[i]
+   all d: DeclaresEntails & InForce - except | d.isTrue[i]
+   all d: FinishesEntailment & InForce - except | d.isTrue[i]
+   all d: EmitsCrossed & InForce - except | d.isTrue[i]
+   all d: ClosesTraversal & InForce - except | d.isTrue[i]
+   all d: EmitsAliasNothingElse & InForce - except | d.isTrue[i]
+   all d: DeclaresPlaces & InForce - except | d.isTrue[i]
+   all d: RecordsLookedUpIn & InForce - except | d.isTrue[i]
+   all d: ClosesLookedUpIn & InForce - except | d.isTrue[i]
+   all d: DeclaresCell & InForce - except | d.isTrue[i]
+   all d: DeclaresCorresponds & InForce - except | d.isTrue[i]
+   all d: DeclaresObserverIndependence & InForce - except | d.isTrue[i]
+   all d: DeclaresComposite & InForce - except | d.isTrue[i]
+   all d: DeclaresCatalogSort & InForce - except | d.isTrue[i]
+   all d: DeclaresLends & InForce - except | d.isTrue[i]
+   all d: ClosesLends & InForce - except | d.isTrue[i]
 }
 
-pred axiomaticByContract { axiomaticByContractExcept[none] }
+pred axiomaticByContract[i: Instant] { axiomaticByContractExcept[none, i] }
 
-pred axiomaticByDifferentialTest { shellResolvesInTheAmbientInstance }
+pred axiomaticByDifferentialTest[i: Instant] { shellResolvesInTheAmbientInstance[i] }
 
 pred noStoreIsAmongItsOwnContents { no r: MReferent | r in r.^holds }
 
 pred noRoutePassesThroughItself { no r: MReferent | r in r.^passes }
 
 check law_same_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest implies
-      all x, y: MKey | walkOfKeys[x, y] = SAME implies x.mRefersTo = y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | walkOfKeys[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_same_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest
-   some disj x, y: MKey | walkOfKeys[x, y] = SAME and some x.mRefersTo
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some disj x, y: MKey | walkOfKeys[x, y] = SAME and some x.mRefersTo[i]
+   }
 }
 
 check law_disjoint_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents and not hole_world_scoped_top_aliases_into_a_store implies
-      all x, y: MKey | walkOfKeys[x, y] = DISJOINT implies no x.mRefersTo & y.mRefersTo
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and not hole_world_scoped_top_aliases_into_a_store[i] implies
+         all x, y: MKey | walkOfKeys[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
 } for 6 but 4 Int
 
 run law_disjoint_is_sound_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
-   not hole_world_scoped_top_aliases_into_a_store
-   some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo and some y.mRefersTo
-      and some (x.^mParent + y.^mParent) & MKey
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      not hole_world_scoped_top_aliases_into_a_store[i]
+      some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+         and some (x.^mParent + y.^mParent) & MKey
+   }
 }
 
 check law_nobody_spoke_declines {
@@ -2128,16 +2230,19 @@ run law_different_sorts_never_same_premise {
 > DISJOINT then DISJOINT never chains.
 > `compare()` never reaches a false SAME while every statement in force is true and the engine's axioms hold.
 > `compare()` never reaches a false DISJOINT while every statement in force is true and the engine's axioms hold and no store is among its own contents.
-> Every statement in force outside a named set is true when each statement in force outside that set satisfies its species' truth predicate.
-> Every statement in force is true when that holds with the empty set named.
+> Every statement in force outside a named set is true at an instant when each statement in force outside that set satisfies its species' truth predicate at that instant.
+> Every statement in force is true at an instant when that holds at that instant with the empty set named.
 > The contract makes it axiomatic.
-> The engine's axioms hold when the engine's axiom about where the shell resolves holds (1.10-vantage-route-placeholder-witness).
+> The engine's axioms hold at an instant when the engine's axiom about where the shell resolves holds at that instant (1.10-vantage-route-placeholder-witness).
 > Differential test makes them axiomatic, and nobody speaks them.
 > A store is never among its own contents when no MReferent holds itself, directly or through others.
 > No route passes through itself when no MReferent passes to itself, directly or through others.
 > A held hole: an MKey scoped in an MWorld MRefers to an MReferent that a sibling MKey's MReferent holds, directly or through others.
 > A held hole: two composite MKeys that are SAME by their parts MRefer to two MReferents.
+> Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > Each law below is asked only outside the holes its sentence names.
+> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
+> Each premise twin in this section asks for a world and for one instant of that world.
 > The model never reaches a false SAME while every statement in force is true and the engine's axioms hold.
 > Under those premises, two MKeys the walk reads SAME MRefer to one MReferent, or both MRefer to none.
 > No counterexample at scope 6 is the claim, never a proof.
@@ -2249,34 +2354,38 @@ pred hole_unclosed_traversal_without_a_key_catalog {
    some k: MKey, l: levelsOf[k] | not traversalClosed[l] and no l.mParent & MKey
 }
 
-pred hole_natural_key_catalog_off_the_route {
-   some k: MKey | isNaturalKey[k] and some k.mParent & MKey and some k.mRefersTo
-      and k.mRefersTo not in k.mParent.mRefersTo.passes
+pred hole_natural_key_catalog_off_the_route[i: Instant] {
+   some k: MKey | isNaturalKey[k] and some k.mParent & MKey and some k.mRefersTo[i]
+      and k.mRefersTo[i] not in k.mParent.mRefersTo[i].passes
 }
 
-pred hole_a_route_off_the_catalog_reaches_the_thing {
+pred hole_a_route_off_the_catalog_reaches_the_thing[i: Instant] {
    some k: MKey | not traversalClosed[k]
-      and some passes.(k.mRefersTo) - (k.mParent & MKey).mRefersTo - crossed[k].mRefersTo
+      and some passes.(k.mRefersTo[i]) - (k.mParent & MKey).mRefersTo[i] - crossed[k].mRefersTo[i]
 }
 
 check law_unstale_route_is_untouched {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-      and not hole_unclosed_traversal_without_a_key_catalog
-      and not hole_natural_key_catalog_off_the_route
-      and not hole_a_route_off_the_catalog_reaches_the_thing
-      and not hole_region_closure_with_unknown_leaf_pair implies
-      all s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l] implies
-         no World.lineWrites[l] & passes.(levelsOf[k].mRefersTo + k.mRefersTo)
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+         and not hole_unclosed_traversal_without_a_key_catalog
+         and not hole_natural_key_catalog_off_the_route[i]
+         and not hole_a_route_off_the_catalog_reaches_the_thing[i]
+         and not hole_region_closure_with_unknown_leaf_pair implies
+         all s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l] implies
+            no World.lineWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+   }
 } for 6 but 4 Int, 9 Claim
 
 run law_unstale_route_is_untouched_premise {
-   axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-   not hole_unclosed_traversal_without_a_key_catalog
-   not hole_natural_key_catalog_off_the_route
-   not hole_a_route_off_the_catalog_reaches_the_thing
-   not hole_region_closure_with_unknown_leaf_pair
-   some s: Line, k: MKey, l: s.above |
-      not routingInvalidatedBy[l, k] and atMostClosed[l] and some World.lineWrites[l] and some crossed[levelsOf[k]]
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+      not hole_unclosed_traversal_without_a_key_catalog
+      not hole_natural_key_catalog_off_the_route[i]
+      not hole_a_route_off_the_catalog_reaches_the_thing[i]
+      not hole_region_closure_with_unknown_leaf_pair
+      some s: Line, k: MKey, l: s.above |
+         not routingInvalidatedBy[l, k] and atMostClosed[l] and some World.lineWrites[l] and some crossed[levelsOf[k]]
+   }
 }
 ```
 
@@ -2298,12 +2407,15 @@ run law_unstale_route_is_untouched_premise {
 > A held hole: a natural MKey with an MKey for its MParent-Catalog MRefers to an MReferent that no route through the catalog's MReferent passes to.
 > A held hole: an MKey with no closing act MRefers to an MReferent that a third MReferent passes to.
 > That third MReferent is neither the MReferent of the MKey's MParent-Catalog nor an MReferent that an emitted member MRefers to.
+> Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > The untouched-route law has four premises.
 > Every statement in force is true, and the engine's axioms hold.
 > No store is among its own contents, and no route passes through itself.
 > Under those premises, the law concerns a line that closed its at-most set and invalidates no MResolution of an MKey.
 > Such a line writes nothing that a route to that MKey's MReferents passes through.
 > The untouched-route law is asked outside those three holes and the region hole (2.9-the-traversal-and-the-region-test).
+> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
+> Each premise twin in this section asks for a world and for one instant of that world.
 > The premise twin of `law_unstale_route_is_untouched` asks for a world where a line that closed its at-most set writes something and invalidates no MResolution of an MKey.
 > In that world, the line is above a site, and a level of that MKey has an emitted member.
 > The twin also asks for the law's premises, outside the law's four holes.
@@ -2384,19 +2496,19 @@ fact {
 
 fun keysUnder[w: Wrapper]: set MKey { {k: MKey | k.at.through = w} }
 
-pred isTrue[d: DeclaresLends] {
+pred isTrue[d: DeclaresLends, i: Instant] {
    all k: keysUnder[d.lendingWrapper] |
       isNaturalKey[k] and catalogSortOf[k.scheme] = d.lentSort implies
-         k.mRefersTo in d.lentInstance.mRefersTo.passes
+         k.mRefersTo[i] in d.lentInstance.mRefersTo[i].passes
 }
 
-pred isTrue[d: ClosesLends] {
+pred isTrue[d: ClosesLends, i: Instant] {
    let w = d.closedWrapper {
       all k: keysUnder[w] | isNaturalKey[k] and no lent[w, catalogSortOf[k.scheme]]
             and some k.at.enteredFrom.ambient[catalogSortOf[k.scheme]] implies
-         k.mRefersTo in k.at.enteredFrom.ambient[catalogSortOf[k.scheme]].mRefersTo.passes
+         k.mRefersTo[i] in k.at.enteredFrom.ambient[catalogSortOf[k.scheme]].mRefersTo[i].passes
       all k: keysUnder[w], j: MKey | j.at = k.at.enteredFrom and k.scheme = j.scheme and k.mValue = j.mValue
-         and k.mParent = k.at.route and j.mParent = j.at.route implies k.mRefersTo = j.mRefersTo
+         and k.mParent = k.at.route and j.mParent = j.at.route implies k.mRefersTo[i] = j.mRefersTo[i]
    }
 }
 ```
@@ -2416,6 +2528,8 @@ pred isTrue[d: ClosesLends] {
 > The first condition applies where the caller holds an instance for that MSort.
 > Under the first condition, each such MKey MRefers to what a route through the caller's instance passes to.
 > The second condition is that an MKey scoped in the MRoute under the wrapper MRefers to what its same-spelled twin scoped in the caller's MRoute MRefers to.
+> Each sentence in this section that says when a statement is true reads the world at one instant.
+> Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 
 UNACKED READING, temporary (`312d:enc-lends-truth-is-routing`, `312d:enc-vantage-is-the-entry-chain`):
 311 says a wrapper lends instances "for the MParent-Catalog MSorts it perturbs, and nothing
