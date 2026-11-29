@@ -904,3 +904,56 @@ and no plan below has an ack. Hand derivations only.
   and is a question of whether its describers can say the closure.
 - Owed before this folds: the rebase over the sibling's work, which edits the same hole lists;
   the measurement above; both locks, every key of which this change moves.
+
+## § 6-the-effects-closures-are-each-checked-alone
+
+2026-11-29, the same conductor after a rewind, starting from
+`hole_a_write_affects_through_a_third_thing` (`311:2.6-may-write-the-writeset`). Hand derivations
+from the fences; nothing was run and nothing in `specs/` was edited. Nothing in this section is
+ruled.
+
+- **[CONDUCTOR]** `fnd-each-effects-closure-is-checked-alone` — the truth sentence of the
+  finished record demands that every MReferent a write to the thing affects is the thing, held by
+  the thing, or named by the entailment; the truth sentence of the closed may-read set demands
+  the mirror at the reader's end. The laws' premise is the plain conjunction of the two. So an
+  edge that only one end can know makes the other end's sentence false, and the premise discards
+  that world. The example put: `dd` over an image file above a converged `cmp` of a file in the
+  filesystem loop-mounted from that image. The filesystem's describer lists the image as a
+  may-read entry; the file MSort's owner cannot know that the file is an image. The engine
+  collides the pair by rule 4; the specification calls the file owner's finished record false.
+  Consequences put: no honest owner of a file MSort can finish it as the sentence reads; the
+  checker is boxed out of every world with an edge that one end alone knows, with no horizon
+  that says so (`312d` § 21.1); every one of the fourteen books of `311w` pins `no affects`, so
+  no scenario exercises an effect across two things. The premise silently took "both ends, each
+  in full" for the WRITE row, the question `312cg` § 14 punted.
+- **[TYPED]** on the sentence as mechanized: "The "isTrue" you wrote is, yes, trivially wrong."
+- **[CONDUCTOR]** first recommended splitting `affects` by whose mechanism carries an edge, each
+  closure answering for its own side's. Withdrawn as model after the human's proposal: it needs a
+  hidden label on every edge, and an edge that each side takes for the other's is then a wrong
+  answer with no false statement. It stays as teaching, the rule by which an author decides
+  whether an entry is theirs to add.
+- **[TYPED]** the proposal: "the isTrue/if-statement says "<existing bit> OR
+  other-author's-statements-close-this-hole"", and "the obvious solution seems to be 'well, uh,
+  then, do that?'"
+- **[CONDUCTOR]** taken as the joint form, put for ack and not acked: the laws assume that every
+  effect edge is on the write-side list of its source or on the read-side list of its target,
+  which is the engine's own disjunction of rule 2 and rule 4. Costs put: a wrong sparing through
+  an edge on neither list names both ends, and nothing says which; the two closures are the first
+  pair of species judged jointly. Not covered: a chain through an MReferent that nobody keyed,
+  which has no list at all and is the third-thing hole proper.
+- **[HUMAN]** an intuition, put and then set down: a specification of a rule against dangerous
+  conjunction may need the opposite architecture to the product, stated over conjunctions, so
+  that every truth sentence stated for one speaker alone is suspect. **[CONDUCTOR]** pushback:
+  the world stratum and the laws already are that architecture; a truth sentence for one speaker
+  is what gives a wrong answer one name; the suspect class is a sentence whose truth needs its
+  speaker to be right about what only another party can know, against
+  `311:3.5.1-composites-and-attribution`. By a quick hand pass the class is the closures of the
+  two-ended rows: the WRITE row as above, and the store's `:aliases-nothing-else` as a candidate.
+  **[TYPED]** "Okay, I accept your pushback; I don't think my intuition led to much."
+- **[TYPED]** a lean kept from it: "Possible exception of 'checking each row-pair, because those
+  are obvious boolean-OR-shaped conjuncts that should probably have a shared shape for every pair
+  in the spec.' Potentially that should be extracted into a shared helper or a shared law of some
+  sort, so that it enforces a consistent mental-model of how "warrant pairs" work in every case
+  for end-users?"
+- **[TYPED]** conduct: "ledger is exclusively for
+  things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
