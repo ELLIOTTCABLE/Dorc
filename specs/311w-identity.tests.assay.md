@@ -1433,10 +1433,12 @@ run kill_unstale_route_is_untouched_closes_may_write {
 #### § 3.3.2-a-book-a-reboot-between-two-reads
 
 A lifecycle write to a MRoot-adjacent MKey: Rob describes `reboot` as writing the boot's own
-MKey. Pia's pids are identified in the boot for this book. The fences hold no instant, so the
-world is one world and both pid MKeys MRefer to one process; what the book shows is the engine
-withdrawing authority below the line, and that it withdraws it from the MKey resolved after the
-reboot as well, since no fence holds when an MKey was resolved.
+MKey. Pia's pids are identified in the boot for this book. The book pins one
+MExecution for each line, and its world changes at the reboot: before it, the boot's MKey MRefers
+to the boot and each pid MKey to the process; at the second `kill`, none of the three MRefers to
+anything. So the book shows both halves: the engine withdraws authority below the line, and the
+withdrawal is needed, since the MKey that the timeless `compare()` reads SAME with the probed one
+no longer MRefers to what the probe measured.
 
 ```alloy
 run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
@@ -1457,8 +1459,8 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
-#= one sig k_pid_at_line_1, k_pid_at_line_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = Instant -> proc_web }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> the_boot }
+#= one sig k_pid_at_line_1, k_pid_at_line_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> proc_web }
 #= Speaker = stdlib + pia + rob
 #= MSort = sm_Boot + sm_Process
 #= MScheme = sm_BootId + sm_Pid
@@ -1480,18 +1482,22 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig pia__pid_4821_at_line_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_1 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__pid_4821_at_line_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_3 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_1 and atLine = this and markedReads = k_pid_at_line_1 and dependsOn = proc_web }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_pid_at_line_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
+#= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no earlier }
+#= MExecution = x_at_the_first_kill + x_at_the_reboot + x_at_the_second_kill
+#= persistencePremises and (let f = atLine.this | identity[f.topic] = k_pid_at_line_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
 
    reboot
 #} reboot
 #= one sig rob__reboot_writes_the_boot extends DeclaresMayWrite {} { speaker = rob and writeLine = this and writeEntry = k_boot }
 #= one sig rob__reboot_writes_nothing_else extends ClosesMayWrite {} { speaker = rob and closedLine = this }
+#= one sig x_at_the_reboot extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill }
 #= atMostClosed[this] and atMostEntries[this] = k_boot and some k_boot.mParent & MRootWorld
 
    kill -0 4821
 #} kill dash_0 pid_4821
 #= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_3 and atLine = this and markedReads = k_pid_at_line_3 and dependsOn = proc_web }
-#= let f = atLine.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeLine | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN
+#= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill + x_at_the_reboot }
+#= let f = atLine.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeLine | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill]
 ```
 
 <!-- prose-translation -->
@@ -1504,19 +1510,21 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > Pia's fact at each `kill -0` line marks the pid MKey that line reads as its read and depends on the process.
 > The book holds no world object besides those its lines name.
 > The world holds one boot and one process in it, owned by the boot.
+> Each line has one MExecution, in line order.
+> At the probe, at the first `kill`, and at the reboot, the boot's MKey MRefers to the boot and each pid MKey MRefers to the process.
+> At the second `kill`, none of the three MKeys MRefers to an MReferent.
 > Nothing passes, no write affects another MReferent, and the second line writes the boot.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> Line 1, `kill -0 4821`: every statement in force is true and the engine's axioms hold.
+> Line 1, `kill -0 4821`: the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe` hold.
 > The pid's identity is itself, its MParent is the boot's MKey, and its chain ends at the boot's MWorld.
 > Line 2, `reboot`: the line's at-most set is closed, its one entry is the boot's MKey, and that MKey is scoped in a MRoot MWorld.
 > Line 3, `kill -0 4821` again, against line 1: the timeless `compare()` answers SAME.
 > The reboot is a lifecycle write to an MKey on both pids' chains.
 > Both pid MKeys are stale at line 3.
 > `compare()` at line 3 answers UNKNOWN.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> The pid MKey of line 1 MRefers to the process at the probe, and the pid MKey of line 3 MRefers to nothing at the second `kill`.
 
 ### § 3.4-tests-of-entry-and-lends
 
@@ -1663,3 +1671,44 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 > `compare()` answers UNKNOWN, and the two facts are not about one MTopic.
 > The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
 > Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+
+### § 3.6-tests-of-a-key-not-stale-refers-as-at-the-probe
+
+```alloy
+run hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name_witness {
+   hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name and persistencePremises
+} for 5 but 4 Int, 13 Claim expect 1
+
+run kill_unstale_key_refers_as_at_the_probe_without_the_token_rule {
+   persistencePremises and outsideThePersistenceHoles
+   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
+      and (no l: e.ofSite.above | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+
+run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
+   persistencePremises and outsideThePersistenceHoles
+   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
+      and (no l: e.ofSite.above | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+
+run kill_unstale_key_refers_as_at_the_probe_without_the_lifecycle_rule {
+   persistencePremises and outsideThePersistenceHoles
+   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
+      and (no l: e.ofSite.above | routingInvalidatedBy[l, k] or tokenInvalidatedBy[l, k])
+      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+```
+
+<!-- prose-translation -->
+> The new hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe` is inhabited under the persistence premises.
+> Each of the three kills asks under the persistence premises, outside the persistence holes.
+> Each kill asks for an MKey that has an identity with a known MFullyQualifiedKey.
+> In each kill, that MKey MRefers at an MExecution to other than what it MRefers to at the probe.
+> In the first kill, no line above the line of that MExecution invalidates the MKey by the routing rule or by the lifecycle rule.
+> In the second kill, no such line invalidates the MKey by the token rule or by the lifecycle rule.
+> In the third kill, no such line invalidates the MKey by the routing rule or by the token rule.
+> A satisfiable kill says that the persistence law rests on the rule that the kill removes.
+> An unsatisfiable kill says that the two other rules already invalidate every MKey that the removed rule invalidates.
+> Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
