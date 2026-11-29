@@ -15,7 +15,7 @@ use crate::alloy_jvm::adapter::{
 };
 use crate::alloy_jvm::{self, Jvm};
 
-const SOLVER: &str = "sat4j";
+const SOLVER: &str = "glucose";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Target {

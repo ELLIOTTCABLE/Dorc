@@ -50,7 +50,7 @@ fn opts(args: &[String]) -> Result<Opts, String> {
         instances: false,
         parse_only: false,
         only: None,
-        solver: "sat4j".to_owned(),
+        solver: "glucose".to_owned(),
         opens: Vec::new(),
         files: Vec::new(),
     };
@@ -112,7 +112,7 @@ const HELP: &str = "usage: alloy [flags] <file.als | dir>...
   --parse-only                 parse each file, solve nothing
   --command <name>             run only this command
   --instances                  add Alloy's instance to each row that has one
-  --solver <id>                SAT solver (default sat4j)
+  --solver <id>                SAT solver (default glucose)
   --open <module>=<file.als>   serve a module living elsewhere where Alloy resolves `open`
   --help                       this text
 ";

@@ -31,8 +31,10 @@
 ## IN FLIGHT
 
 The world-side naming sittings (`notes/314a`, Opus conductor) closed 2026-10-07 with everything
-folded into `ai/main`. CI's official pass re-solved the locks of `specs/311-identity.assay.md`
-and `specs/311w-identity.tests.assay.md`, and they are committed. The design content stopped at
+folded into `ai/main`. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
+`specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold rows keyed under
+sat4j, so every row is owed CI's official pass and `--check` is not green until that lock is
+committed. The design content stopped at
 `notes/312f` § 14; its § 15 indexes the held work by the ruling likely to close it.
 The next design-moving item is taken after a rewind.
 
@@ -40,8 +42,7 @@ The assay progress lane (`notes/30Yg`, Fable conductor, worktree
 `.tmp/trees/r30-alloy-praxis-conductor` kept) folded into `ai/main` the evening of 2026-09-29
 with both gate legs green, in two folds: a `--check`/`--write` reports itself on stderr as
 `tracing` events (a begin line, a plan line, each fresh solve's start, translation, five-minute
-still-alive with sat4j's conflicts, restarts, learned clauses, and decisions once solving, and
-result, an end line on every exit path, all stamped `assay +<elapsed>`; `mise run assay-quiet`
+still-alive, and result, an end line on every exit path, all stamped `assay +<elapsed>`; `mise run assay-quiet`
 is the hook and agent spelling and silences exactly that); its JSON report goes to
 `.tmp/assay/<stem>-<UTC stamp>.json` (`--json <path|->`) and stdout is a summary ending in that
 path, carrying the `HEAD` commit; `--write` refuses uncommitted document or shared-half text

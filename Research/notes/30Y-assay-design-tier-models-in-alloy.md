@@ -753,7 +753,7 @@ The builder has latitude on everything not marked.
   the next `--check` reads those rows as owed, and the route to them is a longer
   `--batch-timeout`. Caps after assay's own `--` override the tier: `--cpu` (alone, it sets the
   wall cap to twice itself), `--timeout` (the wall cap; alone, it sets the CPU cap to itself too),
-  `--heap`, `--procs`, `--batch-timeout`. Assay always solves with sat4j.
+  `--heap`, `--procs`, `--batch-timeout`. Assay always solves with glucose.
 - **Ordering and deferral.** Modules run cheapest first, by the smallest translation size the
   lock records for any of their commands (a module with none recorded runs last); within a
   module the `every_line` conjunction runs first, then its commands by recorded size. The hot
@@ -789,14 +789,16 @@ The builder has latitude on everything not marked.
   `--check` and `--write` preflight in-process for the tier's heap plus one child's overhead, take
   the heavy-work lock, and exit 75 when another task holds it. The official tier's standup in CI
   (runner choice) is separate work.
-- **Platforms** [TYPED `30Yf:arch-three-platforms`]: Windows, Linux, and macOS must be
-  supportable; WSL is secondary. sat4j is pure Java and the default, and no design depends on a
-  bundled native: minisat and glucose ship for Windows and Linux, the core-producing minisat and
-  plingeling for Linux only, macOS and Apple Silicon unverified. A faster solver, if one ever
-  earns its place, is an external DIMACS solver pinned per platform through mise like the jar and
-  the JDK, driven by a small factory in the adapter; 6.2 has no generic external factory.
-  Whether a timeout is translation-bound or solve-bound is the `phase` column's to say per row
-  before any solver is chosen [CONDUCTOR `30Yf:arch-solver-choice-is-a-measurement`].
+- **The solver** [TYPED 2026-11-28]: glucose, a native solver the jar bundles for Windows and
+  Linux (macOS and Apple Silicon unverified), for assay and as the runner's default. The solver
+  a lock was written with is the solver that validates against it, with no fallback: the key
+  hashes the solver, so another one re-solves every row. The choice rests on correctness, and on
+  speed where speed yields correctness, never on platform support; a platform the solver does
+  not load on does not solve, and a change of solver is a change for the whole project. Measured
+  at the choice: every definite row of the 311 specification's lock had the same result under
+  sat4j and glucose, and the two laws sat4j left as timeouts at the ceiling returned no
+  counterexample under glucose in under three minutes each. A native solver's memory lies
+  outside the JVM heap that the caps and preflight bound.
 - **Compiler.** Rust, as a subcommand of `crates/internal-tooling` (which already reads the
   corpus for `slugs` and `docids`); a sibling crate under `spike/verify/` if it outgrows that. A
   Markdown fence lexer; the syntax crate's lexer for map lines; `#=` lifted verbatim, sorted into

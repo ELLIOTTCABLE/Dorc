@@ -566,13 +566,9 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 30Y 30Yf (2)
 
-## arch-solver-choice-is-a-measurement
-- defined: —
-- cited: 30Y 30Yf (2)
-
 ## arch-three-platforms
 - defined: —
-- cited: 30Y 30Yc 30Yf (3)
+- cited: 30Yc 30Yf (2)
 
 ## oracle/AGENTS:argparse-is-the-vouch-typechecker
 - defined: spike/crates/oracle/AGENTS.md:18 — — the oracle author's own argparse is the
