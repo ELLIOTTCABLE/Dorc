@@ -1078,3 +1078,52 @@ ruled.
   the reading of W as MWorld, an engine-side object; MState would become "SState".
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
+
+## § 7-fault-the-flag-and-a-world-wide-uniqueness-promise
+
+2026-11-29, a successor conductor (Fable 5.2) after a rewind. Hand reasoning from the fences;
+nothing was run and nothing in `specs/` was edited. Nothing in this section is ruled.
+
+- **[CONDUCTOR]**, put and read: a law of the form "every statement in force is true, so the
+  answer is not wrong" is the same sentence as "a wrong answer has a false statement in force".
+  So a world that holds a false statement is covered, weakly. What no law says of such a world:
+  that the false statement is one the wrong answer rested on, and whether its author could have
+  known it false. Two strengthenings were put as separable: a wrong answer has a false statement
+  among those it rested on; and, with the flag off, a wrong answer rests on a false statement
+  whose author could have known. The second was recommended first, for the statements that
+  license SAME with no flag. **[TYPED]** "I accept your recc."
+- **[CONDUCTOR]** the question as put. A promise of sameness has two sizes: inside the speaker's
+  own store, and across the whole world (`:root`), which says that nothing else anywhere carries
+  the identifier. Every sameness across two routes ends at the place Dorc itself stands or at a
+  promise of the second size. The case: two routes to two machines cloned from one template,
+  which report one machine-id. Three dispositions: the promise is its author's fault when false;
+  a clone is horizon; a SAME that rests on the promise needs the flag. The third was
+  recommended, with two cautions: it revises `312cg` § 8, under which a rooted and measured chain
+  carries a fact across a wrapper with no flag; and the conductor could build no flag-off case
+  that loses real value, since a comparison of identifiers through two routes has entered both.
+- **[TYPED]** "I'm holding off an explicit ruling, in favour of a few directional leans".
+- The first lean. **[TYPED]** "the flag needs to be useful, and the spec needs to represent our
+  design and enable the solver to find problems. These are two *separate* goals." **[TYPED]** "We
+  shouldn't conflate them *by construction* unless we first establish that they are naturally
+  aligned *in goal*". **[HUMAN]** the earlier description of the flag may be correct and stay as
+  it is, and also not suffice as the discriminator in the specification's language; the flag's
+  user-facing purpose may pull it away from purity of purpose and consistency of behaviour. Not
+  a claim that it has.
+- The second lean. **[HUMAN]** the flag needs revisiting at the point where it is necessary for
+  nearly everything Dorc may do; it is already high on that scale, mostly an accepted cost. Some
+  of the change proposed might be better served by removing the flag and changing what Dorc
+  promises. Outside today's goals: the flag's presence where a whole class of users nearly
+  requires it is a conscious choice whose reasons hold.
+- The third lean, against one step of the conductor's (the author is named, so the author
+  withdraws the promise, so nobody makes it). **[TYPED]** "Dorc handles the unknowable daily;
+  authors make impossible claims daily." **[TYPED]** "Authors seeing an *impossible to perfectly
+  know* flag, then making the judgement-call to add it anyway, is exactly what authors *exist*
+  for". **[HUMAN]** a likely course: the author is named for one user's failure, keeps the
+  promise as the default because more users gain than lose, and the outlier forks the oracle.
+  Its cost is plain: Dorc hands over a footgun and declines a responsibility. The intent matrix
+  is not to be collapsed.
+- **[TYPED]** "no particular lean amongst those three as-presented; I see arguments for and
+  against each one."
+- **[HUMAN]** the space is one of ergonomic tradeoffs: which user does what and when; how it is
+  documented; what cargo-culting costs; whether an option that is a footgun can move to a seat
+  where a different user holds that power more safely.
