@@ -770,3 +770,55 @@ for it and nothing was run.
   new or gone read as mismatches until an official pass is accepted.
 - Not run: the arc gate. Its specification step compares against the lock, which this text
   cannot match before that pass.
+
+## § 3-the-nested-tops-hole-and-the-open-cell
+
+2026-11-29, a successor conductor (Fable 5.2), over
+`hole_world_scoped_top_aliases_into_a_store` (`311:3.2-compare-one-chokepoint-four-answers`).
+Every finding is a hand derivation from the fences; nothing was run.
+
+- **[CONDUCTOR]** `fnd-different-is-read-as-not-nested` — the walk separates below the deepest
+  level two chains share. Where both legs have one length, exclusive ownership at every leg
+  store forces the two tops to be one MReferent, which `:guarantees-unique-name` denies: sound
+  (+SURE). Every failure has legs of unequal length, and the top of the shorter side is also a
+  thing inside the other top. No statement says it is not. The example: Alice roots block
+  devices by `/dev/disk/by-id` names, which list a disk and its partitions as siblings; Bo,
+  unaware of her, files "partition N" in a disk whose table he declares
+  `:aliases-nothing-else`; a write to the device named `…-part1` then spares Bo's fact about
+  partition 1, every statement true. The shape is ordinary in ops, a flat id space over nested
+  ownership (containers that pods own; a VLAN interface and its parent; a pid and a unit's main
+  process). It is silence (`30Z` § 2.5), not a fidelity slip: the prose of step 4 excludes the
+  shared level as the fence does.
+- Four dispositions were put: the body that filed the shallow thing answers, inferred from that
+  body's having an arm that files into the other side's MSort; the deep store's
+  `:aliases-nothing-else` grows in meaning; unequal depth declines; "a keyed thing is inside
+  nothing" as a fact or horizon. **[TYPED]** "#2 is a non-starter to my eyes; epistemics kills
+  it. bo cannot know." **[TYPED]** "I'm leaning, indeed, towards #1, as epistemics kills #2, #3
+  is a capability-level non-starter, and #4 is simply wrong."
+- **[CONDUCTOR]** the first disposition, while inferred from a body's shape, has four footguns:
+  adding one filing arm turns every other arm into a closure that no line states; the catch-all
+  arm becomes the arm that licenses; bare unique-name then separates only pairs of equal depth,
+  and depth is an accident of modelling grain (a service's `active` cell against a file is of
+  unequal depth); an author of a flat scheme has no honest line to add. A false promise
+  under-executes a line that neither its admin nor Bo wrote. **[TYPED]** "I ack basically all of
+  your footguns. Several of these are nontrivial ergonomics failures." **[TYPED]** "We've
+  generally leaned towards explicit warrants."
+- **[CONDUCTOR]** an explicit act scoped to a named MSort was proposed. **[TYPED]** "at first
+  blush, I also feel an explicit-name-the-foreign-type is *also* a non-starter, by
+  epistemics/committee-speech." Retracted by the conductor: the committee law has a party name no
+  other author (`311:3.5.1-composites-and-attribution`). The statement wanted is about the
+  author's own thing and names no MSort, so ignorance of a stranger's vocabulary neither makes
+  it false nor is needed to make it true, and the speech grows with authors, not with pairs.
+- **[CONDUCTOR]** `fnd-the-hole-is-the-open-cell` — the missing statement is the closure at the
+  thing's end of the ADDR row at STORE level, the cell
+  `311:5.1-by-what-is-true-in-the-world` marks OPEN ("this MReferent has no other home").
+  `311t` § 15 argued that the cell may stay empty because a second home's store is silent on a
+  leg; here the second home is the shared level, which the walk does not ask, or an MWorld,
+  which has no describer. The store's end gives the same fact wholesale: a shared level that is
+  itself `:aliases-nothing-else` says it of everything it holds.
+- **[TYPED]** on the table: "for the most part, filling in that table has basically never yet
+  steered us wrong." **[TYPED]**, conditional on the conductor's certainty of the cell: "I
+  believe closing this hole boils down to filling that cell with a new warrant." **[TYPED]** on
+  the two ends: "you can almost always either make a global statement from a parent, or an
+  individual statement from a child, that mean the same thing. we've been leaning towards keeping
+  both, because there's significant performance/ergonomics implications in many cases."
