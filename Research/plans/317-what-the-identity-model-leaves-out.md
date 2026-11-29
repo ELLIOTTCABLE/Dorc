@@ -56,3 +56,20 @@
   declarations are all outside).
 - The forcing cases: `GOTCHAS:effects-land-after-the-command-returns`,
   `GOTCHAS:a-changed-write-needs-a-reload-nobody-declared`.
+
+## § 4-order-that-only-an-author-could-tighten
+
+- The mechanism: sh's own control flow does not say how often, or in what order, something runs.
+  `retry 3 apt-get update` runs its guest one to three times; `xargs -n1 rm <list` runs it once
+  for each item; `find . -exec chmod g-w {} +` batches; a `wait` says that a background job has
+  finished. Only the author of `retry` or of `xargs` knows which.
+- The model today: which command may execute before which is the engine's, read from sh control
+  flow, and no statement can change it. It may always be too generous, since one more "may
+  execute before" only withdraws more answers. So a guest under any wrapper is read as able to
+  run any number of times.
+- What the exclusion costs: nothing an oracle or a book says can make Dorc believe that one
+  command cannot run before another, or runs exactly once. Every such statement would remove an
+  order, which makes it a closure, the kind of statement that is dangerous when false.
+- Where it meets the rest: the removals an author would want are the join of § 2 and the
+  synchronous effect of § 3. The engine's reading of sh control flow stays the floor under any
+  of them.
