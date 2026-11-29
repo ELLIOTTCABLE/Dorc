@@ -30,13 +30,14 @@
 
 ## IN FLIGHT
 
-The world-side naming sittings (`notes/314a`, Opus conductor) closed 2026-10-07 with everything
-folded into `ai/main`. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
+The identity sittings run in `notes/316` (Fable conductor, on `ai/main`, from 2026-11-28). The
+cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
+sentence; eight holes remain), and the next sittings are on time. That edit moved every key of
+both identity documents again, after the solver change. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
 `specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold rows keyed under
 sat4j, so every row is owed CI's official pass and `--check` is not green until that lock is
-committed. The design content stopped at
-`notes/312f` § 14; its § 15 indexes the held work by the ruling likely to close it.
-The next design-moving item is taken after a rewind.
+committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
+it.
 
 The assay progress lane (`notes/30Yg`, Fable conductor, worktree
 `.tmp/trees/r30-alloy-praxis-conductor` kept) folded into `ai/main` the evening of 2026-09-29
