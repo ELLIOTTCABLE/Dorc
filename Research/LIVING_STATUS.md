@@ -34,9 +34,9 @@ The identity sittings run in `notes/316` (Fable conductor, on `ai/main`, from 20
 cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
 sentence; eight holes remain). That edit moved every key of
 both identity documents again, after the solver change. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
-`specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold rows keyed under
-sat4j, so every row is owed CI's official pass and `--check` is not green until that lock is
-committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
+`specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold what CI's official
+pass measured under glucose at `7eb7912f`, before that edit, so every row is owed CI's official
+pass again and `--check` is not green until that lock is committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
 it.
 
 The assay progress lane (`notes/30Yg`, Fable conductor, worktree
