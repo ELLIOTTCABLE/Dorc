@@ -1452,7 +1452,6 @@ pred hole_a_write_affects_through_a_third_thing {
 }
 
 pred outsideTheSparingHoles[i: Instant] {
-   not hole_world_scoped_top_aliases_into_a_store[i]
    not hole_region_closure_with_unknown_leaf_pair
    not hole_composite_keys_with_same_parts_refer_differently[i]
    not hole_two_separated_things_reach_one_thing_beneath[i]
@@ -1553,8 +1552,8 @@ run law_exclusion_readings_agree_premise {
 > Beneath means by holding or by route, directly or through others.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > A held hole: a write to one MReferent affects a third MReferent through a second, and does not affect the third directly.
-> The sparing holes are five: the world-scoped-top hole, the region hole, the composite hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
-> A world is outside the sparing holes when it is outside each of the five.
+> The sparing holes are four: the region hole, the composite hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
+> A world is outside the sparing holes when it is outside each of the four.
 > A sparing is never false while every statement in force is true and the engine's axioms hold and no store is among its own contents.
 > Under those premises at an instant, the law concerns the MExecution after that instant, and each fact spared past the MSite of that MExecution.
 > No MReferent that the MExecution writes affects, directly or through others, an MReferent the fact's answer depended on.
@@ -1757,8 +1756,7 @@ check law_region_disjoint_is_sound {
    all i: Instant {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
          and not hole_region_closure_with_unknown_leaf_pair
-         and not hole_composite_keys_with_same_parts_refer_differently[i]
-         and not hole_world_scoped_top_aliases_into_a_store[i] implies
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
          all D, x: MKey | regionTest[D, x] = DISJOINT implies
             no x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
    }
@@ -1769,7 +1767,6 @@ run law_region_disjoint_is_sound_premise {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
       not hole_region_closure_with_unknown_leaf_pair
       not hole_composite_keys_with_same_parts_refer_differently[i]
-      not hole_world_scoped_top_aliases_into_a_store[i]
       some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] and some D.mRefersTo[i].passes
          and (some l: levelsOf[x] | some traversalMembers[l])
    }
@@ -1806,12 +1803,12 @@ run law_region_disjoint_is_sound_premise {
 > The region law has three premises: every statement in force is true, the engine's axioms hold, and no store is among its own contents.
 > Under those premises, a DISJOINT of the region test is never false.
 > Such a DISJOINT for D and x is false when x MRefers to D's MReferent, or to an MReferent that a route through D's MReferent passes to.
-> The region law is asked outside that hole, outside the composite hole, and outside the world-scoped-top hole (3.2-compare-one-chokepoint-four-answers).
+> The region law is asked outside that hole and outside the composite hole (3.2-compare-one-chokepoint-four-answers).
 > Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
 > Each premise twin of such a law asks for a world and for one instant of that world.
 > The premise twin of `law_region_disjoint_is_sound` asks for a world where the region test reads DISJOINT for D and x.
 > In that world, x MRefers to an MReferent, D's MReferent passes to an MReferent, and a level of x has MTraversal members.
-> The twin also asks for the region law's premises, outside the three holes.
+> The twin also asks for the region law's premises, outside the two holes.
 
 UNACKED READING, temporary (`312d:ask-alias-closure-instance-scope`): 311 scopes `alias
 nothing-else` to "the instance the lookup ran in"; the fence's truth ranges over every MKey of
@@ -2117,11 +2114,6 @@ fun tabledWalk[x, y: MKey]: one Answer { Tables.walkTable[x][y] }
 
 fun tabledCompare[x, y: MKey]: one Answer { Tables.compareTable[x][y] }
 
-pred hole_world_scoped_top_aliases_into_a_store[i: Instant] {
-   some x, s: MKey | some x.mParent & MWorld and some s.mParent & x.mParent and s != x
-      and some x.mRefersTo[i] and x.mRefersTo[i] in s.mRefersTo[i].^holds
-}
-
 pred hole_composite_keys_with_same_parts_refer_differently[i: Instant] {
    some disj a, b: CompositeKey | compositeSame[a, b] and a.mRefersTo[i] != b.mRefersTo[i]
 }
@@ -2145,7 +2137,6 @@ run law_compare_same_is_sound_premise {
 check law_compare_disjoint_is_sound {
    all i: Instant {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-         and not hole_world_scoped_top_aliases_into_a_store[i]
          and not hole_composite_keys_with_same_parts_refer_differently[i] implies
          all x, y: MKey | compare[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
    }
@@ -2154,7 +2145,6 @@ check law_compare_disjoint_is_sound {
 run law_compare_disjoint_is_sound_premise {
    some i: Instant {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       not hole_composite_keys_with_same_parts_refer_differently[i]
       some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
    }
@@ -2216,7 +2206,7 @@ run law_same_is_sound_premise {
 
 check law_disjoint_is_sound {
    all i: Instant {
-      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and not hole_world_scoped_top_aliases_into_a_store[i] implies
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents implies
          all x, y: MKey | walkOfKeys[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
    }
 } for 6 but 4 Int
@@ -2224,7 +2214,6 @@ check law_disjoint_is_sound {
 run law_disjoint_is_sound_premise {
    some i: Instant {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
          and some (x.^mParent + y.^mParent) & MKey
    }
@@ -2304,7 +2293,6 @@ run law_different_sorts_never_same_premise {
 > Differential test makes them axiomatic, and nobody speaks them.
 > A store is never among its own contents when no MReferent holds itself, directly or through others.
 > No route passes through itself when no MReferent passes to itself, directly or through others.
-> A held hole: an MKey scoped in an MWorld MRefers to an MReferent that a sibling MKey's MReferent holds, directly or through others.
 > A held hole: two composite MKeys that are SAME by their parts MRefer to two MReferents.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > Each law below is asked only outside the holes its sentence names.
@@ -2318,12 +2306,12 @@ run law_different_sorts_never_same_premise {
 > The model never reaches a false DISJOINT under three premises.
 > The premises are that every statement in force is true, the engine's axioms hold, and no store is among its own contents.
 > Under those premises, two MKeys the walk reads DISJOINT MRefer to no common MReferent.
-> The DISJOINT law of the walk is asked outside the world-scoped-top hole.
+> The DISJOINT law of the walk is asked outside no hole.
 > The premise twin of `law_disjoint_is_sound` asks for a world where the walk reads a pair of MKeys DISJOINT and each MRefers to an MReferent.
 > In that world, one of the pair has an MKey above it.
 > The SAME law of `compare()` is asked outside the composite hole.
 > The premise twin of `law_compare_same_is_sound` asks for a world where `compare()` reads two distinct MKeys SAME, the walk does not, and the first MRefers to an MReferent.
-> The DISJOINT law of `compare()` is asked while no store is among its own contents, outside the world-scoped-top hole and the composite hole.
+> The DISJOINT law of `compare()` is asked while no store is among its own contents, outside the composite hole.
 > The premise twin of `law_compare_disjoint_is_sound` asks for a world where `compare()` reads a pair of MKeys DISJOINT, the walk does not, and each MRefers to an MReferent.
 > Where nobody has spoken, the model declines to answer: with no warrant of any kind in force, two distinct MKeys never read SAME or DISJOINT.
 > The premise twin of `law_nobody_spoke_declines` asks for a world where no warrant is in force and two distinct MKeys have known chains in one MWorld.

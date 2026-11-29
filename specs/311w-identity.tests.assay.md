@@ -525,7 +525,6 @@ run kill_region_disjoint_is_sound_closes_looked_up_in {
       noStoreIsAmongItsOwnContents
       not hole_region_closure_with_unknown_leaf_pair
       not hole_composite_keys_with_same_parts_refer_differently[i]
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: ClosesLookedUpIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
@@ -537,7 +536,6 @@ run kill_region_disjoint_is_sound_alias_nothing_else {
       noStoreIsAmongItsOwnContents
       not hole_region_closure_with_unknown_leaf_pair
       not hole_composite_keys_with_same_parts_refer_differently[i]
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: EmitsAliasNothingElse & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
@@ -547,7 +545,7 @@ run kill_region_disjoint_is_sound_alias_nothing_else {
 
 <!-- prose-translation -->
 > The region law dies with a statement it rests on.
-> Each kill of the region law asks outside the three holes, with the engine's axioms holding and no store among its own contents.
+> Each kill of the region law asks outside the two holes, with the engine's axioms holding and no store among its own contents.
 > With one `looked-up-in nothing-else` false and every other statement in force true, a false DISJOINT of the region test is reachable.
 > One more kill asks whether the law also dies with one `alias nothing-else` false.
 > An unsatisfiable kill says that no DISJOINT of the region test rests on that closure alone.
@@ -673,12 +671,6 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 ### § 3.2-tests-of-compare-one-chokepoint-four-answers
 
 ```alloy
-run hole_world_scoped_top_aliases_into_a_store_witness {
-   some i: Instant {
-      hole_world_scoped_top_aliases_into_a_store[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-   }
-} for 6 but 4 Int expect 1
-
 run hole_composite_keys_with_same_parts_refer_differently_witness {
    some i: Instant {
       hole_composite_keys_with_same_parts_refer_differently[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i]
@@ -697,7 +689,6 @@ run kill_compare_same_is_sound_corresponds {
 run kill_compare_disjoint_is_sound_corresponds {
    some i: Instant {
       noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       not hole_composite_keys_with_same_parts_refer_differently[i]
       axiomaticByDifferentialTest[i]
       some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
@@ -732,7 +723,6 @@ run kill_same_is_sound_declares_cell {
 run kill_disjoint_is_sound_unique_name {
    some i: Instant {
       noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: DeclaresUniqueName & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
@@ -742,7 +732,6 @@ run kill_disjoint_is_sound_unique_name {
 run kill_disjoint_is_sound_aliases_nothing_else {
    some i: Instant {
       noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: DeclaresAliasesNothingElse & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
@@ -760,7 +749,6 @@ run kill_same_is_sound_identified_in {
 run kill_disjoint_is_sound_identified_in {
    some i: Instant {
       noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
@@ -786,7 +774,6 @@ run kill_same_is_sound_supplies_parent {
 run kill_disjoint_is_sound_supplies_parent {
    some i: Instant {
       noStoreIsAmongItsOwnContents
-      not hole_world_scoped_top_aliases_into_a_store[i]
       axiomaticByDifferentialTest[i]
       some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
@@ -809,7 +796,7 @@ run kill_nobody_spoke_declines_unique_referent {
 ```
 
 <!-- prose-translation -->
-> Each hole of `311:3.2-compare-one-chokepoint-four-answers` has a witness that shows it inhabited.
+> The one hole of `311:3.2-compare-one-chokepoint-four-answers`, the composite hole, has a witness that shows it inhabited.
 > Each law of `311:3.2-compare-one-chokepoint-four-answers` dies with a statement it rests on.
 > Each kill of a SAME law or a DISJOINT law asks with the engine's axioms holding.
 > Such a kill also asks outside its law's holes, and under its law's store premise where the law has one.
