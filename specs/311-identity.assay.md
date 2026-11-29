@@ -738,7 +738,10 @@ fact { all k: MKey | some k.cellSort implies some cellParentSort[k.cellSort] }
 
 fact { all disj a, b: MKey | some a.cellSort & b.cellSort and some a.mParent & b.mParent implies a = b }
 
-pred isTrue[d: DeclaresCell] {}
+pred isTrue[d: DeclaresCell] {
+   all a, b: MKey | a.cellSort = d.theCell and b.cellSort = d.theCell and withinOneParent[a, b]
+      implies a.mRefersTo = b.mRefersTo
+}
 ```
 
 <!-- prose-translation -->
@@ -746,7 +749,7 @@ pred isTrue[d: DeclaresCell] {}
 > Its MKeys carry the cell MSort in place of an MScheme (1.4-key-and-its-two-views).
 > Under any one MParent instance it has exactly one MKey.
 > A cell's identity is its MParent's plus its MSort (3.1-identity-of-a-key, 3.2-compare-one-chokepoint-four-answers).
-> Declaring a cell claims nothing about the world.
+> A cell declaration is true when two MKeys of the cell MSort that are within one MParent MRefer to one MReferent, or both MRefer to none (1.5-token-and-the-two-warrants).
 
 Example: `active` is held in the service manager's memory in the boot, and a reboot collides with it through its may-read set. `enabled` is held in a symlink in a filesystem, and survives a reboot only where its MParent is not itself scoped in the boot (3.3-invalidation-three-mutator-species).
 
@@ -1968,11 +1971,6 @@ fun tabledWalk[x, y: MKey]: one Answer { Tables.walkTable[x][y] }
 
 fun tabledCompare[x, y: MKey]: one Answer { Tables.compareTable[x][y] }
 
-pred hole_cell_keys_under_same_parents_refer_differently {
-   some disj a, b: MKey | some a.cellSort & b.cellSort and a.mParent != b.mParent
-      and some a.mParent.mRefersTo & b.mParent.mRefersTo and a.mRefersTo != b.mRefersTo
-}
-
 pred hole_world_scoped_top_aliases_into_a_store {
    some x, s: MKey | some x.mParent & MWorld and some s.mParent & x.mParent and s != x
       and some x.mRefersTo and x.mRefersTo in s.mRefersTo.^holds
@@ -1984,14 +1982,12 @@ pred hole_composite_keys_with_same_parts_refer_differently {
 
 check law_compare_same_is_sound {
    axiomaticByContract and axiomaticByDifferentialTest
-      and not hole_cell_keys_under_same_parents_refer_differently
       and not hole_composite_keys_with_same_parts_refer_differently implies
       all x, y: MKey | compare[x, y] = SAME implies x.mRefersTo = y.mRefersTo
 } for 6 but 4 Int
 
 run law_compare_same_is_sound_premise {
    axiomaticByContract and axiomaticByDifferentialTest
-   not hole_cell_keys_under_same_parents_refer_differently
    not hole_composite_keys_with_same_parts_refer_differently
    some disj x, y: MKey | compare[x, y] = SAME and walkOfKeys[x, y] != SAME and some x.mRefersTo
 }
@@ -2050,13 +2046,12 @@ pred noStoreIsAmongItsOwnContents { no r: MReferent | r in r.^holds }
 pred noRoutePassesThroughItself { no r: MReferent | r in r.^passes }
 
 check law_same_is_sound {
-   axiomaticByContract and axiomaticByDifferentialTest and not hole_cell_keys_under_same_parents_refer_differently implies
+   axiomaticByContract and axiomaticByDifferentialTest implies
       all x, y: MKey | walkOfKeys[x, y] = SAME implies x.mRefersTo = y.mRefersTo
 } for 6 but 4 Int
 
 run law_same_is_sound_premise {
    axiomaticByContract and axiomaticByDifferentialTest
-   not hole_cell_keys_under_same_parents_refer_differently
    some disj x, y: MKey | walkOfKeys[x, y] = SAME and some x.mRefersTo
 }
 
@@ -2140,14 +2135,12 @@ run law_different_sorts_never_same_premise {
 > Differential test makes them axiomatic, and nobody speaks them.
 > A store is never among its own contents when no MReferent holds itself, directly or through others.
 > No route passes through itself when no MReferent passes to itself, directly or through others.
-> A held hole: two cell MKeys of one cell MSort, under two MParents that MRefer to one MReferent, MRefer to two MReferents.
 > A held hole: an MKey scoped in an MWorld MRefers to an MReferent that a sibling MKey's MReferent holds, directly or through others.
 > A held hole: two composite MKeys that are SAME by their parts MRefer to two MReferents.
 > Each law below is asked only outside the holes its sentence names.
 > The model never reaches a false SAME while every statement in force is true and the engine's axioms hold.
 > Under those premises, two MKeys the walk reads SAME MRefer to one MReferent, or both MRefer to none.
 > No counterexample at scope 6 is the claim, never a proof.
-> The SAME law of the walk is asked outside the cell hole.
 > Each premise twin of a law with premises also asks for those premises, outside that law's holes.
 > The premise twin of `law_same_is_sound` asks for a world where the walk reads two distinct MKeys SAME and the first MRefers to an MReferent.
 > The model never reaches a false DISJOINT under three premises.
@@ -2156,7 +2149,7 @@ run law_different_sorts_never_same_premise {
 > The DISJOINT law of the walk is asked outside the world-scoped-top hole.
 > The premise twin of `law_disjoint_is_sound` asks for a world where the walk reads a pair of MKeys DISJOINT and each MRefers to an MReferent.
 > In that world, one of the pair has an MKey above it.
-> The SAME law of `compare()` is asked outside the cell hole and the composite hole.
+> The SAME law of `compare()` is asked outside the composite hole.
 > The premise twin of `law_compare_same_is_sound` asks for a world where `compare()` reads two distinct MKeys SAME, the walk does not, and the first MRefers to an MReferent.
 > The DISJOINT law of `compare()` is asked while no store is among its own contents, outside the world-scoped-top hole and the composite hole.
 > The premise twin of `law_compare_disjoint_is_sound` asks for a world where `compare()` reads a pair of MKeys DISJOINT, the walk does not, and each MRefers to an MReferent.

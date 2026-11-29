@@ -621,10 +621,6 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 ### § 3.2-tests-of-compare-one-chokepoint-four-answers
 
 ```alloy
-run hole_cell_keys_under_same_parents_refer_differently_witness {
-   hole_cell_keys_under_same_parents_refer_differently and axiomaticByContract and axiomaticByDifferentialTest
-} for 6 but 4 Int expect 1
-
 run hole_world_scoped_top_aliases_into_a_store_witness {
    hole_world_scoped_top_aliases_into_a_store and axiomaticByContract and axiomaticByDifferentialTest and noStoreIsAmongItsOwnContents
 } for 6 but 4 Int expect 1
@@ -634,7 +630,6 @@ run hole_composite_keys_with_same_parts_refer_differently_witness {
 } for 6 but 4 Int expect 1
 
 run kill_compare_same_is_sound_corresponds {
-   not hole_cell_keys_under_same_parents_refer_differently
    not hole_composite_keys_with_same_parts_refer_differently
    axiomaticByDifferentialTest
    some d: DeclaresCorresponds & InForce | axiomaticByContractExcept[d] and not d.isTrue
@@ -651,18 +646,22 @@ run kill_compare_disjoint_is_sound_corresponds {
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_unique_referent {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: DeclaresUniqueReferent & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
 } for 6 but 4 Int expect 1
 
 run kill_same_is_sound_yields {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: DeclaresYields & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
 } for 5 but 4 Int expect 1
+
+run kill_same_is_sound_declares_cell {
+   axiomaticByDifferentialTest
+   some d: DeclaresCell & InForce | axiomaticByContractExcept[d] and not d.isTrue
+      and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
+} for 6 but 4 Int expect 1
 
 run kill_disjoint_is_sound_unique_name {
    noStoreIsAmongItsOwnContents
@@ -681,7 +680,6 @@ run kill_disjoint_is_sound_aliases_nothing_else {
 } for 6 but 4 Int, 9 Claim expect 1
 
 run kill_same_is_sound_identified_in {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: DeclaresIdentifiedIn & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
@@ -696,14 +694,12 @@ run kill_disjoint_is_sound_identified_in {
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_root {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: DeclaresRoot & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_supplies_parent {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: SuppliesParent & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
@@ -718,7 +714,6 @@ run kill_disjoint_is_sound_supplies_parent {
 } for 5 but 4 Int expect 1
 
 run kill_same_is_sound_closes_lends {
-   not hole_cell_keys_under_same_parents_refer_differently
    axiomaticByDifferentialTest
    some d: ClosesLends & InForce | axiomaticByContractExcept[d] and not d.isTrue
       and some x, y: MKey | walkOfKeys[x, y] = SAME and x.mRefersTo != y.mRefersTo
@@ -738,6 +733,7 @@ run kill_nobody_spoke_declines_unique_referent {
 > Such a kill also asks outside its law's holes, and under its law's store premise where the law has one.
 > With one `:guarantees-unique-referent` false and every other statement in force true, a false SAME of the walk is reachable.
 > With one `:yields` false and every other statement in force true, a false SAME of the walk is reachable.
+> With one cell declaration false and every other statement in force true, a false SAME of the walk is reachable.
 > With one `:guarantees-unique-name` false and every other statement in force true, a false DISJOINT of the walk is reachable.
 > With one `:aliases-nothing-else` false and every other statement in force true, a false DISJOINT of the walk is reachable.
 > With one MCorrespondence false and every other statement in force true, a false SAME of `compare()` is reachable.
