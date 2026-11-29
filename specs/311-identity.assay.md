@@ -1020,14 +1020,15 @@ run law_natural_disjoint_is_sound_premise {
 > `:yields` is true when, for every MKey of the shape whose lookup emitted an MKey, the two MRefer to one MReferent, or both MRefer to none.
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
-> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
+> Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
 > S's lookup warrants (1.5-token-and-the-two-warrants) govern what equality and inequality of S's MKeys license before the primary MScheme is reached.
 > Within one MParent-Catalog, two MKeys of S read SAME by the one-level rule (3.2-compare-one-chokepoint-four-answers).
 > Within one MParent-Catalog, two MKeys of S read DISJOINT by the two-tops way (3.2-compare-one-chokepoint-four-answers).
 > Within one MParent-Catalog, two MKeys of S read UNKNOWN otherwise.
 > S's lookup warrants never license across MParent-Catalogs: two MKeys not in one MParent-Catalog read UNKNOWN.
 > A SAME licensed before the primary MScheme is reached is never false while every statement in force is true and the engine's axioms hold.
-> Each premise twin in this section asks for a world and one instant of that world where every statement in force is true and the engine's axioms hold.
+> Each premise twin in this section asks for a world and one instant of that world.
+> At that instant, every statement in force is true and the engine's axioms hold.
 > The premise twin of `law_natural_same_is_sound` asks for a world where a natural MKey reads SAME with another MKey by the natural-key license and MRefers to an MReferent.
 > A DISJOINT licensed before the primary MScheme is reached is never false while every statement in force is true and the engine's axioms hold.
 > The premise twin of `law_natural_disjoint_is_sound` asks for a world where the natural-key license reads a natural MKey DISJOINT with an MKey, and each MRefers to an MReferent.
@@ -1494,8 +1495,11 @@ run law_exclusion_readings_agree_premise {
 > The covered MReferents are those an MKey MRefers to whose MSort and shape are the record's.
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
-> A held hole: two MKeys that `compare()` reads DISJOINT MRefer to two MReferents that have one MReferent beneath both.
-> That MReferent is beneath both by holding or by route, directly or through others.
+> A held hole concerns two MKeys that `compare()` reads DISJOINT, in one of three cases.
+> In the first case, the two MKeys MRefer to one MReferent.
+> In the second case, one of the two MReferents is beneath the other.
+> In the third case, one MReferent is beneath both of the two MReferents.
+> Beneath means by holding or by route, directly or through others.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > A held hole: a write to one MReferent affects a third MReferent through a second, and does not affect the third directly.
 > The sparing holes are five: the world-scoped-top hole, the region hole, the composite hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
@@ -1503,8 +1507,8 @@ run law_exclusion_readings_agree_premise {
 > A sparing is never false while every statement in force is true and the engine's axioms hold and no store is among its own contents.
 > Under those premises, for every sparing, no MReferent the line writes affects, directly or through others, an MReferent the fact's answer depended on.
 > The sparing law is asked outside the sparing holes.
-> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
-> Each premise twin in this section asks for a world and for one instant of that world.
+> Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
+> Each premise twin of such a law asks for a world and for one instant of that world.
 > Two commands ask the same law.
 > The first command asks it over worlds of four levels.
 > The second command asks it over worlds of five levels and fourteen statements, where a spared fact's read MKey can have a store on its chain.
@@ -1750,8 +1754,8 @@ run law_region_disjoint_is_sound_premise {
 > Under those premises, a DISJOINT of the region test is never false.
 > Such a DISJOINT for D and x is false when x MRefers to D's MReferent, or to an MReferent that a route through D's MReferent passes to.
 > The region law is asked outside that hole, outside the composite hole, and outside the world-scoped-top hole (3.2-compare-one-chokepoint-four-answers).
-> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
-> Each premise twin in this section asks for a world and for one instant of that world.
+> Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
+> Each premise twin of such a law asks for a world and for one instant of that world.
 > The premise twin of `law_region_disjoint_is_sound` asks for a world where the region test reads DISJOINT for D and x.
 > In that world, x MRefers to an MReferent, D's MReferent passes to an MReferent, and a level of x has MTraversal members.
 > The twin also asks for the region law's premises, outside the three holes.
@@ -2230,7 +2234,8 @@ run law_different_sorts_never_same_premise {
 > DISJOINT then DISJOINT never chains.
 > `compare()` never reaches a false SAME while every statement in force is true and the engine's axioms hold.
 > `compare()` never reaches a false DISJOINT while every statement in force is true and the engine's axioms hold and no store is among its own contents.
-> Every statement in force outside a named set is true at an instant when each statement in force outside that set satisfies its species' truth predicate at that instant.
+> Every statement in force outside a named set is true at an instant when one condition holds.
+> The condition is that each statement in force outside that set satisfies the truth predicate of its species at that instant.
 > Every statement in force is true at an instant when that holds at that instant with the empty set named.
 > The contract makes it axiomatic.
 > The engine's axioms hold at an instant when the engine's axiom about where the shell resolves holds at that instant (1.10-vantage-route-placeholder-witness).
@@ -2241,8 +2246,8 @@ run law_different_sorts_never_same_premise {
 > A held hole: two composite MKeys that are SAME by their parts MRefer to two MReferents.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > Each law below is asked only outside the holes its sentence names.
-> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
-> Each premise twin in this section asks for a world and for one instant of that world.
+> Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
+> Each premise twin of such a law asks for a world and for one instant of that world.
 > The model never reaches a false SAME while every statement in force is true and the engine's axioms hold.
 > Under those premises, two MKeys the walk reads SAME MRefer to one MReferent, or both MRefer to none.
 > No counterexample at scope 6 is the claim, never a proof.
@@ -2414,8 +2419,8 @@ run law_unstale_route_is_untouched_premise {
 > Under those premises, the law concerns a line that closed its at-most set and invalidates no MResolution of an MKey.
 > Such a line writes nothing that a route to that MKey's MReferents passes through.
 > The untouched-route law is asked outside those three holes and the region hole (2.9-the-traversal-and-the-region-test).
-> Each law in this section is asked at every instant, and its premises and its conclusion read the world at that instant.
-> Each premise twin in this section asks for a world and for one instant of that world.
+> Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
+> Each premise twin of such a law asks for a world and for one instant of that world.
 > The premise twin of `law_unstale_route_is_untouched` asks for a world where a line that closed its at-most set writes something and invalidates no MResolution of an MKey.
 > In that world, the line is above a site, and a level of that MKey has an emitted member.
 > The twin also asks for the law's premises, outside the law's four holes.
@@ -2646,11 +2651,14 @@ The laws of § 2 and § 3.2 are each about one instant. This law is about two: t
 the engine's knowledge of an MKey is taken, and a later MExecution, where an answer built on that
 knowledge is consumed. Invalidation (3.3-invalidation-three-mutator-species) is the engine's whole
 account of what happens between the two, so this is the law that a missing invalidation rule
-refutes. Two premises name what the world owes. The first is the ruling that host state changes
-only at a book's actions (`314a:rul-host-state-changes-only-at-book-actions`): where no line
-writes, no MKey moves. The second holds the engine's order of lines to the order of MExecutions,
-with each MSite executed at most once; the fences read `above`, a strict order, so a loop is
-outside this law until the engine's order is one that a loop fits.
+refutes. The law rests on little: the order of lines, a completion record that is true where its
+line executes, and the answers of `compare()` and of the region test at the probe, which it takes
+through the holes of the laws that are about them. It reads no other statement. The ruling that
+host state changes only at a book's actions (`314a:rul-host-state-changes-only-at-book-actions`)
+is inside the first hole: an MKey that moves after no line wrote is a case of it. The fences read
+`above`, a strict order, so a loop is outside this law until the engine's order is one that a
+loop fits. The second law records that, in the fences, the lifecycle rule of § 3.3 adds nothing
+to the token rule.
 
 ```alloy
 fun instantBefore[e: MExecution]: one Instant {
@@ -2662,56 +2670,59 @@ pred eachSiteExecutesAtMostOnceInLineOrder {
    all a, b: MExecution | a in b.earlier implies a.ofSite in b.ofSite.above
 }
 
-pred noKeyMovesWhereNoLineWrites {
-   all e: MExecution, k: MKey | let p = instantBefore[e] |
-      no World.lineWrites[p.ofSite] implies k.mRefersTo[e] = k.mRefersTo[p]
-}
-
-fun spokenAboutTheProbe: set Spoken {
-   ClosesTraversal + EmitsAliasNothingElse + RecordsLookedUpIn + ClosesLookedUpIn + VerdictFact
-      + DeclaresYields
-}
-
-pred everyStatementIsTrueWhenItSpeaks {
-   all i: Instant | axiomaticByContractExcept[spokenAboutTheProbe + ClosesMayWrite, i]
-   axiomaticByContractExcept[ClosesMayWrite, ProbeInstant]
+pred everyCompletionRecordIsTrueWhereItsLineExecutes {
    all e: MExecution, d: ClosesMayWrite & InForce & closedLine.(e.ofSite) | d.isTrue[e]
 }
 
 pred persistencePremises {
-   everyStatementIsTrueWhenItSpeaks
-   all i: Instant | axiomaticByDifferentialTest[i]
-   noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-   eachSiteExecutesAtMostOnceInLineOrder and noKeyMovesWhereNoLineWrites
+   eachSiteExecutesAtMostOnceInLineOrder
+   everyCompletionRecordIsTrueWhereItsLineExecutes
 }
 
 fun movedAcross[e: MExecution]: set MKey { {k: MKey | k.mRefersTo[e] != k.mRefersTo[instantBefore[e]]} }
 
 fun namedBy[k: MKey]: set MKey {
    {m: MKey | some l: levelsOf[k] + k | m in traversalMembers[l]} + (identity[k].^mParent & MKey)
+      + (RecordsLookedUpIn & InForce & placedKey.k).inKey
 }
+
+pred lookupReadSetIsOpen[k: MKey] { some (levelsOf[k] + k).scheme & Engine.lookupReadSetOpen }
 
 pred hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name {
    some e: MExecution, k: movedAcross[e] | let p = instantBefore[e] |
-      no World.lineWrites[p.ofSite] & namedBy[k].mRefersTo[p]
+      no World.lineWrites[p.ofSite] & (lookupReadSetIsOpen[k] implies MReferent else namedBy[k].mRefersTo[p])
+}
+
+pred hole_an_invalidation_rule_reads_a_key_that_has_moved {
+   some e: MExecution, k: MKey, m: atMostEntries[e.ofSite] + namedBy[k] |
+      m.mRefersTo[e] != m.mRefersTo[ProbeInstant]
 }
 
 pred outsideThePersistenceHoles {
    not hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+   not hole_an_invalidation_rule_reads_a_key_that_has_moved
    not hole_region_closure_with_unknown_leaf_pair
-   all i: Instant | not hole_two_separated_things_reach_one_thing_beneath[i]
+   not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
 }
 
 check law_unstale_key_refers_as_at_the_probe {
    persistencePremises and outsideThePersistenceHoles implies
-      all e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]] and not staleAt[e.ofSite, k] implies
-         k.mRefersTo[e] = k.mRefersTo[ProbeInstant]
+      all e: MExecution, k: MKey | not staleAt[e.ofSite, k] implies k.mRefersTo[e] = k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim
 
 run law_unstale_key_refers_as_at_the_probe_premise {
    persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]] and not staleAt[e.ofSite, k] and some k.mRefersTo[e]
+   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and some k.mRefersTo[e]
       and some World.lineWrites[e.earlier.ofSite] and some identity[k].^mParent & MKey
+      and some movedAcross[e.earlier + e]
+}
+
+check law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates {
+   all l: Line, k: MKey | lifecycleInvalidatedBy[l, k] implies tokenInvalidatedBy[l, k]
+} for 6 but 4 Int
+
+run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise {
+   some l: Line, k: MKey | lifecycleInvalidatedBy[l, k]
 }
 ```
 
@@ -2721,49 +2732,46 @@ run law_unstale_key_refers_as_at_the_probe_premise {
 > Each MSite executes at most once in line order when two conditions hold.
 > The first condition is that no two MExecutions are MExecutions of one MSite.
 > The second condition is that, where one MExecution is earlier than another, the line of the first is above the line of the second.
-> No MKey moves where no line writes when one condition holds for every MExecution and every MKey.
-> The condition applies where the instant before the MExecution is the probe, or is an MExecution whose line writes nothing.
-> There, the MKey MRefers at the MExecution to what the MKey MRefers to at the instant before, or MRefers to none at both.
-> Six species are spoken about the probe.
-> The six are the closing act of a MTraversal, `alias nothing-else`, the `looked-up-in` record, `looked-up-in nothing-else`, the verdict fact, and `:yields`.
-> Every statement is true when it speaks when three conditions hold.
-> First, at every instant, every statement in force outside the six species and outside the completion record is true.
-> Second, at the probe, every statement in force outside the completion record is true.
-> Third, the completion record of a line is true at each MExecution of that line.
-> The persistence premises are four.
-> Every statement is true when it speaks.
-> The engine's axioms hold at every instant.
-> No store is among its own contents, and no route passes through itself.
-> Each MSite executes at most once in line order, and no MKey moves where no line writes.
+> Every completion record is true where its line executes when one condition holds.
+> The condition is that each completion record in force is true at each MExecution of its line.
+> The persistence premises are those two.
 > An MKey has moved at an MExecution when it MRefers there to other than what it MRefers to at the instant before.
-> The MKeys that the lookups of an MKey name are of two kinds.
+> The MKeys that the lookups of an MKey name are of three kinds.
 > The first kind is a MTraversal member of the MKey, or of a level of the MKey (2.9-the-traversal-and-the-region-test).
 > The second kind is an MKey above the identity of the MKey on its chain.
+> The third kind is an MKey that a `looked-up-in` record in force names for the MKey (2.10-places-the-upward-lookup).
+> The lookup read set of an MKey is open when the read set is open for the MScheme of the MKey or of a level of the MKey (3.3-invalidation-three-mutator-species).
 > A held hole: an MKey has moved at an MExecution, and one condition holds for the line of the instant before.
-> The condition is that the line writes no MReferent that an MKey of those two kinds MRefers to at that instant.
-> A world is outside the persistence holes when it is outside that hole and outside two more.
-> The two are the region hole and the one-thing-beneath hole (2.9-the-traversal-and-the-region-test, 2.6-may-write-the-writeset).
-> The one-thing-beneath hole reads one instant, and it is excluded at every instant.
-> The persistence law is asked under the persistence premises, outside the persistence holes.
-> The law concerns an MKey that has an identity with a known MFullyQualifiedKey and is not stale at the line of an MExecution.
+> Where the lookup read set of the MKey is open, the condition is that the line writes nothing.
+> Otherwise, the condition is that the line writes no MReferent that an MKey of those three kinds MRefers to at that instant.
+> Where the instant before is the probe, no line writes, and the condition holds.
+> A second held hole: at an MExecution, an MKey MRefers to other than what it MRefers to at the probe, and the MKey is of one of two kinds.
+> The first kind is a may-write entry declared for the line of that MExecution.
+> The second kind is an MKey that the lookups of some MKey name.
+> A world is outside the persistence holes when it is outside four holes.
+> The four are those two holes, the region hole, and the one-thing-beneath hole read at the probe (2.9-the-traversal-and-the-region-test, 2.6-may-write-the-writeset).
+> The persistence law has the persistence premises, and it concerns worlds outside the persistence holes.
+> In such a world, the law concerns an MKey that is not stale at the line of an MExecution.
 > Such an MKey MRefers at that MExecution to what it MRefers to at the probe, or MRefers to none at both.
 > The premise twin of `law_unstale_key_refers_as_at_the_probe` asks for the persistence premises, outside the persistence holes.
 > The twin asks for a world where such an MKey MRefers to an MReferent at that MExecution.
 > In that world, the line of an earlier MExecution writes something, and an MKey is above the identity of the MKey.
+> In that world, some MKey has moved at that MExecution or at an earlier MExecution.
+> A second law: where a line invalidates an MKey by the lifecycle rule, the line invalidates that MKey by the token rule.
+> The premise twin of `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` asks for a world where a line invalidates an MKey by the lifecycle rule.
 
-Scope: the persistence law runs at five atoms of the model's kinds because it reads every truth predicate at every instant, and at thirteen statements because its twin's witness is unsat at nine. The witness the solver returned has twelve statements in force, so thirteen is the least count that seats it plus one.
+Scope: the persistence law and its twin run at five atoms of the model's kinds, where the law takes about four minutes, and at thirteen statements. At nine statements an earlier form of the twin had no instance while the law had no counterexample; at thirteen the twin has an instance. The least count that seats the twin is not measured.
 
-UNACKED READING, temporary: four readings in this section are the conductor's, made so that the law
-can be asked at all, and none is acked or authoritative. First, which species speak about the
-probe and which at every instant: the fence takes the six whose truth sentence reads a per-MKey
-emission of a lookup that ran at the probe, and holds every other truth sentence at every instant.
-Second, the law is asked only of an MKey whose identity has a known MFullyQualifiedKey, since
-every consumer of an answer about any other MKey already declines. Third, only what an MKey
-MRefers to is indexed by instant: `holds`, `owns`, `affects`, and `passes` stay timeless, so each
-reads as "at some instant", which makes a closure over them a stronger statement than its speaker
-may mean. Fourth, the hole's two kinds are the engine's own account of what a move can follow
-from; whether a reference can rest on anything else, and who says that it cannot, is the design
-question the hole holds (`notes/316` § 3).
+UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
+can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
+by instant: `holds`, `owns`, `affects`, and `passes` stay timeless, so each reads as "at some
+instant", which makes a closure over them a stronger statement than its speaker may mean. Each of
+the two new holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
+asks whether an MKey's reference can rest on anything that its lookups do not name, the MKey's
+own MReferent included, and who says that it cannot. The second asks what the invalidation rules
+owe when an MKey that they compare is itself no longer what the probe measured: the rules read
+`compare()` and never `compareAt`, and the hole's fence is wider than that gap, since it also
+removes every world in which such an MKey moved and the rules did make its dependents stale.
 
 ## § 4-relation-to-other-documents
 

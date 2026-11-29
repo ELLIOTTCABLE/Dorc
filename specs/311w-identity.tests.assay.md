@@ -51,7 +51,7 @@ run kill_natural_disjoint_is_sound_unique_name {
 > Each kill in this section asks with the engine's axioms holding.
 > With one `:guarantees-unique-referent` false and every other statement in force true, a false SAME licensed before the primary MScheme is reachable.
 > With one `:guarantees-unique-name` false and every other statement in force true, a false DISJOINT licensed before the primary MScheme is reachable.
-> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
+> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 ### § 2.6-tests-of-may-write-the-writeset
 
@@ -122,7 +122,7 @@ run kill_sparing_is_sound_supplies_parent {
 > An unsatisfiable kill says that no sparing rests on that statement alone.
 > The kill by a supplied MParent instance asks over worlds of five levels.
 > Its witness needs a store on the read MKey's chain beside the two MWorlds.
-> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
+> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 2.6.2-a-book-stage-five-the-index-given-whole
 
@@ -159,6 +159,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
+#= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_index extends MKey {} { mValue = apt_lists and scheme = sm_AptIndex and no cellSort and shape = index_shape and no yielded and at = v0 and mRefersTo = Instant -> the_index }
@@ -233,8 +234,9 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 > Line 2, `dpkg -s nginx`, against line 1: `compare()` answers KNOWN_UNSPOKEN for the index against the status file's path.
 > At line 2, the fact's readset is not ⊤, and line 1's writeset against it is not ⊤.
 > At line 2, the fact is not spared past line 1.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.3-a-book-stage-five-the-list-file-named
 
@@ -267,6 +269,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
+#= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
@@ -337,8 +340,9 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > Line 1 invalidates the status path's MResolution and its MToken.
 > The status path is stale at the fact's site.
 > At line 2, the fact is not spared past line 1.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.4-a-book-stage-five-the-list-file-named-in-the-route
 
@@ -363,6 +367,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= one sig status_inode, list_inode extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= no MExecution
 #= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
 #= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> list_inode }
 #= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = Instant -> status_inode }
@@ -417,8 +422,9 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > At line 2, line 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's site.
 > At line 2, the fact's readset is ⊤.
 > At line 2, the fact is not spared past line 1.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.5-a-book-two-volumes-of-one-issuer
 
@@ -442,6 +448,7 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_volumes extends MRootWorld {} { rootShape = volume_id_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= no MExecution
 #= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_a }
 #= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_b }
 #= Speaker = petra + ravi
@@ -496,8 +503,9 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > At line 2, the read id is not stale at the fact's site.
 > At line 2, the fact is spared past line 1.
 > No MReferent that line 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 2.9-tests-of-the-traversal-and-the-region-test
 
@@ -539,7 +547,7 @@ run kill_region_disjoint_is_sound_alias_nothing_else {
 > With one `looked-up-in nothing-else` false and every other statement in force true, a false DISJOINT of the region test is reachable.
 > One more kill asks whether the law also dies with one `alias nothing-else` false.
 > An unsatisfiable kill says that no DISJOINT of the region test rests on that closure alone.
-> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
+> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 ### § 2.10-tests-of-places-the-upward-lookup
 
@@ -574,6 +582,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig fs_1, dir_a, dir_b, inode_a extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
+#= no MExecution
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_dir_a extends MKey {} { mValue = ino_2 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_a }
 #= one sig k_dir_b extends MKey {} { mValue = ino_3 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_b }
@@ -650,8 +659,9 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > This world is inside the held hole for the region test.
 > Line 1 invalidates the path's MResolution and the inode's MToken.
 > The path is stale at line 2, the fact's readset is ⊤, and the fact is not spared past line 1.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ## § 3-tests-of-composition-and-laws
 
@@ -813,7 +823,7 @@ run kill_nobody_spoke_declines_unique_referent {
 > Two kills try one supplied MParent instance false against the SAME law and the DISJOINT law of the walk.
 > One kill tries one wrapper's completion sentinel false against the SAME law of the walk.
 > An unsatisfiable kill says that no SAME or DISJOINT of the walk rests on that statement alone.
-> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
+> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 3.2.2-a-book-two-files-in-one-filesystem
 
@@ -850,6 +860,7 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
+#= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
@@ -921,8 +932,9 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 > At line 1, the path's identity is the inode key its lookup emitted, and its MFullyQualifiedKey ends at the boot's MWorld.
 > Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
 > Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: `compare()` answers SAME, the natural-key license answers UNKNOWN, and the two facts are about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.3-a-book-a-hardlink-under-a-false-unique-name
 
@@ -953,6 +965,7 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
+#= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_ino_17_at_line_1, k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
@@ -1011,8 +1024,9 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 > At line 1, the path's identity is the inode key its lookup emitted.
 > Line 2, `cmp` against `/srv/mirror/app.conf`, against line 1: `compare()` answers SAME and the two facts are about one MTopic.
 > At line 2, the natural-key license answers DISJOINT.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.4-a-book-nested-pid-namespaces
 
@@ -1048,6 +1062,7 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= one sig docker_exec extends Wrapper {} { wrapperOwner = dora }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_PidNamespace->k_ns_0 }
 #= one sig v1 extends MVantage {} { route = r1 and enteredFrom = v0 and through = docker_exec and ambient = sm_PidNamespace->k_ns_1 }
+#= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_ns_0 extends MKey {} { mValue = ns_4026531836 and scheme = sm_PidNsId and no cellSort and shape = initial_namespace_shape and no yielded and at = v0 and mRefersTo = Instant -> ns_0 }
 #= one sig k_ns_1 extends MKey {} { mValue = ns_4026532201 and scheme = sm_PidNsId and no cellSort and shape = nested_namespace_shape and no yielded and at = v0 and mRefersTo = Instant -> ns_1 }
@@ -1120,8 +1135,9 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 > Line 2, `kill -0 1` inside the container, against line 1: the MFullyQualifiedKey walk answers UNKNOWN.
 > At line 2, `compare()` answers SAME.
 > At line 2, the two facts are not about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.5-a-book-two-files-scoped-in-the-route
 
@@ -1148,6 +1164,7 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 #= one sig inode_17, inode_42 extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= no MExecution
 #= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_42 }
 #= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
@@ -1202,8 +1219,9 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 > Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
 > Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: the MFullyQualifiedKey walk and `compare()` answer UNKNOWN.
 > At line 3, the natural-key license answers UNKNOWN, and the two facts are not about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.6-a-book-two-cells-of-one-unit
 
@@ -1227,6 +1245,7 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= one sig unit_nginx, active_state, enabled_state extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= no MExecution
 #= one sig k_nginx_at_line_1, k_nginx_at_line_3 extends MKey {} { mValue = nginx_service and scheme = sm_UnitName and no cellSort and shape = unit_name_shape and no yielded and at = v0 and mRefersTo = Instant -> unit_nginx }
 #= one sig k_active_at_line_1, k_active_at_line_3 extends MKey {} { mValue = nginx_at_active and no scheme and cellSort = sm_UnitActive and no shape and no yielded and at = v0 and mRefersTo = Instant -> active_state }
 #= one sig k_enabled extends MKey {} { mValue = nginx_at_enabled and no scheme and cellSort = sm_UnitEnabled and no shape and no yielded and at = v0 and mRefersTo = Instant -> enabled_state }
@@ -1283,8 +1302,9 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 > The active cell's identity is its own MKey, its MParent is the unit's MKey, and its chain ends at the MRoute.
 > Line 2, `is-enabled`, against line 1: `compare()` answers KNOWN_UNSPOKEN, and the two facts are not about one MTopic.
 > Line 3, `is-active` again, against line 1: `compare()` answers SAME, and the two facts are about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.7-a-book-one-configuration-from-two-files-in-two-orders
 
@@ -1312,6 +1332,7 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 #= one sig inode_a, inode_b, merged_a_over_b, merged_b_over_a extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= no MExecution
 #= one sig k_ino_a extends MKey {} { mValue = ino_7 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_a }
 #= one sig k_ino_b extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_b }
 #= one sig k_a_over_b_at_line_1, k_a_over_b_at_line_3 extends MKey {} { mValue = merge_a_b and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_a_over_b }
@@ -1368,8 +1389,9 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 > Line 3, `a.toml` under `b.toml` again, against line 1: the walk over the composite MKeys answers UNKNOWN.
 > The composites are SAME by their parts, role by role.
 > `compare()` answers SAME, and the two facts are about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 3.3-tests-of-invalidation-three-mutator-species
 
@@ -1428,7 +1450,7 @@ run kill_unstale_route_is_untouched_closes_may_write {
 > The law dies with one traversal's closing act false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.
 > In each such world, a line that invalidates no MResolution of an MKey writes something that a route to that MKey's MReferents passes through.
-> Each kill and each hole witness in this section asks for a world and for one instant of that world, and reads the world at that instant.
+> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 3.3.2-a-book-a-reboot-between-two-reads
 
@@ -1438,7 +1460,8 @@ MExecution for each line, and its world changes at the reboot: before it, the bo
 to the boot and each pid MKey to the process; at the second `kill`, none of the three MRefers to
 anything. So the book shows both halves: the engine withdraws authority below the line, and the
 withdrawal is needed, since the MKey that the timeless `compare()` reads SAME with the probed one
-no longer MRefers to what the probe measured.
+no longer MRefers to what the probe measured. The boot's own MKey moves too, and no rule makes it stale: the book's world is inside
+the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`, and its last line says so.
 
 ```alloy
 run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
@@ -1497,7 +1520,7 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #} kill dash_0 pid_4821
 #= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_3 and atLine = this and markedReads = k_pid_at_line_3 and dependsOn = proc_web }
 #= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill + x_at_the_reboot }
-#= let f = atLine.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeLine | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill]
+#= let f = atLine.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeLine | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill] and not staleAt[this, k_boot] and no k_boot.mRefersTo[x_at_the_second_kill] and hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
 ```
 
 <!-- prose-translation -->
@@ -1525,6 +1548,8 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > Both pid MKeys are stale at line 3.
 > `compare()` at line 3 answers UNKNOWN.
 > The pid MKey of line 1 MRefers to the process at the probe, and the pid MKey of line 3 MRefers to nothing at the second `kill`.
+> The boot's MKey is not stale at line 3, and it MRefers to nothing at the second `kill`.
+> So the world of this book is inside `hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name`: the reboot writes the boot, and the lookups of the boot's MKey name no MKey.
 
 ### § 3.4-tests-of-entry-and-lends
 
@@ -1555,6 +1580,7 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 #= one sig sudo extends Wrapper {} { wrapperOwner = wanda }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { enteredFrom = v0 and through = sudo }
+#= no MExecution
 #= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
 #= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
@@ -1601,8 +1627,9 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the MRoute.
 > Line 2, `cmp` through `sudo`, against line 1: the entered MVantage inherits, and its MRoute is the caller's.
 > `compare()` answers SAME, the two facts are about one MTopic, and Wanda's sentinel is in the SAME's support.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.4.3-a-book-one-file-across-sudo-without-the-flag
 
@@ -1628,6 +1655,7 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 #= one sig sudo extends Wrapper {} { wrapperOwner = wanda }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { route = r1 and enteredFrom = v0 and through = sudo }
+#= no MExecution
 #= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
 #= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
@@ -1669,46 +1697,51 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the host's MRoute.
 > Line 2, `cmp` through `sudo`, against line 1: the entered MVantage does not inherit, and its MRoute is the second MRoute.
 > `compare()` answers UNKNOWN, and the two facts are not about one MTopic.
-> The world of this book is the same at every instant: each MKey MRefers at every instant to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, they are true and hold at every instant.
+> This book holds no MExecution, so its one instant is the probe.
+> Each MKey MRefers at the probe to the MReferent that the book names for it.
+> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 3.6-tests-of-a-key-not-stale-refers-as-at-the-probe
 
 ```alloy
 run hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name_witness {
-   hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name and persistencePremises
+   persistencePremises and hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+   not hole_an_invalidation_rule_reads_a_key_that_has_moved
+   not hole_region_closure_with_unknown_leaf_pair
+   not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
+   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+
+run hole_an_invalidation_rule_reads_a_key_that_has_moved_witness {
+   persistencePremises and hole_an_invalidation_rule_reads_a_key_that_has_moved
+   not hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+   not hole_region_closure_with_unknown_leaf_pair
+   not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
+   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_without_the_token_rule {
    persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
+   some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
       and (no l: e.ofSite.above | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
-      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
    persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
+   some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
       and (no l: e.ofSite.above | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
-      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
-} for 5 but 4 Int, 13 Claim expect 1
-
-run kill_unstale_key_refers_as_at_the_probe_without_the_lifecycle_rule {
-   persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | some identity[k] and knownChain[identity[k]]
-      and (no l: e.ofSite.above | routingInvalidatedBy[l, k] or tokenInvalidatedBy[l, k])
-      and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 ```
 
 <!-- prose-translation -->
-> The new hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe` is inhabited under the persistence premises.
-> Each of the three kills asks under the persistence premises, outside the persistence holes.
-> Each kill asks for an MKey that has an identity with a known MFullyQualifiedKey.
-> In each kill, that MKey MRefers at an MExecution to other than what it MRefers to at the probe.
+> Each command in this section asks under the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+> Each command asks for an MKey that MRefers at an MExecution to other than what it MRefers to at the probe.
+> Each of the two hole witnesses asks for a world inside its hole and outside the three other persistence holes.
+> In each witness, that MKey is not stale at the line of that MExecution.
+> A satisfiable witness says that the persistence law is false without the exclusion of that hole.
+> Each of the two kills asks outside the persistence holes.
 > In the first kill, no line above the line of that MExecution invalidates the MKey by the routing rule or by the lifecycle rule.
 > In the second kill, no such line invalidates the MKey by the token rule or by the lifecycle rule.
-> In the third kill, no such line invalidates the MKey by the routing rule or by the token rule.
 > A satisfiable kill says that the persistence law rests on the rule that the kill removes.
-> An unsatisfiable kill says that the two other rules already invalidate every MKey that the removed rule invalidates.
+> No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.
 > Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
