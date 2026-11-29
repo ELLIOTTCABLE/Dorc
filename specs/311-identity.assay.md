@@ -2219,6 +2219,21 @@ run law_disjoint_is_sound_premise {
    }
 }
 
+check law_disjoint_is_sound_at_unequal_depth {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents implies
+         all x, y: MKey | walkOfKeys[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
+} for 6 but 4 Int, 11 Claim
+
+run law_disjoint_is_sound_at_unequal_depth_premise {
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+         and height[identity[x]] != height[identity[y]] and some meet[identity[x], identity[y]].MLevel & MKey
+   }
+}
+
 check law_nobody_spoke_declines {
    no InForce & (DeclaresUniqueReferent + DeclaresUniqueName + DeclaresRoot + DeclaresAliasesNothingElse)
       implies all disj x, y: MKey | walk[x, y] not in SAME + DISJOINT
@@ -2309,6 +2324,9 @@ run law_different_sorts_never_same_premise {
 > The DISJOINT law of the walk is asked outside no hole.
 > The premise twin of `law_disjoint_is_sound` asks for a world where the walk reads a pair of MKeys DISJOINT and each MRefers to an MReferent.
 > In that world, one of the pair has an MKey above it.
+> A second command asks the DISJOINT law of the walk over worlds of eleven statements.
+> The premise twin of `law_disjoint_is_sound_at_unequal_depth` asks for a world where the walk reads a pair of MKeys DISJOINT and each MRefers to an MReferent.
+> In that world, the identities of the pair are different numbers of levels below an MKey that their chains share.
 > The SAME law of `compare()` is asked outside the composite hole.
 > The premise twin of `law_compare_same_is_sound` asks for a world where `compare()` reads two distinct MKeys SAME, the walk does not, and the first MRefers to an MReferent.
 > The DISJOINT law of `compare()` is asked while no store is among its own contents, outside the composite hole.
@@ -2317,6 +2335,8 @@ run law_different_sorts_never_same_premise {
 > The premise twin of `law_nobody_spoke_declines` asks for a world where no warrant is in force and two distinct MKeys have known chains in one MWorld.
 > MKeys of different MSorts never read SAME by the walk.
 > The premise twin of `law_different_sorts_never_same` asks for a world where two MKeys of different MSorts have known chains in one MWorld.
+
+Scope: the second command of the walk's DISJOINT law runs at eleven statements because the six that every other command shares cannot seat two legs of unequal length beneath a shared MKey. By hand count such a world holds ten in force at once (two `:primary-of`, one `:identified-in`, one `:guarantees-unique-name`, one `:identified-in nothing-else`, one cell declaration, three supplied MParents, and one `:aliases-nothing-else`), so eleven is that count plus one. The count is not yet measured (`notes/316` § 5).
 
 UNACKED READING, temporary (`312d:ask-contradiction-reads-unknown`, `312d:enc-one-instance-is-one-atom-for-now`,
 and the laws' premise): 311 says a contradiction is "refuse both and attribute both authors",
