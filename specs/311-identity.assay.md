@@ -178,11 +178,7 @@ the conductor's choice of world stratum, made so that the `isTrue` predicates of
 something to transcribe into; 311 names none of them. In particular `owns` against `holds`
 is one reading of § 2.3's "by the store's own construction". None of this is authoritative or
 acked; it stands only until the document has run under Alloy and the reading is acked or
-replaced, and it is not a pattern to extend (`notes/312d` § 7). The relation `affects` is acked
-as a concept (`notes/316` § 6): a fact of the world stratum, read by no engine definition, that a
-write to one MReferent can change the MState of another, through any chain, with no instant at
-which the change lands and no rule here for what counts as a cause. Its name is about to change
-(6.4-acked-and-not-yet-applied).
+replaced, and it is not a pattern to extend (`notes/312d` § 7).
 
 Every identity question is ultimately "do these two MKeys MRefer to one MReferent"; the MKey's
 side of that question is 1.4-key-and-its-two-views. No other term names a part. An MReferent is
@@ -3239,18 +3235,8 @@ name, use that name.
 
 ### § 6.4-acked-and-not-yet-applied
 
-Use the name of § 1 to § 5 until the rename commit lands. That commit waits for the rebase over
-the time work, so that no rename crosses a rebase (`notes/316` § 6).
+Use the name of § 1 to § 5 until the rename commit lands.
 
-The relations of the world stratum that one thing's condition, route, or identity rests on are
-to share one stem, since they appear as a set. A term that exists only so that this
-specification can say what is true of the world outside Dorc is to carry a prefix of its own,
-apart from the M of a term in Dorc's model. The prefix is S as last proposed, and W before that;
-the letter is not ruled. Whether MReferent, MState, and MRefers to take that prefix is not
-decided.
-
-| name here | pending name | status |
-|---|---|---|
-| `affects` (a write to A affects B) | SDepState, read from the other end: the MState of B depends on the MState of A | acked; applied after the rebase |
-| `passes` | SDepRouting | awaiting review: the relation itself is an unacked reading |
-| `holds`, `owns` | SDepIdentity | awaiting review: two relations here, each an unacked reading |
+| name here | pending name |
+|---|---|
+| `affects` (a write to A affects B) | DepState, read from the other end: the MState of B depends on the MState of A |
