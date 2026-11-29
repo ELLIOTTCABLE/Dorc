@@ -112,10 +112,11 @@ A spec document is Markdown with two fence kinds assay reads and nothing else it
   document beside this one, by its stem under the munge below (`open widgets` for
   `widgets.assay.md`, `open w_311_dash_identity` for `311-identity.assay.md`), so the document
   stays valid Alloy. An opener sees the opened document's species (§ 2.3) and nothing else of it.
-- `sh` fences: books and load files. A book is valid sh: each concrete line is followed by two
-  comment forms, `#}` and `#=`. A load file is an `sh` fence of `.` lines headed by a file name,
-  which books source (the degenerate form of a future in which claims ride lines of oracle sh;
-  § 4).
+- `sh` fences: books and load files. A book is valid sh as a whole: each command line is followed
+  by two comment forms, `#}` and `#=`, and a loop around command lines is written as real sh, its
+  own lines being structure lines (below). A load file is an `sh` fence of `.` lines headed by a
+  file name, which books source (the degenerate form of a future in which claims ride lines of
+  oracle sh; § 4).
 
 The two comment forms, precisely:
 
@@ -144,6 +145,18 @@ The two comment forms, precisely:
   object. Free names in a `#=` are atoms assay knows: the map's names,
   claim atoms, and names the `#=` introduces, which assay mints. A trailing `for` clause on an
   outcome is its command's scope.
+
+**Structure lines.** A line of sh control structure that carries no command of its own is a
+structure line, and assay admits exactly two: a loop head `for NAME in WORDS; do` and the bare
+`done` that closes it, nested or not. Recognition is the syntax crate's, never a guess: a head is
+a line ending in the word `do` that, closed with a `done` of its own, parses cleanly as one `for`
+loop with nothing in its body, so a list word carrying a command substitution is not a head. A
+structure line takes neither comment form, no site number, and no atom, and contributes nothing
+to `sitesBefore` or to speech. Assay records nothing about the loop itself, neither how often its
+sites run nor in what order; a specification that needs either pins it by hand. Any other line
+that puts control structure where a command could stand is a refusal (§ 2.6): beside a command
+(`if cmd; then`, `while cmd; do`, a whole loop on one line) the command would be a site on a
+structure line, and another shape (`do` on its own line) is not one assay admits.
 
 ### § 2.2-the-harness-and-the-unit
 
@@ -178,10 +191,10 @@ sig MSite { sitesBefore: set MSite, speech: set Claim, cmd: one Shword, argv: se
   yes", be a claim declared on the line rather than a switch the adversary can throw.
 - **`unit-is-the-logical-line`** [ACKED] — a `MSite` is one complete command as sh reads it,
   continuations joined, because that is where a comment attaches. Alloy holds four things about
-  it: its order among the book's lines, the claims in force at it, and its decomposed words as
-  `cmd` and `argv`. Decomposed structure is assay's to grow (parts and the operators between
-  them, redirects, a substitution tree) so that spec text never grows string-splitting; literals
-  are never exposed. At v0 assay hands the map line to the existing syntax crate's lexer, takes
+  it: its book order (`sitesBefore`, the sites above it in the book's text), the claims in force
+  at it, and its decomposed words as `cmd` and `argv`. Decomposed structure is assay's to grow
+  (parts and the operators between them, redirects, a substitution tree) so that spec text never
+  grows string-splitting; literals are never exposed. At v0 assay hands the map line to the existing syntax crate's lexer, takes
   the first word as `cmd` and the rest as `argv`, and polices nothing [TYPED: least work].
 
 Beside the harness, the spec tier owns two shared halves, and assay places them without reading
@@ -294,7 +307,10 @@ A book fence compiles as follows.
   book in the document; a book module declares none.
 - Each line whose `#=` holds an outcome is a `MSite` atom with `cmd`, `argv`, and `sitesBefore`
   (the sites above it in the book's text). Every `#=` declaration is emitted at module level.
-  Every `#=` world fact is emitted as a fact, verbatim.
+  Every `#=` world fact is emitted as a fact, verbatim. Sites are numbered among the book's
+  command lines (`site_<n>`); structure lines (§ 2.1) take no number and appear nowhere in the
+  module. Book order is not runtime order: a site inside a loop is one site however often the
+  shell runs it, and the order a loop gives its runs is the specification's to state.
 - **`mech-speech-is-per-line-data`** [ACKED] — each line's `speech` is the union of the claims
   the `.` lines above it load plus every claim declared on a line at or above it. A later load
   displacing an earlier one is the analyzer's load model's to define and is not modelled at v0;
@@ -401,9 +417,16 @@ report (exit 2):
   covers at most one literal, munged names included (the join key of § 2.1);
 - `map-word-count`: a `#}` line has as many components as its command has words;
 - `map-line-follows-command`: a `#}` line follows its command directly, every command has one,
-  and a `#=` line follows a mapped command;
+  and a `#=` line follows a mapped command; a structure line is no command, so neither is written
+  under one;
 - `fence-header`: an `sh` fence opens with `# <identifier>.sh`;
 - `no-stray-comments`: an `sh` fence carries no other `#` line;
+- `structure-line-is-bare`: a line holding control structure where a command could stand, as the
+  syntax crate reads it, is exactly a loop head or a `done` (§ 2.1); the finding gives the line's
+  `text`, and the `#}` and `#=` lines under it add nothing;
+- `loop-is-well-formed`: every loop head is closed by its own `done` with a command between them;
+  the finding names what is `missing` (`done`, `head`, or `command`). A fence that already
+  refused a structure line has its loops left unjudged, since the refused line may open one;
 - `load-stem-resolves`: every `.` line resolves to a load file or a claim atom;
 - `open-names-a-sibling`: every `open` that names no `util/…` module names, by munged stem, one
   document beside this one;
@@ -762,7 +785,7 @@ The builder has latitude on everything not marked.
   their cache, the jar's and the adapter's digests, the platform name, directory arguments);
   `alloy_jvm/adapter.rs` (the child, its four verbs, budget enforcement, the compiled class);
   `alloy_jvm/runner.rs` (`mise run alloy`); `assay.rs` (the command line, the compiler, the
-  module layout, exit severities); `assay/sh.rs` (`sh` fences and map lines); `assay/alloy.rs`
+  module layout, exit severities); `assay/sh.rs` (`sh` fences, map lines, and structure lines); `assay/alloy.rs`
   (the tokenizer, heads and binders, the munge, command stripping); `assay/emit.rs` (the
   one-item-per-line rendering and the line map); `assay/book.rs` (the conjunction);
   `assay/key.rs` (the key); `assay/replay.rs` (the replay guard, the stored instances under

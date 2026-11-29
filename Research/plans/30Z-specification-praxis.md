@@ -347,11 +347,15 @@ Mechanics, flags, and layout are `30Y`'s and are not repeated.
 - A *species* is a sig under the claim base with the fact that says what its claims mean when true;
   a *claim atom* is a `one sig` under a species; a *load file* is an `sh` fence of `.` lines whose
   name a scenario sources.
-- A *book* is the scenario of 0-what-this-is: an `sh` fence of concrete shell lines, each followed
-  by a `#}` line mapping its words to names and by `#=` lines of Alloy scoped to that line. On the
-  map line a bare component is the name of the literal beneath it, the literal itself when the two
-  are equal; a braced component `{class}` puts the literal in the class and leaves it named after
-  itself. Any name that is not already an Alloy identifier becomes one under a deterministic,
+- A *book* is the scenario of 0-what-this-is: an `sh` fence of shell command lines, each followed
+  by a `#}` line mapping its words to names and by `#=` lines of Alloy scoped to that line. A loop
+  is written as real sh around command lines: its bare `for NAME in WORDS; do` head and bare `done`
+  are *structure lines*, which take no map, no `#=`, and no site, so a site inside a loop is one
+  site however often it runs. A site's `sitesBefore` is book order, the sites above it in the
+  text; the order a loop gives its runs is the specification's to state, since assay records
+  nothing about it. On the map line a bare component is the name of the literal beneath it, the
+  literal itself when the two are equal; a braced component `{class}` puts the literal in the
+  class and leaves it named after itself. Any name that is not already an Alloy identifier becomes one under a deterministic,
   injective munge [TYPED 2026-09-28: a word defaults to itself, and no ceremony forces a name].
   Names are global: one literal, one name, and one name, one literal, across the document. A
   `#=` line is a *declaration* (a claim or a world object, `this` bound to the line), a *fact* (no
@@ -397,10 +401,12 @@ Mechanics, flags, and layout are `30Y`'s and are not repeated.
   `todo[this]`, a predicate with an empty body that the prepend half defines; a claim's long name
   is its sentence and the speaker prefix on it is a convention, not a check.
 - What refuses where: Alloy refuses what is not well-formed Alloy; assay refuses what is not
-  well-formed *document* (a map line that does not pair with its command word for word, a name
-  covering two literals or a literal under two names, a load that resolves to nothing, a `this` on
-  a line with no outcome, an unscoped `run` not named for a check's twin, two commands of one
-  label in one module, a paragraph the tokenizer cannot split with certainty); nothing refuses a
+  well-formed *document* (a map line that does not pair with its command word for word, a line
+  putting control structure beside a command or in any shape but a bare loop head or `done`, a
+  loop not closed around a command, a name covering two literals or a literal under two names, a
+  load that resolves to nothing, a `this` on a line with no outcome, an unscoped `run` not named
+  for a check's twin, two commands of one label in one module, a paragraph the tokenizer cannot
+  split with certainty); nothing refuses a
   check that restates its own definition, which is why
   3-writing-so-the-adversary-cannot-cheat keeps the kill-by-hand habit.
 
