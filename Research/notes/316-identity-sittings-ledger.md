@@ -1127,3 +1127,36 @@ nothing was run and nothing in `specs/` was edited. Nothing in this section is r
 - **[HUMAN]** the space is one of ergonomic tradeoffs: which user does what and when; how it is
   documented; what cargo-culting costs; whether an option that is a footgun can move to a seat
   where a different user holds that power more safely.
+- **[CONDUCTOR]** the synthesis as put. Withdrawn: the step the third lean refutes, and the three
+  dispositions as a list, which mixed who places a bet with who must consent before Dorc acts on
+  it. Proposed: every statement an author makes is of one of two kinds, fixed when it is written,
+  one that a careful author can check from their own seat and one about everything else that
+  nobody can check; the kind belongs to the type of statement, so no notion of "could have
+  known" varies from world to world (the relation of that name, proposed two turns earlier, is
+  withdrawn); the specification's laws name no flag, and a small replaceable table says which
+  answers the product acts on under which switch. The table drew no reaction. For the clone
+  case, four product shapes were listed and none recommended.
+- **[TYPED]** "I like 'fixed when it was written', that's the easiest category of user-experience
+  to constrain and dispatch and document. This seems like a good direction."
+- Wording. **[HUMAN]** "claim" stays the word for any human speech, set against what the engine
+  knows, what a measurement returned, and what the engine derived; it is not narrowed to one of
+  the two kinds. The two kinds are subdivisions of claim. **[TYPED]** "a "promise" vs a "bet." I
+  ack this distinction, I think it's valuable."
+- **[TYPED]** "I'm not yet considering lifting 'bet' to user-facing-ness." **[HUMAN]** suspected,
+  not certain: the distinction is an artificial one of the specification. The real line is
+  unknowable and not factual (a write of bytes is a bet against a cosmic ray, which it is
+  incoherent to analyze; one person who describes their own thing completely, which nobody else
+  will ever write, makes a bet that is as good as law). **[TYPED]** "we mostly artificially
+  introduce some sort of distinction/division *so that we can make rules about it*". The rule's
+  likely form, **[TYPED]** ""items all being produced from one code-body become facts about one
+  another; items from other files become bets", or something like that - but stopping short of
+  that escaping the spec into some sort of product-language." What a user sees of it is a rule of
+  thumb, **[TYPED]** "I typed all of this into one file, so none of it required a flag".
+- On the shape in which an admin states the half that only the admin knows. **[HUMAN]** it should
+  fall out of composition of speech, perhaps as override or inheritance and no new warrant or
+  flag: the standard library declines a choice that is dangerous for every admin, and an admin
+  overrides in their own book. That is the good kind of cargo-culting, as the flag is: a
+  statement that `dorc why` can point at and that the admin can remove, against a request to
+  another party that takes a month. **[TYPED]** "my intuition is that warrant-vs-inheritance is
+  an implementation detail that can be swapped for nearly any warrant in the spec. I'm just
+  nattering."
