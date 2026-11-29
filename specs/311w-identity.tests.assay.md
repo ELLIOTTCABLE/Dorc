@@ -738,6 +738,15 @@ run kill_disjoint_is_sound_aliases_nothing_else {
    }
 } for 6 but 4 Int, 9 Claim expect 1
 
+run kill_disjoint_is_sound_closes_identified_in {
+   some i: Instant {
+      noStoreIsAmongItsOwnContents
+      axiomaticByDifferentialTest[i]
+      some d: ClosesIdentifiedIn & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
+         and some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] & y.mRefersTo[i]
+   }
+} for 6 but 4 Int, 8 Claim expect 1
+
 run kill_same_is_sound_identified_in {
    some i: Instant {
       axiomaticByDifferentialTest[i]
@@ -805,6 +814,8 @@ run kill_nobody_spoke_declines_unique_referent {
 > With one cell declaration false and every other statement in force true, a false SAME of the walk is reachable.
 > With one `:guarantees-unique-name` false and every other statement in force true, a false DISJOINT of the walk is reachable.
 > With one `:aliases-nothing-else` false and every other statement in force true, a false DISJOINT of the walk is reachable.
+> With one `:identified-in nothing-else` false and every other statement in force true, a false DISJOINT of the walk is reachable.
+> The kill by `:identified-in nothing-else` asks over worlds of eight statements.
 > With one MCorrespondence false and every other statement in force true, a false SAME of `compare()` is reachable.
 > With one MCorrespondence false and every other statement in force true, a false DISJOINT of `compare()` that the walk does not give is reachable.
 > With a `:guarantees-unique-referent` in force and no other warrant, a SAME is reachable.
