@@ -3055,7 +3055,7 @@ OPEN marks a cell with no statement in the model. TABLED marks a row that the le
 | ADDR   | KEY   | P    | the lookup yields the canonical MKey [shape]                     | `:guarantees-unique-name` [shape] · `:guarantees-unique-referent` [shape] | DISJ · SAME  | 1.5, 2.1, 3.2 |
 | ADDR   | KEY   | T    | `alias k'` [key]                                                 | `alias nothing-else` [key, level]                                        | DISJ         | 1.5, 2.9      |
 | ADDR   | STORE | P    | `:corresponds`[^corr]                                            | `:aliases-nothing-else` [store]                                          | DISJ         | 2.3, 2.7, 3.2 |
-| ADDR   | STORE | T    | `:identified-in` [shape] · `:corresponds`[^corr]                 | OPEN[^open] · `:root` [shape]                                            | — · SAME     | 1.6, 2.2      |
+| ADDR   | STORE | T    | `:identified-in` [shape] · `:corresponds`[^corr]                 | `:identified-in nothing-else` [shape] · `:root` [shape]                  | DISJ · SAME  | 1.6, 2.2, 3.2 |
 | WRITE  | —     | T    | `may-read` [sort] · the marked reads [body]                      | `may-read nothing-else` [sort] · the vouch [body]                        | SPARE        | 2.5           |
 | WRITE  | —     | P    | the entailment [sort, shape] · the at-most set [verb, shape]     | the finished record [sort, shape] · the completion record [verb, path]   | SPARE        | 2.6           |
 | ROUTE  | CAT   | T    | the emitted MTraversal [lookup, shape]                           | the closing act[^act] · `alias nothing-else` [level]                     | INVAL · DISJ | 1.7, 2.9      |
@@ -3071,11 +3071,6 @@ OPEN marks a cell with no statement in the model. TABLED marks a row that the le
     `:corresponds` is the transition owner's statement (2.7-corresponds-across-a-transition).
     The table files it at both ends of the STORE level, as the positive twin of each closure
     (`311t` § 15). It generates SAME, so this entry is itself a knife (5.2).
-
-[^open]:
-    The thing's end has no closure at the STORE level: "this MReferent has no other home".
-    `311t` § 15 argues that the cell may stay empty, because the cases that need it decline and
-    read UNKNOWN.
 
 [^act]:
     The model gives the closing act no spelling. The `looked-up-in` records of
@@ -3148,6 +3143,7 @@ consumer, the unflagged rows come first.
 | the completion sentinel                | sentinel | the wrapper's author | wrapper         | eval       | SAME         | wSAME           | yes      | 3.4           |
 | `:guarantees-unique-name`              | warrant  | the lookup's owner   | shape           | decl, eval | DISJ         | wDISJ           | yes      | 1.5, 3.2      |
 | `:aliases-nothing-else`                | warrant  | the store's describer | store          | decl       | DISJ         | wDISJ           | yes      | 2.3, 3.2      |
+| `:identified-in nothing-else`          | sentinel | T's owner            | shape           | decl, eval | DISJ         | wDISJ           | yes      | 2.2, 3.2      |
 | `alias nothing-else`                   | closure  | the lookup           | key, level      | eval       | DISJ         | wDISJ           | yes      | 1.5, 2.9      |
 | `looked-up-in nothing-else`            | closure  | G's placing lookup   | key, route-sort | eval       | DISJ · INVAL | wDISJ · stale   | yes · no | 2.10          |
 | `may-read nothing-else`                | sentinel | T's owner            | sort            | decl       | SPARE        | wSPARE          | yes      | 2.5           |
@@ -3235,7 +3231,7 @@ name, use that name.
 | the two ends of the alias row | `:guarantees-unique-name` declared per shape at the store's end; `alias nothing-else` emitted per key at the thing's end: two RELATED BUT SEPARATE statements here. Whether licensing needs both ends in agreement, either end, or a lattice, and what "a warrant" is, are 312's. "One warrant, two spellings" is retracted |
 | a sort's key that some store hands out names for | "individual": reads well (human); "sort" and "scheme-for-naming-a-sort" read well alongside it |
 | `sm.Service:nginx@active` | the `@` coordinate as facet syntax, expanding to a facet-sort key formed from the parent's resolved primary key (`311q` § 8–§ 9); sugar and defaults are 312 material |
-| the THING'S-end twin of `:aliases-nothing-else` (this thing has no other parent) | human: `:sole-parent` (beside `:sole` · `:sole-view` for the store's end, now spent) · conductor: the sentinel of `:identified-in` (`identified-in nothing-else`) · warrant form: `:guarantees-unique-parent` · verb menu considered for the store's end `:<verb>-nothing-else`: views · re-keys · aliases (taken) · re-exports (collides with sh `export`) · fronts · factors-through. Human: many names churn if the table shape of `311t` § 11 is taken, the "guarantees" being better spelled as closure statements |
+| the THING'S-end twin of `:aliases-nothing-else` (this thing has no other parent) | provisional here: `:identified-in nothing-else`, the closing argument of the entry verb (2.2-primary-of-and-identified-in; `notes/316` § 4) · earlier candidates: human: `:sole-parent` (beside `:sole` · `:sole-view` for the store's end, now spent) · conductor: the sentinel of `:identified-in` (`identified-in nothing-else`) · warrant form: `:guarantees-unique-parent` · verb menu considered for the store's end `:<verb>-nothing-else`: views · re-keys · aliases (taken) · re-exports (collides with sh `export`) · fronts · factors-through. Human: many names churn if the table shape of `311t` § 11 is taken, the "guarantees" being better spelled as closure statements |
 | the identifying-store object (the parent named by `:identified-in`) | "store" is provisional; this model writes MParent-Store. One word is owed; whether MParent-Store discharges it is unacked |
 | the spike's `kind__` API prefix | follows MSort, or the MScheme as the exercise strawmen have it (`sm_Path__resolve()`); untouched in code and pre-311 documents; strawman-tier |
 | `:root` | its name is unacked; where it sits is undecided (`311p` thread 7) |
