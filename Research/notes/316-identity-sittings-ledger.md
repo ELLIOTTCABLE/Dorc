@@ -184,3 +184,101 @@ All **[CONDUCTOR]**. Each reading is marked UNACKED in `311:3.6`.
   MRoot-adjacent MKey". The case is inside the new hole.
 - ~SUSPECT, from the fences and the unfinished kill: the token rule invalidates every MKey that
   the lifecycle rule invalidates.
+
+## § 4-the-review-of-the-time-edits-and-what-it-changed
+
+2026-11-29. **[TYPED]** "you're authorized a 1-fable, 2-astra 'adversarial-crosscheck'/'foreign-models'
+dispatch to review your own work." Three clean-context lanes, run one after another and read
+together: GPT-6-Astra neutral, GPT-6-Astra adversarial (both read-only, no solver), and Fable
+adversarial (with solver runs). Each read the documents at "(AI dsn fix) Drop four hole
+exclusions the persistence law holds without". Their reports were not kept. Everything below is
+a lane's finding as delivered, with the conductor's check beside it; none is acked. § 3.2 to
+§ 3.4 describe the law before this section's edit.
+
+### § 4.1-what-the-lanes-found
+
+- All three: the threading changed no single-instant law, truth predicate, hole, kill, or book,
+  and no engine definition. **[CONDUCTOR]** agrees with § 3.3's measurement.
+- `fnd-a-stale-written-key-is-compared-as-fresh` (Fable, with a solver instance; Astra neutral,
+  predicted) — the invalidation rules decide what a line's write touches with the timeless
+  `compare()`, also when the written MKey is itself stale at that line. A line re-points a path;
+  a second line writes through the path; an MKey that names the new target by its own key moves
+  and is stale after neither line. In sh: `ln -sf other /srv/a; truncate -s 0 /srv/a; test -s
+  other`. The law of § 3 did not go red on it because it excluded the one-thing-beneath hole at
+  every instant, and that hole's fence also holds where two DISJOINT MKeys MRefer to one
+  MReferent; at a later instant that exclusion assumes that no DISJOINT is ever false.
+  **[CONDUCTOR]** +SURE: at four atoms, with that hole excluded at the probe only, the law has a
+  counterexample of this family in which the moved MKey is a traversal member that another MKey's
+  lookup names.
+- `fnd-the-one-thing-beneath-sentence-said-two-referents` (Fable; Astra neutral) — the hole's
+  translation said two MReferents; its fence's closure is reflexive. The four exclusions that
+  § 3.3 reports as dropped were unneeded only because this hole's reflexive case covered them.
+- `fnd-five-persistence-premises-were-idle` (Fable, with a solver run) — the law of § 3 needed
+  only the order of lines, a completion record true where its line executes, and the hole
+  exclusions. Every other statement's truth, the engine's axiom, the two acyclicity premises, and
+  "no MKey moves where no line writes" changed no result; the last is a case of the hole.
+  `read-six-species-speak-about-the-probe` therefore decided nothing.
+- `fnd-the-first-hole-left-out-placing-routes` (all three) — the hole's named MKeys omitted the
+  `looked-up-in` records, which the routing rule reads.
+- `fnd-the-reboot-book-is-inside-the-first-hole` (Fable, with a solver run; Astra adversarial) —
+  the boot's MKey moves, is stale at no line, and its lookups name no MKey. Fable: the hole also
+  holds the plainest case, a line that writes the MReferent of the very MKey it names.
+- Astra adversarial: `:observer-independence` read at a later instant compares a fact's fixed
+  dependence with what the observer's MKey MRefers to then; a MCorrespondence held true at every
+  instant removes every world in which one side moves; `compare()` can read SAME through a
+  MCorrespondence for an MKey with no known chain, so `read-the-law-is-asked-of-known-chains`
+  rested on a false sentence.
+- Both Astra lanes and Fable: the twin asked for no move; the kill that removes the lifecycle
+  rule cannot be satisfied, since by the definitions the token rule invalidates whatever the
+  lifecycle rule invalidates; one sentence about unsatisfiable kills overclaimed; several new
+  sentences were passive or over twenty-five words; the per-section sentence "each law is asked
+  at every instant" covered laws that read no instant.
+- Found in changed sections and left as they were: a verdict fact that marks no read is true
+  whatever it depended on, which its translation does not say; the composite hole's fence holds
+  where one of the two composite MKeys MRefers to nothing, and its sentence says two MReferents.
+
+### § 4.2-the-edit
+
+"(AI dsn fix) Cut persistence to the premises it uses; name the stale-compare gap the reviews
+found":
+
+- The persistence premises are two: each MSite executes at most once in line order; every
+  completion record is true where its line executes. The law is asked of every MKey.
+- The first hole's named MKeys gain the `looked-up-in` records, and an MKey whose lookup read set
+  is open is in the hole only after a line that writes nothing.
+- A second hole, `hole_an_invalidation_rule_reads_a_key_that_has_moved`: at an MExecution, a
+  may-write entry of that line, or an MKey that some lookup names, MRefers to other than at the
+  probe. A form that reads `staleAt` did not finish in 500 s at four or five atoms; this form
+  reads the world only and is wider than the gap.
+- The one-thing-beneath hole is excluded at the probe only, and its translation states its three
+  cases.
+- `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` replaces the third kill.
+- The twin asks for a move. Each hole's witness asks for a world inside that hole, outside the
+  others, where the law's conclusion fails. The static books pin no MExecution. The reboot
+  book's last line states that its world is inside the first hole.
+
+### § 4.3-measurements-after-the-edit
+
+AI-run, Windows, glucose, each solved fresh, 5 atoms and 13 statements unless said.
+
+- The persistence law: no counterexample, 236 s. Its twin: satisfiable.
+- Each of the two hole witnesses: satisfiable. The kill without the token rule and the kill
+  without the routing rule: satisfiable.
+- The lifecycle law, at 6 atoms: no counterexample; its twin: satisfiable.
+- The reboot book and `two_files_scoped_in_the_route`, hot tier: every line has no
+  counterexample. Three of the four commands of `stage_five_the_index_given_whole` time out at
+  120 s, as they did before the static books pinned no MExecution.
+- Not run after this edit: every other command of both documents.
+
+### § 4.4-the-design-questions-held
+
+**[CONDUCTOR]**, each held as a hole or a mark in `311:3.6` and ruled by nobody.
+
+- `ask-what-a-reference-rests-on` — the first hole. Whether an MKey's reference can rest on
+  anything its lookups do not name, and who says that it cannot. The MKey's own MReferent is the
+  nearest case: no rule makes an MKey scoped in an MWorld stale when a line writes what it
+  MRefers to.
+- `ask-what-a-rule-owes-for-a-key-that-moved` — the second hole. The rules read `compare()` and
+  never `compareAt`, and staleness does not pass from a traversal member to the MKey whose lookup
+  crossed it.
+- `ask-does-the-lifecycle-rule-do-anything` — in the fences it adds nothing to the token rule.
