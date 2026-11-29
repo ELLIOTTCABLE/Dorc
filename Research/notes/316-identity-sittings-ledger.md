@@ -282,3 +282,66 @@ AI-run, Windows, glucose, each solved fresh, 5 atoms and 13 statements unless sa
   never `compareAt`, and staleness does not pass from a traversal member to the MKey whose lookup
   crossed it.
 - `ask-does-the-lifecycle-rule-do-anything` — in the fences it adds nothing to the token rule.
+
+## § 5-book-order-and-runtime-order
+
+2026-11-29, the same conductor, the human present.
+
+### § 5.1-rulings-and-acks
+
+- **[TYPED]** "Ack that lines still exist as a concept, that makes perfect sense; some statements
+  and truths are about line-order, and correctly so, as they describe what a user typed, which
+  is a very concrete thing that exists."
+- **[TYPED]** on the harness's unit: "let's stick with MSites and MExecutions, with no mention of
+  'line' in the spec." And: ""Line" in the spec means site, I suspect. Potentially a naming
+  oversight. It's *book-order* vs. *runtime-order* that we're distincting, but book-order is a
+  single simple thing for the specification's purposes. Parsing etc are not in-scope."
+- **[TYPED]** on assay: "Assay is in-scope; change it commensurately. Assay is just for us, and
+  the division of labor is mostly to give Opus something safe to work on *outside* the specs/
+  tree; but it's still supposed to be a tightly-coupled, one-to-one pairing with our body of
+  specwork, and should match."
+- **[TYPED]** on who owns the order that the engine reads: "*For now*, it's shell-order." And:
+  "That, I suppose, means it's *temporarily* an engine-axiom, to become owned-speech whenever
+  we, well, design speech that *can say that*. Yes?" **[CONDUCTOR]**, put and not answered: the
+  engine's reading of sh control flow stays the engine's for good; what later speech would own
+  is each tightening above it, which removes a possible order and is therefore a closure.
+- **[TYPED]** "Non-deterministic shell-looping-order *should* be in-scope, though, I think?"
+  **[CONDUCTOR]**, put: it is in by construction once runtime order is in the fences, since the
+  index fixes neither how often a site executes nor which iteration comes when.
+- **[TYPED]**, of the engine's order: "nack on the wording `above`". A bare `before` does not parse:
+  Alloy 6 reserves it. **[TYPED]** on `sitesBefore`, `executionsBefore`, and `mayExecuteBefore`:
+  "Sure, ack. Honestly, there's some latitude there; aim for idiomatic and clear Alloy and
+  understandable spec".
+- **[TYPED]** on the opaque-review gate: "no opaque-review, nothing under spec for any of the
+  identity-arc will touch opaque-review territory in my estimation. I will dispatch it if I feel
+  it is needed."
+- **[TYPED]** on what follows this arc: a sibling conductor is "waiting on you to complete your
+  work to purse *another* invasive refactor; this time to raise the "isTrue" to a richer ternary
+  that can express "unknowable" results and encode flag-dependant results over non-collapsed
+  truth-bodies".
+
+### § 5.2-the-edits
+
+- "(AI doc) Say when an index signature beats var: named points compared, not a behaviour": the
+  `using-alloy` skill's ban on the pre-6 idiom is now a ban on modelling a behaviour that way.
+- "(AI dsn new) Register the three mechanisms the identity model leaves out" and "(AI dsn)
+  Register order that only an author could tighten": `plans/317`.
+- "(AI re dsn tool) Call the harness's unit an MSite, with book order beside runtime order":
+  assay emits `sig MSite`, `site_<n>`, and `every_site`; the shared half and both identity
+  documents follow in fences and prose. Checked: both documents parse, and the tooling crate's
+  tests pass. No solver run and no completion gate followed it.
+- "(- AI doc) Follow the MSite rename where the assay note and the praxis name the harness's
+  unit": `notes/30Y`, `plans/30Z`.
+
+### § 5.3-what-is-left-line-shaped-in-the-fences
+
+**[CONDUCTOR]**, put to the human as the remaining mechanization and not objected to.
+
+- The engine's order is still the book's: `sparedBy`, `staleAt`, and the untouched-route law read
+  `above`. In a loop a command below a fact's MSite runs before it on the second pass.
+- `World.siteWrites` holds one set of writes for an MSite and not one for each MExecution. A true
+  completion record then reads as false on a later pass of a loop that re-points the entry's
+  MKey.
+- The premise `eachSiteExecutesAtMostOnceInBookOrder` joins the two orders and keeps loops out.
+- An MSite that does not execute has no instant, so the persistence law says nothing where a
+  command is elided.
