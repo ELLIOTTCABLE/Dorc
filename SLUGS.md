@@ -68,6 +68,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 312f 314 (2)
 
+## abl-total-closures-discharge-the-third-thing-hole
+- defined: —
+- cited: 314 316 (2)
+
 ## why/AGENTS:absence-carries-its-cause
 - defined: spike/crates/why/AGENTS.md:18 — — every absence names WHOSE it is (carrier-lacks vs
 

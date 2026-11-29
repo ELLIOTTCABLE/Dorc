@@ -157,6 +157,8 @@ needs). The engine never reads these relations; the `isTrue` predicates do.
 sig MReferent { holds: set MReferent, owns: set MReferent, affects: set MReferent, passes: set MReferent }
 
 fact { owns in holds }
+
+fact { ^affects in affects }
 ```
 
 <!-- prose-translation -->
@@ -165,17 +167,22 @@ fact { owns in holds }
 > What a store holds is identified in it.
 > What a store owns, it holds by its own construction.
 > A write to an MReferent affects the MState of the MReferents it affects (2.5-may-read-the-readset).
+> Where a write to a first MReferent affects a second MReferent, and a write to the second MReferent affects a third MReferent, a write to the first MReferent affects the third MReferent.
 > A route to an MReferent passes through the MReferents that pass to it.
 > What an MReferent passes to is beneath it (1.7-resolution-and-its-traversal, 2.9-the-traversal-and-the-region-test).
 > An MReferent is not an MKey, and not an MSort.
 
 UNACKED READING, temporary (`312d:ask-aliases-nothing-else-world-reading`,
-`312d:ask-world-relations-for-effects`): the world relations `holds`, `owns`, `affects`, and
-`passes` are the conductor's choice of world stratum, made so that the `isTrue` predicates of § 2
-have something to transcribe into; 311 names none of them. In particular `owns` against `holds`
+`312d:ask-world-relations-for-effects`): the world relations `holds`, `owns`, and `passes` are
+the conductor's choice of world stratum, made so that the `isTrue` predicates of § 2 have
+something to transcribe into; 311 names none of them. In particular `owns` against `holds`
 is one reading of § 2.3's "by the store's own construction". None of this is authoritative or
 acked; it stands only until the document has run under Alloy and the reading is acked or
-replaced, and it is not a pattern to extend (`notes/312d` § 7).
+replaced, and it is not a pattern to extend (`notes/312d` § 7). The relation `affects` is acked
+as a concept (`notes/316` § 6): a fact of the world stratum, read by no engine definition, that a
+write to one MReferent can change the MState of another, through any chain, with no instant at
+which the change lands and no rule here for what counts as a cause. Its name is about to change
+(6.4-acked-and-not-yet-applied).
 
 Every identity question is ultimately "do these two MKeys MRefer to one MReferent"; the MKey's
 side of that question is 1.4-key-and-its-two-views. No other term names a part. An MReferent is
@@ -1447,15 +1454,10 @@ pred hole_two_separated_things_reach_one_thing_beneath[i: Instant] {
       and some x.mRefersTo[i].*(holds + passes) & y.mRefersTo[i].*(holds + passes)
 }
 
-pred hole_a_write_affects_through_a_third_thing {
-   some disj a, b, c: MReferent | b in a.affects and c in b.affects and c not in a.affects
-}
-
 pred outsideTheSparingHoles[i: Instant] {
    not hole_region_closure_with_unknown_leaf_pair
    not hole_composite_keys_with_same_parts_refer_differently[i]
    not hole_two_separated_things_reach_one_thing_beneath[i]
-   not hole_a_write_affects_through_a_third_thing
 }
 
 check law_sparing_is_sound {
@@ -1551,9 +1553,8 @@ run law_exclusion_readings_agree_premise {
 > In the third case, one MReferent is beneath both of the two MReferents.
 > Beneath means by holding or by route, directly or through others.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
-> A held hole: a write to one MReferent affects a third MReferent through a second, and does not affect the third directly.
-> The sparing holes are four: the region hole, the composite hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
-> A world is outside the sparing holes when it is outside each of the four.
+> The sparing holes are three: the region hole, the composite hole, and the one-thing-beneath hole (3.2-compare-one-chokepoint-four-answers, 2.9-the-traversal-and-the-region-test).
+> A world is outside the sparing holes when it is outside each of the three.
 > A sparing is never false while every statement in force is true and the engine's axioms hold and no store is among its own contents.
 > Under those premises at an instant, the law concerns the MExecution after that instant, and each fact spared past the MSite of that MExecution.
 > No MReferent that the MExecution writes affects, directly or through others, an MReferent the fact's answer depended on.
@@ -3235,3 +3236,21 @@ name, use that name.
 | the identifying-store object (the parent named by `:identified-in`) | "store" is provisional; this model writes MParent-Store. One word is owed; whether MParent-Store discharges it is unacked |
 | the spike's `kind__` API prefix | follows MSort, or the MScheme as the exercise strawmen have it (`sm_Path__resolve()`); untouched in code and pre-311 documents; strawman-tier |
 | `:root` | its name is unacked; where it sits is undecided (`311p` thread 7) |
+
+### § 6.4-acked-and-not-yet-applied
+
+Use the name of § 1 to § 5 until the rename commit lands. That commit waits for the rebase over
+the time work, so that no rename crosses a rebase (`notes/316` § 6).
+
+The relations of the world stratum that one thing's condition, route, or identity rests on are
+to share one stem, since they appear as a set. A term that exists only so that this
+specification can say what is true of the world outside Dorc is to carry a prefix of its own,
+apart from the M of a term in Dorc's model. The prefix is S as last proposed, and W before that;
+the letter is not ruled. Whether MReferent, MState, and MRefers to take that prefix is not
+decided.
+
+| name here | pending name | status |
+|---|---|---|
+| `affects` (a write to A affects B) | SDepState, read from the other end: the MState of B depends on the MState of A | acked; applied after the rebase |
+| `passes` | SDepRouting | awaiting review: the relation itself is an unacked reading |
+| `holds`, `owns` | SDepIdentity | awaiting review: two relations here, each an unacked reading |

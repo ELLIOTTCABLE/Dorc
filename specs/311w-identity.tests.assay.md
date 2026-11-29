@@ -62,12 +62,6 @@ run hole_two_separated_things_reach_one_thing_beneath_witness {
    }
 } for 6 but 4 Int expect 1
 
-run hole_a_write_affects_through_a_third_thing_witness {
-   some i: Instant {
-      hole_a_write_affects_through_a_third_thing and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-   }
-} for 6 but 4 Int expect 1
-
 run kill_sparing_is_sound_closes_may_write {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
