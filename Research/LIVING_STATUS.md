@@ -32,7 +32,7 @@
 
 The identity sittings run in `notes/316` (Fable conductor, on `ai/main`, from 2026-11-28). The
 cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
-sentence; eight holes remain), and the next sittings are on time. That edit moved every key of
+sentence; eight holes remain). That edit moved every key of
 both identity documents again, after the solver change. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
 `specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold rows keyed under
 sat4j, so every row is owed CI's official pass and `--check` is not green until that lock is
