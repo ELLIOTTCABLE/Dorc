@@ -108,7 +108,7 @@ A spec document is Markdown with two fence kinds assay reads and nothing else it
 
 - `alloy` fences: the model, verbatim. Whatever sigs, facts, functions, predicates, and commands
   the spec wants; claim atoms as `one sig <name> extends <some sig under Claim>`. An `open` line
-  names either a module of the library the jar bundles (`open util/ordering[Line]`) or another
+  names either a module of the library the jar bundles (`open util/ordering[MSite]`) or another
   document beside this one, by its stem under the munge below (`open widgets` for
   `widgets.assay.md`, `open w_311_dash_identity` for `311-identity.assay.md`), so the document
   stays valid Alloy. An opener sees the opened document's species (§ 2.3) and nothing else of it.
@@ -155,7 +155,7 @@ module assay
 sig Shword { class: set Class }
 sig Class {}
 abstract sig Claim {}
-sig Line { above: set Line, speech: set Claim, cmd: one Shword, argv: seq Shword }
+sig MSite { above: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
 ```
 
 - Names: no harness field is an Alloy 6 reserved word (`before` is one, a past-time operator,
@@ -176,7 +176,7 @@ sig Line { above: set Line, speech: set Claim, cmd: one Shword, argv: seq Shword
   solver (the strawman does it with one fact: a claim not otherwise computed is true exactly
   where some line has it in force). That fact is what lets a measurement, "this line's check said
   yes", be a claim declared on the line rather than a switch the adversary can throw.
-- **`unit-is-the-logical-line`** [ACKED] — a `Line` is one complete command as sh reads it,
+- **`unit-is-the-logical-line`** [ACKED] — a `MSite` is one complete command as sh reads it,
   continuations joined, because that is where a comment attaches. Alloy holds four things about
   it: its order among the book's lines, the claims in force at it, and its decomposed words as
   `cmd` and `argv`. Decomposed structure is assay's to grow (parts and the operators between
@@ -241,10 +241,10 @@ One spec document becomes one directory of Alloy modules [CONDUCTOR, STRAWMAN la
   a scope clause is an outcome of that line, so it runs at exact bounds over the actual claims
   with all of them in force, through the same mechanism as any book (§ 2.4); truth-in-force is
   defined there, which a lineless universe cannot offer [ACKED 2026-09-28]. A corpus check's
-  premise twin lands here beside it. The module ends with the corpus `every_line` conjunction
+  premise twin lands here beside it. The module ends with the corpus `every_site` conjunction
   (below) and the inhabitation run `run book_corpus {}`.
-- `book_<name>.als` — opens `claims`; one per book fence (§ 2.4): the line checks `line_<n>`, the
-  book's `every_line` conjunction, and the book's run, named after the book.
+- `book_<name>.als` — opens `claims`; one per book fence (§ 2.4): the line checks `site_<n>`, the
+  book's `every_site` conjunction, and the book's run, named after the book.
 - `assay.als` and `shared.als` — the harness and the tree-global module, written into the same
   directory. Every module is a root Alloy runs on its own, and Alloy resolves every `open`,
   from any module in the graph, against the root file's directory alone (an opened module
@@ -274,11 +274,11 @@ verdict, never as a silent key match. A compile removes the modules the previous
 this compile no longer emits, and nothing else in the directory.
 <!-- superseded: a line break between two tokens of a paragraph in the source stays a line break in the generated module, and each emitted line maps to its own source line, so Alloy never reads formulas from separate source lines as an implicit in-line conjunction. Comments and spacing within a line still move no key; moving a line break does. -->
 
-**`every_line`, the whole-book conjunction** [ACKED, `30Yf:book-conjunction-entails-the-lines`].
+**`every_site`, the whole-book conjunction** [ACKED, `30Yf:book-conjunction-entails-the-lines`].
 Each book with two or more line checks that carry no `for` of their own gets one more check,
-`every_line`, whose body is those checks' bodies verbatim, premises included, each in a block and
+`every_site`, whose body is those checks' bodies verbatim, premises included, each in a block and
 joined by `and`, at the book's own scope clause. Validity distributes over conjunction at one
-scope over one set of facts, so a green `every_line` makes every member green (§ 2.5), and a red
+scope over one set of facts, so a green `every_site` makes every member green (§ 2.5), and a red
 one leaves the line checks to find the first red line. A line with its own `for` stays outside it
 and runs alone. The corpus book gets the same conjunction over its corpus checks written inline
 (`check X { … }`, not naming an assertion, no `expect`). Its members share one module and one
@@ -292,7 +292,7 @@ A book fence compiles as follows.
 
 - Literals, classes, introduced names, and class memberships are `words.als`'s, shared by every
   book in the document; a book module declares none.
-- Each line whose `#=` holds an outcome is a `Line` atom with `cmd`, `argv`, and `above` (the
+- Each line whose `#=` holds an outcome is a `MSite` atom with `cmd`, `argv`, and `above` (the
   lines above it). Every `#=` declaration is emitted at module level. Every `#=` world fact is
   emitted as a fact, verbatim.
 - **`mech-speech-is-per-line-data`** [ACKED] — each line's `speech` is the union of the claims
@@ -302,14 +302,14 @@ A book fence compiles as follows.
   analyzer's own load model later; nothing in a spec learns how it was assembled. Claims are atomic [TYPED]: a load brings
   a set of them and there is no partial override to model, since an oracle either handles an
   input shape or declines it whole.
-- **`mech-outcomes-are-checked`** [ACKED 2026-09-27] — each `Line` becomes a `check` whose
+- **`mech-outcomes-are-checked`** [ACKED 2026-09-27] — each `MSite` becomes a `check` whose
   conclusion is its outcome with `this` substituted and whose premises are the outcomes of every
   line above it, so the first red names the line and an earlier decision is never the adversary's
   to revisit. Each book also becomes one `run` asserting every outcome together, so no check
   passes because the facts contradict. A check with a counterexample is red; a book run with no
   instance is red.
 - **`mech-scope-is-spelled-in-alloy`** [ACKED 2026-09-27] — assay sizes exactly the four kinds it
-  owns (`Shword`, `Class`, `Line`, `Claim`) on every command it generates. Every other kind's
+  owns (`Shword`, `Class`, `MSite`, `Claim`) on every command it generates. Every other kind's
   ceiling is the spec's, since assay cannot know how large a key or a referent may need to be,
   and Alloy offers no document-wide scope, only a clause per command. So the spec spells it as a
   command with an agreed name and an empty body whose only content is its scope clause, and
@@ -340,7 +340,7 @@ spec, over the relations assay supplies.
    the report gives that run's result as the check's premise (§ 2.7).
 4. **Book outcomes**: every line's `check` (§ 2.4).
 5. **Book satisfiability**: every book's `run`, the corpus book's included.
-6. **Conjunctions**: each module's `every_line` (§ 2.3).
+6. **Conjunctions**: each module's `every_site` (§ 2.3).
 
 **How a pass answers a row.** `--check` and `--write` compile, parse every module once in one
 adapter child per document (§ 3), and answer each command by the first of these that applies:
@@ -354,7 +354,7 @@ adapter child per document (§ 3), and answer each command by the first of these
 - `deferred`: in the hot tier, a row whose last result was a timeout or an out-of-memory, or whose
   recorded translation is larger than the deferral threshold (§ 3), is listed and never green;
   the hot loop never produces a timeout by design [TYPED: "a vertical pyramidal slice"].
-- **entailed**: in the hot and gate tiers, a member of an `every_line` that completed
+- **entailed**: in the hot and gate tiers, a member of an `every_site` that completed
   `no-counterexample` is `no-counterexample` without a solve. A conjunction that is red, timed
   out, or errored entails nothing, and its lines are answered one by one.
 - `not-run` when the batch's time is spent before the command starts.
@@ -647,22 +647,22 @@ open claims
 fact { w.inode_x.scheme = Inode and w.inode_z.scheme = Inode }
 fact { w.a_path.reaches = w.inode_x.reaches and w.d_path.reaches = w.inode_z.reaches }
 fact { w.inode_x.worldParent = w.fs_1 and w.inode_z.worldParent = w.fs_2 and w.fs_1.worldParent = w.boot_1 and w.fs_2.worldParent = w.boot_1 }
-one sig line_2, line_3 extends Line {}
-one sig carl__the_file_at_d_path_has_the_mode extends Verdict {} { of = line_3 }
-fact { line_2.cmd = chmod line_2.argv = 0->g_dash_w + 1->a_path no line_2.above }
-fact { line_3.cmd = chmod line_3.argv = 0->g_plus_w + 1->d_path line_3.above = line_2 }
-fact { line_2.speech = tessa_fs + simon_fs + stdlib_boot + carl_chmod }
-fact { line_3.speech = line_2.speech + carl__the_file_at_d_path_has_the_mode }
-check line_2 { (line_2 in Ran) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 Line, exactly 17 Claim
-check line_3 { (line_2 in Ran) implies (line_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 Line, exactly 17 Claim
-check every_line { { (line_2 in Ran) } and { (line_2 in Ran) implies (line_3 in Elided) } } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 Line, exactly 17 Claim
-run siblings_across_filesystems { (line_2 in Ran) and (line_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 Line, exactly 17 Claim
+one sig site_2, site_3 extends MSite {}
+one sig carl__the_file_at_d_path_has_the_mode extends Verdict {} { of = site_3 }
+fact { site_2.cmd = chmod site_2.argv = 0->g_dash_w + 1->a_path no site_2.above }
+fact { site_3.cmd = chmod site_3.argv = 0->g_plus_w + 1->d_path site_3.above = site_2 }
+fact { site_2.speech = tessa_fs + simon_fs + stdlib_boot + carl_chmod }
+fact { site_3.speech = site_2.speech + carl__the_file_at_d_path_has_the_mode }
+check site_2 { (site_2 in Ran) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+check site_3 { (site_2 in Ran) implies (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+check every_site { { (site_2 in Ran) } and { (site_2 in Ran) implies (site_3 in Elided) } } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+run siblings_across_filesystems { (site_2 in Ran) and (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
 ```
 
-The `stat` line is the book's first command and states only world facts, so it is `line_1` and
-has no atom; the two `chmod` lines are `line_2` and `line_3`. The `12 but 4 Int` is copied from
+The `stat` line is the book's first command and states only world facts, so it is `site_1` and
+has no atom; the two `chmod` lines are `site_2` and `site_3`. The `12 but 4 Int` is copied from
 the shared module's `bookScope`, the `7 seq` follows from the `4 Int`, and the exact bounds are
-assay's. Everything that makes `line_3` elide is the spec's: Carl's claim that chmod reads its
+assay's. Everything that makes `site_3` elide is the spec's: Carl's claim that chmod reads its
 operand under `Path`, Tessa's claim that a `slash_path` under `Path` yields an inode, the spec's
 derivation of the resolution from those, Carl's verdict claim on the line, and the shared
 module's definitions of `Converged` and `Elided`. The adversary may not flip the verdict claim,
@@ -756,7 +756,7 @@ The builder has latitude on everything not marked.
   `--heap`, `--procs`, `--batch-timeout`. Assay always solves with glucose.
 - **Ordering and deferral.** Modules run cheapest first, by the smallest translation size the
   lock records for any of their commands (a module with none recorded runs last); within a
-  module the `every_line` conjunction runs first, then its commands by recorded size. The hot
+  module the `every_site` conjunction runs first, then its commands by recorded size. The hot
   tier's deferral threshold is 2,000,000 clauses, a starting figure, not a measured one.
 - **The Rust**, under `spike/crates/internal-tooling/src/`: `alloy_jvm.rs` (the JVM paths and
   their cache, the jar's and the adapter's digests, the platform name, directory arguments);
@@ -869,7 +869,7 @@ marked]:
   because that is a flag, not a design.
 - Fixture facts are sited (a world-fact `#=` sits on a line), which is the hook the temporal
   work needs; assay hoists them into timeless facts today and stops doing so then.
-- `Line` grows structure, never literals: parts and operators, redirects, substitutions, and a
+- `MSite` grows structure, never literals: parts and operators, redirects, substitutions, and a
   bounded word-set form (`{flavour} rest... a_bar`, both ends bound) when a spec needs them.
 - A class may gain a corpus-level "for every inhabitant seen so far" check [CONDUCTOR, from the
   human's lean]; a book line stays concrete.

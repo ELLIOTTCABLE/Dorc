@@ -340,7 +340,7 @@ The words assay (`notes/30Y`) uses for the things above, so that this document a
 Mechanics, flags, and layout are `30Y`'s and are not repeated.
 
 - The *harness* is the shell-side structure assay owns and opens beneath everything: words, classes,
-  claims, and lines. The *prepend half* (`shared.assay.md`) is the shared tier of 2.2-write-it-and-place-it,
+  claims, and sites (`MSite`, one per command of a book). The *prepend half* (`shared.assay.md`) is the shared tier of 2.2-write-it-and-place-it,
   opened beneath every document; the *append half* (`shared-laws.assay.md`) is what every document must
   satisfy, spliced after the document's own definitions, so a shared law may name a function each
   document defines. Both live beside the documents and are found by name.
@@ -379,10 +379,10 @@ Mechanics, flags, and layout are `30Y`'s and are not repeated.
   `platform-fail`, `unsupported-here`, `not-run`, and the hot tier's `deferred`. `error` is
   neither. A timeout below the ceiling is *early* and owes a run at the ceiling; one at or above
   it is *full* and owes analysis or acceptance. An accepted unmeasurement is residue, never green.
-- *Entailment*: a book's green `every_line`, the conjunction of its line checks verbatim, makes
-  each of its lines green without a solve; a red one sends the lines to find the first red line.
-  The official tier solves every line alone and reports a conjunction that disagrees with its
-  lines as a finding against the construction.
+- *Entailment*: a book's green `every_site`, the conjunction of its site checks verbatim, makes
+  each of its sites green without a solve; a red one sends the sites to find the first red site.
+  The official tier solves every site alone and reports a conjunction that disagrees with its
+  sites as a finding against the construction.
 - *Replay*: a row whose last solve found an instance re-evaluates that instance against the edited
   model before solving, and an instance that still fits is a genuine counterexample or witness at
   once. Replay applies only while every declaration is unchanged: a fact, claim, or world-fact
