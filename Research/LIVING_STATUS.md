@@ -30,10 +30,14 @@
 
 ## IN FLIGHT
 
-The identity sittings run in `notes/316` (Fable conductor, on `ai/main`, from 2026-11-28). The
+The identity sittings run in `notes/316` (Fable conductors, on `ai/main`, from 2026-11-28). The
 cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
-sentence; eight holes remain). That edit moved every key of
-both identity documents again, after the solver change. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
+sentence). Logical time is in the fences from 2026-11-29 (`notes/316` § 3 and § 4): what an MKey
+MRefers to is indexed by instant (the probe and the MExecutions, `311:1.11.3`), every earlier law
+is asked at each instant, and `311:3.6` holds the one law across instants, with two new holes;
+ten holes remain, and three design questions are held in `notes/316` § 4.4. Those edits moved
+every key of both identity documents again, after the solver change, and neither lock holds a
+row for the new commands; the human's lean is one official pass for all of it. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
 `specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold what CI's official
 pass measured under glucose at `7eb7912f`, before that edit, so every row is owed CI's official
 pass again and `--check` is not green until that lock is committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
