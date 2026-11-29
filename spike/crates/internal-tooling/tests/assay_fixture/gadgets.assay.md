@@ -14,8 +14,8 @@ law, its premise twin, and a corpus check.
 open util/boolean
 one sig alice__twiddle_gizmos extends Gizmo {} { speaker = alice  of = twiddle }
 
-check everyGizmoSpokenIsHeard { all l: Line | Gizmo & l.speech in Heard } for 3 but 2 Int
-run everyGizmoSpokenIsHeard_premise { some l: Line | some Gizmo & l.speech } for 3 but 2 Int
+check everyGizmoSpokenIsHeard { all l: MSite | Gizmo & l.speech in Heard } for 3 but 2 Int
+run everyGizmoSpokenIsHeard_premise { some l: MSite | some Gizmo & l.speech } for 3 but 2 Int
 
 check theTwiddleGizmoIsHeard { alice__twiddle_gizmos in Heard }
 ```

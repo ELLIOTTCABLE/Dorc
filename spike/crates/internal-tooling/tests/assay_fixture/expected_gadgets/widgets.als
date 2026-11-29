@@ -3,6 +3,6 @@ open assay
 open shared
 one sig alice, bob extends Speaker {}
 sig Wobble extends Blurb { of: one Shword }
-sig Jiggle extends Blurb { at: one Line }
+sig Jiggle extends Blurb { at: one MSite }
 sig Knob { tag: one Shword }
-pred wobbly[l: Line] { some w: Wobble & l.speech | w.of = l.cmd }
+pred wobbly[l: MSite] { some w: Wobble & l.speech | w.of = l.cmd }

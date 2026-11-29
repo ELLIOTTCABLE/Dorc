@@ -32,7 +32,7 @@ const HARNESS: &str = "module assay
 sig Shword { class: set Class }
 sig Class {}
 abstract sig Claim {}
-sig Line { above: set Line, speech: set Claim, cmd: one Shword, argv: seq Shword }
+sig MSite { above: set MSite, speech: set Claim, cmd: one Shword, argv: seq Shword }
 ";
 
 /// The corpus book's null command, a word of assay's own (`30Y` § 2.3).
@@ -1106,10 +1106,10 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         "assay",
         0,
         &format!(
-            "one sig line_1 extends Line {{}}\n\
-             fact {{ line_1.cmd = {NULL_WORD} and no line_1.argv and no line_1.above }}\n\
+            "one sig site_1 extends MSite {{}}\n\
+             fact {{ site_1.cmd = {NULL_WORD} and no site_1.argv and no site_1.above }}\n\
              fact {{ {} }}",
-            speech("line_1", &claim_atoms)
+            speech("site_1", &claim_atoms)
         ),
     )];
     let mut corpus_conjoined = Vec::new();
@@ -1123,7 +1123,7 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         }
     }
     let corpus_clause = scope(ctx.default_scope, &corpus_bounds);
-    if let Some(every) = book::every_line(&corpus_conjoined, &corpus_clause) {
+    if let Some(every) = book::every_site(&corpus_conjoined, &corpus_clause) {
         corpus_blocks.push(block("assay", 0, &every));
         conjunctions.push((
             "book_corpus".to_owned(),
@@ -1348,7 +1348,7 @@ impl Ctx<'_> {
 /// since Alloy clamps an unspelled `seq` silently (`30Y` § 2.4).
 fn scope(base: Option<&str>, b: &Bounds) -> String {
     let exact = format!(
-        "exactly {} Shword, exactly {} Class, exactly {} Line, exactly {} Claim",
+        "exactly {} Shword, exactly {} Class, exactly {} MSite, exactly {} Claim",
         b.words, b.classes, b.lines, b.claims
     );
     let Some(base) = base.map(str::trim).filter(|s| !s.is_empty()) else {
@@ -1421,7 +1421,7 @@ fn emit_book(
         }
     }
     for row in &book.rows {
-        let me = format!("line_{}", row.cmd.number);
+        let me = format!("site_{}", row.cmd.number);
         let this = |text: &str| {
             if row.is_atom() {
                 alloy::replace_this(text, &me)
@@ -1499,7 +1499,7 @@ fn emit_book(
         };
         if let Some(s) = &line_scope {
             overrides.push(Json::obj([
-                ("line", Json::str(&me)),
+                ("site", Json::str(&me)),
                 ("scope", Json::str(s)),
             ]));
         }
@@ -1516,7 +1516,7 @@ fn emit_book(
         atoms.push(me);
     }
     let book_clause = scope(base, &bounds);
-    let every = book::every_line(&conjoined, &book_clause);
+    let every = book::every_site(&conjoined, &book_clause);
     if let Some(every) = &every {
         checks.push(block(file, book.line, every));
     }
@@ -1525,7 +1525,7 @@ fn emit_book(
         blocks.push(block(
             file,
             book.line,
-            &format!("one sig {} extends Line {{}}", atoms.join(", ")),
+            &format!("one sig {} extends MSite {{}}", atoms.join(", ")),
         ));
     }
     blocks.extend(decls);
@@ -1543,7 +1543,7 @@ fn emit_book(
     ));
     let row = Json::obj([
         ("name", Json::str(book.name)),
-        ("lines", num(atoms.len())),
+        ("sites", num(atoms.len())),
         ("declared_claims", num(declared_claims)),
         ("scope", Json::str(book_clause)),
         ("overrides", Json::Arr(overrides)),

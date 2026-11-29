@@ -104,11 +104,11 @@ mod tests {
         out
     }
 
-    const DOC: &str = "```alloy\nsig Gadget extends Blurb {}\npred loud[g: Gadget] { some g.speaker }\ncheck lawA { all g: Gadget | loud[g] } for 3\nrun lawA_premise { some Gadget } for 3\ncheck lawB { no Gadget } for 3\n```\n\n```sh\n# b.sh\n   frob x\n#} frob x\n#= this in Line\n   spin y\n#} spin y\n#= this in Line\n   twirl z\n#} twirl z\n#= this.cmd in Shword\n```\n";
+    const DOC: &str = "```alloy\nsig Gadget extends Blurb {}\npred loud[g: Gadget] { some g.speaker }\ncheck lawA { all g: Gadget | loud[g] } for 3\nrun lawA_premise { some Gadget } for 3\ncheck lawB { no Gadget } for 3\n```\n\n```sh\n# b.sh\n   frob x\n#} frob x\n#= this in MSite\n   spin y\n#} spin y\n#= this in MSite\n   twirl z\n#} twirl z\n#= this.cmd in Shword\n```\n";
 
     #[test]
     fn an_opened_species_edit_moves_every_opener_key_and_an_opened_law_edit_moves_none() {
-        let opener = "```alloy\nopen sib\ncheck lawO { all g: Gadget | loud[g] } for 3\ncheck corpusO { no Gadget & Line.speech }\n```\n";
+        let opener = "```alloy\nopen sib\ncheck lawO { all g: Gadget | loud[g] } for 3\ncheck corpusO { no Gadget & MSite.speech }\n```\n";
         let keys = |sibling: &str| -> BTreeMap<(String, String), String> {
             let siblings = BTreeMap::from([(
                 "sib".to_owned(),
@@ -194,15 +194,18 @@ mod tests {
                 .collect()
         };
         assert_eq!(moved(&law), vec!["laws.lawB"]);
-        let line = keys(&DOC.replace("#= this in Line\n   spin", "#= this.cmd in Shword\n   spin"));
+        let line = keys(&DOC.replace(
+            "#= this in MSite\n   spin",
+            "#= this.cmd in Shword\n   spin",
+        ));
         assert_eq!(
             moved(&line),
             vec![
                 "book_b.b",
-                "book_b.every_line",
-                "book_b.line_1",
-                "book_b.line_2",
-                "book_b.line_3"
+                "book_b.every_site",
+                "book_b.site_1",
+                "book_b.site_2",
+                "book_b.site_3"
             ]
         );
     }

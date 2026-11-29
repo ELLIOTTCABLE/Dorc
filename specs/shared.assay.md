@@ -3,7 +3,7 @@
 The module assay opens beneath every specification in this directory (`notes/30Y` § 2.2). It
 holds only what every specification talks about and none defines
 (`30Z:form-shared-holds-only-the-stable`): who speaks, what a foundation is and when it is in
-force, the order of a book's lines, the null outcome of a held step, and the default scope of a
+force, the order of a book's MSites, the null outcome of a held step, and the default scope of a
 book. Everything subtler is a specification's own. How a specification is written is
 `plans/30Z`; what assay does with these fences is `notes/30Y`.
 
@@ -24,39 +24,39 @@ abstract sig Spoken extends Foundation { speaker: one Speaker }
 
 sig InForce in Foundation {}
 
-fact { all f: Foundation | f in InForce iff f in Line.speech }
+fact { all f: Foundation | f in InForce iff f in MSite.speech }
 ```
 
 <!-- prose-translation -->
 > A speaker is a party who can be named.
 > A foundation is a claim.
 > A spoken foundation is a foundation with exactly one speaker.
-> A foundation is in force exactly when some line of the book carries it in its speech.
+> A foundation is in force exactly when some MSite of the book carries it in its speech.
 
-## § 2-the-order-of-lines
+## § 2-the-order-of-sites
 
 ```alloy
-fact { all l: Line | l not in l.^above }
+fact { all l: MSite | l not in l.^above }
 
-fact { all l: Line | l.above.above in l.above }
+fact { all l: MSite | l.above.above in l.above }
 ```
 
 <!-- prose-translation -->
-> No line is above itself, directly or through other lines.
-> Every line above a line above a line is above that line.
+> No MSite is above itself, directly or through other MSites.
+> Every MSite above an MSite above an MSite is above that MSite.
 
 ## § 3-the-null-outcome-and-the-default-scope
 
-A held step's outcome being true of every line is what keeps the step in the book and hands a
-true premise to the lines below it (`30Z:hole-three-kinds-and-their-idioms`). The argv bound
+A held step's outcome being true of every MSite is what keeps the step in the book and hands a
+true premise to the MSites below it (`30Z:hole-three-kinds-and-their-idioms`). The argv bound
 that assay derives from the bitwidth is assay's (`notes/30Y` § 2.4), not this fence's.
 
 ```alloy
-pred todo[l: Line] {}
+pred todo[l: MSite] {}
 
 run bookScope {} for 5 but 4 Int
 ```
 
 <!-- prose-translation -->
-> The outcome of a held step is true of every line.
+> The outcome of a held step is true of every MSite.
 > A book's default ceiling is five atoms of every kind the specification owns and integers of four bits.

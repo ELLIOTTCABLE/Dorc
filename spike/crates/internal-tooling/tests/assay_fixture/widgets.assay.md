@@ -6,20 +6,20 @@
 one sig alice, bob extends Speaker {}
 
 sig Wobble extends Blurb { of: one Shword }
-sig Jiggle extends Blurb { at: one Line }
+sig Jiggle extends Blurb { at: one MSite }
 sig Knob { tag: one Shword }
 
-pred wobbly[l: Line] { some w: Wobble & l.speech | w.of = l.cmd }
+pred wobbly[l: MSite] { some w: Wobble & l.speech | w.of = l.cmd }
 ```
 
 A law, its premise twin, and a corpus check.
 
 ```alloy
-check everyWobbleIsHeardWhenSpoken { all l: Line, w: Wobble & l.speech | w in Heard } for 3 but 2 Int
-run everyWobbleIsHeardWhenSpoken_premise { some l: Line | some Wobble & l.speech }
+check everyWobbleIsHeardWhenSpoken { all l: MSite, w: Wobble & l.speech | w in Heard } for 3 but 2 Int
+run everyWobbleIsHeardWhenSpoken_premise { some l: MSite | some Wobble & l.speech }
 
-check everySpokenWobbleIsHeard { Wobble & Line.speech in Heard }
-check everyHeardBlurbIsSpoken { Heard in Line.speech }
+check everySpokenWobbleIsHeard { Wobble & MSite.speech in Heard }
+check everyHeardBlurbIsSpoken { Heard in MSite.speech }
 
 run bookScope_twirls {} for 5 but 3 Int, 3 seq
 ```

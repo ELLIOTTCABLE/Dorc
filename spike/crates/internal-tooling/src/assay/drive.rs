@@ -4,7 +4,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use super::book::EVERY_LINE;
+use super::book::EVERY_SITE;
 use super::emit::Rendered;
 use super::key::{self, Fixed};
 use super::lock::{Outcome, Row};
@@ -443,7 +443,7 @@ fn run_group(
     deadline: Option<Instant>,
     tally: &Tally,
 ) -> Vec<Computed> {
-    group.sort_by_key(|e| (e.info.label != EVERY_LINE, e.cost()));
+    group.sort_by_key(|e| (e.info.label != EVERY_SITE, e.cost()));
     let members: Vec<String> = job
         .conjunctions
         .iter()
@@ -465,7 +465,7 @@ fn run_group(
         )
         .entered();
         let c = decide(adapter, job, &e, entailed, deadline);
-        if e.info.label == EVERY_LINE && c.row.result == Outcome::NoCounterexample {
+        if e.info.label == EVERY_SITE && c.row.result == Outcome::NoCounterexample {
             conjunction_green = true;
         }
         let finished = tally

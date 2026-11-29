@@ -534,7 +534,7 @@ fn disagreements(rows: &[Computed], conjunctions: &[(String, Vec<String>)]) -> V
     conjunctions
         .iter()
         .filter(|(module, members)| {
-            let Some(every) = result(module, super::book::EVERY_LINE).filter(|o| o.definite())
+            let Some(every) = result(module, super::book::EVERY_SITE).filter(|o| o.definite())
             else {
                 return false;
             };
@@ -816,13 +816,13 @@ mod tests {
     fn a_conjunction_disagreeing_with_its_individually_solved_lines_is_found() {
         let conj = vec![(
             "book_b".to_owned(),
-            vec!["line_1".to_owned(), "line_2".to_owned()],
+            vec!["site_1".to_owned(), "site_2".to_owned()],
         )];
         let rows = |every: Outcome, second: Outcome| {
             vec![
-                computed("book_b", "line_1", "check", Outcome::NoCounterexample),
-                computed("book_b", "line_2", "check", second),
-                computed("book_b", "every_line", "check", every),
+                computed("book_b", "site_1", "check", Outcome::NoCounterexample),
+                computed("book_b", "site_2", "check", second),
+                computed("book_b", "every_site", "check", every),
             ]
         };
         let green = Outcome::NoCounterexample;
@@ -911,7 +911,7 @@ mod tests {
             computed("laws", "k", "check", Outcome::NoCounterexample),
             computed("laws", "k_premise", "run", Outcome::Unsat),
             computed("laws", "lone", "check", Outcome::NoCounterexample),
-            computed("book_b", "line_1", "check", Outcome::NoCounterexample),
+            computed("book_b", "site_1", "check", Outcome::NoCounterexample),
             computed("book_b", "b", "run", Outcome::Sat),
             computed("book_corpus", "law", "check", Outcome::NoCounterexample),
             computed("book_corpus", "book_corpus", "run", Outcome::Deferred),

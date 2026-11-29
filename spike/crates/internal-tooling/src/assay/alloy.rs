@@ -714,12 +714,12 @@ mod tests {
     fn items_split_at_top_level_heads_only() {
         // A `one` inside a fun's return type and a scope clause on its own line must not open
         // items; a head after a closing brace on the same line must.
-        let src = "fun f[l: Line]: one Ans {\n  l.x\n}\ncheck c { a }\n   for 3 but 4 Int\nsig A {} one sig B extends A {}";
+        let src = "fun f[l: MSite]: one Ans {\n  l.x\n}\ncheck c { a }\n   for 3 but 4 Int\nsig A {} one sig B extends A {}";
         let got: Vec<String> = items(src, 1).into_iter().map(|i| i.text).collect();
         assert_eq!(
             got,
             vec![
-                "fun f[l: Line]: one Ans {\n  l.x\n}",
+                "fun f[l: MSite]: one Ans {\n  l.x\n}",
                 "check c { a }\n   for 3 but 4 Int",
                 "sig A {}",
                 "one sig B extends A {}",
@@ -789,8 +789,8 @@ mod tests {
     #[test]
     fn this_is_replaced_as_a_token_and_a_trailing_for_is_split() {
         assert_eq!(
-            replace_this("{ of = this  thisish = this }", "line_3"),
-            "{ of = line_3  thisish = line_3 }"
+            replace_this("{ of = this  thisish = this }", "site_3"),
+            "{ of = site_3  thisish = site_3 }"
         );
         assert_eq!(
             split_scope("this in X for 3 but 2 Int"),

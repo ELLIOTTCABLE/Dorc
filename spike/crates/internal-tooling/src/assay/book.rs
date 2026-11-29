@@ -1,8 +1,8 @@
 use super::alloy::{self, Head};
 
-pub(super) const EVERY_LINE: &str = "every_line";
+pub(super) const EVERY_SITE: &str = "every_site";
 
-pub(super) fn every_line(members: &[(String, String)], clause: &str) -> Option<String> {
+pub(super) fn every_site(members: &[(String, String)], clause: &str) -> Option<String> {
     (members.len() >= 2).then(|| {
         let bodies: Vec<String> = members
             .iter()
@@ -10,7 +10,7 @@ pub(super) fn every_line(members: &[(String, String)], clause: &str) -> Option<S
             .map(|(_, body)| format!("{{ {body} }}"))
             .collect();
         format!(
-            "check {EVERY_LINE} {{ {} }} for {clause}",
+            "check {EVERY_SITE} {{ {} }} for {clause}",
             bodies.join(" and ")
         )
     })
@@ -54,19 +54,19 @@ pub(super) fn check_formula(text: &str) -> Option<(String, String)> {
 
 #[cfg(test)]
 mod tests {
-    use super::{check_formula, every_line};
+    use super::{check_formula, every_site};
 
     #[test]
     fn the_conjunction_carries_each_body_verbatim_and_needs_two() {
         let members = vec![
-            ("line_2".to_owned(), "(a)".to_owned()),
-            ("line_4".to_owned(), "(a) implies (b)".to_owned()),
+            ("site_2".to_owned(), "(a)".to_owned()),
+            ("site_4".to_owned(), "(a) implies (b)".to_owned()),
         ];
         assert_eq!(
-            every_line(&members, "5 but exactly 3 Line").as_deref(),
-            Some("check every_line { { (a) } and { (a) implies (b) } } for 5 but exactly 3 Line")
+            every_site(&members, "5 but exactly 3 MSite").as_deref(),
+            Some("check every_site { { (a) } and { (a) implies (b) } } for 5 but exactly 3 MSite")
         );
-        assert_eq!(every_line(&members[..1], "5"), None);
+        assert_eq!(every_site(&members[..1], "5"), None);
     }
 
     #[test]

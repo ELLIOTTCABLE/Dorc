@@ -72,8 +72,8 @@ run kill_sparing_is_sound_closes_may_write {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: Line, f: VerdictFact & InForce |
-            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+         and some l: MSite, f: VerdictFact & InForce |
+            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -81,7 +81,7 @@ run kill_sparing_is_sound_verdict_fact {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: VerdictFact & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: Line | spared[l, d] and some (World.lineWrites[l]).*affects & d.dependsOn
+         and some l: MSite | spared[l, d] and some (World.siteWrites[l]).*affects & d.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -89,8 +89,8 @@ run kill_sparing_is_sound_closes_may_read {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: ClosesMayRead & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: Line, f: VerdictFact & InForce |
-            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+         and some l: MSite, f: VerdictFact & InForce |
+            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -98,8 +98,8 @@ run kill_sparing_is_sound_finishes_entailment {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: FinishesEntailment & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: Line, f: VerdictFact & InForce |
-            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+         and some l: MSite, f: VerdictFact & InForce |
+            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -107,8 +107,8 @@ run kill_sparing_is_sound_supplies_parent {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: Line, f: VerdictFact & InForce |
-            spared[l, f] and some (World.lineWrites[l]).*affects & f.dependsOn
+         and some l: MSite, f: VerdictFact & InForce |
+            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim, 5 MLevel expect 1
 ```
@@ -128,7 +128,7 @@ run kill_sparing_is_sound_supplies_parent {
 
 USER_STORY stage 5's stale-index morning, with the index given whole: Anna's apt describer
 names the package index, an MKey of her own MSort identified in the boot, finishes its
-entailment, and closes the line's at-most set; Tessa and the stdlib close every may-read set on
+entailment, and closes the MSite's at-most set; Tessa and the stdlib close every may-read set on
 the status file's chain; the flag is set. So every reason for a collision but one is removed,
 and the answer isolates that one: the index and the status file meet at the boot as MKeys of
 two MSorts with no shared key space, the acked cost of `311t` § 14. The book is self-contained
@@ -174,7 +174,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen
-#= World.lineWrites = (anna__update_writes_the_index).writeLine->the_index
+#= World.siteWrites = (anna__update_writes_the_index).writeSite->the_index
 #= GivenWhole = anna__update_writes_the_index
 #= holds = the_boot->fs_1 + the_boot->the_index + fs_1->status_inode
 #= owns = holds
@@ -199,14 +199,14 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig anna__the_index_is_identified_in_its_boot extends DeclaresIdentifiedIn {} { speaker = anna and onShape = index_shape and inSort = sm_Boot }
 #= one sig anna__the_index_is_in_the_boot extends SuppliesParent {} { speaker = anna and forKey = k_index and instance = k_boot and seat = DeclarationSeat }
 #= one sig anna__the_package_index_entails_nothing_else extends FinishesEntailment {} { speaker = anna and finishedSort = sm_PkgIndex and finishedShape = index_shape }
-#= one sig anna__update_writes_the_index extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_index }
-#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
+#= one sig anna__update_writes_the_index extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_index }
+#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_index
 
    dpkg -s nginx
 #} dpkg dash_s nginx
-#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atLine = this and markedReads = k_status_path and dependsOn = status_inode }
-#= let f = atLine.this, l = (anna__update_writes_the_index).writeLine | tabledCompare[k_index, f.topic] = KNOWN_UNSPOKEN and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not spared[l, f]
+#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atSite = this and markedReads = k_status_path and dependsOn = status_inode }
+#= let f = atSite.this, l = (anna__update_writes_the_index).writeSite | tabledCompare[k_index, f.topic] = KNOWN_UNSPOKEN and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -220,23 +220,23 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 > Anna's `apt-get update` may-writes the index, given whole, and writes nothing else.
 > Deb's `dpkg -s nginx` measures the package as a read of the status file's path, which yields the status file's inode in the filesystem.
 > Deb's fact marks the status file's path as its read and depends on the status file's inode.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot, one filesystem and the index in it, and the status file's inode in the filesystem.
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to the inode.
 > No write affects another MReferent.
-> The first line writes the index.
+> The first MSite writes the index.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
-> At line 1, the line's at-most set is closed and its one entry, the index, is given whole.
-> Line 2, `dpkg -s nginx`, against line 1: `compare()` answers KNOWN_UNSPOKEN for the index against the status file's path.
-> At line 2, the fact's readset is not ⊤, and line 1's writeset against it is not ⊤.
-> At line 2, the fact is not spared past line 1.
+> MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed and its one entry, the index, is given whole.
+> MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers KNOWN_UNSPOKEN for the index against the status file's path.
+> At MSite 2, the fact's readset is not ⊤, and MSite 1's writeset against it is not ⊤.
+> At MSite 2, the fact is not spared past MSite 1.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.3-a-book-stage-five-the-list-file-named
 
@@ -285,7 +285,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.lineWrites = (anna__update_writes_the_list_file).writeLine->list_inode
+#= World.siteWrites = (anna__update_writes_the_list_file).writeSite->list_inode
 #= holds = the_boot->fs_1 + fs_1->status_inode + fs_1->list_inode
 #= owns = holds
 #= passes = fs_1->status_inode + fs_1->list_inode
@@ -307,14 +307,14 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig tessa__the_files_may_read_set_is_closed extends ClosesMayRead {} { speaker = tessa and readSort = sm_File }
 #= one sig tessa__the_filesystems_may_read_set_is_closed extends ClosesMayRead {} { speaker = tessa and readSort = sm_Filesystem }
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
-#= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_list_path }
-#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
+#= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_list_path }
+#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
 #} dpkg dash_s nginx
-#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atLine = this and markedReads = k_status_path and dependsOn = status_inode }
-#= let f = atLine.this, l = (anna__update_writes_the_list_file).writeLine | tabledCompare[k_list_path, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f]
+#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atSite = this and markedReads = k_status_path and dependsOn = status_inode }
+#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -323,26 +323,26 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > Tessa's declaration also supplies the filesystem as the list file's inode's MParent.
 > Tessa also declares the finished record for a file written by its path.
 > Anna's `apt-get update` may-writes one list file, named by its slash path and not given whole, and writes nothing else.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot, one filesystem in it, and the status file's inode and the list file's inode in the filesystem.
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to each inode.
 > No write affects another MReferent.
-> The first line writes the list file's inode.
+> The first MSite writes the list file's inode.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> Line 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
-> At line 1, the line's at-most set is closed, and its one entry is the list file's path.
+> MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed, and its one entry is the list file's path.
 > That entry's MSort and shape have a finished record.
-> Line 2, `dpkg -s nginx`, against line 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
-> At line 2, the fact's readset is not ⊤, and line 1's writeset against it is not ⊤.
-> Line 1 invalidates the status path's MResolution and its MToken.
-> The status path is stale at the fact's site.
-> At line 2, the fact is not spared past line 1.
+> MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
+> At MSite 2, the fact's readset is not ⊤, and MSite 1's writeset against it is not ⊤.
+> MSite 1 invalidates the status path's MResolution and its MToken.
+> The status path is stale at the fact's MSite.
+> At MSite 2, the fact is not spared past MSite 1.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.4-a-book-stage-five-the-list-file-named-in-the-route
 
@@ -381,21 +381,21 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.lineWrites = (anna__update_writes_the_list_file).writeLine->list_inode
+#= World.siteWrites = (anna__update_writes_the_list_file).writeSite->list_inode
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
 #= one sig tessa__the_files_may_read_set_is_closed extends ClosesMayRead {} { speaker = tessa and readSort = sm_File }
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
-#= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeLine = this and writeEntry = k_list_path }
-#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedLine = this }
+#= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_list_path }
+#= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
 #} dpkg dash_s nginx
-#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atLine = this and markedReads = k_status_path and dependsOn = status_inode }
-#= let f = atLine.this, l = (anna__update_writes_the_list_file).writeLine | tabledCompare[k_list_path, f.topic] = DISJOINT and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
+#= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atSite = this and markedReads = k_status_path and dependsOn = status_inode }
+#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -407,24 +407,24 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > Tessa closes the file's may-read set and declares the finished record for a file written by its path.
 > Nobody describes a filesystem or a boot.
 > Anna and Deb speak as in 2.6.3-a-book-stage-five-the-list-file-named.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds the status file's inode and the list file's inode.
 > No store holds them, nothing passes, and no write affects another MReferent.
-> The first line writes the list file's inode.
+> The first MSite writes the list file's inode.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > Each inode's MKey is scoped in the MRoute, and each path's MKey has no MParent.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> Line 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
-> At line 1, the line's at-most set is closed, and its one entry is the list file's path.
+> MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed, and its one entry is the list file's path.
 > That entry's MSort and shape have a finished record.
-> Line 2, `dpkg -s nginx`, against line 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
-> At line 2, line 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's site.
-> At line 2, the fact's readset is ⊤.
-> At line 2, the fact is not spared past line 1.
+> MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
+> At MSite 2, MSite 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's MSite.
+> At MSite 2, the fact's readset is ⊤.
+> At MSite 2, the fact is not spared past MSite 1.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 2.6.5-a-book-two-volumes-of-one-issuer
 
@@ -460,21 +460,21 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_volumes
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.lineWrites = (ravi__modify_writes_the_volume).writeLine->volume_b
+#= World.siteWrites = (ravi__modify_writes_the_volume).writeSite->volume_b
 #= no holds and no owns and no passes and no affects
 #= one sig petra__the_volume_id_is_primary_of_the_volume extends DeclaresPrimaryOf {} { speaker = petra and primaryScheme = sm_VolumeId and ofSort = sm_Volume }
 #= one sig petra__a_volume_id_is_a_root extends DeclaresRoot {} { speaker = petra and rootedShape = volume_id_shape }
 #= one sig petra__a_volume_has_one_id extends DeclaresUniqueName {} { speaker = petra and nameShape = volume_id_shape }
 #= one sig petra__the_volumes_may_read_set_is_closed extends ClosesMayRead {} { speaker = petra and readSort = sm_Volume }
 #= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
-#= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeLine = this and writeEntry = k_vol_0b2 }
-#= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedLine = this }
+#= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeSite = this and writeEntry = k_vol_0b2 }
+#= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and worldOf[k_vol_0b2] = w_volumes
 
    aws ec2 describe-volumes --volume-ids vol-0a1
 #} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
-#= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atLine = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
-#= let f = atLine.this, l = (ravi__modify_writes_the_volume).writeLine | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and spared[l, f] and no (World.lineWrites[l]).*affects & f.dependsOn
+#= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atSite = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
+#= let f = atSite.this, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and spared[l, f] and no (World.siteWrites[l]).*affects & f.dependsOn
 ```
 
 <!-- prose-translation -->
@@ -486,26 +486,26 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > Ravi's `modify-volume` may-writes the one volume it names, not given whole, and writes nothing else.
 > Ravi's `describe-volumes` measures the other volume as a read of its id.
 > Ravi's fact marks that id as its read and depends on the other volume.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds two volumes.
 > No store holds them, nothing passes, and no write affects another MReferent.
-> The first line writes the second volume.
+> The first MSite writes the second volume.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > Each volume's MKey is scoped in the volume id's MWorld.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> Line 1, `modify-volume` on `vol-0b2`: every statement in force is true and the engine's axioms hold.
-> At line 1, the line's at-most set is closed, and its one entry is that volume's id.
+> MSite 1, `modify-volume` on `vol-0b2`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed, and its one entry is that volume's id.
 > That entry's MSort and shape have a finished record.
-> At line 1, the entry's MFullyQualifiedKey ends at the volume id's MWorld.
-> Line 2, `describe-volumes` on `vol-0a1`, against line 1: `compare()` answers DISJOINT for the two ids.
-> At line 2, neither the fact's readset nor line 1's writeset against it is ⊤.
-> At line 2, the read id is not stale at the fact's site.
-> At line 2, the fact is spared past line 1.
-> No MReferent that line 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
+> At MSite 1, the entry's MFullyQualifiedKey ends at the volume id's MWorld.
+> MSite 2, `describe-volumes` on `vol-0a1`, against MSite 1: `compare()` answers DISJOINT for the two ids.
+> At MSite 2, neither the fact's readset nor MSite 1's writeset against it is ⊤.
+> At MSite 2, the read id is not stale at the fact's MSite.
+> At MSite 2, the fact is spared past MSite 1.
+> No MReferent that MSite 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 2.9-tests-of-the-traversal-and-the-region-test
 
@@ -597,7 +597,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen
-#= World.lineWrites = (rick__rm_writes_srv_b).writeLine->dir_b
+#= World.siteWrites = (rick__rm_writes_srv_b).writeSite->dir_b
 #= GivenWhole = rick__rm_writes_srv_b
 #= holds = fs_1->dir_a + fs_1->dir_b + fs_1->inode_a
 #= owns = holds
@@ -621,14 +621,14 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig dan__srv_a_app_conf_is_looked_up_in_dir_a extends RecordsLookedUpIn {} { speaker = dan and placedKey = k_srv_a_path and inKey = k_dir_a }
 #= one sig dan__srv_a_app_conf_is_looked_up_in_no_other_directory extends ClosesLookedUpIn {} { speaker = dan and closedKey = k_srv_a_path and routeSort = sm_Directory }
 #= one sig dan__writing_a_directory_entails_nothing_else extends FinishesEntailment {} { speaker = dan and finishedSort = sm_Directory and finishedShape = dir_shape }
-#= one sig rick__rm_writes_srv_b extends DeclaresMayWrite {} { speaker = rick and writeLine = this and writeEntry = k_dir_b }
-#= one sig rick__rm_writes_nothing_else extends ClosesMayWrite {} { speaker = rick and closedLine = this }
+#= one sig rick__rm_writes_srv_b extends DeclaresMayWrite {} { speaker = rick and writeSite = this and writeEntry = k_dir_b }
+#= one sig rick__rm_writes_nothing_else extends ClosesMayWrite {} { speaker = rick and closedSite = this }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_dir_b and entailmentFinished[k_dir_b]
 
    cmp -s ./golden.conf /srv/a/app.conf
 #} cmp dash_s golden_conf srv_a_app_conf
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_path and atLine = this and markedReads = k_srv_a_path and dependsOn = inode_a }
-#= let f = atLine.this, l = (rick__rm_writes_srv_b).writeLine | regionTest[k_dir_b, f.topic] = DISJOINT and tabledCompare[f.topic, k_dir_b] = KNOWN_UNSPOKEN and hole_region_closure_with_unknown_leaf_pair and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_path and atSite = this and markedReads = k_srv_a_path and dependsOn = inode_a }
+#= let f = atSite.this, l = (rick__rm_writes_srv_b).writeSite | regionTest[k_dir_b, f.topic] = DISJOINT and tabledCompare[f.topic, k_dir_b] = KNOWN_UNSPOKEN and hole_region_closure_with_unknown_leaf_pair and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -644,24 +644,24 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > Tessa's declaration supplies the filesystem as the inode's MParent, and Dan's supplies it as each directory's MParent.
 > Rick's `rm -rf` may-writes the directory `/srv/b`, given whole, and writes nothing else.
 > Carl's `cmp` measures `/srv/a/app.conf` as a read of its path, marks that path as its read, and depends on the inode.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one filesystem with two directories and one inode in it, each owned by the filesystem.
 > A route through the filesystem passes to the inode, and a route through the first directory passes to the inode.
-> No write affects another MReferent, and the first line writes the second directory.
+> No write affects another MReferent, and the first MSite writes the second directory.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `rm -rf /srv/b`: every statement in force is true and the engine's axioms hold.
-> The line's at-most set is closed, and its one entry is the second directory's MKey given whole.
+> MSite 1, `rm -rf /srv/b`: every statement in force is true and the engine's axioms hold.
+> The MSite's at-most set is closed, and its one entry is the second directory's MKey given whole.
 > That entry's MSort and shape have a finished record.
-> Line 2, `cmp` against `/srv/a/app.conf`, against line 1: the region test answers DISJOINT for the directory against the file's path.
+> MSite 2, `cmp` against `/srv/a/app.conf`, against MSite 1: the region test answers DISJOINT for the directory against the file's path.
 > `compare()` answers KNOWN_UNSPOKEN for the two.
 > This world is inside the held hole for the region test.
-> Line 1 invalidates the path's MResolution and the inode's MToken.
-> The path is stale at line 2, the fact's readset is ⊤, and the fact is not spared past line 1.
+> MSite 1 invalidates the path's MResolution and the inode's MToken.
+> The path is stale at MSite 2, the fact's readset is ⊤, and the fact is not spared past MSite 1.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ## § 3-tests-of-composition-and-laws
 
@@ -827,11 +827,11 @@ run kill_nobody_spoke_declines_unique_referent {
 
 #### § 3.2.2-a-book-two-files-in-one-filesystem
 
-The books of this section and the next two are worlds pinned line by line (`plans/30Z` § 4,
+The books of this section and the next two are worlds pinned MSite by MSite (`plans/30Z` § 4,
 `notes/30Y` § 2.4), each self-contained: every world object and every statement in force is
-declared on the book's own lines, because a statement's fields name the world objects and a
+declared on the book's own MSites, because a statement's fields name the world objects and a
 load file can carry only statements. A book pins every signature to the atoms it names, so
-each line's check evaluates the walk in that one world and the book's run is its own witness.
+each MSite's check evaluates the walk in that one world and the book's run is its own witness.
 The expected answers are the conductor's hand-walk of the fences over the stated world
 (`notes/312d` § 19); a red is triaged as that walk's slip, then a fence's, then a hole, and is
 never a reason to restate the world. The actors: the stdlib, at the top of the curve, roots the
@@ -863,20 +863,20 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_1, k_ino_17_at_site_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_42 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_1 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = Instant -> inode_42 }
-#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_3 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = stdlib + tessa + carl
 #= MSort = sm_Boot + sm_Filesystem + sm_File
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path
 #= MShape = boot_shape + fsid_shape + inode_shape + slash_path_shape
 #= MReferent = the_boot + fs_1 + inode_17 + inode_42
-#= MKey = k_boot + k_fs_1 + k_ino_17_at_line_1 + k_ino_17_at_line_3 + k_ino_42 + k_srv_a_at_line_1 + k_srv_b + k_srv_a_at_line_3
+#= MKey = k_boot + k_fs_1 + k_ino_17_at_site_1 + k_ino_17_at_site_3 + k_ino_42 + k_srv_a_at_site_1 + k_srv_b + k_srv_a_at_site_3
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= holds = the_boot->fs_1 + fs_1->inode_17 + fs_1->inode_42
 #= owns = holds
 #= passes = fs_1->inode_17 + fs_1->inode_42
@@ -892,21 +892,21 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
 #= one sig tessa__fs_1_is_in_the_boot extends SuppliesParent {} { speaker = tessa and forKey = k_fs_1 and instance = k_boot and seat = DeclarationSeat }
-#= one sig tessa__ino_17_at_line_1_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_1 and instance = k_fs_1 and seat = DeclarationSeat }
-#= one sig tessa__ino_17_at_line_3_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_3 and instance = k_fs_1 and seat = DeclarationSeat }
+#= one sig tessa__ino_17_at_site_1_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_site_1 and instance = k_fs_1 and seat = DeclarationSeat }
+#= one sig tessa__ino_17_at_site_3_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_site_3 and instance = k_fs_1 and seat = DeclarationSeat }
 #= one sig tessa__ino_42_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_42 and instance = k_fs_1 and seat = DeclarationSeat }
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[f.topic] = w_boot)
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_1 and atSite = this and markedReads = k_srv_a_at_site_1 and dependsOn = inode_17 }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_ino_17_at_site_1 and worldOf[f.topic] = w_boot)
 
    cmp -s ./golden.conf /srv/b/app.conf
 #} cmp dash_s golden_conf srv_b_app_conf
-#= one sig carl__srv_b_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_b and atLine = this and markedReads = k_srv_b and dependsOn = inode_42 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = DISJOINT and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
+#= one sig carl__srv_b_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_b and atSite = this and markedReads = k_srv_b and dependsOn = inode_42 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = DISJOINT and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
 
    cmp -s ./golden.conf /srv/a/app.conf
 #} cmp dash_s golden_conf srv_a_app_conf
-#= one sig carl__srv_a_matches_golden_again extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_3 and atLine = this and markedReads = k_srv_a_at_line_3 and dependsOn = inode_17 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = SAME and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and sameTopic[f, g]
+#= one sig carl__srv_a_matches_golden_again extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_3 and atSite = this and markedReads = k_srv_a_at_site_3 and dependsOn = inode_17 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = SAME and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
@@ -918,23 +918,23 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 > The inode number's MScheme is `:primary-of` the file, and its shape is `:identified-in` the filesystem.
 > The inode number's shape carries `:guarantees-unique-referent` and `:guarantees-unique-name`.
 > A slash path `:yields` an inode and is looked up in a filesystem.
-> Carl's fact at each line marks the path that line reads as its read and depends on the inode that path MRefers to.
-> The book holds no world object besides those its lines name.
+> Carl's fact at each MSite marks the path that MSite reads as its read and depends on the inode that path MRefers to.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot, one filesystem in it, and two inodes in the filesystem.
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to each inode.
-> No write affects another MReferent, and no line writes.
+> No write affects another MReferent, and no MSite writes.
 > Every MKey is resolved from one MVantage on one MRoute, whose ambient filesystem is the one filesystem, under no wrapper and without the flag.
 > The seat that supplies each inode's and the filesystem's MParent is the primary MScheme's declaration.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
-> At line 1, the path's identity is the inode key its lookup emitted, and its MFullyQualifiedKey ends at the boot's MWorld.
-> Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
-> Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: `compare()` answers SAME, the natural-key license answers UNKNOWN, and the two facts are about one MTopic.
+> MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the path's identity is the inode key its lookup emitted, and its MFullyQualifiedKey ends at the boot's MWorld.
+> MSite 2, `cmp` against `/srv/b/app.conf`, against MSite 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
+> MSite 3, `cmp` against `/srv/a/app.conf` again, against MSite 1: `compare()` answers SAME, the natural-key license answers UNKNOWN, and the two facts are about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.3-a-book-a-hardlink-under-a-false-unique-name
 
@@ -968,18 +968,18 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= no MExecution
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_a extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_mirror extends MKey {} { mValue = srv_mirror_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_1, k_ino_17_at_site_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_mirror extends MKey {} { mValue = srv_mirror_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_2 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = stdlib + tessa + carl
 #= MSort = sm_Boot + sm_Filesystem + sm_File
 #= MScheme = sm_BootId + sm_FsId + sm_Inode + sm_Path
 #= MShape = boot_shape + fsid_shape + inode_shape + slash_path_shape
 #= MReferent = the_boot + fs_1 + inode_17
-#= MKey = k_boot + k_fs_1 + k_ino_17_at_line_1 + k_ino_17_at_line_2 + k_srv_a + k_srv_mirror
+#= MKey = k_boot + k_fs_1 + k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a + k_srv_mirror
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= holds = the_boot->fs_1 + fs_1->inode_17
 #= owns = holds
 #= passes = fs_1->inode_17
@@ -996,44 +996,44 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
 #= one sig tessa__a_path_names_one_inode extends DeclaresUniqueName {} { speaker = tessa and nameShape = slash_path_shape }
 #= one sig tessa__fs_1_is_in_the_boot extends SuppliesParent {} { speaker = tessa and forKey = k_fs_1 and instance = k_boot and seat = DeclarationSeat }
-#= one sig tessa__ino_17_at_line_1_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_1 and instance = k_fs_1 and seat = DeclarationSeat }
-#= one sig tessa__ino_17_at_line_2_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_line_2 and instance = k_fs_1 and seat = DeclarationSeat }
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a and atLine = this and markedReads = k_srv_a and dependsOn = inode_17 }
-#= (all i: Instant | axiomaticByContractExcept[tessa__a_path_names_one_inode, i] and axiomaticByDifferentialTest[i] and not tessa__a_path_names_one_inode.isTrue[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1)
+#= one sig tessa__ino_17_at_site_1_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_site_1 and instance = k_fs_1 and seat = DeclarationSeat }
+#= one sig tessa__ino_17_at_site_2_is_in_fs_1 extends SuppliesParent {} { speaker = tessa and forKey = k_ino_17_at_site_2 and instance = k_fs_1 and seat = DeclarationSeat }
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a and atSite = this and markedReads = k_srv_a and dependsOn = inode_17 }
+#= (all i: Instant | axiomaticByContractExcept[tessa__a_path_names_one_inode, i] and axiomaticByDifferentialTest[i] and not tessa__a_path_names_one_inode.isTrue[i]) and (let f = atSite.this | identity[f.topic] = k_ino_17_at_site_1)
 
    cmp -s ./golden.conf /srv/mirror/app.conf
 #} cmp dash_s golden_conf srv_mirror_app_conf
-#= one sig carl__srv_mirror_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_mirror and atLine = this and markedReads = k_srv_mirror and dependsOn = inode_17 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g] and naturalKeyAnswer[f.topic, g.topic] = DISJOINT
+#= one sig carl__srv_mirror_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_mirror and atSite = this and markedReads = k_srv_mirror and dependsOn = inode_17 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g] and naturalKeyAnswer[f.topic, g.topic] = DISJOINT
 ```
 
 <!-- prose-translation -->
 > This book's ceiling is eight atoms of every kind the specification owns and integers of four bits.
 > The stdlib, Tessa, and Carl speak as in 3.2.2-a-book-two-files-in-one-filesystem, and Tessa also declares `:guarantees-unique-name` on the slash path shape.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot, one filesystem in it, and one inode in the filesystem.
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to the inode.
-> No write affects another MReferent, and no line writes.
+> No write affects another MReferent, and no MSite writes.
 > Two paths, `/srv/a/app.conf` and `/srv/mirror/app.conf`, each yield an inode key of the one inode's number, and both MRefer to the one inode.
 > Every MKey is resolved from one MVantage on one MRoute, whose ambient filesystem is the one filesystem, under no wrapper and without the flag.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `cmp` against `/srv/a/app.conf`: every statement in force is true except Tessa's `:guarantees-unique-name` on the path shape.
+> MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true except Tessa's `:guarantees-unique-name` on the path shape.
 > That one statement is false, and the engine's axioms hold.
-> At line 1, the path's identity is the inode key its lookup emitted.
-> Line 2, `cmp` against `/srv/mirror/app.conf`, against line 1: `compare()` answers SAME and the two facts are about one MTopic.
-> At line 2, the natural-key license answers DISJOINT.
+> At MSite 1, the path's identity is the inode key its lookup emitted.
+> MSite 2, `cmp` against `/srv/mirror/app.conf`, against MSite 1: `compare()` answers SAME and the two facts are about one MTopic.
+> At MSite 2, the natural-key license answers DISJOINT.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.4-a-book-nested-pid-namespaces
 
 Guest pid 1 and host pid 4821 are one process (`311u:refuted-deriving-the-store-warrant-from-chain-shape`;
 `311:2.7-corresponds-across-a-transition`'s first example). Pia's pids are identified in pid
 namespaces, which nest by shape, the initial one identified in the boot; the container's
-namespace declares no `:aliases-nothing-else`. The book's second line runs inside the container
+namespace declares no `:aliases-nothing-else`. The book's second MSite runs inside the container
 through Dora's `docker exec`, which lends the container's namespace; Dora declares the
 MCorrespondence, as the transition's owner. Nothing inherits without the sentinel and the flag,
 which is why the entered vantage has a MRoute of its own. The SAME comes through the
@@ -1076,7 +1076,7 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= MKey = k_boot + k_ns_0 + k_ns_1 + k_pid_4821 + k_pid_1
 #= MVantage = v0 + v1 and MRoute = r0 + r1 and MRootWorld = w_boot and Wrapper = docker_exec
 #= no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= holds = the_boot->ns_0 + ns_0->ns_1 + ns_0->proc_web + ns_1->proc_web
 #= owns = the_boot->ns_0 + ns_0->ns_1 + ns_0->proc_web
 #= no passes and no affects
@@ -1095,13 +1095,13 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= one sig pia__pid_1_is_in_ns_1 extends SuppliesParent {} { speaker = pia and forKey = k_pid_1 and instance = k_ns_1 and seat = DeclarationSeat }
 #= one sig dora__docker_exec_lends_the_containers_pid_namespace extends DeclaresLends {} { speaker = dora and lendingWrapper = docker_exec and lentSort = sm_PidNamespace and lentInstance = k_ns_1 }
 #= one sig dora__guest_pid_1_is_host_pid_4821 extends DeclaresCorresponds {} { speaker = dora and keyX = k_pid_1 and keyY = k_pid_4821 }
-#= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_4821 and atLine = this and markedReads = k_pid_4821 and dependsOn = proc_web }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_pid_4821 and worldOf[f.topic] = w_boot)
+#= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_4821 and atSite = this and markedReads = k_pid_4821 and dependsOn = proc_web }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_pid_4821 and worldOf[f.topic] = w_boot)
 
    docker exec web kill -0 1
 #} docker exec web kill dash_0 pid_1
-#= one sig pia__init_is_running_inside extends VerdictFact {} { speaker = pia and topic = k_pid_1 and atLine = this and markedReads = k_pid_1 and dependsOn = proc_web }
-#= let f = atLine.this, g = pia__web_is_running | tabledWalk[f.topic, g.topic] = UNKNOWN and tabledCompare[f.topic, g.topic] = SAME and not sameTopic[f, g]
+#= one sig pia__init_is_running_inside extends VerdictFact {} { speaker = pia and topic = k_pid_1 and atSite = this and markedReads = k_pid_1 and dependsOn = proc_web }
+#= let f = atSite.this, g = pia__web_is_running | tabledWalk[f.topic, g.topic] = UNKNOWN and tabledCompare[f.topic, g.topic] = SAME and not sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
@@ -1118,30 +1118,30 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 > The wrapper `:lends` the container's namespace as the pid-namespace instance, and Dora declares no sentinel for it.
 > Dora declares that guest pid 1 `:corresponds` to host pid 4821.
 > Each of Pia's two facts marks the pid it reads as its read and depends on the process.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot and the initial namespace in it.
 > The initial namespace holds the container's namespace and one process.
 > The container's namespace holds that process too.
 > The boot owns the initial namespace, and the initial namespace owns the container's namespace and the process.
 > The container's namespace owns nothing.
-> Nothing passes, no write affects another MReferent, and no line writes.
-> The first line runs from the host's MVantage, whose ambient namespace is the initial one.
-> The second line runs from a MVantage entered through the wrapper.
+> Nothing passes, no write affects another MReferent, and no MSite writes.
+> The first MSite runs from the host's MVantage, whose ambient namespace is the initial one.
+> The second MSite runs from a MVantage entered through the wrapper.
 > That MVantage's ambient namespace is the lent one, and its MRoute is another MRoute.
 > The book holds no composite MKey and no role, and the flag is not set.
 > No lookup's read set is open.
-> Line 1, `kill -0 4821`: every statement in force is true and the engine's axioms hold.
-> At line 1, the pid's identity is itself, and its MFullyQualifiedKey ends at the boot's MWorld.
-> Line 2, `kill -0 1` inside the container, against line 1: the MFullyQualifiedKey walk answers UNKNOWN.
-> At line 2, `compare()` answers SAME.
-> At line 2, the two facts are not about one MTopic.
+> MSite 1, `kill -0 4821`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the pid's identity is itself, and its MFullyQualifiedKey ends at the boot's MWorld.
+> MSite 2, `kill -0 1` inside the container, against MSite 1: the MFullyQualifiedKey walk answers UNKNOWN.
+> At MSite 2, `compare()` answers SAME.
+> At MSite 2, the two facts are not about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.5-a-book-two-files-scoped-in-the-route
 
-The thin sibling of 3.2.2-a-book-two-files-in-one-filesystem: the same three lines, where Tessa
+The thin sibling of 3.2.2-a-book-two-files-in-one-filesystem: the same three MSites, where Tessa
 describes files and nothing above them. An inode has one number, so she declares
 `:guarantees-unique-name` on the inode number. A number alone does not say which filesystem it
 is of, so she withholds `:guarantees-unique-referent`. Nobody describes a filesystem, so
@@ -1165,36 +1165,36 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= no MExecution
-#= one sig k_ino_17_at_line_1, k_ino_17_at_line_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_1, k_ino_17_at_site_3 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_ino_42 extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_42 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_1 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= one sig k_srv_b extends MKey {} { mValue = srv_b_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_42 and at = v0 and mRefersTo = Instant -> inode_42 }
-#= one sig k_srv_a_at_line_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_3 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_3 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_3 and at = v0 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
 #= MShape = inode_shape + slash_path_shape
 #= MReferent = inode_17 + inode_42
-#= MKey = k_ino_17_at_line_1 + k_ino_17_at_line_3 + k_ino_42 + k_srv_a_at_line_1 + k_srv_b + k_srv_a_at_line_3
+#= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_3 + k_ino_42 + k_srv_a_at_site_1 + k_srv_b + k_srv_a_at_site_3
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0 and no f.topic.mParent)
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_1 and atSite = this and markedReads = k_srv_a_at_site_1 and dependsOn = inode_17 }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_ino_17_at_site_1 and worldOf[identity[f.topic]] = r0 and no f.topic.mParent)
 
    cmp -s ./golden.conf /srv/b/app.conf
 #} cmp dash_s golden_conf srv_b_app_conf
-#= one sig carl__srv_b_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_b and atLine = this and markedReads = k_srv_b and dependsOn = inode_42 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = DISJOINT and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
+#= one sig carl__srv_b_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_b and atSite = this and markedReads = k_srv_b and dependsOn = inode_42 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | tabledCompare[f.topic, g.topic] = DISJOINT and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
 
    cmp -s ./golden.conf /srv/a/app.conf
 #} cmp dash_s golden_conf srv_a_app_conf
-#= one sig carl__srv_a_matches_golden_again extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_3 and atLine = this and markedReads = k_srv_a_at_line_3 and dependsOn = inode_17 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | tabledWalk[f.topic, g.topic] = UNKNOWN and tabledCompare[f.topic, g.topic] = UNKNOWN and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
+#= one sig carl__srv_a_matches_golden_again extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_3 and atSite = this and markedReads = k_srv_a_at_site_3 and dependsOn = inode_17 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | tabledWalk[f.topic, g.topic] = UNKNOWN and tabledCompare[f.topic, g.topic] = UNKNOWN and naturalKeyAnswer[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
@@ -1205,23 +1205,23 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 > Its shape carries `:guarantees-unique-name`, neither `:identified-in` nor `:root`, and no `:guarantees-unique-referent`.
 > A slash path `:yields` an inode, and nothing says where a path is looked up.
 > Nobody describes a filesystem or a boot.
-> Carl's fact at each line marks the path that line reads as its read and depends on the inode that path MRefers to.
-> The book holds no world object besides those its lines name.
+> Carl's fact at each MSite marks the path that MSite reads as its read and depends on the inode that path MRefers to.
+> The book holds no world object besides those its MSites name.
 > The world holds two inodes.
-> No store holds them, nothing passes, no write affects another MReferent, and no line writes.
+> No store holds them, nothing passes, no write affects another MReferent, and no MSite writes.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > Each inode's MKey is scoped in the MRoute, and each path's MKey has no MParent.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
-> At line 1, the path's identity is the inode key its lookup emitted, whose MFullyQualifiedKey ends at the MRoute.
-> At line 1, the path's own MKey has no MParent.
-> Line 2, `cmp` against `/srv/b/app.conf`, against line 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
-> Line 3, `cmp` against `/srv/a/app.conf` again, against line 1: the MFullyQualifiedKey walk and `compare()` answer UNKNOWN.
-> At line 3, the natural-key license answers UNKNOWN, and the two facts are not about one MTopic.
+> MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the path's identity is the inode key its lookup emitted, whose MFullyQualifiedKey ends at the MRoute.
+> At MSite 1, the path's own MKey has no MParent.
+> MSite 2, `cmp` against `/srv/b/app.conf`, against MSite 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
+> MSite 3, `cmp` against `/srv/a/app.conf` again, against MSite 1: the MFullyQualifiedKey walk and `compare()` answer UNKNOWN.
+> At MSite 3, the natural-key license answers UNKNOWN, and the two facts are not about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.6-a-book-two-cells-of-one-unit
 
@@ -1246,18 +1246,18 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= no MExecution
-#= one sig k_nginx_at_line_1, k_nginx_at_line_3 extends MKey {} { mValue = nginx_service and scheme = sm_UnitName and no cellSort and shape = unit_name_shape and no yielded and at = v0 and mRefersTo = Instant -> unit_nginx }
-#= one sig k_active_at_line_1, k_active_at_line_3 extends MKey {} { mValue = nginx_at_active and no scheme and cellSort = sm_UnitActive and no shape and no yielded and at = v0 and mRefersTo = Instant -> active_state }
+#= one sig k_nginx_at_site_1, k_nginx_at_site_3 extends MKey {} { mValue = nginx_service and scheme = sm_UnitName and no cellSort and shape = unit_name_shape and no yielded and at = v0 and mRefersTo = Instant -> unit_nginx }
+#= one sig k_active_at_site_1, k_active_at_site_3 extends MKey {} { mValue = nginx_at_active and no scheme and cellSort = sm_UnitActive and no shape and no yielded and at = v0 and mRefersTo = Instant -> active_state }
 #= one sig k_enabled extends MKey {} { mValue = nginx_at_enabled and no scheme and cellSort = sm_UnitEnabled and no shape and no yielded and at = v0 and mRefersTo = Instant -> enabled_state }
 #= Speaker = sven
 #= MSort = sm_Unit + sm_UnitActive + sm_UnitEnabled
 #= MScheme = sm_UnitName
 #= MShape = unit_name_shape
 #= MReferent = unit_nginx + active_state + enabled_state
-#= MKey = k_nginx_at_line_1 + k_nginx_at_line_3 + k_active_at_line_1 + k_active_at_line_3 + k_enabled
+#= MKey = k_nginx_at_site_1 + k_nginx_at_site_3 + k_active_at_site_1 + k_active_at_site_3 + k_enabled
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= holds = unit_nginx->active_state + unit_nginx->enabled_state
 #= owns = holds
 #= no passes and no affects
@@ -1265,21 +1265,21 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= one sig sven__a_unit_name_reaches_one_unit extends DeclaresUniqueReferent {} { speaker = sven and referentShape = unit_name_shape }
 #= one sig sven__active_is_a_cell_of_a_unit extends DeclaresCell {} { speaker = sven and theCell = sm_UnitActive and cellParent = sm_Unit }
 #= one sig sven__enabled_is_a_cell_of_a_unit extends DeclaresCell {} { speaker = sven and theCell = sm_UnitEnabled and cellParent = sm_Unit }
-#= one sig sven__the_active_cell_at_line_1_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_active_at_line_1 and instance = k_nginx_at_line_1 and seat = BindSeat }
-#= one sig sven__the_active_cell_at_line_3_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_active_at_line_3 and instance = k_nginx_at_line_3 and seat = BindSeat }
-#= one sig sven__the_enabled_cell_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_enabled and instance = k_nginx_at_line_1 and seat = BindSeat }
-#= one sig sven__nginx_is_active extends VerdictFact {} { speaker = sven and topic = k_active_at_line_1 and atLine = this and markedReads = k_active_at_line_1 and dependsOn = active_state }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_active_at_line_1 and f.topic.mParent = k_nginx_at_line_1 and worldOf[f.topic] = r0)
+#= one sig sven__the_active_cell_at_site_1_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_active_at_site_1 and instance = k_nginx_at_site_1 and seat = BindSeat }
+#= one sig sven__the_active_cell_at_site_3_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_active_at_site_3 and instance = k_nginx_at_site_3 and seat = BindSeat }
+#= one sig sven__the_enabled_cell_is_of_nginx extends SuppliesParent {} { speaker = sven and forKey = k_enabled and instance = k_nginx_at_site_1 and seat = BindSeat }
+#= one sig sven__nginx_is_active extends VerdictFact {} { speaker = sven and topic = k_active_at_site_1 and atSite = this and markedReads = k_active_at_site_1 and dependsOn = active_state }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_active_at_site_1 and f.topic.mParent = k_nginx_at_site_1 and worldOf[f.topic] = r0)
 
    systemctl is-enabled nginx.service
 #} systemctl is_enabled nginx_service
-#= one sig sven__nginx_is_enabled extends VerdictFact {} { speaker = sven and topic = k_enabled and atLine = this and markedReads = k_enabled and dependsOn = enabled_state }
-#= let f = atLine.this, g = sven__nginx_is_active | tabledCompare[f.topic, g.topic] = KNOWN_UNSPOKEN and not sameTopic[f, g]
+#= one sig sven__nginx_is_enabled extends VerdictFact {} { speaker = sven and topic = k_enabled and atSite = this and markedReads = k_enabled and dependsOn = enabled_state }
+#= let f = atSite.this, g = sven__nginx_is_active | tabledCompare[f.topic, g.topic] = KNOWN_UNSPOKEN and not sameTopic[f, g]
 
    systemctl is-active nginx.service
 #} systemctl is_active nginx_service
-#= one sig sven__nginx_is_active_again extends VerdictFact {} { speaker = sven and topic = k_active_at_line_3 and atLine = this and markedReads = k_active_at_line_3 and dependsOn = active_state }
-#= let f = atLine.this, g = sven__nginx_is_active | tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g]
+#= one sig sven__nginx_is_active_again extends VerdictFact {} { speaker = sven and topic = k_active_at_site_3 and atSite = this and markedReads = k_active_at_site_3 and dependsOn = active_state }
+#= let f = atSite.this, g = sven__nginx_is_active | tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
@@ -1288,23 +1288,23 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 > The unit name's MScheme is `:primary-of` the unit.
 > Its one shape carries `:guarantees-unique-referent` and neither `:identified-in` nor `:root`.
 > The active cell and the enabled cell are each `:identified-in` the unit.
-> Sven's fact at each line marks the cell MKey that line reads as its read and depends on that cell's state.
-> The book holds no world object besides those its lines name.
+> Sven's fact at each MSite marks the cell MKey that MSite reads as its read and depends on that cell's state.
+> The book holds no world object besides those its MSites name.
 > The world holds one unit with its active state and its enabled state, each owned by the unit.
-> Nothing passes, no write affects another MReferent, and no line writes.
+> Nothing passes, no write affects another MReferent, and no MSite writes.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > The unit's MKey is scoped in the MRoute.
-> Each active cell's MKey has the unit's MKey of its own line as its MParent, supplied by the mark that named it.
-> The enabled cell's MKey has the unit's MKey of line 1 as its MParent, supplied by the mark that named it.
+> Each active cell's MKey has the unit's MKey of its own MSite as its MParent, supplied by the mark that named it.
+> The enabled cell's MKey has the unit's MKey of MSite 1 as its MParent, supplied by the mark that named it.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `is-active`: every statement in force is true and the engine's axioms hold.
+> MSite 1, `is-active`: every statement in force is true and the engine's axioms hold.
 > The active cell's identity is its own MKey, its MParent is the unit's MKey, and its chain ends at the MRoute.
-> Line 2, `is-enabled`, against line 1: `compare()` answers KNOWN_UNSPOKEN, and the two facts are not about one MTopic.
-> Line 3, `is-active` again, against line 1: `compare()` answers SAME, and the two facts are about one MTopic.
+> MSite 2, `is-enabled`, against MSite 1: `compare()` answers KNOWN_UNSPOKEN, and the two facts are not about one MTopic.
+> MSite 3, `is-active` again, against MSite 1: `compare()` answers SAME, and the two facts are about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.2.7-a-book-one-configuration-from-two-files-in-two-orders
 
@@ -1335,37 +1335,37 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 #= no MExecution
 #= one sig k_ino_a extends MKey {} { mValue = ino_7 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_a }
 #= one sig k_ino_b extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_b }
-#= one sig k_a_over_b_at_line_1, k_a_over_b_at_line_3 extends MKey {} { mValue = merge_a_b and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_a_over_b }
+#= one sig k_a_over_b_at_site_1, k_a_over_b_at_site_3 extends MKey {} { mValue = merge_a_b and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_a_over_b }
 #= one sig k_b_over_a extends MKey {} { mValue = merge_b_a and scheme = sm_MergeKey and no cellSort and shape = merge_shape and no yielded and at = v0 and mRefersTo = Instant -> merged_b_over_a }
-#= part = k_a_over_b_at_line_1->base_role->k_ino_a + k_a_over_b_at_line_1->overlay_role->k_ino_b + k_a_over_b_at_line_3->base_role->k_ino_a + k_a_over_b_at_line_3->overlay_role->k_ino_b + k_b_over_a->base_role->k_ino_b + k_b_over_a->overlay_role->k_ino_a
+#= part = k_a_over_b_at_site_1->base_role->k_ino_a + k_a_over_b_at_site_1->overlay_role->k_ino_b + k_a_over_b_at_site_3->base_role->k_ino_a + k_a_over_b_at_site_3->overlay_role->k_ino_b + k_b_over_a->base_role->k_ino_b + k_b_over_a->overlay_role->k_ino_a
 #= Speaker = tessa + cora
 #= MSort = sm_File + sm_MergedConfig
 #= MScheme = sm_Inode + sm_MergeKey
 #= MShape = inode_shape + merge_shape
 #= Role = base_role + overlay_role
 #= MReferent = inode_a + inode_b + merged_a_over_b + merged_b_over_a
-#= MKey = k_ino_a + k_ino_b + k_a_over_b_at_line_1 + k_a_over_b_at_line_3 + k_b_over_a
-#= CompositeKey = k_a_over_b_at_line_1 + k_a_over_b_at_line_3 + k_b_over_a
+#= MKey = k_ino_a + k_ino_b + k_a_over_b_at_site_1 + k_a_over_b_at_site_3 + k_b_over_a
+#= CompositeKey = k_a_over_b_at_site_1 + k_a_over_b_at_site_3 + k_b_over_a
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig cora__the_merge_key_is_primary_of_the_merged_config extends DeclaresPrimaryOf {} { speaker = cora and primaryScheme = sm_MergeKey and ofSort = sm_MergedConfig }
 #= one sig cora__a_merged_config_is_a_composite extends DeclaresComposite {} { speaker = cora and compositeSort = sm_MergedConfig }
-#= one sig cora__a_over_b_is_valid extends VerdictFact {} { speaker = cora and topic = k_a_over_b_at_line_1 and atLine = this and markedReads = k_a_over_b_at_line_1 and dependsOn = merged_a_over_b }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_a_over_b_at_line_1 and worldOf[f.topic] = r0)
+#= one sig cora__a_over_b_is_valid extends VerdictFact {} { speaker = cora and topic = k_a_over_b_at_site_1 and atSite = this and markedReads = k_a_over_b_at_site_1 and dependsOn = merged_a_over_b }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_a_over_b_at_site_1 and worldOf[f.topic] = r0)
 
    cfg --base ./b.toml --overlay ./a.toml
 #} cfg dash_dash_base b_toml dash_dash_overlay a_toml
-#= one sig cora__b_over_a_is_valid extends VerdictFact {} { speaker = cora and topic = k_b_over_a and atLine = this and markedReads = k_b_over_a and dependsOn = merged_b_over_a }
-#= let f = atLine.this, g = cora__a_over_b_is_valid | not compositeSame[f.topic, g.topic] and tabledCompare[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
+#= one sig cora__b_over_a_is_valid extends VerdictFact {} { speaker = cora and topic = k_b_over_a and atSite = this and markedReads = k_b_over_a and dependsOn = merged_b_over_a }
+#= let f = atSite.this, g = cora__a_over_b_is_valid | not compositeSame[f.topic, g.topic] and tabledCompare[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
 
    cfg --base ./a.toml --overlay ./b.toml
 #} cfg dash_dash_base a_toml dash_dash_overlay b_toml
-#= one sig cora__a_over_b_is_valid_again extends VerdictFact {} { speaker = cora and topic = k_a_over_b_at_line_3 and atLine = this and markedReads = k_a_over_b_at_line_3 and dependsOn = merged_a_over_b }
-#= let f = atLine.this, g = cora__a_over_b_is_valid | tabledWalk[f.topic, g.topic] = UNKNOWN and compositeSame[f.topic, g.topic] and tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g]
+#= one sig cora__a_over_b_is_valid_again extends VerdictFact {} { speaker = cora and topic = k_a_over_b_at_site_3 and atSite = this and markedReads = k_a_over_b_at_site_3 and dependsOn = merged_a_over_b }
+#= let f = atSite.this, g = cora__a_over_b_is_valid | tabledWalk[f.topic, g.topic] = UNKNOWN and compositeSame[f.topic, g.topic] and tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
@@ -1375,23 +1375,23 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 > Cora owns the merged configuration, a MCompositeSort with a base role and an overlay role.
 > The merge key's MScheme is `:primary-of` it, and its shape carries no warrant.
 > The world holds two inodes and two merged configurations.
-> No store holds them, nothing passes, no write affects another MReferent, and no line writes.
+> No store holds them, nothing passes, no write affects another MReferent, and no MSite writes.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > Every MKey is scoped in the MRoute.
-> Each composite MKey names one inode per role, and the second line's composite MKey names the two inodes in swapped roles.
-> Cora's fact at each line marks the composite MKey that line reads as its read and depends on that merged configuration.
-> The book holds no world object besides those its lines name.
+> Each composite MKey names one inode per role, and the second MSite's composite MKey names the two inodes in swapped roles.
+> Cora's fact at each MSite marks the composite MKey that MSite reads as its read and depends on that merged configuration.
+> The book holds no world object besides those its MSites name.
 > No lookup's read set is open.
-> Line 1, `a.toml` under `b.toml`: every statement in force is true and the engine's axioms hold.
+> MSite 1, `a.toml` under `b.toml`: every statement in force is true and the engine's axioms hold.
 > The composite MKey's identity is itself, and its chain ends at the MRoute.
-> Line 2, `b.toml` under `a.toml`, against line 1: the composites are not SAME by their parts.
+> MSite 2, `b.toml` under `a.toml`, against MSite 1: the composites are not SAME by their parts.
 > `compare()` answers UNKNOWN, and the two facts are not about one MTopic.
-> Line 3, `a.toml` under `b.toml` again, against line 1: the walk over the composite MKeys answers UNKNOWN.
+> MSite 3, `a.toml` under `b.toml` again, against MSite 1: the walk over the composite MKeys answers UNKNOWN.
 > The composites are SAME by their parts, role by role.
 > `compare()` answers SAME, and the two facts are about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 3.3-tests-of-invalidation-three-mutator-species
 
@@ -1423,8 +1423,8 @@ run kill_unstale_route_is_untouched_closes_traversal {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
-            and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+         and some s: MSite, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+            and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
 
@@ -1437,8 +1437,8 @@ run kill_unstale_route_is_untouched_closes_may_write {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: Line, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
-            and some World.lineWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+         and some s: MSite, k: MKey, l: s.above | not routingInvalidatedBy[l, k] and atMostClosed[l]
+            and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
 ```
@@ -1449,19 +1449,19 @@ run kill_unstale_route_is_untouched_closes_may_write {
 > Each such kill also asks while no store is among its own contents and no route passes through itself.
 > The law dies with one traversal's closing act false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.
-> In each such world, a line that invalidates no MResolution of an MKey writes something that a route to that MKey's MReferents passes through.
+> In each such world, an MSite that invalidates no MResolution of an MKey writes something that a route to that MKey's MReferents passes through.
 > Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 3.3.2-a-book-a-reboot-between-two-reads
 
 A lifecycle write to a MRoot-adjacent MKey: Rob describes `reboot` as writing the boot's own
 MKey. Pia's pids are identified in the boot for this book. The book pins one
-MExecution for each line, and its world changes at the reboot: before it, the boot's MKey MRefers
+MExecution for each MSite, and its world changes at the reboot: before it, the boot's MKey MRefers
 to the boot and each pid MKey to the process; at the second `kill`, none of the three MRefers to
-anything. So the book shows both halves: the engine withdraws authority below the line, and the
+anything. So the book shows both halves: the engine withdraws authority below the MSite, and the
 withdrawal is needed, since the MKey that the timeless `compare()` reads SAME with the probed one
 no longer MRefers to what the probe measured. The boot's own MKey moves too, and no rule makes it stale: the book's world is inside
-the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`, and its last line says so.
+the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`, and its last MSite says so.
 
 ```alloy
 run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
@@ -1483,17 +1483,17 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> the_boot }
-#= one sig k_pid_at_line_1, k_pid_at_line_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> proc_web }
+#= one sig k_pid_at_site_1, k_pid_at_site_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> proc_web }
 #= Speaker = stdlib + pia + rob
 #= MSort = sm_Boot + sm_Process
 #= MScheme = sm_BootId + sm_Pid
 #= MShape = boot_shape + pid_shape
 #= MReferent = the_boot + proc_web
-#= MKey = k_boot + k_pid_at_line_1 + k_pid_at_line_3
+#= MKey = k_boot + k_pid_at_site_1 + k_pid_at_site_3
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
 #= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.lineWrites = (rob__reboot_writes_the_boot).writeLine->the_boot
+#= World.siteWrites = (rob__reboot_writes_the_boot).writeSite->the_boot
 #= holds = the_boot->proc_web
 #= owns = holds
 #= no passes and no affects
@@ -1502,25 +1502,25 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig pia__the_pid_is_primary_of_the_process extends DeclaresPrimaryOf {} { speaker = pia and primaryScheme = sm_Pid and ofSort = sm_Process }
 #= one sig pia__a_pid_is_identified_in_its_boot extends DeclaresIdentifiedIn {} { speaker = pia and onShape = pid_shape and inSort = sm_Boot }
 #= one sig pia__a_pid_reaches_one_process_in_its_boot extends DeclaresUniqueReferent {} { speaker = pia and referentShape = pid_shape }
-#= one sig pia__pid_4821_at_line_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_1 and instance = k_boot and seat = DeclarationSeat }
-#= one sig pia__pid_4821_at_line_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_line_3 and instance = k_boot and seat = DeclarationSeat }
-#= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_1 and atLine = this and markedReads = k_pid_at_line_1 and dependsOn = proc_web }
+#= one sig pia__pid_4821_at_site_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_1 and instance = k_boot and seat = DeclarationSeat }
+#= one sig pia__pid_4821_at_site_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_3 and instance = k_boot and seat = DeclarationSeat }
+#= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_1 and atSite = this and markedReads = k_pid_at_site_1 and dependsOn = proc_web }
 #= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no earlier }
 #= MExecution = x_at_the_first_kill + x_at_the_reboot + x_at_the_second_kill
-#= persistencePremises and (let f = atLine.this | identity[f.topic] = k_pid_at_line_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
+#= persistencePremises and (let f = atSite.this | identity[f.topic] = k_pid_at_site_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
 
    reboot
 #} reboot
-#= one sig rob__reboot_writes_the_boot extends DeclaresMayWrite {} { speaker = rob and writeLine = this and writeEntry = k_boot }
-#= one sig rob__reboot_writes_nothing_else extends ClosesMayWrite {} { speaker = rob and closedLine = this }
+#= one sig rob__reboot_writes_the_boot extends DeclaresMayWrite {} { speaker = rob and writeSite = this and writeEntry = k_boot }
+#= one sig rob__reboot_writes_nothing_else extends ClosesMayWrite {} { speaker = rob and closedSite = this }
 #= one sig x_at_the_reboot extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill }
 #= atMostClosed[this] and atMostEntries[this] = k_boot and some k_boot.mParent & MRootWorld
 
    kill -0 4821
 #} kill dash_0 pid_4821
-#= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_line_3 and atLine = this and markedReads = k_pid_at_line_3 and dependsOn = proc_web }
+#= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_3 and atSite = this and markedReads = k_pid_at_site_3 and dependsOn = proc_web }
 #= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and earlier = x_at_the_first_kill + x_at_the_reboot }
-#= let f = atLine.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeLine | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill] and not staleAt[this, k_boot] and no k_boot.mRefersTo[x_at_the_second_kill] and hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+#= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill] and not staleAt[this, k_boot] and no k_boot.mRefersTo[x_at_the_second_kill] and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
 ```
 
 <!-- prose-translation -->
@@ -1530,26 +1530,26 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > The pid's MScheme is `:primary-of` the process, and its shape is `:identified-in` the boot and carries `:guarantees-unique-referent`.
 > Pia's declaration supplies the boot as each pid MKey's MParent.
 > Rob's `reboot` may-writes the boot's MKey, not given whole, and writes nothing else.
-> Pia's fact at each `kill -0` line marks the pid MKey that line reads as its read and depends on the process.
-> The book holds no world object besides those its lines name.
+> Pia's fact at each `kill -0` MSite marks the pid MKey that MSite reads as its read and depends on the process.
+> The book holds no world object besides those its MSites name.
 > The world holds one boot and one process in it, owned by the boot.
-> Each line has one MExecution, in line order.
+> Each MSite has one MExecution, in book order.
 > At the probe, at the first `kill`, and at the reboot, the boot's MKey MRefers to the boot and each pid MKey MRefers to the process.
 > At the second `kill`, none of the three MKeys MRefers to an MReferent.
-> Nothing passes, no write affects another MReferent, and the second line writes the boot.
+> Nothing passes, no write affects another MReferent, and the second MSite writes the boot.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> Line 1, `kill -0 4821`: the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe` hold.
+> MSite 1, `kill -0 4821`: the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe` hold.
 > The pid's identity is itself, its MParent is the boot's MKey, and its chain ends at the boot's MWorld.
-> Line 2, `reboot`: the line's at-most set is closed, its one entry is the boot's MKey, and that MKey is scoped in a MRoot MWorld.
-> Line 3, `kill -0 4821` again, against line 1: the timeless `compare()` answers SAME.
+> MSite 2, `reboot`: the MSite's at-most set is closed, its one entry is the boot's MKey, and that MKey is scoped in a MRoot MWorld.
+> MSite 3, `kill -0 4821` again, against MSite 1: the timeless `compare()` answers SAME.
 > The reboot is a lifecycle write to an MKey on both pids' chains.
-> Both pid MKeys are stale at line 3.
-> `compare()` at line 3 answers UNKNOWN.
-> The pid MKey of line 1 MRefers to the process at the probe, and the pid MKey of line 3 MRefers to nothing at the second `kill`.
-> The boot's MKey is not stale at line 3, and it MRefers to nothing at the second `kill`.
-> So the world of this book is inside `hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name`: the reboot writes the boot, and the lookups of the boot's MKey name no MKey.
+> Both pid MKeys are stale at MSite 3.
+> `compare()` at MSite 3 answers UNKNOWN.
+> The pid MKey of MSite 1 MRefers to the process at the probe, and the pid MKey of MSite 3 MRefers to nothing at the second `kill`.
+> The boot's MKey is not stale at MSite 3, and it MRefers to nothing at the second `kill`.
+> So the world of this book is inside `hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: the reboot writes the boot, and the lookups of the boot's MKey name no MKey.
 
 ### § 3.4-tests-of-entry-and-lends
 
@@ -1581,31 +1581,31 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { enteredFrom = v0 and through = sudo }
 #= no MExecution
-#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_2 and at = v1 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl + wanda
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
 #= MShape = inode_shape + slash_path_shape
 #= MReferent = inode_17
-#= MKey = k_ino_17_at_line_1 + k_ino_17_at_line_2 + k_srv_a_at_line_1 + k_srv_a_at_line_2
+#= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a_at_site_1 + k_srv_a_at_site_2
 #= MVantage = v0 + v1 and MRoute = r0 and no MRootWorld and Wrapper = sudo
 #= no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig wanda__sudo_lends_nothing_else extends ClosesLends {} { speaker = wanda and closedWrapper = sudo }
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_1 and atSite = this and markedReads = k_srv_a_at_site_1 and dependsOn = inode_17 }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_ino_17_at_site_1 and worldOf[identity[f.topic]] = r0)
 
    sudo cmp -s ./golden.conf /srv/a/app.conf
 #} sudo cmp dash_s golden_conf srv_a_app_conf
-#= one sig carl__srv_a_matches_golden_as_root extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_2 and atLine = this and markedReads = k_srv_a_at_line_2 and dependsOn = inode_17 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | inherits[v1] and v1.route = r0 and tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g] and wanda__sudo_lends_nothing_else in sameSupport[f.topic, g.topic]
+#= one sig carl__srv_a_matches_golden_as_root extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_2 and atSite = this and markedReads = k_srv_a_at_site_2 and dependsOn = inode_17 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | inherits[v1] and v1.route = r0 and tabledCompare[f.topic, g.topic] = SAME and sameTopic[f, g] and wanda__sudo_lends_nothing_else in sameSupport[f.topic, g.topic]
 ```
 
 <!-- prose-translation -->
@@ -1613,23 +1613,23 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 > Tessa owns the file, as in 3.2.5-a-book-two-files-scoped-in-the-route, with `:guarantees-unique-referent` on the inode number's shape and no other warrant.
 > Wanda owns the wrapper `sudo`.
 > It lends nothing, and Wanda declares its completion sentinel.
-> Carl's fact at each line marks the path that line reads as its read and depends on the inode.
-> The book holds no world object besides those its lines name.
+> Carl's fact at each MSite marks the path that MSite reads as its read and depends on the inode.
+> The book holds no world object besides those its MSites name.
 > The world holds one inode.
-> No store holds it, nothing passes, no write affects another MReferent, and no line writes.
-> The first line runs from the host's MVantage, which holds no ambient instance.
-> The second line runs from a MVantage entered through the wrapper.
+> No store holds it, nothing passes, no write affects another MReferent, and no MSite writes.
+> The first MSite runs from the host's MVantage, which holds no ambient instance.
+> The second MSite runs from a MVantage entered through the wrapper.
 > The flag is set.
 > Both inode MKeys are scoped in the one MRoute.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
-> Line 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
+> MSite 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the MRoute.
-> Line 2, `cmp` through `sudo`, against line 1: the entered MVantage inherits, and its MRoute is the caller's.
+> MSite 2, `cmp` through `sudo`, against MSite 1: the entered MVantage inherits, and its MRoute is the caller's.
 > `compare()` answers SAME, the two facts are about one MTopic, and Wanda's sentinel is in the SAME's support.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 #### § 3.4.3-a-book-one-file-across-sudo-without-the-flag
 
@@ -1656,56 +1656,56 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
 #= one sig v1 extends MVantage {} { route = r1 and enteredFrom = v0 and through = sudo }
 #= no MExecution
-#= one sig k_ino_17_at_line_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_ino_17_at_line_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_a_at_line_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_1 and at = v0 and mRefersTo = Instant -> inode_17 }
-#= one sig k_srv_a_at_line_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_line_2 and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_1 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_ino_17_at_site_2 extends MKey {} { mValue = ino_17 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v1 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_1 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_1 and at = v0 and mRefersTo = Instant -> inode_17 }
+#= one sig k_srv_a_at_site_2 extends MKey {} { mValue = srv_a_app_conf and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_ino_17_at_site_2 and at = v1 and mRefersTo = Instant -> inode_17 }
 #= Speaker = tessa + carl + wanda
 #= MSort = sm_File
 #= MScheme = sm_Inode + sm_Path
 #= MShape = inode_shape + slash_path_shape
 #= MReferent = inode_17
-#= MKey = k_ino_17_at_line_1 + k_ino_17_at_line_2 + k_srv_a_at_line_1 + k_srv_a_at_line_2
+#= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a_at_site_1 + k_srv_a_at_site_2
 #= MVantage = v0 + v1 and MRoute = r0 + r1 and no MRootWorld and Wrapper = sudo
 #= no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.lineWrites
+#= no Engine.lookupReadSetOpen and no World.siteWrites
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
 #= one sig wanda__sudo_lends_nothing_else extends ClosesLends {} { speaker = wanda and closedWrapper = sudo }
-#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_1 and atLine = this and markedReads = k_srv_a_at_line_1 and dependsOn = inode_17 }
-#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atLine.this | identity[f.topic] = k_ino_17_at_line_1 and worldOf[identity[f.topic]] = r0)
+#= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_1 and atSite = this and markedReads = k_srv_a_at_site_1 and dependsOn = inode_17 }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and (let f = atSite.this | identity[f.topic] = k_ino_17_at_site_1 and worldOf[identity[f.topic]] = r0)
 
    sudo cmp -s ./golden.conf /srv/a/app.conf
 #} sudo cmp dash_s golden_conf srv_a_app_conf
-#= one sig carl__srv_a_matches_golden_as_root extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_line_2 and atLine = this and markedReads = k_srv_a_at_line_2 and dependsOn = inode_17 }
-#= let f = atLine.this, g = carl__srv_a_matches_golden | not inherits[v1] and v1.route = r1 and tabledCompare[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
+#= one sig carl__srv_a_matches_golden_as_root extends VerdictFact {} { speaker = carl and topic = k_srv_a_at_site_2 and atSite = this and markedReads = k_srv_a_at_site_2 and dependsOn = inode_17 }
+#= let f = atSite.this, g = carl__srv_a_matches_golden | not inherits[v1] and v1.route = r1 and tabledCompare[f.topic, g.topic] = UNKNOWN and not sameTopic[f, g]
 ```
 
 <!-- prose-translation -->
 > This book's ceiling is six atoms of every kind the specification owns and integers of four bits.
 > Tessa, Wanda, and Carl speak as in 3.4.2-a-book-one-file-across-sudo-under-the-sentinel.
-> The book holds no world object besides those its lines name.
+> The book holds no world object besides those its MSites name.
 > The world holds one inode.
-> No store holds it, nothing passes, no write affects another MReferent, and no line writes.
+> No store holds it, nothing passes, no write affects another MReferent, and no MSite writes.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
 > The flag is not set.
 > The MVantage entered through the wrapper inherits nothing, and its MRoute is another MRoute.
-> Line 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
+> MSite 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the host's MRoute.
-> Line 2, `cmp` through `sudo`, against line 1: the entered MVantage does not inherit, and its MRoute is the second MRoute.
+> MSite 2, `cmp` through `sudo`, against MSite 1: the entered MVantage does not inherit, and its MRoute is the second MRoute.
 > `compare()` answers UNKNOWN, and the two facts are not about one MTopic.
 > This book holds no MExecution, so its one instant is the probe.
 > Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where a line of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
 
 ### § 3.6-tests-of-a-key-not-stale-refers-as-at-the-probe
 
 ```alloy
-run hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name_witness {
-   persistencePremises and hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+run hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name_witness {
+   persistencePremises and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
    not hole_an_invalidation_rule_reads_a_key_that_has_moved
    not hole_region_closure_with_unknown_leaf_pair
    not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
@@ -1714,7 +1714,7 @@ run hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name_witness {
 
 run hole_an_invalidation_rule_reads_a_key_that_has_moved_witness {
    persistencePremises and hole_an_invalidation_rule_reads_a_key_that_has_moved
-   not hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
+   not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
    not hole_region_closure_with_unknown_leaf_pair
    not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
    some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
@@ -1737,11 +1737,11 @@ run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
 > Each command in this section asks under the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
 > Each command asks for an MKey that MRefers at an MExecution to other than what it MRefers to at the probe.
 > Each of the two hole witnesses asks for a world inside its hole and outside the three other persistence holes.
-> In each witness, that MKey is not stale at the line of that MExecution.
+> In each witness, that MKey is not stale at the MSite of that MExecution.
 > A satisfiable witness says that the persistence law is false without the exclusion of that hole.
 > Each of the two kills asks outside the persistence holes.
-> In the first kill, no line above the line of that MExecution invalidates the MKey by the routing rule or by the lifecycle rule.
-> In the second kill, no such line invalidates the MKey by the token rule or by the lifecycle rule.
+> In the first kill, no MSite above the MSite of that MExecution invalidates the MKey by the routing rule or by the lifecycle rule.
+> In the second kill, no such MSite invalidates the MKey by the token rule or by the lifecycle rule.
 > A satisfiable kill says that the persistence law rests on the rule that the kill removes.
 > No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.
 > Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
