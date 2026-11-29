@@ -2698,12 +2698,8 @@ pred hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name {
 
 pred outsideThePersistenceHoles {
    not hole_a_key_moves_and_the_line_writes_nothing_its_lookups_name
-   not hole_unclosed_traversal_without_a_key_catalog
    not hole_region_closure_with_unknown_leaf_pair
-   all i: Instant | not hole_natural_key_catalog_off_the_route[i] and not hole_a_route_off_the_catalog_reaches_the_thing[i]
-   all i: Instant | not hole_composite_keys_with_same_parts_refer_differently[i] and not hole_world_scoped_top_aliases_into_a_store[i]
    all i: Instant | not hole_two_separated_things_reach_one_thing_beneath[i]
-   not hole_a_write_affects_through_a_third_thing
 }
 
 check law_unstale_key_refers_as_at_the_probe {
@@ -2745,10 +2741,9 @@ run law_unstale_key_refers_as_at_the_probe_premise {
 > The second kind is an MKey above the identity of the MKey on its chain.
 > A held hole: an MKey has moved at an MExecution, and one condition holds for the line of the instant before.
 > The condition is that the line writes no MReferent that an MKey of those two kinds MRefers to at that instant.
-> A world is outside the persistence holes when it is outside that hole and outside seven more.
-> The seven are the unclosed-traversal hole, the region hole, the catalog-off-the-route hole, and the route-off-the-catalog hole (3.3-invalidation-three-mutator-species, 2.9-the-traversal-and-the-region-test).
-> The seven are also the composite hole, the world-scoped-top hole, the one-thing-beneath hole, and the third-thing hole (3.2-compare-one-chokepoint-four-answers, 2.6-may-write-the-writeset).
-> Each of the seven that reads one instant is excluded at every instant.
+> A world is outside the persistence holes when it is outside that hole and outside two more.
+> The two are the region hole and the one-thing-beneath hole (2.9-the-traversal-and-the-region-test, 2.6-may-write-the-writeset).
+> The one-thing-beneath hole reads one instant, and it is excluded at every instant.
 > The persistence law is asked under the persistence premises, outside the persistence holes.
 > The law concerns an MKey that has an identity with a known MFullyQualifiedKey and is not stale at the line of an MExecution.
 > Such an MKey MRefers at that MExecution to what it MRefers to at the probe, or MRefers to none at both.
