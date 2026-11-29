@@ -72,8 +72,8 @@ run kill_sparing_is_sound_closes_may_write {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: MSite, f: VerdictFact & InForce |
-            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
+         and some e: executionAfter[i], f: VerdictFact & InForce |
+            spared[e.ofSite, f] and some (e.writes).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -81,7 +81,7 @@ run kill_sparing_is_sound_verdict_fact {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: VerdictFact & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: MSite | spared[l, d] and some (World.siteWrites[l]).*affects & d.dependsOn
+         and some e: executionAfter[i] | spared[e.ofSite, d] and some (e.writes).*affects & d.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -89,8 +89,8 @@ run kill_sparing_is_sound_closes_may_read {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: ClosesMayRead & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: MSite, f: VerdictFact & InForce |
-            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
+         and some e: executionAfter[i], f: VerdictFact & InForce |
+            spared[e.ofSite, f] and some (e.writes).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -98,8 +98,8 @@ run kill_sparing_is_sound_finishes_entailment {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: FinishesEntailment & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: MSite, f: VerdictFact & InForce |
-            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
+         and some e: executionAfter[i], f: VerdictFact & InForce |
+            spared[e.ofSite, f] and some (e.writes).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim expect 1
 
@@ -107,8 +107,8 @@ run kill_sparing_is_sound_supplies_parent {
    some i: Instant {
       noStoreIsAmongItsOwnContents and outsideTheSparingHoles[i] and axiomaticByDifferentialTest[i]
       some d: SuppliesParent & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some l: MSite, f: VerdictFact & InForce |
-            spared[l, f] and some (World.siteWrites[l]).*affects & f.dependsOn
+         and some e: executionAfter[i], f: VerdictFact & InForce |
+            spared[e.ofSite, f] and some (e.writes).*affects & f.dependsOn
    }
 } for 4 but 4 Int, 10 Claim, 5 MLevel expect 1
 ```
@@ -159,7 +159,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= no MExecution
+#= MExecution = x_at_the_update
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_index extends MKey {} { mValue = apt_lists and scheme = sm_AptIndex and no cellSort and shape = index_shape and no yielded and at = v0 and mRefersTo = Instant -> the_index }
@@ -173,8 +173,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= MKey = k_boot + k_fs_1 + k_index + k_status_inode + k_status_path
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen
-#= World.siteWrites = (anna__update_writes_the_index).writeSite->the_index
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= GivenWhole = anna__update_writes_the_index
 #= holds = the_boot->fs_1 + the_boot->the_index + fs_1->status_inode
 #= owns = holds
@@ -201,6 +200,7 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 #= one sig anna__the_package_index_entails_nothing_else extends FinishesEntailment {} { speaker = anna and finishedSort = sm_PkgIndex and finishedShape = index_shape }
 #= one sig anna__update_writes_the_index extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_index }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
+#= one sig x_at_the_update extends MExecution {} { ofSite = this and no executionsBefore and writes = the_index }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_index
 
    dpkg -s nginx
@@ -225,18 +225,19 @@ run bookScope_stage_five_the_index_given_whole {} for 8 but 4 Int
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to the inode.
 > No write affects another MReferent.
-> The first MSite writes the index.
+> The MExecution of the first MSite writes the index.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the MSite's at-most set is closed and its one entry, the index, is given whole.
 > MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers KNOWN_UNSPOKEN for the index against the status file's path.
 > At MSite 2, the fact's readset is not ⊤, and MSite 1's writeset against it is not ⊤.
 > At MSite 2, the fact is not spared past MSite 1.
-> This book holds no MExecution, so its one instant is the probe.
-> Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 #### § 2.6.3-a-book-stage-five-the-list-file-named
 
@@ -269,7 +270,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= no MExecution
+#= MExecution = x_at_the_update
 #= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = Instant -> the_boot }
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
@@ -284,8 +285,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= MKey = k_boot + k_fs_1 + k_status_inode + k_list_inode + k_status_path + k_list_path
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.siteWrites = (anna__update_writes_the_list_file).writeSite->list_inode
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
 #= holds = the_boot->fs_1 + fs_1->status_inode + fs_1->list_inode
 #= owns = holds
 #= passes = fs_1->status_inode + fs_1->list_inode
@@ -309,6 +309,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
 #= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_list_path }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
+#= one sig x_at_the_update extends MExecution {} { ofSite = this and no executionsBefore and writes = list_inode }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
@@ -328,10 +329,11 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > Each of these MReferents is owned by what holds it.
 > A route through the filesystem passes to each inode.
 > No write affects another MReferent.
-> The first MSite writes the list file's inode.
+> The MExecution of the first MSite writes the list file's inode.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the MSite's at-most set is closed, and its one entry is the list file's path.
 > That entry's MSort and shape have a finished record.
@@ -340,9 +342,9 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > MSite 1 invalidates the status path's MResolution and its MToken.
 > The status path is stale at the fact's MSite.
 > At MSite 2, the fact is not spared past MSite 1.
-> This book holds no MExecution, so its one instant is the probe.
-> Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 #### § 2.6.4-a-book-stage-five-the-list-file-named-in-the-route
 
@@ -367,7 +369,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= one sig status_inode, list_inode extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= no MExecution
+#= MExecution = x_at_the_update
 #= one sig k_status_inode extends MKey {} { mValue = ino_9 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> status_inode }
 #= one sig k_list_inode extends MKey {} { mValue = ino_31 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> list_inode }
 #= one sig k_status_path extends MKey {} { mValue = var_lib_dpkg_status and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_status_inode and at = v0 and mRefersTo = Instant -> status_inode }
@@ -380,8 +382,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= MKey = k_status_inode + k_list_inode + k_status_path + k_list_path
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.siteWrites = (anna__update_writes_the_list_file).writeSite->list_inode
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
@@ -390,6 +391,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
 #= one sig anna__update_writes_the_list_file extends DeclaresMayWrite {} { speaker = anna and writeSite = this and writeEntry = k_list_path }
 #= one sig anna__update_writes_nothing_else extends ClosesMayWrite {} { speaker = anna and closedSite = this }
+#= one sig x_at_the_update extends MExecution {} { ofSite = this and no executionsBefore and writes = list_inode }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_list_path and entailmentFinished[k_list_path]
 
    dpkg -s nginx
@@ -410,11 +412,12 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > The book holds no world object besides those its MSites name.
 > The world holds the status file's inode and the list file's inode.
 > No store holds them, nothing passes, and no write affects another MReferent.
-> The first MSite writes the list file's inode.
+> The MExecution of the first MSite writes the list file's inode.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > Each inode's MKey is scoped in the MRoute, and each path's MKey has no MParent.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `apt-get update`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the MSite's at-most set is closed, and its one entry is the list file's path.
 > That entry's MSort and shape have a finished record.
@@ -422,9 +425,9 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > At MSite 2, MSite 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's MSite.
 > At MSite 2, the fact's readset is ⊤.
 > At MSite 2, the fact is not spared past MSite 1.
-> This book holds no MExecution, so its one instant is the probe.
-> Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 #### § 2.6.5-a-book-two-volumes-of-one-issuer
 
@@ -448,7 +451,7 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_volumes extends MRootWorld {} { rootShape = volume_id_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= no MExecution
+#= MExecution = x_at_the_modify
 #= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_a }
 #= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_b }
 #= Speaker = petra + ravi
@@ -459,8 +462,7 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= MKey = k_vol_0a1 + k_vol_0b2
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_volumes
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.siteWrites = (ravi__modify_writes_the_volume).writeSite->volume_b
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
 #= no holds and no owns and no passes and no affects
 #= one sig petra__the_volume_id_is_primary_of_the_volume extends DeclaresPrimaryOf {} { speaker = petra and primaryScheme = sm_VolumeId and ofSort = sm_Volume }
 #= one sig petra__a_volume_id_is_a_root extends DeclaresRoot {} { speaker = petra and rootedShape = volume_id_shape }
@@ -469,12 +471,13 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
 #= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeSite = this and writeEntry = k_vol_0b2 }
 #= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
+#= one sig x_at_the_modify extends MExecution {} { ofSite = this and no executionsBefore and writes = volume_b }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and worldOf[k_vol_0b2] = w_volumes
 
    aws ec2 describe-volumes --volume-ids vol-0a1
 #} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
 #= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atSite = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
-#= let f = atSite.this, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and spared[l, f] and no (World.siteWrites[l]).*affects & f.dependsOn
+#= let f = atSite.this, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and spared[l, f] and no (ofSite.l).writes.*affects & f.dependsOn
 ```
 
 <!-- prose-translation -->
@@ -489,11 +492,12 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > The book holds no world object besides those its MSites name.
 > The world holds two volumes.
 > No store holds them, nothing passes, and no write affects another MReferent.
-> The first MSite writes the second volume.
+> The MExecution of the first MSite writes the second volume.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > Each volume's MKey is scoped in the volume id's MWorld.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `modify-volume` on `vol-0b2`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the MSite's at-most set is closed, and its one entry is that volume's id.
 > That entry's MSort and shape have a finished record.
@@ -503,9 +507,9 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > At MSite 2, the read id is not stale at the fact's MSite.
 > At MSite 2, the fact is spared past MSite 1.
 > No MReferent that MSite 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
-> This book holds no MExecution, so its one instant is the probe.
-> Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 ### § 2.9-tests-of-the-traversal-and-the-region-test
 
@@ -582,7 +586,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig fs_1, dir_a, dir_b, inode_a extends MReferent {}
 #= one sig r0 extends MRoute {}
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and ambient = sm_Filesystem->k_fs_1 }
-#= no MExecution
+#= MExecution = x_at_the_rm
 #= one sig k_fs_1 extends MKey {} { mValue = dev_8_1 and scheme = sm_FsId and no cellSort and shape = fsid_shape and no yielded and at = v0 and mRefersTo = Instant -> fs_1 }
 #= one sig k_dir_a extends MKey {} { mValue = ino_2 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_a }
 #= one sig k_dir_b extends MKey {} { mValue = ino_3 and scheme = sm_DirInode and no cellSort and shape = dir_shape and no yielded and at = v0 and mRefersTo = Instant -> dir_b }
@@ -596,8 +600,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= MKey = k_fs_1 + k_dir_a + k_dir_b + k_ino_a + k_srv_a_path
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen
-#= World.siteWrites = (rick__rm_writes_srv_b).writeSite->dir_b
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= GivenWhole = rick__rm_writes_srv_b
 #= holds = fs_1->dir_a + fs_1->dir_b + fs_1->inode_a
 #= owns = holds
@@ -623,6 +626,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 #= one sig dan__writing_a_directory_entails_nothing_else extends FinishesEntailment {} { speaker = dan and finishedSort = sm_Directory and finishedShape = dir_shape }
 #= one sig rick__rm_writes_srv_b extends DeclaresMayWrite {} { speaker = rick and writeSite = this and writeEntry = k_dir_b }
 #= one sig rick__rm_writes_nothing_else extends ClosesMayWrite {} { speaker = rick and closedSite = this }
+#= one sig x_at_the_rm extends MExecution {} { ofSite = this and no executionsBefore and writes = dir_b }
 #= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and wholeWriteEntries[this] = k_dir_b and entailmentFinished[k_dir_b]
 
    cmp -s ./golden.conf /srv/a/app.conf
@@ -647,10 +651,11 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > The book holds no world object besides those its MSites name.
 > The world holds one filesystem with two directories and one inode in it, each owned by the filesystem.
 > A route through the filesystem passes to the inode, and a route through the first directory passes to the inode.
-> No write affects another MReferent, and the first MSite writes the second directory.
+> No write affects another MReferent, and the MExecution of the first MSite writes the second directory.
 > Every MKey is resolved from one MVantage on one MRoute, with the filesystem as its ambient instance, under no wrapper and with `--risk-faultless-skips` set.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `rm -rf /srv/b`: every statement in force is true and the engine's axioms hold.
 > The MSite's at-most set is closed, and its one entry is the second directory's MKey given whole.
 > That entry's MSort and shape have a finished record.
@@ -659,9 +664,9 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > This world is inside the held hole for the region test.
 > MSite 1 invalidates the path's MResolution and the inode's MToken.
 > The path is stale at MSite 2, the fact's readset is ⊤, and the fact is not spared past MSite 1.
-> This book holds no MExecution, so its one instant is the probe.
-> Each MKey MRefers at the probe to the MReferent that the book names for it.
-> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of the probe.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 ## § 3-tests-of-composition-and-laws
 
@@ -876,7 +881,7 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 #= MKey = k_boot + k_fs_1 + k_ino_17_at_site_1 + k_ino_17_at_site_3 + k_ino_42 + k_srv_a_at_site_1 + k_srv_b + k_srv_a_at_site_3
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= holds = the_boot->fs_1 + fs_1->inode_17 + fs_1->inode_42
 #= owns = holds
 #= passes = fs_1->inode_17 + fs_1->inode_42
@@ -928,6 +933,7 @@ run bookScope_two_files_one_filesystem {} for 10 but 4 Int
 > The seat that supplies each inode's and the filesystem's MParent is the primary MScheme's declaration.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the path's identity is the inode key its lookup emitted, and its MFullyQualifiedKey ends at the boot's MWorld.
 > MSite 2, `cmp` against `/srv/b/app.conf`, against MSite 1: `compare()` answers DISJOINT, the natural-key license of `311:2.1-yields-into-another-scheme` answers UNKNOWN, and the two facts are not about one MTopic.
@@ -979,7 +985,7 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 #= MKey = k_boot + k_fs_1 + k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a + k_srv_mirror
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= holds = the_boot->fs_1 + fs_1->inode_17
 #= owns = holds
 #= passes = fs_1->inode_17
@@ -1019,6 +1025,7 @@ run bookScope_a_hardlink_under_a_false_unique_name {} for 8 but 4 Int
 > Every MKey is resolved from one MVantage on one MRoute, whose ambient filesystem is the one filesystem, under no wrapper and without the flag.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true except Tessa's `:guarantees-unique-name` on the path shape.
 > That one statement is false, and the engine's axioms hold.
 > At MSite 1, the path's identity is the inode key its lookup emitted.
@@ -1076,7 +1083,7 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 #= MKey = k_boot + k_ns_0 + k_ns_1 + k_pid_4821 + k_pid_1
 #= MVantage = v0 + v1 and MRoute = r0 + r1 and MRootWorld = w_boot and Wrapper = docker_exec
 #= no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= holds = the_boot->ns_0 + ns_0->ns_1 + ns_0->proc_web + ns_1->proc_web
 #= owns = the_boot->ns_0 + ns_0->ns_1 + ns_0->proc_web
 #= no passes and no affects
@@ -1130,6 +1137,7 @@ run bookScope_nested_pid_namespaces {} for 8 but 4 Int
 > That MVantage's ambient namespace is the lent one, and its MRoute is another MRoute.
 > The book holds no composite MKey and no role, and the flag is not set.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `kill -0 4821`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the pid's identity is itself, and its MFullyQualifiedKey ends at the boot's MWorld.
 > MSite 2, `kill -0 1` inside the container, against MSite 1: the MFullyQualifiedKey walk answers UNKNOWN.
@@ -1178,7 +1186,7 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 #= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_3 + k_ino_42 + k_srv_a_at_site_1 + k_srv_b + k_srv_a_at_site_3
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
@@ -1213,6 +1221,7 @@ run bookScope_two_files_scoped_in_the_route {} for 7 but 4 Int
 > Each inode's MKey is scoped in the MRoute, and each path's MKey has no MParent.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `cmp` against `/srv/a/app.conf`: every statement in force is true and the engine's axioms hold.
 > At MSite 1, the path's identity is the inode key its lookup emitted, whose MFullyQualifiedKey ends at the MRoute.
 > At MSite 1, the path's own MKey has no MParent.
@@ -1257,7 +1266,7 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 #= MKey = k_nginx_at_site_1 + k_nginx_at_site_3 + k_active_at_site_1 + k_active_at_site_3 + k_enabled
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= holds = unit_nginx->active_state + unit_nginx->enabled_state
 #= owns = holds
 #= no passes and no affects
@@ -1298,6 +1307,7 @@ run bookScope_two_cells_of_one_unit {} for 6 but 4 Int
 > The enabled cell's MKey has the unit's MKey of MSite 1 as its MParent, supplied by the mark that named it.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `is-active`: every statement in force is true and the engine's axioms hold.
 > The active cell's identity is its own MKey, its MParent is the unit's MKey, and its chain ends at the MRoute.
 > MSite 2, `is-enabled`, against MSite 1: `compare()` answers KNOWN_UNSPOKEN, and the two facts are not about one MTopic.
@@ -1348,7 +1358,7 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 #= CompositeKey = k_a_over_b_at_site_1 + k_a_over_b_at_site_3 + k_b_over_a
 #= MVantage = v0 and MRoute = r0 and no MRootWorld
 #= no Wrapper and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__an_inode_number_reaches_one_inode extends DeclaresUniqueReferent {} { speaker = tessa and referentShape = inode_shape }
@@ -1382,6 +1392,7 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 > Cora's fact at each MSite marks the composite MKey that MSite reads as its read and depends on that merged configuration.
 > The book holds no world object besides those its MSites name.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `a.toml` under `b.toml`: every statement in force is true and the engine's axioms hold.
 > The composite MKey's identity is itself, and its chain ends at the MRoute.
 > MSite 2, `b.toml` under `a.toml`, against MSite 1: the composites are not SAME by their parts.
@@ -1423,8 +1434,8 @@ run kill_unstale_route_is_untouched_closes_traversal {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: MSite, k: MKey, l: s.sitesBefore | not routingInvalidatedBy[l, k] and atMostClosed[l]
-            and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+         and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
+            and some e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
 
@@ -1437,8 +1448,8 @@ run kill_unstale_route_is_untouched_closes_may_write {
       not hole_region_closure_with_unknown_leaf_pair
       axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some s: MSite, k: MKey, l: s.sitesBefore | not routingInvalidatedBy[l, k] and atMostClosed[l]
-            and some World.siteWrites[l] & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+         and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
+            and some e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
 } for 6 but 4 Int, 9 Claim expect 1
 ```
@@ -1449,7 +1460,8 @@ run kill_unstale_route_is_untouched_closes_may_write {
 > Each such kill also asks while no store is among its own contents and no route passes through itself.
 > The law dies with one traversal's closing act false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.
-> In each such world, an MSite that invalidates no MResolution of an MKey writes something that a route to that MKey's MReferents passes through.
+> In each such world, the MExecution after the instant writes something that a route to an MKey's MReferents passes through.
+> In each such world, the MSite of that MExecution invalidates no MResolution of that MKey.
 > Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 3.3.2-a-book-a-reboot-between-two-reads
@@ -1482,8 +1494,8 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig r0 extends MRoute {}
 #= one sig w_boot extends MRootWorld {} { rootShape = boot_shape }
 #= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
-#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> the_boot }
-#= one sig k_pid_at_site_1, k_pid_at_site_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill + x_at_the_reboot) -> proc_web }
+#= one sig k_boot extends MKey {} { mValue = boot_2f3a and scheme = sm_BootId and no cellSort and shape = boot_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill) -> the_boot }
+#= one sig k_pid_at_site_1, k_pid_at_site_3 extends MKey {} { mValue = pid_4821 and scheme = sm_Pid and no cellSort and shape = pid_shape and no yielded and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_kill) -> proc_web }
 #= Speaker = stdlib + pia + rob
 #= MSort = sm_Boot + sm_Process
 #= MScheme = sm_BootId + sm_Pid
@@ -1492,8 +1504,7 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= MKey = k_boot + k_pid_at_site_1 + k_pid_at_site_3
 #= MVantage = v0 and MRoute = r0 and MRootWorld = w_boot
 #= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no GivenWhole
-#= World.siteWrites = (rob__reboot_writes_the_boot).writeSite->the_boot
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
 #= holds = the_boot->proc_web
 #= owns = holds
 #= no passes and no affects
@@ -1505,22 +1516,22 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #= one sig pia__pid_4821_at_site_1_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_1 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__pid_4821_at_site_3_is_in_the_boot extends SuppliesParent {} { speaker = pia and forKey = k_pid_at_site_3 and instance = k_boot and seat = DeclarationSeat }
 #= one sig pia__web_is_running extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_1 and atSite = this and markedReads = k_pid_at_site_1 and dependsOn = proc_web }
-#= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no executionsBefore }
+#= one sig x_at_the_first_kill extends MExecution {} { ofSite = this and no executionsBefore and no writes }
 #= MExecution = x_at_the_first_kill + x_at_the_reboot + x_at_the_second_kill
-#= persistencePremises and (let f = atSite.this | identity[f.topic] = k_pid_at_site_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
+#= everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and (let f = atSite.this | identity[f.topic] = k_pid_at_site_1 and f.topic.mParent = k_boot and worldOf[f.topic] = w_boot)
 
    reboot
 #} reboot
 #= one sig rob__reboot_writes_the_boot extends DeclaresMayWrite {} { speaker = rob and writeSite = this and writeEntry = k_boot }
 #= one sig rob__reboot_writes_nothing_else extends ClosesMayWrite {} { speaker = rob and closedSite = this }
-#= one sig x_at_the_reboot extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill }
+#= one sig x_at_the_reboot extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill and writes = the_boot }
 #= atMostClosed[this] and atMostEntries[this] = k_boot and some k_boot.mParent & MRootWorld
 
    kill -0 4821
 #} kill dash_0 pid_4821
 #= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_3 and atSite = this and markedReads = k_pid_at_site_3 and dependsOn = proc_web }
-#= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill + x_at_the_reboot }
-#= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[x_at_the_second_kill] and not staleAt[this, k_boot] and no k_boot.mRefersTo[x_at_the_second_kill] and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
+#= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill + x_at_the_reboot and no writes }
+#= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[finalInstant] and not staleAt[this, k_boot] and no k_boot.mRefersTo[finalInstant] and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
 ```
 
 <!-- prose-translation -->
@@ -1534,21 +1545,23 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > The book holds no world object besides those its MSites name.
 > The world holds one boot and one process in it, owned by the boot.
 > Each MSite has one MExecution, in book order.
-> At the probe, at the first `kill`, and at the reboot, the boot's MKey MRefers to the boot and each pid MKey MRefers to the process.
-> At the second `kill`, none of the three MKeys MRefers to an MReferent.
-> Nothing passes, no write affects another MReferent, and the second MSite writes the boot.
+> At the probe and at the first `kill`, the boot's MKey MRefers to the boot and each pid MKey MRefers to the process.
+> At the reboot and at the second `kill`, none of the three MKeys MRefers to an MReferent.
+> Nothing passes, no write affects another MReferent, and the MExecution of the second MSite writes the boot.
+> The MExecutions of the first MSite and of the third MSite write nothing.
 > Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open, and no entry is given whole.
-> MSite 1, `kill -0 4821`: the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe` hold.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
+> MSite 1, `kill -0 4821`: every completion record is true where its MSite executes, and the engine's order covers the runtime order.
 > The pid's identity is itself, its MParent is the boot's MKey, and its chain ends at the boot's MWorld.
 > MSite 2, `reboot`: the MSite's at-most set is closed, its one entry is the boot's MKey, and that MKey is scoped in a MRoot MWorld.
 > MSite 3, `kill -0 4821` again, against MSite 1: the timeless `compare()` answers SAME.
 > The reboot is a lifecycle write to an MKey on both pids' chains.
 > Both pid MKeys are stale at MSite 3.
 > `compare()` at MSite 3 answers UNKNOWN.
-> The pid MKey of MSite 1 MRefers to the process at the probe, and the pid MKey of MSite 3 MRefers to nothing at the second `kill`.
-> The boot's MKey is not stale at MSite 3, and it MRefers to nothing at the second `kill`.
+> The pid MKey of MSite 1 MRefers to the process at the probe, and the pid MKey of MSite 3 MRefers to nothing at the final instant.
+> The boot's MKey is not stale at MSite 3, and it MRefers to nothing at the final instant.
 > So the world of this book is inside `hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: the reboot writes the boot, and the lookups of the boot's MKey name no MKey.
 
 ### § 3.4-tests-of-entry-and-lends
@@ -1593,7 +1606,7 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 #= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a_at_site_1 + k_srv_a_at_site_2
 #= MVantage = v0 + v1 and MRoute = r0 and no MRootWorld and Wrapper = sudo
 #= no CompositeKey and no Role and some RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
@@ -1623,6 +1636,7 @@ run bookScope_one_file_across_sudo_under_the_sentinel {} for 5 but 4 Int
 > Both inode MKeys are scoped in the one MRoute.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > MSite 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
 > The path's identity is the inode MKey its lookup emitted, whose chain ends at the MRoute.
 > MSite 2, `cmp` through `sudo`, against MSite 1: the entered MVantage inherits, and its MRoute is the caller's.
@@ -1668,7 +1682,7 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 #= MKey = k_ino_17_at_site_1 + k_ino_17_at_site_2 + k_srv_a_at_site_1 + k_srv_a_at_site_2
 #= MVantage = v0 + v1 and MRoute = r0 + r1 and no MRootWorld and Wrapper = sudo
 #= no CompositeKey and no Role and no RiskFaultlessSkips
-#= no Engine.lookupReadSetOpen and no World.siteWrites
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore
 #= no holds and no owns and no passes and no affects
 #= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
@@ -1691,6 +1705,7 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 > No store holds it, nothing passes, no write affects another MReferent, and no MSite writes.
 > The book holds no composite MKey and no role.
 > No lookup's read set is open.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
 > The flag is not set.
 > The MVantage entered through the wrapper inherits nothing, and its MRoute is another MRoute.
 > MSite 1, `cmp` from the host: every statement in force is true and the engine's axioms hold.
@@ -1705,43 +1720,53 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 
 ```alloy
 run hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name_witness {
-   persistencePremises and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
+   everyCompletionRecordIsTrueWhereItsSiteExecutes and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
    not hole_an_invalidation_rule_reads_a_key_that_has_moved
    not hole_region_closure_with_unknown_leaf_pair
    not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
-   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+   some i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run hole_an_invalidation_rule_reads_a_key_that_has_moved_witness {
-   persistencePremises and hole_an_invalidation_rule_reads_a_key_that_has_moved
+   everyCompletionRecordIsTrueWhereItsSiteExecutes and hole_an_invalidation_rule_reads_a_key_that_has_moved
    not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
    not hole_region_closure_with_unknown_leaf_pair
    not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
-   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+   some i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_without_the_token_rule {
-   persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
-      and (no l: e.ofSite.sitesBefore | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+   everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   some i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
+      and (no l: sitesThatMayExecuteBefore[s] | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
-   persistencePremises and outsideThePersistenceHoles
-   some e: MExecution, k: MKey | k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
-      and (no l: e.ofSite.sitesBefore | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+   everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   some i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
+      and (no l: sitesThatMayExecuteBefore[s] | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+} for 5 but 4 Int, 13 Claim expect 1
+
+run kill_unstale_key_refers_as_at_the_probe_where_its_site_executes_by_an_order_that_misses_a_pair {
+   not engineOrderCoversRuntimeOrder
+   everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[instantBefore[e]] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 ```
 
 <!-- prose-translation -->
-> Each command in this section asks under the persistence premises of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
-> Each command asks for an MKey that MRefers at an MExecution to other than what it MRefers to at the probe.
+> Each command in this section asks while every completion record is true where its MSite executes (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> Each command asks for an MKey that MRefers at an instant to other than what it MRefers to at the probe.
+> In each command but the last, that instant is a position of an MSite.
 > Each of the two hole witnesses asks for a world inside its hole and outside the three other persistence holes.
-> In each witness, that MKey is not stale at the MSite of that MExecution.
+> In each witness, that MKey is not stale at that MSite.
 > A satisfiable witness says that the persistence law is false without the exclusion of that hole.
-> Each of the two kills asks outside the persistence holes.
-> In the first kill, no MSite before the MSite of that MExecution in the book invalidates the MKey by the routing rule or by the lifecycle rule.
+> Each of the three kills asks outside the persistence holes.
+> In the first kill, no MSite that may execute before that MSite invalidates the MKey by the routing rule or by the lifecycle rule.
 > In the second kill, no such MSite invalidates the MKey by the token rule or by the lifecycle rule.
-> A satisfiable kill says that the persistence law rests on the rule that the kill removes.
+> A satisfiable first or second kill says that the persistence law rests on the rule that the kill removes.
+> In the third kill, the engine's order does not cover the runtime order.
+> In the third kill, the instant is the instant before an MExecution, and the MKey is not stale at the MSite of that MExecution.
+> A satisfiable third kill says that the second persistence law rests on the engine's axiom.
 > No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.
 > Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
