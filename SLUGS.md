@@ -7405,7 +7405,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-host-state-changes-only-at-book-actions
 - defined: —
-- cited: 314a 316 (2)
+- cited: 311 314a 316 (3)
 
 ## 28S:rul-human-census-hook-gated
 - defined: Research/notes/28S-authorship-arc-close-ledger.md:32 — — `.githooks/commit-msg` refuses an `AI`/`AIa`-labelled
