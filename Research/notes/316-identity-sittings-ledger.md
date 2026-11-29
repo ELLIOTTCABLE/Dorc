@@ -1065,5 +1065,16 @@ ruled.
   found the sparing law to hold under this fact with the exclusion dropped; that run predates
   the instants and its tables were not kept, so it is a prediction here. A red is a new shape, to
   be held as a hole and put to the human.
+- **[HUMAN]** the specification's non-normative text had begun to hold acks, status, and pending
+  work. **[TYPED]** "the non-normative commentary/status sections of the spec should be a
+  *downwards ratchet* from this point forward, where completed sittings *close them out and
+  remove them*"; the exception is "non-normative *explanatory* things - not status, not
+  commentary, but important information that helps a reader understand the specification".
+  Applied: the status prose this sitting added around `affects` is cut to one table row in § 6.4;
+  two status remarks of the closure commits are removed; `specs/AGENTS.md` carries the rule, on
+  this branch only. The names awaiting review therefore live here and not in the specification:
+  `passes` as DepRouting; `holds` and `owns` as DepIdentity; and whether MReferent, MState, and
+  MRefers to take the new prefix. **[CONDUCTOR]** on the letter S, put with no reply: it removes
+  the reading of W as MWorld, an engine-side object; MState would become "SState".
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
