@@ -1033,5 +1033,37 @@ ruled.
   out of the horizon on purpose) is open product design, so the specification's architecture
   cannot rest on it. The conductor's "the third-thing hole is mostly this horizon" is doubted by
   the human and is withdrawn.
+- The reaction of an undescribed third party to a book's own write, tabled as open product
+  tuning. **[HUMAN]** for the horizon: it is chronologically detached, and a nightly check that
+  happens to fire mid-book is not the book's to defend against. Against: it is causally attached,
+  and a restart that takes minutes to roll out is ordinary ops that Dorc will have to handle as
+  it handles any concurrency. A scent, not a ruling: tied to wallclock duration plus some opt-in.
+- **[TYPED]** on what follows this hole: "I lean pursuing the ternary immediately after closing
+  this hole, to be clear; not leaving it hanging."
+- **[HUMAN]** ACK of the concept behind `affects`, as five clauses put: it is a fact of the world
+  stratum that no engine definition reads; it says that a write to one MReferent can change the
+  MState of another, one way, as a possibility; it covers every chain; it does not say what
+  counts as a cause; it holds no instant at which a change lands. With the third clause a
+  closure on the effects row is total, the fixed and admittedly unknowable meaning.
+- The name. **[TYPED]** against the word: "Affect is something an action does; it's not a
+  propagative property of a noun." "Overwrites" and "overlays" were weighed and set down: the
+  first misses a thing whose MState is computed from another, and the second covers storage
+  alone and suggests one thing's bytes are another's. **[HUMAN]** "depends on" is the umbrella
+  for nearly every edge of the specification, so the name must say how this dependence differs.
+  **[CONDUCTOR]** the difference is what the edge carries, as the three mutator species of
+  `311:3.3-invalidation-three-mutator-species` already divide it: MState, routing, identity.
+  **[HUMAN]** a rhyming set, since the three appear together: DepState, DepRouting, DepIdentity,
+  under a prefix for a term that is no part of Dorc's model. **[TYPED]** "M is concrete, S is
+  abstract"; W was the letter before S. The letter is not ruled.
+- **[TYPED]** "ack the rename, but nack applying it until after the rebase"; "encode the pending
+  rename (acked-pending for affects, awaiting-review for the other three.)"
+- Applied on `ai/r31-identity-sittings-conductor`, unmeasured: `311:1.1-referent-state-and-value`
+  states that `affects` is closed under chains; `hole_a_write_affects_through_a_third_thing`, its
+  witness, and its exclusions are deleted; the mark of § 1.1 now covers `holds`, `owns`, and
+  `passes`; a new § 6.4 files the pending names. Both documents pass the commit lints. No command
+  was solved. A scratch run recorded at `314:abl-total-closures-discharge-the-third-thing-hole`
+  found the sparing law to hold under this fact with the exclusion dropped; that run predates
+  the instants and its tables were not kept, so it is a prediction here. A red is a new shape, to
+  be held as a hole and put to the human.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
