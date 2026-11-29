@@ -3966,7 +3966,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-cells-sparing-or-freshness
 - defined: —
-- cited: 312cg 312f 315 (12)
+- cited: 312cg 312f 315 316 (13)
 
 ## hold-cross-world-entry-cost
 - defined: —

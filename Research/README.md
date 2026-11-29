@@ -356,6 +356,9 @@ the license-contamination map. Cross-references are `docID:slug`.
   warnings now refused by assay, and a pure-logic document tried and removed. 311's tests
   (books, kills, hole witnesses) now live in **`specs/311w-identity.tests.assay.md`**, which
   opens 311; 311 keeps its definitions, laws, premise twins, and hole predicates.
+  **`notes/316`** is the living sittings ledger that closes the specification's held holes one at
+  a time and then takes up time; it begins with the cell hole (a cell's declarer answers for its
+  oneness).
   The bare `312` is reserved for the phase's synthesis. `Research/GOTCHAS.md` (the design forcing-functions, by slug)
   was minted from these sittings.
 - **r31 (SCHEDULED, not open)** — the second language/kernel round. → **`plans/310`** (the
