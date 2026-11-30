@@ -38,19 +38,24 @@ impl Share {
     }
 }
 
-/// One command of a unit, as the plan and the merge know it.
+/// One command of a unit, as the plan and the merge know it: its identity, and what the committed
+/// files say it costs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Command {
     pub(super) module: String,
     pub(super) label: String,
     pub(super) key: Option<String>,
+    /// Its wall time when an official pass last solved it, from `<stem>.measured.json`.
+    pub(super) wall_ms: Option<u64>,
+    /// Its committed CPU budget, when the committed result is a cap it hit.
+    pub(super) capped_s: Option<u64>,
+    /// Its committed translation size, when the committed result is not a cap it hit.
+    pub(super) clauses: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Unit {
     pub(super) commands: Vec<Command>,
-    /// The committed lock's sizes, summed; `None` when any command has none recorded.
-    pub(super) weight: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -60,13 +65,49 @@ pub(super) struct Plan {
     pub(super) digest: String,
 }
 
-/// Heaviest unit first, each onto the least-loaded shard; a unit with no recorded size counts as
-/// heavy as the heaviest that has one. The stem rotates which shard a tie goes to, so documents
-/// planned apart do not all put their heaviest unit on shard 0. Nothing else is read.
+/// Wall microseconds per clause where no row of the document has both: the median over 130
+/// fresh rows of the first sixteen-shard official pass in CI, 2026-11-30 (quartiles 62 and 245).
+const FALLBACK_US_PER_CLAUSE: u64 = 120;
+
+/// Each unit's estimated milliseconds, the sum of its commands': the last official wall time;
+/// else a cap the command last hit, at its whole budget; else its size at the document's own
+/// rate (or the fallback); else the median of the others.
+fn estimates(units: &[Unit]) -> Vec<u64> {
+    let median = |mut v: Vec<u64>| {
+        v.sort_unstable();
+        v.get(v.len() / 2).copied()
+    };
+    let commands = || units.iter().flat_map(|u| &u.commands);
+    let rate = median(
+        commands()
+            .filter_map(|c| c.wall_ms?.saturating_mul(1000).checked_div(c.clauses?))
+            .collect(),
+    )
+    .unwrap_or(FALLBACK_US_PER_CLAUSE);
+    let known = |c: &Command| {
+        c.wall_ms
+            .or_else(|| c.capped_s.map(|s| s.saturating_mul(1000)))
+            .or_else(|| c.clauses.map(|n| n.saturating_mul(rate) / 1000))
+    };
+    let typical = median(commands().filter_map(known).collect()).unwrap_or(1);
+    units
+        .iter()
+        .map(|u| {
+            u.commands
+                .iter()
+                .map(|c| known(c).unwrap_or(typical))
+                .fold(0, u64::saturating_add)
+        })
+        .collect()
+}
+
+/// Longest estimated unit first, each onto the least-loaded shard. The stem rotates which shard
+/// a tie goes to, so documents planned apart do not all put their longest unit on shard 0.
+/// Nothing but the arguments is read.
 pub(super) fn plan(stem: &str, units: &[Unit], count: usize) -> Plan {
     let count = count.max(1);
-    let heaviest = units.iter().filter_map(|u| u.weight).max().unwrap_or(1);
-    let weight = |u: usize| units.get(u).map_or(0, |u| u.weight.unwrap_or(heaviest));
+    let estimated = estimates(units);
+    let weight = |u: usize| estimated.get(u).copied().unwrap_or(0);
     let mut order: Vec<usize> = (0..units.len()).collect();
     order.sort_by_key(|u| std::cmp::Reverse(weight(*u)));
     let first = rotation(stem, count);
@@ -214,6 +255,7 @@ pub(super) fn render(header: &Header, rows: &[Computed]) -> String {
         let mut row = c.row.json();
         if let Json::Obj(fields) = &mut row {
             fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
+            fields.push(("platform".to_owned(), Json::str(&c.platform)));
             fields.push(("index".to_owned(), Json::Num(c.index)));
             let mut opt = |k: &str, v: Option<Json>| {
                 if let Some(v) = v {
@@ -270,6 +312,7 @@ pub(super) fn parse(text: &str) -> Option<Partial> {
                 note: text_of(v, "note"),
                 index: v.u64("index")?,
                 expects: v.u64("expect"),
+                platform: text_of(v, "platform")?,
             })
         })
         .collect::<Option<_>>()?;
@@ -539,35 +582,44 @@ pub(super) fn merged(
 #[cfg(test)]
 mod tests {
     use super::{
-        Checkout, Command, Computed, Partial, Share, Unit, file_name, names_a_partial_of, parse,
-        plan, render, verify,
+        Checkout, Command, Computed, Partial, Share, Unit, estimates, file_name,
+        names_a_partial_of, parse, plan, render, verify,
     };
     use crate::alloy_jvm::adapter::Size;
     use crate::assay::drive::{self, Provenance};
     use crate::assay::lock::{Outcome, Row};
     use crate::assay::tier::Tier;
 
-    fn unit(module: &str, labels: &[&str], weight: Option<u64>) -> Unit {
+    fn command(module: &str, label: &str) -> Command {
+        Command {
+            module: module.to_owned(),
+            label: label.to_owned(),
+            key: Some(format!("key of {module}.{label}")),
+            wall_ms: None,
+            capped_s: None,
+            clauses: None,
+        }
+    }
+
+    fn unit(module: &str, labels: &[&str], clauses: Option<u64>) -> Unit {
         Unit {
             commands: labels
                 .iter()
                 .map(|label| Command {
-                    module: module.to_owned(),
-                    label: (*label).to_owned(),
-                    key: Some(format!("key of {module}.{label}")),
+                    clauses,
+                    ..command(module, label)
                 })
                 .collect(),
-            weight,
         }
     }
 
     fn document() -> Vec<Unit> {
         vec![
-            unit("laws", &["a"], Some(10)),
-            unit("laws", &["b"], Some(300)),
+            unit("laws", &["a"], Some(10_000)),
+            unit("laws", &["b"], Some(300_000)),
             unit("laws", &["c"], None),
-            unit("book_x", &["every_site", "site_1", "site_2"], Some(50)),
-            unit("book_x", &["x"], Some(5)),
+            unit("book_x", &["every_site", "site_1", "site_2"], Some(50_000)),
+            unit("book_x", &["x"], Some(5_000)),
         ]
     }
 
@@ -588,7 +640,6 @@ mod tests {
                     clauses: 8,
                 }),
                 key: c.key.clone(),
-                platform: Some("linux".to_owned()),
                 solver_build: Some("jar-bundled".to_owned()),
                 message: None,
             },
@@ -598,6 +649,7 @@ mod tests {
             note: None,
             index,
             expects: None,
+            platform: "linux".to_owned(),
         }
     }
 
@@ -678,27 +730,84 @@ mod tests {
                 assert!(drawn.shards.iter().all(|s| s.len() <= 1), "{count} shards");
             }
         }
-        let two = plan("w", &units, 2);
-        let shard_of = |u: usize| two.shards.iter().position(|s| s.contains(&u));
-        assert_ne!(
-            shard_of(1),
-            shard_of(2),
-            "an unsized unit weighs as much as the heaviest sized one"
+    }
+
+    #[test]
+    fn a_cost_is_the_last_timing_else_a_whole_budget_else_size_else_the_median() {
+        // Pins the balance the plan draws: a known cap hit is the costliest thing it can know of,
+        // and a command it knows nothing about is ordinary, not the worst case.
+        let timed = Command {
+            wall_ms: Some(4_000),
+            clauses: Some(40_000),
+            ..command("laws", "timed")
+        };
+        let capped = Command {
+            capped_s: Some(1800),
+            ..command("laws", "capped")
+        };
+        let sized = Command {
+            clauses: Some(10_000),
+            ..command("laws", "sized")
+        };
+        let unknown = command("laws", "unknown");
+        let alone = |c: &Command| Unit {
+            commands: vec![c.clone()],
+        };
+        let units = [
+            alone(&timed),
+            alone(&capped),
+            alone(&sized),
+            alone(&unknown),
+            Unit {
+                commands: vec![sized.clone(), sized.clone()],
+            },
+        ];
+        // The document's own rate is 100 µs per clause, from the one row with both.
+        assert_eq!(
+            estimates(&units),
+            [4_000, 1_800_000, 1_000, 1_000, 2_000],
+            "the unknown takes the median of 1000, 1000, 1000, 4000, and 1800000"
         );
+        assert_eq!(
+            estimates(&[alone(&sized)]),
+            [1_200],
+            "with no timing anywhere, the measured fallback rate of 120 µs per clause"
+        );
+    }
+
+    #[test]
+    fn known_cap_hits_go_one_to_a_shard_before_anything_shares_one() {
+        // Pins the plan's answer to the long tail: a shard's wall clock is floored by its cap hits.
+        let mut units: Vec<Unit> = (0..12)
+            .map(|i| unit("laws", &[&format!("small_{i}")], Some(20_000)))
+            .collect();
+        units.extend((0..4).map(|i| Unit {
+            commands: vec![Command {
+                capped_s: Some(1800),
+                ..command("laws", &format!("capped_{i}"))
+            }],
+        }));
+        let drawn = plan("w", &units, 4);
+        for shard in &drawn.shards {
+            let capped = shard
+                .iter()
+                .filter(|u| units[**u].commands[0].capped_s.is_some())
+                .count();
+            assert_eq!(capped, 1, "{:?}", drawn.shards);
+        }
     }
 
     #[test]
     fn merging_a_sharded_fixture_gives_back_the_unsharded_rows() {
         // Pins `merge-refuses-any-gap`'s other half: a complete set of partials is the unsharded pass's rows, in its order.
         let (entries, compiled) = drive::fixture();
-        let units = drive::described(&drive::units(entries.clone(), &compiled.conjunctions));
+        let units = drive::described(&drive::units(entries.clone(), &compiled.conjunctions), &[]);
         let all: Vec<Computed> = entries
             .iter()
             .map(|e| {
                 let command = Command {
-                    module: e.module.clone(),
-                    label: e.info.label.clone(),
                     key: e.key.clone(),
+                    ..command(&e.module, &e.info.label)
                 };
                 measured(&command, e.info.index)
             })

@@ -10,7 +10,7 @@ use super::{
     RUNNER_FAILED, SHARED_HALF, Source, UNMEASURED, compile, display_path, emit, is_shared_half,
     lints_json, opened_documents, stem_atom, write_modules,
 };
-use super::{commit, report, shard};
+use super::{commit, measured, report, shard};
 use crate::alloy_jvm::adapter::{Adapter, Machine, Refusal, Warning, human};
 use crate::alloy_jvm::{self, Jvm};
 use crate::json::Json;
@@ -301,6 +301,10 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             return reporter.emit(fields, RED);
         }
     };
+    let measured_path = spec.with_file_name(format!("{stem}{}", measured::SUFFIX));
+    let measured_before = std::fs::read_to_string(&measured_path)
+        .map(|t| measured::parse(&t))
+        .unwrap_or_default();
     let mut caps = match super::tier::with_overrides(ask.tier.caps(), &ask.caps) {
         Ok(caps) => caps,
         Err(why) => {
@@ -326,6 +330,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             modules: &compiled.modules,
             conjunctions: &compiled.conjunctions,
             committed: &committed,
+            measured: &measured_before,
             tier: ask.tier,
             caps,
             target: &target,
@@ -382,6 +387,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         modules: &compiled.modules,
         conjunctions: &compiled.conjunctions,
         committed: &committed,
+        measured: &measured_before,
         tier: ask.tier,
         caps,
         target: &target,
@@ -540,7 +546,23 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             ask.tier == super::tier::Tier::Official,
         );
         reporter.changes = lock_changes(&committed, &next);
-        match std::fs::write(&lock_path, lock::render(&next, commit.as_deref())) {
+        let written = std::fs::write(&lock_path, lock::render(&next, commit.as_deref()))
+            .map_err(|e| (lock_path.clone(), e))
+            .and_then(|()| {
+                if ask.tier != super::tier::Tier::Official {
+                    return Ok(());
+                }
+                let built = measured::Header {
+                    commit: commit.clone(),
+                    jar: alloy_jvm::jar_digest().ok(),
+                    adapter: alloy_jvm::adapter_digest().ok(),
+                    solver: drive::SOLVER.to_owned(),
+                };
+                let records = measured::next(&measured_before, &rows, &next);
+                std::fs::write(&measured_path, measured::render(&built, &records))
+                    .map_err(|e| (measured_path.clone(), e))
+            });
+        match written {
             Ok(()) => {
                 summary.push(("status".to_owned(), Json::str("written")));
                 if ask.checked {
@@ -550,8 +572,8 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
                     0
                 }
             }
-            Err(e) => {
-                eprintln!("assay: writing {}: {e}", lock_path.display());
+            Err((path, e)) => {
+                eprintln!("assay: writing {}: {e}", path.display());
                 summary.push(("status".to_owned(), Json::str("unwritten")));
                 RED
             }
@@ -715,6 +737,7 @@ fn command_json(c: &Computed, standing: Standing, rows: &[Computed]) -> Json {
             fields.push(("premise".to_owned(), Json::str(p)));
         }
         let ms = |n: Option<u64>| n.map_or(Json::Null, Json::Num);
+        fields.push(("platform".to_owned(), Json::str(&c.platform)));
         fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
         fields.push(("standing".to_owned(), Json::str(standing.name())));
         fields.push(("wall_ms".to_owned(), ms(c.wall_ms)));
@@ -904,7 +927,6 @@ mod tests {
                 heap: None,
                 size: None,
                 key: None,
-                platform: None,
                 solver_build: None,
                 message: None,
             },
@@ -914,6 +936,7 @@ mod tests {
             note: None,
             index: 0,
             expects: None,
+            platform: "linux".to_owned(),
         }
     }
 

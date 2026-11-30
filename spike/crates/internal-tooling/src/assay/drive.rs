@@ -8,15 +8,16 @@ use super::book::EVERY_SITE;
 use super::emit::Rendered;
 use super::key::{self, Fixed};
 use super::lock::{Outcome, Row};
+use super::measured;
 use super::replay;
 use super::shard::{self, Share};
-use super::tier::{Caps, DEFER_CLAUSES, Tier};
+use super::tier::{CEILING_CPU_S, Caps, DEFER_CLAUSES, Tier};
 use crate::alloy_jvm::adapter::{
     Adapter, Ask, Budget, CommandInfo, Parsed, Refusal, Solved, Warning, human,
 };
 use crate::alloy_jvm::{self, Jvm};
 
-const SOLVER: &str = "glucose";
+pub(super) const SOLVER: &str = "glucose";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Target {
@@ -68,6 +69,8 @@ pub(super) struct Computed {
     pub(super) index: u64,
     /// The command's `expect`, reported beside the row and never written to the lock.
     pub(super) expects: Option<u64>,
+    /// Where the row was answered; recorded beside the lock, never in it.
+    pub(super) platform: String,
 }
 
 #[derive(Debug)]
@@ -76,6 +79,8 @@ pub(super) struct Job<'a> {
     pub(super) modules: &'a [(String, Rendered)],
     pub(super) conjunctions: &'a [(String, Vec<String>)],
     pub(super) committed: &'a [Row],
+    /// The committed `<stem>.measured.json`; only a shard plan reads it.
+    pub(super) measured: &'a [measured::Record],
     pub(super) tier: Tier,
     pub(super) caps: Caps,
     pub(super) target: &'a Target,
@@ -116,14 +121,10 @@ impl Entry {
             .map_or(u64::MAX, |s| s.clauses)
     }
 
-    /// The recorded translation size, standing in for solving time; a command last cut short by
-    /// a cap, or never measured, has none.
-    fn weight(&self) -> Option<u64> {
+    fn capped(&self) -> Option<&Row> {
         self.committed
             .as_ref()
-            .filter(|c| !matches!(c.result, Outcome::Timeout | Outcome::OutOfMemory))
-            .and_then(|c| c.size)
-            .map(|s| s.clauses)
+            .filter(|c| matches!(c.result, Outcome::Timeout | Outcome::OutOfMemory))
     }
 }
 
@@ -321,7 +322,7 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
     let mut units = units(slice(survey.entries, job.target), job.conjunctions);
     let mut plan = None;
     if let Some(share) = job.share {
-        let drawn = shard::plan(job.stem, &described(&units), share.count);
+        let drawn = shard::plan(job.stem, &described(&units, job.measured), share.count);
         let mine: BTreeSet<usize> = drawn
             .shards
             .get(share.index)
@@ -354,7 +355,7 @@ pub(super) fn layout(
     let mut adapter = Adapter::new(jvm, job.caps.machine)?;
     let survey = survey(&mut adapter, job)?;
     let options = options(&survey.entries);
-    let units = described(&units(survey.entries, job.conjunctions));
+    let units = described(&units(survey.entries, job.conjunctions), job.measured);
     Ok((units, options, survey.stops))
 }
 
@@ -398,7 +399,14 @@ pub(super) fn units(
     units
 }
 
-pub(super) fn described(units: &[Vec<Entry>]) -> Vec<shard::Unit> {
+/// Each unit's commands with what the committed lock and `<stem>.measured.json` say they cost.
+pub(super) fn described(units: &[Vec<Entry>], measured: &[measured::Record]) -> Vec<shard::Unit> {
+    let timed = |e: &Entry| {
+        measured
+            .iter()
+            .find(|r| r.module == e.module && r.name == e.info.label)
+            .and_then(|r| r.wall_ms)
+    };
     units
         .iter()
         .map(|unit| shard::Unit {
@@ -408,12 +416,16 @@ pub(super) fn described(units: &[Vec<Entry>]) -> Vec<shard::Unit> {
                     module: e.module.clone(),
                     label: e.info.label.clone(),
                     key: e.key.clone(),
+                    wall_ms: timed(e),
+                    capped_s: e.capped().map(|c| c.budget.unwrap_or(CEILING_CPU_S)),
+                    clauses: e
+                        .committed
+                        .as_ref()
+                        .filter(|_| e.capped().is_none())
+                        .and_then(|c| c.size)
+                        .map(|s| s.clauses),
                 })
                 .collect(),
-            weight: unit
-                .iter()
-                .map(Entry::weight)
-                .try_fold(0u64, |sum, w| Some(sum.saturating_add(w?))),
         })
         .collect()
 }
@@ -638,7 +650,6 @@ fn row(e: &Entry, result: Outcome, job: &Job<'_>) -> Row {
         heap: None,
         size: None,
         key: e.key.clone(),
-        platform: Some(alloy_jvm::platform().to_owned()),
         solver_build: Some(job.solver_build.to_owned()),
         message: None,
     }
@@ -653,6 +664,7 @@ fn unrun(e: &Entry, result: Outcome, job: &Job<'_>, note: &str) -> Computed {
         note: Some(note.to_owned()),
         index: e.info.index,
         expects: e.info.expects,
+        platform: alloy_jvm::platform().to_owned(),
     }
 }
 
@@ -726,6 +738,7 @@ fn decide(
             note: None,
             index: e.info.index,
             expects: e.info.expects,
+            platform: alloy_jvm::platform().to_owned(),
         };
     }
     if job.tier.defers()
@@ -778,6 +791,7 @@ fn decide(
             note: None,
             index: e.info.index,
             expects: e.info.expects,
+            platform: alloy_jvm::platform().to_owned(),
         };
     }
     let ask = Ask {
@@ -797,6 +811,7 @@ fn decide(
         note: None,
         index: e.info.index,
         expects: e.info.expects,
+        platform: alloy_jvm::platform().to_owned(),
     };
     match solved {
         Solved::Found { options, .. } if options.compact() != e.options => {
@@ -927,7 +942,6 @@ pub(super) fn fixture() -> (Vec<Entry>, super::Compiled) {
                     clauses,
                 }),
                 key: None,
-                platform: None,
                 solver_build: None,
                 message: None,
             };
@@ -1001,7 +1015,7 @@ mod tests {
             3,
             "the corpus and both books conjoin: {joint:?}"
         );
-        let described = described(&units);
+        let described = described(&units, &[]);
         for count in 1..=8 {
             let plan = shard::plan("widgets", &described, count);
             let mut shard_of: BTreeMap<(&str, &str), usize> = BTreeMap::new();
@@ -1054,7 +1068,6 @@ mod tests {
                 clauses,
             }),
             key: None,
-            platform: None,
             solver_build: None,
             message: None,
         }

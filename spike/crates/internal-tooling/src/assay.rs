@@ -10,6 +10,7 @@ mod drive;
 mod emit;
 mod key;
 mod lock;
+mod measured;
 mod pass;
 mod progress;
 mod replay;
