@@ -566,3 +566,59 @@ none is acked. § 6 describes the fences before this section's edit.
   `specs/311-identity.assay.md`, and the unacked readings of § 6.4 as § 7.1 corrects them.
 - The conductor sent `r31-ternary-for-bets` two notices that the tree was not final, and no
   notice that it is.
+
+## § 9-the-book-the-plan-and-their-two-runs
+
+2026-11-30, a successor conductor (Fable 5.2), the human present. Over the third hole of
+`311:3.6` and `ask-where-a-removed-command-stands` (§ 7.3). Nothing in `specs/` was edited and
+nothing was run.
+
+- **[CONDUCTOR]**, put and read: the fences hold one timeline and no mark for an MSite that Dorc
+  removed, so an MSite with no MExecution is either removed or never reached. Read as the run
+  that Dorc performs, a removed MSite has no moment at which a law can be asked; that is the hole.
+- **[TYPED]** on which run the specification models: "The model, if we're talking about the net
+  object written into the specs/ dir, needs to span *both*, and be able to make falsifiable
+  statements that span them?"
+- **[TYPED]** "To me, the predecessor's executions are about the *runtime*, not the book. The book
+  has a separate, by-line (by-site) conceptualization."
+- **[TYPED]** "I'd also be careful of any encoding that *depends* on our praxis/habit of only
+  doing pure removals. There *are* things that are technically mutations/rearrangements that may
+  come into play, as much as they are generally verboten to our product-statement, they're not
+  *literally impossible*; and some user-invisible ones may come into play."
+- **[TYPED]** the objects: "1. the authored book, by lines (well, sites.) 2. the generated plan,
+  by lines/sites. 3. within the model, what the authored book *would have done* without Dorc (a
+  translation of sites into executions); 4. within the model, the Dorc-produced series of actual
+  executions (the generated plan, translated into executions.)"
+- **[CONDUCTOR]** put four things that those objects need around them. **[TYPED]** "Your 'what
+  the four need around them' points are all good ones, all strong ack."
+  - The shared probe: both runs start from one probed world, and the plan is generated from what
+    was measured there. After it each run has a world history of its own. The run of the book as
+    written is never observed.
+  - The site correspondence: which MSite of the plan came from which authored MSite, and how.
+    Removal is one case. A guard is not a removal: one authored MSite becomes a check and the
+    original, and the book's author wrote no check.
+  - The run correspondence: which moment of the one run answers to which moment of the other. A
+    guard gives the plan's run steps that the book's run lacks, and a command that branches on a
+    removed command's exit status can send the two runs down different paths.
+  - What agreement means: a vouch says that a second run of its command is noise that its author
+    accepts, and does not say that it changes nothing. So the two runs need not end in equal
+    worlds. The law that spans them says that, at each corresponding moment, the license for
+    what Dorc did there still held; the step from a license that held to an acceptable outcome is
+    the vouch's. **[TYPED]** "hard agree that you've notated a core product distinction that I
+    obviated."
+- **[TYPED]** a lean, and "this isn't a ruling for you right here in specific": "my lean is
+  generally reaching for faithful reproductions/encodings first, and worrying about
+  oh-no-solver-performance later." And: "there's potentially some situations where a timing-out
+  rule that is more-direct-representation-of-intent/more-direct-representation-of-the-design-question,
+  is still more valuable than a non-vacuous-green that is still more-arcane/less-tied-to-the-design-problem
+  it's supposed to be forcing." **[HUMAN]** the specification is a forcing function for precise,
+  monotonic design sittings, and those are harder to hold over an encoding that is less
+  one-to-one; CI is becoming faster and some caps may loosen; the work is near the edge of what
+  Alloy suits.
+- **[TYPED]** on the four objects: "I wasn't ruling the 2x2 encoding, just using it as an object
+  of discussion to make sure neither you nor I were missing anything."
+- **[CONDUCTOR]** put: with agreement read as licenses that hold at corresponding moments, every
+  law that spans the two runs reads the world of the run that Dorc performs, so a world history
+  for the run of the book as written has no law that reads it. **[TYPED]** "I ack leaving out
+  work that has no meaningful consumer; I am happy to table such and get back to all the open
+  holes."
