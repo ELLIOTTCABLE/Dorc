@@ -657,3 +657,38 @@ nothing was run.
   command was solved. **[CONDUCTOR]** by hand: where the axiom holds, each arrival is a position
   in the old sense, so the new law follows from the law over positions, which had no
   counterexample at this scope (§ 7.4).
+
+## § 10-a-writer-whose-own-entry-is-stale
+
+2026-11-30, the same conductor, the human present. Over the second hole of `311:3.6`,
+`ask-what-a-rule-owes-for-a-key-that-moved` (§ 4.4), and
+`ask-does-sparing-owe-staleness-of-the-writers-entry` (§ 7.3). Nothing in `specs/` was edited
+for it and nothing was run.
+
+- **[CONDUCTOR]** put: the invalidation design is intact. `staleAt` gives the right verdict for a
+  writing MSite's own entry; the sparing test and the three invalidation rules do not ask for it,
+  and compare that entry as the probe measured it. `compareAt` is defined and nothing reads it.
+- **[CONDUCTOR]** first proposed that such an MSite's writeset is ⊤. **[TYPED]** against it: "I'm
+  unconvinced that the correct narrow truth *here* is wide-open, writes-anything." And: "it seems
+  absurd to me to assume any command will suddenly disturb *unrelated concepts in
+  conceputally-unrelated stores*".
+- **[CONDUCTOR]** withdrew ⊤ as the rule. The verb author's statement stays true: the MSite writes
+  what its entry MRefers to now, and only which MReferent that is has been lost. The entry is
+  therefore read as the nearest level of its own chain that is not stale, given whole; ⊤ is the
+  case where no level is left. The store that the entry was in at the probe is not the bound,
+  since a route can leave that store.
+- **[TYPED]** "Okay, I fully ack." And: "as long as the kill remains within the declared type (so
+  to speak, I'm glossing), this reads to me as "inherently correct.""
+- **[HUMAN]** the floor is costly, and it compounds badly with the other conservative rules of
+  the model; it is what is true all the same. Two costs were put and read. The first: with the
+  token rule as mechanized (`312f` § 12), the second of two writes under one MParent has a stale
+  entry, so the widening reaches far. The second: a book that makes or re-points a name and then
+  writes through it (a release directory and its link; a mount and a write beneath it) is
+  widened on each day that the maker runs, and a narrower answer needs the maker to state its
+  result, which `311:3.3.1` excludes today.
+- **[TYPED]** the standard for this line: "*this* line of the spec needs to be inherently
+  correct, regardless of cost or effect on other unrelated open-holes".
+- **[HUMAN]** on separation across MSorts, a correction of the human's own example: DISJOINT
+  needs two chains that meet and one definition that tells them apart; two unrelated MSorts read
+  as nobody having spoken. The widening changes nothing there: an exact write is not spared
+  against an unrelated MSort either.
