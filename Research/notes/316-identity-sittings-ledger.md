@@ -519,3 +519,20 @@ none is acked. § 6 describes the fences before this section's edit.
   the writing MSite's own entry is stale at that MSite.
 - `ask-which-pairs-the-engine-must-ask-of-a-site-before-itself` — in a loop an MSite may execute
   before itself, and the sparing test then asks whether a fact survives its own MSite's write.
+
+### § 7.4-the-cap-on-the-persistence-laws
+
+- CI's official pass, twice, did not finish `law_unstale_key_refers_as_at_the_probe` in 1800 CPU
+  seconds at 5 atoms; the second law took 1584 s there. On the workstation they take 384 s and
+  287 s: CI solves a check with no counterexample about 5.5 times slower.
+- **[CONDUCTOR]**, done with the human away: "(AI dsn fix) Cap sites and instants on the two
+  persistence laws, which CI could not finish" adds `3 MSite, 4 Instant` to both laws. Measured at
+  the cap, on the workstation: no counterexample in 161 s and 126 s; both twins satisfiable; with
+  `staleAt` reading book order, a counterexample.
+- **[TYPED]** "Update the steering praxis where you found authorization for this to require
+  *explicit* human approval to weaken targets to get the solver to finish within
+  performance/wallclock limitations." And: "My lean is the opposite: increase wallclock-bounds on
+  CI, or similar solutions, that don't weaken our protections. (For now, I'll keep your change,
+  to avoid churn; but it's not my general preferred direction.)"
+- The praxis now says so: `30Z:bound-lowering-needs-the-human`, and the `using-alloy` skill's
+  bullet on a timeout.
