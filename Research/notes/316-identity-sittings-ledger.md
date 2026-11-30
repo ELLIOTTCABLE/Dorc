@@ -345,3 +345,97 @@ AI-run, Windows, glucose, each solved fresh, 5 atoms and 13 statements unless sa
 - The premise `eachSiteExecutesAtMostOnceInBookOrder` joins the two orders and keeps loops out.
 - An MSite that does not execute has no instant, so the persistence law says nothing where a
   command is elided.
+
+## § 6-runtime-order-in-the-fences
+
+2026-11-29, a successor conductor (Fable 5.2), the human present for the direction and away for
+the build. § 5.3 describes the fences before this section's edits.
+
+### § 6.1-rulings-and-acks
+
+- **[TYPED]** "As a tune, assay-work can be completed by an Opus subagent; I suspect it doesn't
+  need your direct attention. And ack, no opaque-review is relevant to any of this. ai/main is
+  yours; the sibling has a worktree."
+- The conductor put that an instant is a state of the world, the probe and then the state after
+  each MExecution, where the fences had the state before each. **[TYPED]** "Ack the problem, with
+  one tune: I'd lean towards, if these are things being named/architected, if we're specializing
+  out "probe" and not just calling it "before a" ... mirror that for the end? "after c" should be
+  "final" or similar. Non-critical though; proceed as you see fit. (Rationale:
+  line-numbers/site-IDs may churn as things are added/removed; and for a lot of logic/spec-text,
+  the *whole point* is a description of the final state. Having to rewrite every statement about
+  the "final state" after every time an internal ID moved or split or a line was added would be
+  noisy.)"
+- **[CONDUCTOR]**, put to the human in chat and not answered one by one:
+  - the persistence law is asked at positions, with no premise about the engine's order; the
+    engine's axiom is a premise of a second law, about the instant before a real MExecution;
+  - the untouched-route law no longer names an MSite that the writing MSite precedes; nothing in
+    it used that MSite;
+  - one more pair in the engine's order makes more MKeys stale and also makes `spared` true of
+    more pairs; the second is harmless, since the sparing law's conclusion reads no order.
+
+### § 6.2-the-edits
+
+- "(AI re tool) Call the harness's book-order field sitesBefore, after the nack of above" and
+  "(AI new tool) Admit a bare for head and its done as book lines that are not sites" (an Opus
+  builder): assay's harness field is `sitesBefore`; a book may hold `for NAME in WORDS; do` and
+  `done` as lines that are no MSite. Every other control structure in a book stays a refusal.
+- "(AI re dsn) Follow sitesBefore, and call runtime order executionsBefore".
+- "(AI dsn new) Put writes on executions, read the engine's own order, and ask persistence at
+  positions":
+  - `311:1.11.3`: an MExecution holds what it writes; `World.siteWrites` is gone. An instant is
+    the state after an MExecution. `executedBy`, `instantBefore`, `executionAfter`, and
+    `finalInstant` are derived there; all four are fence names and no model term.
+  - A completion record is true at an instant when the MExecution after that instant, where it is
+    of the record's MSite, writes within what the entries MRefer to at that instant. The sparing
+    law and the untouched-route law concern the MExecution after their instant.
+  - `311:3.3`: the engine holds `mayExecuteBefore`, an uninterpreted relation over MSites that an
+    MSite can bear to itself. `staleAt` and `sparedBy` read it. `engineOrderCoversRuntimeOrder` is
+    the engine's axiom about it.
+  - `311:3.6`: the premise `eachSiteExecutesAtMostOnceInBookOrder` is gone. The law is asked of
+    every MSite at every position of it: an instant by which the shell has executed only MSites
+    that may execute before that MSite. A second law asks the same at the instant before a real
+    MExecution, under the engine's axiom. The two holes keep their names and their meaning; each
+    is restated over what an MExecution writes and the instant before it.
+  - `311w`: each book pins the engine's order, and each book with a writing MSite pins an
+    MExecution for it. A new kill removes the engine's axiom.
+- "(AI dsn new tests) Pin a loop that re-points a link, where book order misses the stale key":
+  `311w:3.6.2-a-book-a-link-repointed-in-a-loop`.
+
+### § 6.3-measurements
+
+AI-run, Windows, glucose, each solved fresh, 5 atoms and 13 statements unless said.
+
+- The persistence law over positions: no counterexample, 384 s. Its twin asks for an MSite with
+  no MExecution, an MSite with two, a write, and a move: satisfiable.
+- The second persistence law: no counterexample, 287 s; its twin: satisfiable.
+- The sparing law, at 4 atoms and 10 statements: no counterexample; its twin: satisfiable. The
+  twin of the untouched-route law: satisfiable.
+- Both hole witnesses: satisfiable. The kills without the token rule, without the routing rule,
+  and with an engine's order that misses a pair: satisfiable. One sparing kill and one
+  untouched-route kill, each by a false completion record: satisfiable.
+- By hand, on a scratch copy: with `staleAt` reading book order, the persistence law has a
+  counterexample.
+- The loop book, the reboot book, `two_volumes_of_one_issuer`, and
+  `stage_five_the_list_file_named_in_the_route`, hot tier: every MSite has no counterexample and
+  each book's run is satisfiable.
+- Both documents whole, hot tier: no command returned a definite result that differs from its
+  `expect` or from the committed lock's result for the same command. Of the specification's 37
+  commands, 9 timed out at 120 s, the two persistence laws among them. Of the tests document's
+  104, 11 timed out, 3 were deferred, and 4 did not start; 5 kills are unsatisfiable, as the
+  committed lock records them.
+
+### § 6.4-readings-unacked
+
+All **[CONDUCTOR]**; the first two are marked UNACKED in `311:3.6`.
+
+- `read-a-position-is-wider-than-a-place-the-shell-reaches` — the fences hold no control flow, so
+  a position of an MSite is every instant whose executed MSites all may execute before it. That
+  includes instants at which the shell would never reach the MSite. The law is then stronger
+  than Dorc needs, and it still has no counterexample.
+- `read-writes-are-read-against-the-instant-before` — a completion record compares what an
+  MExecution writes with what the entries MRefer to before it. A command that creates the thing
+  it names writes an MReferent that no entry MRefers to before it.
+- `read-no-instant-between-the-probe-and-the-first-execution` — a move there was inside the first
+  hole and is now not a world of the model.
+- `fnd-assay-copies-the-reserved-words` — assay's test for a structure line copies the syntax
+  crate's private list of reserved words.
