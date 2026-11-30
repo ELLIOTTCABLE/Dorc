@@ -26,8 +26,8 @@ publish = false
 # a second textual encoding would be a second thing a reader might accept.
 [dependencies]
 dorc-receipt = { path = "../receipt", version = "0.0.0" }
-# Until RUSTSEC-2026-0374 clears (spike/deny.toml): keep i18n-config/basic-toml
-# confined to age's build-time proc macros; never add them as runtime parsers.
+# NOTE[temporary-receipt-advisories]: until RUSTSEC-2026-0374 clears (spike/deny.toml),
+# keep i18n-config/basic-toml in age's build-time proc macros, never runtime parsers.
 age = { version = "=0.12.1", default-features = false, features = ["armor"] }
 ed25519-dalek = { version = "=2.2.0", default-features = false, features = [
    "std",

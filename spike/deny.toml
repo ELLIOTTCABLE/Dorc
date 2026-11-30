@@ -12,7 +12,7 @@ private = { ignore = true }
 # Raise-to-the-human: widening `skip` is the human's decision, never an agent's.
 multiple-versions = "deny"
 wildcards = "deny"
-# Temporary advisory boundaries below: new consumers must not inherit these exceptions.
+# NOTE[temporary-receipt-advisories]: remove these bans/features with the exceptions below.
 deny = [
    { crate = "i18n-config", wrappers = ["i18n-embed-fl", "i18n-embed-impl"] },
    { crate = "elliptic-curve", wrappers = ["p256", "primeorder"] },
@@ -48,6 +48,7 @@ unmaintained = "all"
 unsound = "all"
 patched = "deny"
 unused-ignored-advisory = "deny"
+# NOTE[temporary-receipt-advisories]: remove expiry/ignores once upstream clears all three.
 ignore-expiry = "2026-12-30"
 ignore = [
    { id = "RUSTSEC-2026-0374", allow = ["i18n-config@0.4.8"], reason = "basic-toml 0.1.10: unmaintained; only build-time i18n proc macros, no runtime parser. Await i18n-config release replacing it." },
