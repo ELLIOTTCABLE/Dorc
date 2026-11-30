@@ -2588,6 +2588,29 @@ Scope: the untouched-route law runs at nine statements because its twin's witnes
 > Cells whose MFullyQualifiedKeys do not pass through it are untouched.
 > "Keyed by Boot" and "invariant across Boot" are the shape of the MFullyQualifiedKey, not declarations.
 
+#### § 3.3.2-where-the-engine-widens-less-than-the-fences
+
+The fences of 3.3-invalidation-three-mutator-species widen a stale lookup further than the rule
+that was ruled, because the exact rule reads itself and Alloy admits no recursion. The block
+below is that rule, stated as changes to the fences and nowhere else. It is residue: the checker
+reaches the fences only.
+
+<!-- normative -->
+> The engine's rule for an MSite that writes through a stale lookup is the rule of the fences of 3.3-invalidation-three-mutator-species, with three changes.
+> First change: an MSite writes through a stale lookup only in the first case of the fences.
+> In that case, the engine reads the entries of the earlier MSite as this rule widens them.
+> The fences read those entries as their authors declared them, and add the second case in place of that reading.
+> Second change: the engine widens only a looked-up entry whose own MResolution an earlier MSite invalidated.
+> The fences widen every looked-up entry of the MSite.
+> Third change: the engine reads a widened entry as one level of the entry's own chain, given whole.
+> That level is the nearest level that is not stale at the MSite.
+> The entry's own chain is its MParent-Catalog, then the MParent of that MKey, and each MParent above (1.6-parent-one-per-key).
+> The engine reads a widened entry as ⊤ only where no level of that chain is an MKey that is not stale at the MSite.
+> The fences try the MParent-Catalog and no level above it.
+> Under each change, the engine withdraws an answer only where the fences withdraw it.
+> The laws of this document read the fences.
+> Where the engine's rule and the fences differ, no law of this document reads the engine's rule.
+
 Routing mutations: a mount, a symlink replacement, a rename, a user added, a hostname change, a write to any environment variable, cwd, or configuration a lookup reads. `userdel alice; useradd alice` invalidates every MResolution of the old MKey. Lifecycle mutations: a reboot, a re-provision; the MRoot-adjacent MKey they write is a boot's or a tenure's.
 
 ### § 3.4-entry-and-lends
