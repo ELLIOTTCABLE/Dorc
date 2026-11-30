@@ -259,8 +259,11 @@ until it goes unsat.
   slow model. A `var` relation carries one hidden extra column, and the encoder refuses outright
   when a relation's domain size to the power of its arity exceeds a 32-bit integer.
 - The reported primary variables are the honest size readout; vars and clauses follow from them.
-- A timeout is a result about the encoding or the scope, not a reason to wait longer. Look for
-  closures taken per pair, higher-arity fields, and integers; lower the scope on that command only.
+- A timeout is a result about the encoding or the scope. Look for closures taken per pair,
+  higher-arity fields, and integers, and make the encoding cheaper without changing what it says.
+  Never lower a scope, or weaken a claim in any other way, to fit a time or memory limit without
+  the human's explicit approval of that one change: a smaller scope is a smaller claim. Report the
+  timeout with its size and ask; more time for that command is preferred over a smaller scope.
 - Bounded temporal checking defaults to ten steps and returns the shortest counterexample;
   `for 1.. steps` is unbounded and needs an external complete model checker, which the pinned jar
   does not ship, so it errors here. Check bounded first, then unbounded only when bounded finds

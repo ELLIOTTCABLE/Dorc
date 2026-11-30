@@ -255,13 +255,21 @@ Low priority, and to be tuned in use [CONDUCTOR].
 - A bound is the adversary's headroom above what a scenario names, not a budget to maximize.
   Unnamed kinds are what a bound caps; named atoms are exact and free.
 - Raise a bound only when a twin is unsat for want of atoms, to the least count that seats the
-  witness plus a little headroom, and say why beside it. Lower a bound only for cost, only on the
-  command or scenario that does not finish, never on the shared ceiling, and if lowering makes a twin
-  go unsat you went one too far.
+  witness plus a little headroom, and say why beside it. **`bound-lowering-needs-the-human`** [TYPED 2026-11-30] — never lower a bound, or weaken a
+  check in any other way, so that the solver finishes inside a time, memory, or wall-clock limit,
+  without the human's explicit approval of that one change. A smaller bound is a smaller claim:
+  it removes worlds the adversary could have used. The preferred answer to a command that does
+  not finish moves the limit and keeps the claim: a higher budget or ceiling for that command in
+  CI, or a cheaper encoding of the same statement. Until the human answers, the command stays at
+  its bound and its timeout is recorded as residue. Where the human does approve a lower bound,
+  it is on the one command that does not finish and never on the shared ceiling, the reason is
+  recorded beside it, and a twin that goes unsat means it went one too far.
 - Cost lives in the free-universe laws: subset-quantified statements and transitive closures taken
   per pair. Prefer an encoding that walks a chain once over one that closes it per pair; where the
-  cost is inherent, cap that document's scenarios below the shared ceiling and record the reason. A
-  timeout is a result to read, with its translation size, and never a reason to wait longer.
+  cost is inherent, say so to the human with the measurement, and ask
+  (`bound-lowering-needs-the-human`). A timeout is a result to read, with its translation size;
+  whether to give that command more time is the human's call, and it is preferred over a smaller
+  bound.
 - In the hot loop, run the one law or the one scenario you are fighting, not the document: every
   scenario is its own module and every command has a name, so the smallest run is always available
   (5-assay-vocabulary-and-forms).

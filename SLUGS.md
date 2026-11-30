@@ -942,6 +942,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 30Ta (1)
 
+## bound-lowering-needs-the-human
+- defined: —
+- cited: 30Z 311 316 (4)
+
 ## 27H:brace-verdict-loud-reject
 - defined: Research/notes/27H-value-recipe-reshape-landing.md:48 — (`27D` disposition-brace-verdict-silent) — a `#{a,b}` on a
 
