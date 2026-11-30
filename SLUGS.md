@@ -3460,6 +3460,9 @@ row's `near:` line refreshes only when that row's other lines change.
 ## 312cb:fnd-route-examples-foreclose-the-acked-repair
 - defined: Research/notes/312cb-identity-model-crosscheck-fable-a.md:302
 
+## 30Xc:fnd-runner-drives-spell-absolute
+- defined: Research/notes/30Xc-macos-burn-down-ledger.md:358 — — the two looms fail because the runner's own drives (the
+
 ## 30Xc:fnd-sandbox-unification-is-not-trivial
 - defined: Research/notes/30Xc-macos-burn-down-ledger.md:303 — — the cli tests' sandbox and hostsim's
 

@@ -9,11 +9,11 @@
 
 ## §0 — state
 
-- macOS reds: 19 → 2, after the §1, §2 and §4 landings.
-- Left: the two looms (`fnd-load-keys-split-by-spelling`). They wait on
-  `rul-one-file-one-identity-at-the-edge` (queued) and on
-  `fnd-duplicate-declarer-composes-contested-helper` (`ask-duplicate-declarer-priority`,
-  `ask-engine-fix-before-green`).
+- macOS reds: 19 → 2 → 0 locally, after the §6 landings; CI proof rides the §6 pull request.
+- Open, pinned rather than fixed: `rul-one-file-one-identity-at-the-edge` (queued; pin
+  `p-x-symlinked-spelling-recognizes-its-dependency`) and
+  `fnd-duplicate-declarer-composes-contested-helper` (pin
+  `p-x-contested-helper-withholds-every-copy`; `ask-duplicate-declarer-priority`).
 - A local `gate:full*` on macOS stays red on the floor lane, by design (§4).
 
 ## §1 — sitting one (2026-09-30): the first macOS run
@@ -231,7 +231,7 @@
   whether it also takes a row in `ANALYZER-NEEDS.md`. OPEN.
 - **ask-engine-fix-before-green** — resolving the e2e scratch root would turn both looms green
   and hide the engine finding on every platform. Proposed: land the engine fix, or an `xfail:`
-  pin for it, first. OPEN.
+  pin for it, first. RULED §6: the pin, before the green.
 - **ask-key-identity-at-edge** — whether one file under two spellings is one source to Dorc.
   RULED §4 (`rul-one-file-one-identity-at-the-edge`); queued.
 - **ask-floor-shell-on-macos** — CLOSED §4: the floor differential runs on Linux.
@@ -350,4 +350,38 @@
   platform; `cfg(unix)` tests are out of this pass.
 - The `on_windows` modules are not compiled here (no Windows target on this machine); each move
   is mechanical, rustfmt parses them, and the item sets are unchanged. They wait on a Windows leg.
+
+## §6 — sittings five and six (2026-10-08, 2026-11-30): the runner's own drives
+
+### Finding
+
+- **fnd-runner-drives-spell-absolute** — the two looms fail because the runner's own drives (the
+  framing probe, `framed_results`; the artifact battery, `run_round_trip`) build their argv in
+  `shared_args`: every top-level `*.oracle.sh`, glob-sorted, spelled absolute. The session's own
+  `$ dorc` line is relative and is not the cause. Below macOS's `/var` link the absolute spelling
+  splits load keys (`fnd-load-keys-split-by-spelling`).
+
+### Typed record
+
+- `[TYPED]` (10-08) Code written under a fiddle-and-experiment remit is not kept.
+- `[TYPED]` (10-08) The runner does not use absolute paths artificially; it matches default user
+  behaviour. A few unit-sized tests pin the absolute spellings it exercised before.
+- `[TYPED]` (10-08) Oracle order varies per case; the harness does not force it.
+- `[TYPED]` (10-08) Setup a session does before an invocation: replaying the prefix is preferred
+  over modelling shell state in Rust; sessions are real shell sessions on purpose.
+- `[TYPED]` (11-30) No green that hides a known bug; an xfail pin is acceptable.
+- `[TYPED]` (11-30) Tests run as normal users do, and their setup is explicit in the test file.
+- `[TYPED]` (11-30) Deriving the drives' book and `--pre-source` operands from the session's own
+  line is the better design, nacked for now; relative operands land. The route not taken is noted
+  at `shared_args`.
+
+### Landed (branch `ai/macos-green`)
+
+- `1d091162` — `operand_spellings.rs`: absolute and relative operands through the spawned harness,
+  and the symlink pin.
+- `14ef6b98` — `mise run test` passes several filters to the doctest half.
+- `de5a6d92` — pin `p-x-contested-helper-withholds-every-copy`: a byte-identical copy at a second
+  path reproduces `fnd-duplicate-declarer-composes-contested-helper` on every platform.
+- `2b400b61` — the runner's drives take relative operands; `closed-loop`, which stands outside
+  the case dir, re-anchors them.
 
