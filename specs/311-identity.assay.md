@@ -2755,7 +2755,7 @@ check law_unstale_key_refers_as_at_the_probe {
    everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles implies
       all i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and not staleAt[s, k] implies
          k.mRefersTo[i] = k.mRefersTo[ProbeInstant]
-} for 5 but 4 Int, 13 Claim
+} for 5 but 4 Int, 13 Claim, 3 MSite, 4 Instant
 
 run law_unstale_key_refers_as_at_the_probe_premise {
    everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
@@ -2771,7 +2771,7 @@ check law_unstale_key_refers_as_at_the_probe_where_its_site_executes {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles implies
       all e: MExecution, k: MKey | not staleAt[e.ofSite, k] implies
          k.mRefersTo[instantBefore[e]] = k.mRefersTo[ProbeInstant]
-} for 5 but 4 Int, 13 Claim
+} for 5 but 4 Int, 13 Claim, 3 MSite, 4 Instant
 
 run law_unstale_key_refers_as_at_the_probe_where_its_site_executes_premise {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
@@ -2830,10 +2830,11 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > That twin asks for a world where such an MKey MRefers to an MReferent at the instant before that MExecution.
 > In that world, an MExecution before that MExecution is an MExecution of the same MSite, and an MKey is above the identity of the MKey.
 > In that world, an MExecution before that MExecution writes something, and some MKey has moved at an MExecution before it.
+> Each of the two persistence laws, and each of their twins, asks over worlds of at most three MSites and four instants.
 > A third law: where an MSite invalidates an MKey by the lifecycle rule, the MSite invalidates that MKey by the token rule.
 > The premise twin of `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` asks for a world where an MSite invalidates an MKey by the lifecycle rule.
 
-Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, where the first law takes about six minutes and the second about five. Five atoms seat the probe and up to four MExecutions; the first twin's world needs two, of one MSite, beside an MSite that never executes. At nine statements an earlier form of the first twin had no instance while its law had no counterexample; at thirteen each twin has an instance. The least count that seats either twin is not measured.
+Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, with MSites capped at three and instants at four. The cap is for cost, on these commands only: at five of each, the first law took about six minutes on a workstation and did not finish in 1800 CPU seconds in CI's official pass, twice; at the cap it takes under three minutes on the workstation. Four instants seat the probe and three MExecutions; the first twin's world needs two MExecutions of one MSite beside an MSite that never executes, so the cap leaves the adversary one MExecution and one MSite beyond the witness. With `staleAt` reading book order, the first law has a counterexample at the cap. At nine statements an earlier form of the first twin had no instance while its law had no counterexample; at thirteen each twin has an instance. The least count that seats either twin is not measured.
 
 UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
 can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
