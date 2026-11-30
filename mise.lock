@@ -46,6 +46,13 @@ url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_
 url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924919"
 provenance = "github-attestations"
 
+[[tools."cargo:cargo-deny"]]
+version = "0.22.2"
+backend = "cargo:cargo-deny"
+
+[tools."cargo:cargo-deny".options]
+locked = "true"
+
 [[tools."cargo:hk"]]
 version = "1.53.0"
 backend = "cargo:hk"
@@ -101,43 +108,38 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/431301821"
 provenance = "github-attestations"
 
 [[tools."github:EmbarkStudios/cargo-deny"]]
-version = "0.19.8"
+version = "0.22.2"
 backend = "github:EmbarkStudios/cargo-deny"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.linux-arm64"]
-checksum = "sha256:67ef48056523d27f58a527c5e49172bc24758f7b8147998d47219d45b181c354"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431892981"
+checksum = "sha256:e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801044294"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.linux-arm64-musl"]
-checksum = "sha256:67ef48056523d27f58a527c5e49172bc24758f7b8147998d47219d45b181c354"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431892981"
+checksum = "sha256:e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801044294"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.linux-x64"]
-checksum = "sha256:70e769ae3872e34d45132b17040859175e11401dc12dddb0303e0b8c7d088f3f"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431892850"
+checksum = "sha256:9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801043672"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.linux-x64-musl"]
-checksum = "sha256:70e769ae3872e34d45132b17040859175e11401dc12dddb0303e0b8c7d088f3f"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431892850"
+checksum = "sha256:9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801043672"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.macos-arm64"]
-checksum = "sha256:24bbdbe694f9b0cc00b721d94cbd5a8f967eb9a4d2ee99351aa246a69b33ae4f"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431892654"
-
-[tools."github:EmbarkStudios/cargo-deny"."platforms.macos-x64"]
-checksum = "sha256:dcd997dd8b7039015cd6f72d4feff64a21f5a6ec905e463751df80e70d82886c"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431893129"
+checksum = "sha256:901e729e66a544985d85762b75d6e109e06a67372c8176a4faf7ef30ec2468cd"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801047236"
 
 [tools."github:EmbarkStudios/cargo-deny"."platforms.windows-x64"]
-checksum = "sha256:7db40a864ea299304e3a6c1d9f647fa8f554bb0353e181f63955b21c0dc57cd0"
-url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.8/cargo-deny-0.19.8-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/431893877"
+checksum = "sha256:da696b3647f5a661d599807cadb13ed120e56fb421ee3ef113082c274194572c"
+url = "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/EmbarkStudios/cargo-deny/releases/assets/801050064"
 
 [[tools."github:leanprover/elan"]]
 version = "4.2.3"
