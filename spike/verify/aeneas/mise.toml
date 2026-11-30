@@ -26,7 +26,7 @@
 # halves cannot drift the way separate pins would. `minispec/lakefile.toml` requires the
 # same revision, so the generated code and the Lean library it imports cannot drift
 # either.
-"github:AeneasVerif/aeneas" = { version = "nightly-2026.08.13-daa85d7", asset_pattern = "aeneas-linux-x86_64.tar.gz", extract_all = true, os = ["linux"] }
+"github:AeneasVerif/aeneas" = { version = "nightly-2026.08.13-daa85d7", asset_pattern = "aeneas-linux-x86_64.tar.gz", os = ["linux"] }
 
 # Dictated, not chosen: verbatim the `rust-toolchain` file inside the charon tarball.
 # charon-driver links against this nightly's librustc_driver and `rustc-dev` supplies
