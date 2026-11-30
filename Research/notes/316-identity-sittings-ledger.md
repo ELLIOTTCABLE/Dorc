@@ -1214,3 +1214,20 @@ measured.
   solver holding the machine. **[CONDUCTOR]** the two forms are equal by hand: each old body says
   that a set is inside a list for every covered MKey, and each new body says that the set minus
   the list is empty for every covered MKey.
+- **[TYPED]** "no opaque review is owed on this arc". **[HUMAN]** the conductor measures when the
+  machine is free and rebases when `ai/main` has landed and locked, alone; correctness outranks
+  completion, and a step that risks it is left undone.
+- Measured before the rebase, at this branch's tip (Windows, glucose, each a targeted slice
+  solved fresh; the hot tier's 120 s for each command unless marked). On the scratch copy, at
+  `5 but 4 Int`: each reworded `isTrue` agrees with its old body in every world, no
+  counterexample, and a world with something outside each closure exists. On the documents:
+  `law_disjoint_is_sound`, `law_same_is_sound`, and `law_sparing_is_sound` have no counterexample
+  and satisfiable twins, the first without the exclusion that `316` § 5 deleted and the third
+  without the third-thing exclusion and under the chain fact; `kill_disjoint_is_sound_closes_identified_in`
+  is satisfiable; four other sparing and DISJOINT kills are satisfiable as the lock has them;
+  `kill_sparing_is_sound_finishes_entailment` is unsatisfiable, the red the lock accepts.
+  Unmeasured: `law_disjoint_is_sound_at_unequal_depth` has a satisfiable twin and timed out at
+  120 s and again at the gate tier's 600 s; `law_region_disjoint_is_sound`,
+  `law_exclusion_readings_agree`, `law_sparing_is_sound_with_a_store_on_the_chain`, and
+  `law_compare_disjoint_is_sound` timed out at 120 s, each a ceiling item before this branch. No
+  book was run: the work on `ai/main` rewrites most of them.
