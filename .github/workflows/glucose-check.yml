@@ -35,13 +35,16 @@ jobs:
           echo "mise install took $(( $(date +%s) - start ))s"
           du -sh "$(mise where zig)"
           ls "$(mise where zig)/bin"
+      # That commit's own compiler, since today's renames a harness sig its specification still names.
       - name: compile the law as CI last measured it with the jar's glucose (7eb7912)
         run: |
-          mkdir -p .tmp/spec
-          for f in 311-identity.assay.md shared.assay.md shared-laws.assay.md; do
-            git show 7eb7912f643b8a4835750deb090a9e71b3151031:specs/$f > .tmp/spec/$f
-          done
-          mise run assay -- --out "$PWD/.tmp/law" .tmp/spec/311-identity.assay.md > .tmp/compile.json
+          old="$RUNNER_TEMP/old"
+          mkdir -p "$old" .tmp
+          git archive 7eb7912f643b8a4835750deb090a9e71b3151031 | tar -x -C "$old"
+          (cd "$old" && CARGO_TARGET_DIR="$RUNNER_TEMP/old-target" cargo run -q --profile tooling \
+            --manifest-path spike/Cargo.toml -p internal-tooling -- assay --out "$GITHUB_WORKSPACE/.tmp/law" \
+            "$old/specs/311-identity.assay.md" > "$GITHUB_WORKSPACE/.tmp/compile.json")
+          shasum -a 256 .tmp/law/*.als
           printf 'module small\nsig A { f: set A }\nrun { some f } for 3\ncheck { all a: A | a in A } for 3\n' > .tmp/small.als
       - name: a small model, building glucose on first use, with the built one required
         env:
@@ -63,7 +66,7 @@ jobs:
               lsof -p "$pid" -Fn | sed -n 's/^n//p' | grep glucose | sort -u
             fi | while read -r lib; do echo "  $lib $(shasum -a 256 "$lib" | cut -c1-64)"; codesign -dv "$lib" 2>&1 | head -3 || true; done
           done
-          wait "$runner"
-          rc=$?
+          rc=0
+          wait "$runner" || rc=$?
           cat .tmp/law.json
           exit $rc
