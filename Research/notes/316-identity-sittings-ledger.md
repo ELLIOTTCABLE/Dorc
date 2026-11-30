@@ -1160,3 +1160,57 @@ nothing was run and nothing in `specs/` was edited. Nothing in this section is r
   another party that takes a month. **[TYPED]** "my intuition is that warrant-vs-inheritance is
   an implementation detail that can be swapped for nearly any warrant in the spec. I'm just
   nattering."
+
+## § 8-a-closure-says-what-is-outside-it
+
+The same sitting. Hand reasoning; one solver run was refused for contention and nothing was
+measured.
+
+- **[CONDUCTOR]** put: the human's line by where speech came from and the conductor's line by type
+  of statement are two rules that differ on a single author's complete description and on the
+  clone case; a law could be stated over where the thing that falsifies a promise sits. **[HUMAN]**
+  much of that is best left out of the mechanization for now, or deferred. **[TYPED]** the
+  proposal: "we stick to the simple-ish ternary-lift (true/false to true/bet/false, basically,
+  ish); and thread that through the implementation/types/arities ... but not try, quite yet, to
+  encode "same-file-ness" or any other sort of *source* of bet-ness, for now." **[HUMAN]** the
+  sitting's reason: laws and truth sentences were being forced to answer true or false where
+  neither is correct at some state of the world, and the work churned against false readings; the
+  richer result may be collapsed at a higher level into today's behaviour, with no flag encoded.
+- **[CONDUCTOR]** put: a three-valued result that the laws then treat as true or not true changes
+  no law, since "false or lost" is "does not hold". **[HUMAN]** not a ruling: sparing is mostly
+  behind the flag and is a part of the product that fails quickly among complex actors; a checker
+  that stops at the first world where something is not true does little work, so lean toward
+  keeping such worlds valid.
+- **[CONDUCTOR]** put, as a correction of its own two turns: the checker also chooses what was
+  said, so for a world where a closure does not hold it examines the same world with that closure
+  unspoken; a change to the laws would buy a check of which statement a wrong answer rested on,
+  and no more holes of the kind being closed. **[TYPED]** on the measure of value: "The goal is
+  "we make less net LoC to the spec, because each spec-change-line is risky."" **[HUMAN]** a
+  sitting deep in one topic encodes its reasoned result once, in a few lines of Alloy and tests,
+  into an architecture that lets richer checking arrive later with no edit to the delicate
+  sentences about individual things, even where some of that architecture looks idle today.
+- **[CONDUCTOR]** put under that measure: the sentences for each statement species are the many
+  and delicate ones and take the richer encoding once; the laws are few and read every species
+  through one premise, so what a law does with the richer result changes later in one place. The
+  slot records what failed a statement and no verdict: a verdict at each species would decide
+  early what is a lost bet and what is a broken promise, the question deferred, and every species
+  would be reopened when it is settled. One species at a time, at the sitting that works it.
+  **[TYPED]** "I think ack everything I read."
+- **[TYPED]** the instruction: "try to implement this approach as cleanly as you can, in the
+  worktree"; "attempt surgical fixes where possible. There's a broad refactor in ai/main about to
+  land that will conflict with much of this, so work carefully."
+- Applied on `ai/r31-identity-sittings-conductor`, one commit, "(AI dsn re) Have each effects
+  closure say what is outside it; true when nothing is". The closed may-read set
+  (`311:2.5-may-read-the-readset`) and the finished record (`311:2.6-may-write-the-writeset`)
+  each gain a function `outside`, from an MKey the statement covers to each MReferent that the
+  statement says does not exist; each `isTrue` is that nothing is outside, the meaning it had.
+  The translation of each is rewritten to match, and one bullet of the Conventions states the
+  form for any species that closes a list. No law, no other species, and nothing in `311w` is
+  touched: the two sparing kills that falsify these closures already ask for a world with
+  something outside.
+- Checked: the document compiles and parses with no lint and no Alloy warning; the new normative
+  sentences carry no finding of the STE linter. Not measured: a scratch copy holds each old body
+  beside the new with a check that the two agree in every world; the run was refused, another
+  solver holding the machine. **[CONDUCTOR]** the two forms are equal by hand: each old body says
+  that a set is inside a list for every covered MKey, and each new body says that the set minus
+  the list is empty for every covered MKey.
