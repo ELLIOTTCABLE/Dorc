@@ -67,6 +67,7 @@ pub(super) struct Job<'a> {
     pub(super) caps: Caps,
     pub(super) target: &'a Target,
     pub(super) stem: &'a str,
+    pub(super) solver_build: &'static str,
 }
 
 /// Rows answered so far across every child, for the `[n/total]` on each solve's end line.
@@ -493,6 +494,7 @@ fn row(e: &Entry, result: Outcome, job: &Job<'_>) -> Row {
         size: None,
         key: e.key.clone(),
         platform: Some(alloy_jvm::platform().to_owned()),
+        solver_build: Some(job.solver_build.to_owned()),
         message: None,
     }
 }
@@ -748,6 +750,7 @@ mod tests {
             }),
             key: None,
             platform: None,
+            solver_build: None,
             message: None,
         }
     }

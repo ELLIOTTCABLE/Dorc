@@ -137,6 +137,17 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         Ok(hold) => hold,
         Err(code) => return ExitCode::from(code),
     };
+    let jvm = if o.parse_only {
+        jvm
+    } else {
+        match jvm.with_built_glucose() {
+            Ok(jvm) => jvm,
+            Err(why) => {
+                eprintln!("alloy runner: {why}");
+                return ExitCode::from(1);
+            }
+        }
+    };
     let mut adapter = match Adapter::new(&jvm, o.machine) {
         Ok(a) => a,
         Err(why) => {
@@ -147,7 +158,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
     if o.parse_only {
         return parse_only(&mut adapter, &o);
     }
-    solve_all(&mut adapter, &o)
+    solve_all(&mut adapter, &o, jvm.solver_build())
 }
 
 fn row_start(first: &mut bool) -> &'static str {
@@ -214,7 +225,7 @@ fn agrees(result: &str, expects: Option<u64>) -> bool {
     clippy::too_many_lines,
     reason = "the runner's one pass, in the order it prints"
 )]
-fn solve_all(adapter: &mut Adapter, o: &Opts) -> ExitCode {
+fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
     let cpu_s = o.cpu_s.unwrap_or(o.wall_s);
     let mut parsed = Vec::new();
     let mut labels = Vec::new();
@@ -378,6 +389,9 @@ fn solve_all(adapter: &mut Adapter, o: &Opts) -> ExitCode {
             fields.push(("result".to_owned(), Json::str(result)));
             fields.push(("wall_ms".to_owned(), ms(wall_ms)));
             fields.push(("solve_ms".to_owned(), ms(solve_ms)));
+            if o.solver == "glucose" {
+                fields.push(("solver_build".to_owned(), Json::str(solver_build)));
+            }
             if let Some(m) = message {
                 fields.push(("message".to_owned(), Json::str(m)));
             }

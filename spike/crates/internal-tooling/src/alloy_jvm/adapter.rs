@@ -130,7 +130,30 @@ pub(crate) struct Adapter {
     java: PathBuf,
     classpath: String,
     machine: Machine,
+    glucose: Option<PathBuf>,
     live: Option<LiveHandle>,
+}
+
+/// Alloy's native loader takes a library from `alloy.native.lib.<name>` when it names a file,
+/// and otherwise from its own jar.
+const GLUCOSE_PROPERTY: &str = "alloy.native.lib.glucose";
+
+/// The child JVM's arguments ahead of the classpath.
+pub(crate) fn jvm_args(machine: Machine, glucose: Option<&Path>) -> Vec<String> {
+    let mut args = vec![
+        format!("-Xmx{}m", machine.heap_mb),
+        format!("-XX:ActiveProcessorCount={}", machine.procs),
+        "-XX:+ExitOnOutOfMemoryError".to_owned(),
+    ];
+    args.extend(glucose.map(|lib| format!("-D{GLUCOSE_PROPERTY}={}", lib.display())));
+    args
+}
+
+/// Glucose's native code prints status lines to this same descriptor through C's own buffer,
+/// which flushes mid-line when full, so a reply can arrive glued behind a partial line; that text
+/// holds no `{`, so the reply starts at the first.
+fn reply_line(text: &str) -> Option<Value> {
+    Value::parse(text).or_else(|| Value::parse(text.get(text.find('{')?..)?))
 }
 
 struct LiveHandle(Live);
@@ -212,13 +235,6 @@ fn still_alive_line(
     )
 }
 
-/// Glucose's native code prints status lines to this same descriptor through C's own buffer,
-/// which flushes mid-line when full, so a reply can arrive glued behind a partial line; that text
-/// holds no `{`, so the reply starts at the first.
-fn reply_line(text: &str) -> Option<Value> {
-    Value::parse(text).or_else(|| Value::parse(text.get(text.find('{')?..)?))
-}
-
 impl Adapter {
     pub(crate) fn new(jvm: &Jvm, machine: Machine) -> Result<Self, String> {
         let classes = compiled(jvm)?;
@@ -227,16 +243,20 @@ impl Adapter {
             java: jvm.java.clone(),
             classpath: format!("{}{sep}{}", jvm.jar.display(), classes.display()),
             machine,
+            glucose: jvm.glucose.clone(),
             live: None,
         })
+    }
+
+    /// The live child's process id, for reading what it has mapped.
+    pub(crate) fn pid(&self) -> Option<u32> {
+        self.live.as_ref().map(|l| l.0.proc.id())
     }
 
     fn spawn(&mut self) -> Result<&mut Live, String> {
         if self.live.is_none() {
             let mut proc = Command::new(&self.java)
-                .arg(format!("-Xmx{}m", self.machine.heap_mb))
-                .arg(format!("-XX:ActiveProcessorCount={}", self.machine.procs))
-                .arg("-XX:+ExitOnOutOfMemoryError")
+                .args(jvm_args(self.machine, self.glucose.as_deref()))
                 .arg("-cp")
                 .arg(&self.classpath)
                 .arg("AlloyAdapter")
@@ -656,7 +676,11 @@ fn compiled(jvm: &Jvm) -> Result<PathBuf, String> {
 mod tests {
     use std::time::Duration;
 
-    use super::{Budget, Effort, human, reply_line, still_alive_due, still_alive_line};
+    use std::path::Path;
+
+    use super::{
+        Budget, Effort, Machine, human, jvm_args, reply_line, still_alive_due, still_alive_line,
+    };
     use crate::json::Value;
 
     #[test]
@@ -668,6 +692,32 @@ mod tests {
         assert_eq!(reply_line(&glued), Value::parse(reply));
         assert_eq!(reply_line(reply), Value::parse(reply));
         assert_eq!(reply_line("c last restart ## conflicts  :  0 3 "), None);
+    }
+
+    #[test]
+    fn the_built_glucose_reaches_the_jvm_only_through_alloys_loader_property() {
+        // The property is the one seat Alloy's loader reads before its own jar; without a built
+        // library the child is launched exactly as before.
+        let machine = Machine {
+            heap_mb: 4096,
+            procs: 2,
+        };
+        let plain = jvm_args(machine, None);
+        assert_eq!(
+            plain,
+            [
+                "-Xmx4096m",
+                "-XX:ActiveProcessorCount=2",
+                "-XX:+ExitOnOutOfMemoryError"
+            ]
+        );
+        let built = jvm_args(machine, Some(Path::new("/cache/libglucose.so")));
+        assert_eq!(built.get(..3), plain.get(..3));
+        assert_eq!(
+            built.get(3).map(String::as_str),
+            Some("-Dalloy.native.lib.glucose=/cache/libglucose.so")
+        );
+        assert_eq!(built.len(), 4);
     }
 
     #[test]
