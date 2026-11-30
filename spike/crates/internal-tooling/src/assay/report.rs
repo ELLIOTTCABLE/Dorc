@@ -151,6 +151,11 @@ pub(super) fn summary(report: &Value, ctx: &Context<'_>, report_path: &str) -> S
     if let Some(why) = report.str("runner") {
         let _ = writeln!(out, "runner: {why}");
     }
+    for problem in report.arr("merge") {
+        if let Value::Str(problem) = problem {
+            let _ = writeln!(out, "merge refused: {problem}");
+        }
+    }
     let lints: Vec<String> = match report.get("lints") {
         Some(Value::Obj(by_lint)) => by_lint
             .iter()

@@ -163,6 +163,11 @@ pub(super) fn render(rows: &[Row], commit: Option<&str>) -> String {
     format!("[\n{}\n]\n", lines.join(",\n"))
 }
 
+/// A row in the current schema, wherever another file embeds one.
+pub(super) fn read_row(v: &Value) -> Option<Row> {
+    Row::read(v, SCHEMA)
+}
+
 pub(super) fn parse(text: &str) -> Option<Vec<Row>> {
     let Value::Arr(items) = Value::parse(text)? else {
         return None;

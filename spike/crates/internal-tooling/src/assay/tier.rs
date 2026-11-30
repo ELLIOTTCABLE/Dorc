@@ -18,6 +18,8 @@ pub(super) struct Caps {
     pub(super) budget: Budget,
     pub(super) machine: Machine,
     pub(super) batch_s: Option<u64>,
+    /// `None`: as many as the machine's available RAM holds, one to four.
+    pub(super) children: Option<usize>,
 }
 
 impl Tier {
@@ -30,10 +32,10 @@ impl Tier {
     }
 
     pub(super) fn caps(self) -> Caps {
-        let (cpu_s, heap_mb, batch_s) = match self {
-            Self::Hot => (120, 2048, Some(540)),
-            Self::Gate => (600, 2048, Some(540)),
-            Self::Official => (CEILING_CPU_S, CEILING_HEAP_MB, Some(OFFICIAL_BATCH_S)),
+        let (cpu_s, heap_mb, batch_s, children) = match self {
+            Self::Hot => (120, 2048, Some(540), Some(1)),
+            Self::Gate => (600, 2048, Some(540), Some(1)),
+            Self::Official => (CEILING_CPU_S, CEILING_HEAP_MB, Some(OFFICIAL_BATCH_S), None),
         };
         Caps {
             budget: Budget {
@@ -42,6 +44,7 @@ impl Tier {
             },
             machine: Machine { heap_mb, procs: 2 },
             batch_s,
+            children,
         }
     }
 
@@ -76,6 +79,10 @@ pub(super) fn with_overrides(mut caps: Caps, args: &[String]) -> Result<Caps, St
                 caps.machine.procs = u32::try_from(n).map_err(|_| "--procs is too large")?;
             }
             "--batch-timeout" => caps.batch_s = Some(n),
+            "--children" if n > 0 => {
+                caps.children = Some(usize::try_from(n).map_err(|_| "--children is too large")?);
+            }
+            "--children" => return Err("--children takes at least 1".to_owned()),
             other => return Err(format!("unknown cap {other}")),
         }
     }
