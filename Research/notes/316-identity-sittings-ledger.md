@@ -692,3 +692,23 @@ for it and nothing was run.
   needs two chains that meet and one definition that tells them apart; two unrelated MSorts read
   as nobody having spoken. The widening changes nothing there: an exact write is not spared
   against an unrelated MSort either.
+- **[TYPED]** "Proceed to implement and commit. No need to sketch to me in chat". The scope, as the
+  human set it: the two items that are foundational for other design work, and no more; other
+  holes may remain.
+- Applied on `ai/r31-identity-two-runs-conductor`, "(AI dsn fix) Widen a writer's stale lookup to
+  its catalog, given whole, or to top", in `311:3.3` and `311:2.6`. **[CONDUCTOR]**, none of it
+  seen by the human as fences:
+  - Only an entry that is looked up (a natural MKey) is widened, and only for an invalidated
+    MResolution. An entry that a store handed out is compared by its MToken, and that comparison
+    stays sound at a later instant while the warrants on its shape stay true.
+  - The widening adds the lookup's MParent-Catalog as an entry given whole and removes no
+    declared entry, so each answer that the engine gave before is kept or withdrawn, never
+    granted anew. By hand, every law that had no counterexample keeps none.
+  - Narrower than ruled in one respect and wider in another. Narrower: store-issued entries are
+    not widened. Wider: the level tried is the MParent-Catalog alone, and ⊤ follows where that
+    catalog is not trusted; no higher level is tried. Every MSite with a looked-up entry that a
+    widened MSite may precede is widened to ⊤. Both are the conductor's, for a definition with no
+    recursion.
+  - The second hole and its exclusion stand untouched. `compareAt` is still read by nothing.
+- Checked: both documents compile and parse with no lint and no Alloy warning. Not measured: no
+  command was solved.
