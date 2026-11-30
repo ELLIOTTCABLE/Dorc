@@ -1907,3 +1907,122 @@ done
 > MSite 2 invalidates the MResolution of the configuration path, and the configuration path is stale at MSite 1.
 > The final instant is the second `ln`, and the configuration path MRefers there to the third release's file.
 > The world of this book is outside both holes of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+
+#### § 3.6.3-a-book-a-link-repointed-and-then-written-through
+
+A writing MSite's own entry is stale where the MSite executes
+(`311:3.3-invalidation-three-mutator-species`). The first MSite re-points a link. The second
+writes through a path that crosses the link, so its write lands on the file that the third
+MSite's fact was measured against. Dorc removed the third MSite. Tessa describes files thinly:
+an inode number is a root, and a path yields an inode and is looked up nowhere that the book
+names. Lars describes `ln`, Cora describes `cp`, and Carl describes `cmp`. Every statement is
+true at the probe, and every completion record is true where its MSite executes. The book's last
+MSite says that the fact is not spared past the second MSite.
+
+```alloy
+run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
+```
+
+```sh
+# a_link_repointed_and_then_written_through.sh
+   ln -sfn /srv/r2 /srv/current
+#} ln dash_sfn srv_r2 srv_current
+#= one sig tessa, lars, cora, carl extends Speaker {}
+#= one sig sm_File extends MSort {} { sortOwner = tessa }
+#= one sig sm_Inode, sm_Path extends MScheme {} { schemeOwner = tessa }
+#= one sig inode_shape extends MShape {} { ofScheme = sm_Inode }
+#= one sig slash_path_shape extends MShape {} { ofScheme = sm_Path }
+#= one sig link_current, config_r1, config_r2 extends MReferent {}
+#= one sig r0 extends MRoute {}
+#= one sig w_inodes extends MRootWorld {} { rootShape = inode_shape }
+#= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= one sig k_link_inode extends MKey {} { mValue = ino_3 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> link_current }
+#= one sig k_r1_inode extends MKey {} { mValue = ino_41 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> config_r1 }
+#= one sig k_r2_inode extends MKey {} { mValue = ino_42 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> config_r2 }
+#= one sig k_current_config_path extends MKey {} { mValue = srv_current_config and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_r1_inode and at = v0 and mRefersTo = ProbeInstant -> config_r1 + (x_at_the_ln + x_at_the_cp) -> config_r2 }
+#= one sig k_r2_config_path extends MKey {} { mValue = srv_r2_config and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_r2_inode and at = v0 and mRefersTo = Instant -> config_r2 }
+#= Speaker = tessa + lars + cora + carl
+#= MSort = sm_File
+#= MScheme = sm_Inode + sm_Path
+#= MShape = inode_shape + slash_path_shape
+#= MReferent = link_current + config_r1 + config_r2
+#= MKey = k_link_inode + k_r1_inode + k_r2_inode + k_current_config_path + k_r2_config_path
+#= MVantage = v0 and MRoute = r0 and MRootWorld = w_inodes
+#= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
+#= no Engine.lookupReadSetOpen and no GivenWhole
+#= Engine.mayExecuteBefore = sitesBefore
+#= no holds and no owns and no affects
+#= passes = link_current -> (config_r1 + config_r2)
+#= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
+#= one sig tessa__an_inode_number_is_a_root extends DeclaresRoot {} { speaker = tessa and rootedShape = inode_shape }
+#= one sig tessa__an_inode_has_one_number extends DeclaresUniqueName {} { speaker = tessa and nameShape = inode_shape }
+#= one sig tessa__the_files_may_read_set_is_closed extends ClosesMayRead {} { speaker = tessa and readSort = sm_File }
+#= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
+#= one sig tessa__the_current_path_crosses_the_link extends EmitsCrossed {} { speaker = tessa and crossedFor = k_current_config_path and crossedKey = k_link_inode }
+#= one sig tessa__the_current_path_crosses_nothing_else extends ClosesTraversal {} { speaker = tessa and closedFor = k_current_config_path }
+#= one sig tessa__writing_a_file_by_its_inode_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = inode_shape }
+#= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
+#= one sig lars__ln_writes_the_link extends DeclaresMayWrite {} { speaker = lars and writeSite = this and writeEntry = k_link_inode }
+#= one sig lars__ln_writes_nothing_else extends ClosesMayWrite {} { speaker = lars and closedSite = this }
+#= one sig x_at_the_ln extends MExecution {} { ofSite = this and no executionsBefore and writes = link_current }
+#= MExecution = x_at_the_ln + x_at_the_cp
+#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents and everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and atMostClosed[this] and not siteWritesetIsTop[this] and this not in sitesThatWriteThroughAStaleLookup
+
+   cp ./new.conf /srv/current/config
+#} cp new_conf srv_current_config
+#= one sig cora__cp_writes_the_current_config extends DeclaresMayWrite {} { speaker = cora and writeSite = this and writeEntry = k_current_config_path }
+#= one sig cora__cp_writes_nothing_else extends ClosesMayWrite {} { speaker = cora and closedSite = this }
+#= one sig x_at_the_cp extends MExecution {} { ofSite = this and executionsBefore = x_at_the_ln and writes = config_r2 }
+#= atMostClosed[this] and lookedUpEntries[this] = k_current_config_path and staleAt[this, k_current_config_path] and this in sitesThatWriteThroughAStaleLookup and no trustedCatalogs[this] and staleLookupReadsAsAnything[this] and siteWritesetIsTop[this] and hole_an_invalidation_rule_reads_a_key_that_has_moved
+
+   cmp -s ./golden.conf /srv/r2/config
+#} cmp dash_s golden_conf srv_r2_config
+#= one sig carl__r2_config_matches_golden extends VerdictFact {} { speaker = carl and topic = k_r2_config_path and atSite = this and markedReads = k_r2_config_path and dependsOn = config_r2 and skipped = x_at_the_cp -> this }
+#= let f = atSite.this, m = (lars__ln_writes_the_link).writeSite, l = (cora__cp_writes_the_current_config).writeSite | no ofSite.this and this in arrivedAt[finalInstant] and tabledCompare[k_current_config_path, f.topic] = DISJOINT and tabledCompare[k_link_inode, f.topic] = DISJOINT and not readsetIsTop[f] and not staleAt[this, f.topic] and spared[m, f] and not spared[l, f] and f.topic.mRefersTo[finalInstant] = f.topic.mRefersTo[ProbeInstant] and some (ofSite.l).writes & f.dependsOn
+```
+
+<!-- prose-translation -->
+> This book's ceiling is seven atoms of every kind the specification owns and integers of four bits.
+> Tessa owns the file.
+> The inode number's MScheme is `:primary-of` the file, and its shape is `:root` and carries `:guarantees-unique-name`.
+> The file's may-read set is closed with no entry.
+> A slash path `:yields` an inode, and nothing says where a path is looked up.
+> Tessa declares the finished record for a file written by its inode number and for a file written by its path.
+> Tessa's lookup of the path through the link emits the link's MKey as the one member it crossed, and closes the emission.
+> Lars's `ln` may-writes the link's MKey, not given whole, and writes nothing else.
+> Cora's `cp` may-writes the path through the link, not given whole, and writes nothing else.
+> Carl's `cmp` measures the second release's file as a read of its own path.
+> Carl's `cmp` marks that path as its read and depends on that file.
+> The book holds no world object besides those its MSites name.
+> The world holds one link and the configuration files of two releases.
+> A route through the link passes to each configuration file.
+> No store holds anything, and no write affects another MReferent.
+> Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with the flag.
+> The book holds no composite MKey and no role.
+> No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
+> The first MSite and the second MSite each have one MExecution, in book order, and the third MSite has none.
+> The MExecution of `ln` writes the link, and the MExecution of `cp` writes the second release's file.
+> The shell arrives at the third MSite at the MExecution of `cp` and does not execute it there.
+> At no other instant does the shell arrive at an MSite that it does not execute there.
+> At every instant, the link's MKey MRefers to the link, and each inode MKey MRefers to its own release's file.
+> At every instant, the second release's path MRefers to the second release's file.
+> At the probe, the path through the link MRefers to the first release's file.
+> At the MExecution of `ln` and at the MExecution of `cp`, the path through the link MRefers to the second release's file.
+> MSite 1, `ln`: at the probe, every statement in force is true and the engine's axioms hold.
+> No store is among its own contents.
+> Every completion record is true where its MSite executes, and the engine's order covers the runtime order.
+> The world is outside the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+> The at-most set of MSite 1 is closed, its writeset is not ⊤, and MSite 1 does not write through a stale lookup.
+> MSite 2, `cp`: its at-most set is closed, and its one looked-up entry is the path through the link.
+> That path is stale at MSite 2, and MSite 2 writes through a stale lookup.
+> The path has no trusted MParent-Catalog, so the stale lookup reads as anything, and the writeset of MSite 2 is ⊤.
+> The world of this book is inside `hole_an_invalidation_rule_reads_a_key_that_has_moved`.
+> MSite 3, `cmp`: the MSite has no MExecution, and the shell arrives at it at the final instant.
+> The timeless `compare()` answers DISJOINT for the path through the link against the fact's MKey.
+> The timeless `compare()` answers DISJOINT for the link's MKey against the fact's MKey.
+> The fact's readset is not ⊤, and the fact's MKey is not stale at MSite 3.
+> The fact is spared past MSite 1.
+> The fact is not spared past MSite 2.
+> The fact's MKey MRefers at the final instant to what it MRefers to at the probe.
+> The MExecution of MSite 2 writes an MReferent that the fact's answer depended on.
