@@ -536,3 +536,33 @@ none is acked. § 6 describes the fences before this section's edit.
   to avoid churn; but it's not my general preferred direction.)"
 - The praxis now says so: `30Z:bound-lowering-needs-the-human`, and the `using-alloy` skill's
   bullet on a timeout.
+
+## § 8-the-runtime-order-arc-as-closed
+
+2026-11-30, the same conductor.
+
+- **[TYPED]** on the caps: "I'll be reviewing the current artificial/perf-forced caps wholesale
+  (ideally/likely removing *all* of them, to take advantage of the new perf improvements); but
+  that's definitely not happening until I can close all of these parallel threads".
+- **[TYPED]** "With that, then, I believe your arc is finished; the lock will come naturally with
+  the merge-down of everything into main. Close out this session with a final ledgering. I'll
+  handle promoting and notifying the sibling."
+- The fences as left: § 6.2 and § 7.2, with the cap of § 7.4 on the two persistence laws.
+- No lock holds this text. CI's official pass ran three times over this arc. The first two
+  measured every command but `law_unstale_key_refers_as_at_the_probe`, which timed out; neither
+  lock was committed, since the text moved after each. The third, over the capped text, had not
+  finished at five and a half hours. Apart from that law, the second pass returned no definite
+  result that differs from its command's `expect` or from the committed lock's result for the
+  same command: one counterexample (`law_exclusion_readings_agree`), five unsatisfiable kills,
+  and two kills that time out, as the committed lock records them.
+- The completion gate selects no check when it is run on `ai/main` itself, so it did not check
+  this arc. In its place: the whole-tree lints, clippy on both platforms, and the tooling crate's
+  tests, all passing at "(AI dsn) Bank runtime order in the fences: the acks, the edits, and what
+  was measured". The later commits change specification text, prose, and one skill.
+- CI's `rust` and `translate` jobs failed on every run of this arc, for causes that predate it
+  and are outside it: `cargo deny` advisories on Linux, the e2e test list on Windows, two e2e
+  cases on macOS, and the strict translator.
+- Held and ruled by nobody: the six design questions of § 4.4 and § 7.3, the eleven holes of
+  `specs/311-identity.assay.md`, and the unacked readings of § 6.4 as § 7.1 corrects them.
+- The conductor sent `r31-ternary-for-bets` two notices that the tree was not final, and no
+  notice that it is.

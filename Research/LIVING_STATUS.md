@@ -41,7 +41,10 @@ order over MSites (`mayExecuteBefore`, an engine's axiom, `311:3.3`) and not the
 persistence law is asked wherever an MSite could stand, executed or not, so a loop is inside it.
 An elided command is inside it only as far as the engine's order is right for that MSite, which
 no fence can yet say (the third hole of `311:3.6`; `notes/316` § 7). Assay's harness field for book order is `sitesBefore`, and a book may hold
-a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those edits moved
+a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). That arc is closed
+(`notes/316` § 8); its two persistence laws carry a cost cap of three MSites and four instants
+that the human means to review with every other such cap (`notes/316` § 7.4,
+`30Z:bound-lowering-needs-the-human`). Those edits moved
 every key of both identity documents again, after the solver change, and neither lock holds a
 row for the new commands; the human's lean is one official pass for all of it. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
 `specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold what CI's official
