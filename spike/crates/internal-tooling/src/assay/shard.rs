@@ -243,6 +243,7 @@ pub(super) fn render(header: &Header, rows: &[Computed]) -> String {
         if let Json::Obj(fields) = &mut row {
             fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
             fields.push(("platform".to_owned(), Json::str(&c.platform)));
+            fields.push(("solver_build".to_owned(), Json::str(&c.solver_build)));
             fields.push(("index".to_owned(), Json::Num(c.index)));
             let mut opt = |k: &str, v: Option<Json>| {
                 if let Some(v) = v {
@@ -300,6 +301,7 @@ pub(super) fn parse(text: &str) -> Option<Partial> {
                 index: v.u64("index")?,
                 expects: v.u64("expect"),
                 platform: text_of(v, "platform")?,
+                solver_build: text_of(v, "solver_build")?,
             })
         })
         .collect::<Option<_>>()?;
@@ -619,7 +621,6 @@ mod tests {
                     clauses: 8,
                 }),
                 key: c.key.clone(),
-                solver_build: Some("jar-bundled".to_owned()),
                 message: None,
             },
             provenance: Provenance::Fresh,
@@ -629,6 +630,7 @@ mod tests {
             index,
             expects: None,
             platform: "linux".to_owned(),
+            solver_build: "jar-bundled".to_owned(),
         }
     }
 

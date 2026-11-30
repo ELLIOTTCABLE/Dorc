@@ -69,8 +69,9 @@ pub(super) struct Computed {
     pub(super) index: u64,
     /// The command's `expect`, reported beside the row and never written to the lock.
     pub(super) expects: Option<u64>,
-    /// Where the row was answered; recorded beside the lock, never in it.
+    /// Where the row was answered, and with which glucose; recorded beside the lock, never in it.
     pub(super) platform: String,
+    pub(super) solver_build: String,
 }
 
 #[derive(Debug)]
@@ -631,7 +632,6 @@ fn row(e: &Entry, result: Outcome, job: &Job<'_>) -> Row {
         heap: None,
         size: None,
         key: e.key.clone(),
-        solver_build: Some(job.solver_build.to_owned()),
         message: None,
     }
 }
@@ -646,6 +646,7 @@ fn unrun(e: &Entry, result: Outcome, job: &Job<'_>, note: &str) -> Computed {
         index: e.info.index,
         expects: e.info.expects,
         platform: alloy_jvm::platform().to_owned(),
+        solver_build: job.solver_build.to_owned(),
     }
 }
 
@@ -720,6 +721,7 @@ fn decide(
             index: e.info.index,
             expects: e.info.expects,
             platform: alloy_jvm::platform().to_owned(),
+            solver_build: job.solver_build.to_owned(),
         };
     }
     if job.tier.defers()
@@ -773,6 +775,7 @@ fn decide(
             index: e.info.index,
             expects: e.info.expects,
             platform: alloy_jvm::platform().to_owned(),
+            solver_build: job.solver_build.to_owned(),
         };
     }
     let ask = Ask {
@@ -793,6 +796,7 @@ fn decide(
         index: e.info.index,
         expects: e.info.expects,
         platform: alloy_jvm::platform().to_owned(),
+        solver_build: job.solver_build.to_owned(),
     };
     match solved {
         Solved::Found { options, .. } if options.compact() != e.options => {
@@ -923,7 +927,6 @@ pub(super) fn fixture() -> (Vec<Entry>, super::Compiled) {
                     clauses,
                 }),
                 key: None,
-                solver_build: None,
                 message: None,
             };
             entries.push(Entry {
@@ -1034,7 +1037,6 @@ mod tests {
                 clauses,
             }),
             key: None,
-            solver_build: None,
             message: None,
         }
     }

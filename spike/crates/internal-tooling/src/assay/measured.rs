@@ -1,6 +1,7 @@
-//! `<stem>.measured.json`, beside the lock: where and how long each row took the last time an
-//! official pass measured it, so the lock carries only what judging reads and changes only when a
-//! result does. Only an official `--write` writes it, and only the shard plan reads it.
+//! `<stem>.measured.json`, beside the lock: where, with which glucose, and how long each row took
+//! the last time an official pass measured it, so the lock carries only what judging reads and
+//! changes only when a result does. Only an official `--write` writes it, and only the shard plan
+//! reads it.
 
 use super::drive::{Computed, Provenance};
 use super::lock::Row;
@@ -14,6 +15,8 @@ pub(super) struct Record {
     pub(super) module: String,
     pub(super) name: String,
     pub(super) platform: String,
+    /// Which glucose solved it (`jar-bundled`, or the pinned build's identifier).
+    pub(super) solver_build: String,
     pub(super) wall_ms: Option<u64>,
     pub(super) solve_ms: Option<u64>,
 }
@@ -43,6 +46,7 @@ pub(super) fn render(header: &Header, records: &[Record]) -> String {
             ("module".to_owned(), Json::str(&r.module)),
             ("name".to_owned(), Json::str(&r.name)),
             ("platform".to_owned(), Json::str(&r.platform)),
+            ("solver_build".to_owned(), Json::str(&r.solver_build)),
         ];
         fields.extend(r.wall_ms.map(|ms| ("wall_ms".to_owned(), Json::Num(ms))));
         fields.extend(r.solve_ms.map(|ms| ("solve_ms".to_owned(), Json::Num(ms))));
@@ -65,6 +69,7 @@ pub(super) fn parse(text: &str) -> Vec<Record> {
                 module: v.str("module")?.to_owned(),
                 name: v.str("name")?.to_owned(),
                 platform: v.str("platform")?.to_owned(),
+                solver_build: v.str("solver_build")?.to_owned(),
                 wall_ms: v.u64("wall_ms"),
                 solve_ms: v.u64("solve_ms"),
             })
@@ -89,6 +94,7 @@ pub(super) fn next(previous: &[Record], computed: &[Computed], written: &[Row]) 
                     module: row.module.clone(),
                     name: row.name.clone(),
                     platform: c.platform.clone(),
+                    solver_build: c.solver_build.clone(),
                     wall_ms: c.wall_ms,
                     solve_ms: c.solve_ms,
                 }),
@@ -105,7 +111,9 @@ pub(super) fn next(previous: &[Record], computed: &[Computed], written: &[Row]) 
 mod tests {
     use super::{Header, Record, next, parse, render};
     use crate::assay::drive::{Computed, Provenance};
-    use crate::assay::lock::{Outcome, Row};
+    use crate::assay::lock::{self, Outcome, Row, Standing, judge};
+
+    const BUILT: &str = "local-release glucose@85b73c4 alloy@59ba203";
 
     fn row(name: &str, result: Outcome) -> Row {
         Row {
@@ -119,7 +127,6 @@ mod tests {
             heap: None,
             size: None,
             key: Some(format!("key of {name}")),
-            solver_build: None,
             message: None,
         }
     }
@@ -134,6 +141,7 @@ mod tests {
             index: 0,
             expects: None,
             platform: "linux".to_owned(),
+            solver_build: BUILT.to_owned(),
         }
     }
 
@@ -142,6 +150,7 @@ mod tests {
             module: "laws".to_owned(),
             name: name.to_owned(),
             platform: platform.to_owned(),
+            solver_build: "jar-bundled".to_owned(),
             wall_ms: Some(wall_ms),
             solve_ms: None,
         }
@@ -179,6 +188,43 @@ mod tests {
             ("fresh", "linux", Some(500)),
         ];
         assert_eq!(got, want.map(|(n, p, w)| (n.to_owned(), p.to_owned(), w)));
+    }
+
+    #[test]
+    fn the_glucose_build_is_recorded_and_never_decides_a_standing() {
+        // A lock written by CI with a locally built glucose must judge the same on a machine that
+        // solved with the jar's own: which glucose solved a row is recorded here, and the row the
+        // lock holds and judging reads has no seat for it.
+        let ci = row("k", Outcome::NoCounterexample);
+        let here = computed(ci.clone(), Provenance::Fresh, 100);
+        assert_eq!(judge(Some(&ci), &here.row), Standing::Green);
+        let mut capped = here.row.clone();
+        capped.result = Outcome::Timeout;
+        assert_eq!(judge(Some(&ci), &capped), Standing::Carried);
+        let lock_text = lock::render(std::slice::from_ref(&here.row), None);
+        assert!(
+            !lock_text.contains("solver_build") && !lock_text.contains("platform"),
+            "{lock_text}"
+        );
+        let records = next(
+            &[],
+            std::slice::from_ref(&here),
+            std::slice::from_ref(&here.row),
+        );
+        let header = Header {
+            commit: None,
+            jar: None,
+            adapter: None,
+            solver: "glucose".to_owned(),
+        };
+        let text = render(&header, &records);
+        assert!(
+            text.contains(&format!(
+                r#""platform": "linux", "solver_build": "{BUILT}""#
+            )),
+            "{text}"
+        );
+        assert_eq!(parse(&text), records);
     }
 
     #[test]

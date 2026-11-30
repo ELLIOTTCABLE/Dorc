@@ -741,6 +741,7 @@ fn command_json(c: &Computed, standing: Standing, rows: &[Computed]) -> Json {
         }
         let ms = |n: Option<u64>| n.map_or(Json::Null, Json::Num);
         fields.push(("platform".to_owned(), Json::str(&c.platform)));
+        fields.push(("solver_build".to_owned(), Json::str(&c.solver_build)));
         fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
         fields.push(("standing".to_owned(), Json::str(standing.name())));
         fields.push(("wall_ms".to_owned(), ms(c.wall_ms)));
@@ -930,7 +931,6 @@ mod tests {
                 heap: None,
                 size: None,
                 key: None,
-                solver_build: None,
                 message: None,
             },
             provenance: Provenance::Fresh,
@@ -940,6 +940,7 @@ mod tests {
             index: 0,
             expects: None,
             platform: "linux".to_owned(),
+            solver_build: "jar-bundled".to_owned(),
         }
     }
 
