@@ -75,6 +75,8 @@ pub(super) struct Row {
     pub(super) size: Option<Size>,
     pub(super) key: Option<String>,
     pub(super) platform: Option<String>,
+    /// Which glucose solved it, recorded as `platform` is and likewise never keyed.
+    pub(super) solver_build: Option<String>,
     pub(super) message: Option<String>,
 }
 
@@ -107,6 +109,7 @@ impl Row {
         );
         opt("key", self.key.as_deref().map(Json::str));
         opt("platform", self.platform.as_deref().map(Json::str));
+        opt("solver_build", self.solver_build.as_deref().map(Json::str));
         opt("message", self.message.as_deref().map(Json::str));
         Json::Obj(fields)
     }
@@ -132,6 +135,7 @@ impl Row {
             size: size.filter(|_| current),
             key: v.str("key").filter(|_| current).map(str::to_owned),
             platform: v.str("platform").map(str::to_owned),
+            solver_build: v.str("solver_build").map(str::to_owned),
             message: v.str("message").map(str::to_owned),
         })
     }
@@ -283,8 +287,29 @@ mod tests {
             size: None,
             key: Some(key.to_owned()),
             platform: Some("linux".to_owned()),
+            solver_build: Some("jar-bundled".to_owned()),
             message: None,
         }
+    }
+
+    #[test]
+    fn the_glucose_build_is_recorded_and_never_decides_a_standing() {
+        // A lock written by CI with a locally built glucose must judge the same on a machine
+        // that solved with the jar's own: the field is information, like `platform`.
+        let ci = row("k", Outcome::NoCounterexample, "a");
+        let mut here = ci.clone();
+        here.solver_build = Some("local-release glucose@85b73c4 alloy@59ba203".to_owned());
+        here.platform = Some("macos".to_owned());
+        assert_eq!(judge(Some(&ci), &here), Standing::Green);
+        let mut capped = here.clone();
+        capped.result = Outcome::Timeout;
+        assert_eq!(judge(Some(&ci), &capped), Standing::Carried);
+        let text = render(std::slice::from_ref(&here), None);
+        assert!(
+            text.contains(r#""platform": "macos", "solver_build": "local-release glucose@85b73c4 alloy@59ba203""#),
+            "{text}"
+        );
+        assert_eq!(parse(&text), Some(vec![here]));
     }
 
     #[test]

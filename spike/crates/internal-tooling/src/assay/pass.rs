@@ -323,6 +323,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             caps,
             target: &target,
             stem: &stem,
+            solver_build: jvm.solver_build(),
         };
         let mut adapter = match Adapter::new(&jvm, caps.machine) {
             Ok(a) => a,
@@ -381,6 +382,10 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             return reporter.emit(runner_failed(fields, "the heavy-work lock"), code);
         }
     };
+    let jvm = match jvm.with_built_glucose() {
+        Ok(jvm) => jvm,
+        Err(why) => return reporter.emit(runner_failed(fields, &why), RUNNER_FAILED),
+    };
     let job = Job {
         out: &out,
         modules: &compiled.modules,
@@ -390,6 +395,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         caps,
         target: &target,
         stem: &stem,
+        solver_build: jvm.solver_build(),
     };
     let (rows, stops) = match drive::run(&jvm, &job) {
         Ok(ran) => ran,
@@ -801,6 +807,7 @@ mod tests {
                 size: None,
                 key: None,
                 platform: None,
+                solver_build: None,
                 message: None,
             },
             provenance: Provenance::Fresh,
