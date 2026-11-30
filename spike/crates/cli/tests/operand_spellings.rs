@@ -63,7 +63,6 @@ sm_beta_check() {
 }
 ";
 
-/// A scratch directory under the `getcwd`-spelled temp root, removed on drop.
 struct Scratch {
     path: PathBuf,
 }
@@ -152,7 +151,6 @@ fn beta_operands() -> Vec<String> {
     .to_vec()
 }
 
-/// One `dorc probe` in a scrubbed harness, standing in `at`.
 fn probe_output(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> Output {
     let mut command = Command::new(env!("CARGO_BIN_EXE_dorc-harness"));
     command.current_dir(at);
@@ -167,7 +165,6 @@ fn probe_output(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> Out
         .expect("the built harness runs")
 }
 
-/// [`probe_output`]'s stdout and whether it exited 0.
 fn probe(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> (String, bool) {
     let out = probe_output(sandbox, at, operands);
     (
