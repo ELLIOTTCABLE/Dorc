@@ -1,5 +1,6 @@
 # Each job is one complete, focused check on its own clean runner. Steps are only checkout, mise,
-# a cache, and `mise run <task>`: what a check IS lives in mise.toml and hk.pkl, never here.
+# a cache, artifact transfer, and `mise run <task>`: what a check IS lives in mise.toml and hk.pkl,
+# never here.
 name: ci
 
 on:
@@ -136,13 +137,21 @@ jobs:
           save-if: false
       - run: mise run verify:translate-check
 
-  assay:
+  # The official assay pass, split: each shard solves its share of every spec on a runner of its
+  # own, and the `assay` job merges what they measured and alone judges and writes the lock.
+  assay-shard:
+    name: assay shard ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.assay == 'true'
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # The shard count is this list's length (`strategy.job-total`).
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: &assay-runner ubuntu-24.04
     timeout-minutes: 360
     concurrency:
-      group: assay-${{ github.ref }}
+      group: assay-shard-${{ matrix.shard }}-${{ github.ref }}
     steps:
       # The pull request's own head, not GitHub's merge commit: the lock this pass writes records
       # the commit it was measured at, and a merge commit is on no branch.
@@ -155,7 +164,38 @@ jobs:
           workspaces: spike
           shared-key: rust
           save-if: false
-      - run: mise run ci:assay
+      - run: mise run ci:assay-shard ${{ matrix.shard }} ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: assay-shard-${{ matrix.shard }}
+          path: .tmp/assay-shards/
+          if-no-files-found: error
+
+  assay:
+    needs: [changes, assay-shard]
+    # A failed shard still reaches the merge, which refuses it by name.
+    if: ${{ !cancelled() && needs.changes.outputs.assay == 'true' }}
+    runs-on: *assay-runner
+    timeout-minutes: 60
+    concurrency:
+      group: assay-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: spike
+          shared-key: rust
+          save-if: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: assay-shard-*
+          merge-multiple: true
+          path: .tmp/assay-shards
+      - if: ${{ !cancelled() }}
+        run: mise run ci:assay
       # Pass or fail, the lock this pass measured leaves with the run: only a commit accepts a lock
       # change, so a red run's way forward is to review this one and commit it.
       - if: always()
