@@ -651,7 +651,10 @@ fn partial(
     }
 }
 
-fn disagreements(rows: &[Computed], conjunctions: &[(String, Vec<String>)]) -> Vec<String> {
+pub(super) fn disagreements(
+    rows: &[Computed],
+    conjunctions: &[(String, Vec<String>)],
+) -> Vec<String> {
     let result = |module: &str, name: &str| {
         rows.iter()
             .find(|c| c.row.module == module && c.row.name == name)

@@ -1,4 +1,4 @@
-//! One official pass split across processes on several machines (`notes/30Y` § 3): which units
+//! One official pass split across processes on several machines (`notes/30Y` § 3): which commands
 //! each shard solves, the partial a shard writes where an unsharded pass would judge and write the
 //! lock, and the merge, which refuses any gap and otherwise hands the rows to the same judging and
 //! writing an unsharded pass uses.
@@ -38,8 +38,8 @@ impl Share {
     }
 }
 
-/// One command of a unit, as the plan and the merge know it: its identity, and what the committed
-/// files say it costs.
+/// One command, the unit a shard and a child take, as the plan and the merge know it: its
+/// identity, and what the committed files say it costs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Command {
     pub(super) module: String,
@@ -54,13 +54,8 @@ pub(super) struct Command {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Unit {
-    pub(super) commands: Vec<Command>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Plan {
-    /// For each shard, the indices of its units in the order a child takes them.
+    /// For each shard, the indices of its commands in the order a child takes them.
     pub(super) shards: Vec<Vec<usize>>,
     pub(super) digest: String,
 }
@@ -69,17 +64,17 @@ pub(super) struct Plan {
 /// fresh rows of the first sixteen-shard official pass in CI, 2026-11-30 (quartiles 62 and 245).
 const FALLBACK_US_PER_CLAUSE: u64 = 120;
 
-/// Each unit's estimated milliseconds, the sum of its commands': the last official wall time;
-/// else a cap the command last hit, at its whole budget; else its size at the document's own
-/// rate (or the fallback); else the median of the others.
-fn estimates(units: &[Unit]) -> Vec<u64> {
+/// Each command's estimated milliseconds: the last official wall time; else a cap it last hit, at
+/// its whole budget; else its size at the document's own rate (or the fallback); else the median
+/// of the others.
+fn estimates(commands: &[Command]) -> Vec<u64> {
     let median = |mut v: Vec<u64>| {
         v.sort_unstable();
         v.get(v.len() / 2).copied()
     };
-    let commands = || units.iter().flat_map(|u| &u.commands);
     let rate = median(
-        commands()
+        commands
+            .iter()
             .filter_map(|c| c.wall_ms?.saturating_mul(1000).checked_div(c.clauses?))
             .collect(),
     )
@@ -89,26 +84,21 @@ fn estimates(units: &[Unit]) -> Vec<u64> {
             .or_else(|| c.capped_s.map(|s| s.saturating_mul(1000)))
             .or_else(|| c.clauses.map(|n| n.saturating_mul(rate) / 1000))
     };
-    let typical = median(commands().filter_map(known).collect()).unwrap_or(1);
-    units
+    let typical = median(commands.iter().filter_map(known).collect()).unwrap_or(1);
+    commands
         .iter()
-        .map(|u| {
-            u.commands
-                .iter()
-                .map(|c| known(c).unwrap_or(typical))
-                .fold(0, u64::saturating_add)
-        })
+        .map(|c| known(c).unwrap_or(typical))
         .collect()
 }
 
-/// Longest estimated unit first, each onto the least-loaded shard. The stem rotates which shard
-/// a tie goes to, so documents planned apart do not all put their longest unit on shard 0.
-/// Nothing but the arguments is read.
-pub(super) fn plan(stem: &str, units: &[Unit], count: usize) -> Plan {
+/// Longest estimated command first, each onto the least-loaded shard. The stem rotates which
+/// shard a tie goes to, so documents planned apart do not all put their longest command on
+/// shard 0. Nothing but the arguments is read.
+pub(super) fn plan(stem: &str, commands: &[Command], count: usize) -> Plan {
     let count = count.max(1);
-    let estimated = estimates(units);
+    let estimated = estimates(commands);
     let weight = |u: usize| estimated.get(u).copied().unwrap_or(0);
-    let mut order: Vec<usize> = (0..units.len()).collect();
+    let mut order: Vec<usize> = (0..commands.len()).collect();
     order.sort_by_key(|u| std::cmp::Reverse(weight(*u)));
     let first = rotation(stem, count);
     let mut load = vec![0u64; count];
@@ -126,7 +116,7 @@ pub(super) fn plan(stem: &str, units: &[Unit], count: usize) -> Plan {
     for shard in &mut shards {
         shard.sort_unstable();
     }
-    let digest = digest(units, &shards);
+    let digest = digest(commands, &shards);
     Plan { shards, digest }
 }
 
@@ -140,19 +130,16 @@ fn rotation(stem: &str, count: usize) -> usize {
         .unwrap_or(0)
 }
 
-fn digest(units: &[Unit], shards: &[Vec<usize>]) -> String {
+fn digest(commands: &[Command], shards: &[Vec<usize>]) -> String {
     let len = |n: usize| u64::try_from(n).unwrap_or(u64::MAX).to_be_bytes();
     let mut h = Sha256::default();
-    h.field(b"assay-shard-plan/1");
+    h.field(b"assay-shard-plan/2");
     h.field(&len(shards.len()));
     for shard in shards {
         h.field(&len(shard.len()));
-        for unit in shard.iter().filter_map(|u| units.get(*u)) {
-            h.field(&len(unit.commands.len()));
-            for c in &unit.commands {
-                h.field(c.module.as_bytes());
-                h.field(c.label.as_bytes());
-            }
+        for c in shard.iter().filter_map(|u| commands.get(*u)) {
+            h.field(c.module.as_bytes());
+            h.field(c.label.as_bytes());
         }
     }
     h.hex()
@@ -358,7 +345,7 @@ pub(super) struct Checkout<'a> {
     pub(super) jar: &'a str,
     pub(super) adapter: &'a str,
     pub(super) options: &'a [String],
-    pub(super) units: &'a [Unit],
+    pub(super) commands: &'a [Command],
 }
 
 type Id<'a> = (&'a str, &'a str);
@@ -415,7 +402,7 @@ pub(super) fn verify(
             )),
         }
     }
-    let plan = plan(stem, checkout.units, count);
+    let plan = plan(stem, checkout.commands, count);
     let caps = partials.first().map(|(_, p)| p.header.caps);
     for (name, p) in &partials {
         let h = &p.header;
@@ -450,7 +437,7 @@ pub(super) fn verify(
 }
 
 /// The row-level half of [`verify`]: exactly the document's commands, each once, each in the
-/// shard the plan gave its unit, each measured under the key this checkout computes for it.
+/// shard the plan gave it, each measured under the key this checkout computes for it.
 fn rows(
     checkout: &Checkout<'_>,
     plan: &Plan,
@@ -460,12 +447,8 @@ fn rows(
         (c.module.as_str(), c.label.as_str())
     }
     let stem = checkout.stem;
-    let commands: BTreeMap<Id<'_>, &Command> = checkout
-        .units
-        .iter()
-        .flat_map(|u| &u.commands)
-        .map(|c| (id(c), c))
-        .collect();
+    let commands: BTreeMap<Id<'_>, &Command> =
+        checkout.commands.iter().map(|c| (id(c), c)).collect();
     let mut problems = Vec::new();
     let mut seen: BTreeMap<Id<'_>, Vec<&str>> = BTreeMap::new();
     for (name, p) in partials {
@@ -474,8 +457,7 @@ fn rows(
             .get(p.header.share.index)
             .into_iter()
             .flatten()
-            .filter_map(|u| checkout.units.get(*u))
-            .flat_map(|u| &u.commands)
+            .filter_map(|u| checkout.commands.get(*u))
             .map(id)
             .collect();
         for c in &p.rows {
@@ -547,7 +529,7 @@ pub(super) fn merged(
     commit: Option<&str>,
     dir: &Path,
 ) -> Result<Ran, Refusal> {
-    let (units, options, stops) = drive::layout(jvm, job).map_err(Refusal::Runner)?;
+    let (commands, options, stops) = drive::layout(jvm, job).map_err(Refusal::Runner)?;
     if !stops.is_empty() {
         return Ok(Ran {
             stops,
@@ -569,7 +551,7 @@ pub(super) fn merged(
         jar: &jar,
         adapter: &adapter,
         options: &options,
-        units: &units,
+        commands: &commands,
     };
     let mut rows = verify(&checkout, &found).map_err(Refusal::Gap)?;
     drive::in_document_order(&mut rows, job.modules);
@@ -582,8 +564,8 @@ pub(super) fn merged(
 #[cfg(test)]
 mod tests {
     use super::{
-        Checkout, Command, Computed, Partial, Share, Unit, estimates, file_name,
-        names_a_partial_of, parse, plan, render, verify,
+        Checkout, Command, Computed, Partial, Share, estimates, file_name, names_a_partial_of,
+        parse, plan, render, verify,
     };
     use crate::alloy_jvm::adapter::Size;
     use crate::assay::drive::{self, Provenance};
@@ -601,25 +583,22 @@ mod tests {
         }
     }
 
-    fn unit(module: &str, labels: &[&str], clauses: Option<u64>) -> Unit {
-        Unit {
-            commands: labels
-                .iter()
-                .map(|label| Command {
-                    clauses,
-                    ..command(module, label)
-                })
-                .collect(),
+    fn sized(module: &str, label: &str, clauses: Option<u64>) -> Command {
+        Command {
+            clauses,
+            ..command(module, label)
         }
     }
 
-    fn document() -> Vec<Unit> {
+    fn document() -> Vec<Command> {
         vec![
-            unit("laws", &["a"], Some(10_000)),
-            unit("laws", &["b"], Some(300_000)),
-            unit("laws", &["c"], None),
-            unit("book_x", &["every_site", "site_1", "site_2"], Some(50_000)),
-            unit("book_x", &["x"], Some(5_000)),
+            sized("laws", "a", Some(10_000)),
+            sized("laws", "b", Some(300_000)),
+            sized("laws", "c", None),
+            sized("book_x", "every_site", Some(150_000)),
+            sized("book_x", "site_1", Some(50_000)),
+            sized("book_x", "site_2", Some(50_000)),
+            sized("book_x", "x", Some(5_000)),
         ]
     }
 
@@ -655,9 +634,9 @@ mod tests {
 
     const OPTIONS: &str = "{\"solver\":\"glucose\"}";
 
-    /// Every shard of `units`, each partial rendered and read back, as a merge would find them.
-    fn sharded(units: &[Unit], count: usize) -> Vec<(String, Option<Partial>)> {
-        let drawn = plan("w", units, count);
+    /// Every shard of `commands`, each partial rendered and read back, as a merge would find them.
+    fn sharded(commands: &[Command], count: usize) -> Vec<(String, Option<Partial>)> {
+        let drawn = plan("w", commands, count);
         let mut caps = Tier::Official.caps();
         caps.children = Some(1);
         (0..count)
@@ -675,7 +654,7 @@ mod tests {
                 };
                 let rows: Vec<Computed> = drawn.shards[index]
                     .iter()
-                    .flat_map(|u| &units[*u].commands)
+                    .map(|u| &commands[*u])
                     .zip(0..)
                     .map(|(c, i)| measured(c, i))
                     .collect();
@@ -686,7 +665,7 @@ mod tests {
     }
 
     fn merge(
-        units: &[Unit],
+        commands: &[Command],
         found: &[(String, Option<Partial>)],
     ) -> Result<Vec<Computed>, Vec<String>> {
         let options = vec![OPTIONS.to_owned()];
@@ -696,7 +675,7 @@ mod tests {
             jar: "jar",
             adapter: "adapter",
             options: &options,
-            units,
+            commands,
         };
         verify(&checkout, found)
     }
@@ -712,24 +691,76 @@ mod tests {
     }
 
     #[test]
-    fn the_plan_covers_every_unit_exactly_once_for_any_shard_count() {
-        // Pins `shard-plan-is-a-pure-function-of-committed-input`, and that no unit is lost or doubled.
-        let units = document();
-        for count in [1, 2, 3, 5, 9] {
-            let drawn = plan("w", &units, count);
+    fn the_plan_covers_every_command_exactly_once_for_any_shard_count() {
+        // Pins `shard-plan-is-a-pure-function-of-committed-input`, and that no command is lost or doubled.
+        let commands = document();
+        for count in [1, 2, 3, 5, 11] {
+            let drawn = plan("w", &commands, count);
             assert_eq!(drawn, plan("w", &document(), count), "{count} shards");
             assert_eq!(drawn.shards.len(), count);
             let mut every: Vec<usize> = drawn.shards.iter().flatten().copied().collect();
             every.sort_unstable();
             assert_eq!(
                 every,
-                (0..units.len()).collect::<Vec<_>>(),
+                (0..commands.len()).collect::<Vec<_>>(),
                 "{count} shards"
             );
-            if count >= units.len() {
+            if count >= commands.len() {
                 assert!(drawn.shards.iter().all(|s| s.len() <= 1), "{count} shards");
             }
         }
+    }
+
+    #[test]
+    fn a_conjunction_and_its_lines_in_different_shards_disagree_as_they_would_unsharded() {
+        // Pins `the-merge-compares-a-conjunction-with-its-members`: the construction finding is
+        // read off the merged rows, wherever each was measured.
+        let commands = document();
+        let conjunctions = vec![(
+            "book_x".to_owned(),
+            vec!["site_1".to_owned(), "site_2".to_owned()],
+        )];
+        let drawn = plan("w", &commands, 3);
+        let shard_of = |label: &str| {
+            let at = commands.iter().position(|c| c.label == label);
+            drawn
+                .shards
+                .iter()
+                .position(|s| at.is_some_and(|u| s.contains(&u)))
+        };
+        assert_ne!(
+            shard_of("every_site"),
+            shard_of("site_2"),
+            "the case needs them apart: {:?}",
+            drawn.shards
+        );
+        let mut found = sharded(&commands, 3);
+        for (_, p) in &mut found {
+            for c in &mut p.as_mut().expect("the partial reads back").rows {
+                if c.row.name == "site_2" {
+                    c.row.result = Outcome::Counterexample;
+                }
+            }
+        }
+        let merged = merge(&commands, &found).expect("a complete set merges");
+        let unsharded: Vec<Computed> = commands
+            .iter()
+            .map(|c| {
+                let mut row = measured(c, 0);
+                if c.label == "site_2" {
+                    row.row.result = Outcome::Counterexample;
+                }
+                row
+            })
+            .collect();
+        assert_eq!(
+            crate::assay::pass::disagreements(&merged, &conjunctions),
+            ["book_x"]
+        );
+        assert_eq!(
+            crate::assay::pass::disagreements(&unsharded, &conjunctions),
+            ["book_x"]
+        );
     }
 
     #[test]
@@ -750,26 +781,15 @@ mod tests {
             ..command("laws", "sized")
         };
         let unknown = command("laws", "unknown");
-        let alone = |c: &Command| Unit {
-            commands: vec![c.clone()],
-        };
-        let units = [
-            alone(&timed),
-            alone(&capped),
-            alone(&sized),
-            alone(&unknown),
-            Unit {
-                commands: vec![sized.clone(), sized.clone()],
-            },
-        ];
+        let commands = [timed, capped, sized.clone(), unknown, sized.clone()];
         // The document's own rate is 100 µs per clause, from the one row with both.
         assert_eq!(
-            estimates(&units),
-            [4_000, 1_800_000, 1_000, 1_000, 2_000],
-            "the unknown takes the median of 1000, 1000, 1000, 4000, and 1800000"
+            estimates(&commands),
+            [4_000, 1_800_000, 1_000, 4_000, 1_000],
+            "the unknown takes the upper median of 1000, 1000, 4000, and 1800000"
         );
         assert_eq!(
-            estimates(&[alone(&sized)]),
+            estimates(&[sized]),
             [1_200],
             "with no timing anywhere, the measured fallback rate of 120 µs per clause"
         );
@@ -778,20 +798,18 @@ mod tests {
     #[test]
     fn known_cap_hits_go_one_to_a_shard_before_anything_shares_one() {
         // Pins the plan's answer to the long tail: a shard's wall clock is floored by its cap hits.
-        let mut units: Vec<Unit> = (0..12)
-            .map(|i| unit("laws", &[&format!("small_{i}")], Some(20_000)))
+        let mut commands: Vec<Command> = (0..12)
+            .map(|i| sized("laws", &format!("small_{i}"), Some(20_000)))
             .collect();
-        units.extend((0..4).map(|i| Unit {
-            commands: vec![Command {
-                capped_s: Some(1800),
-                ..command("laws", &format!("capped_{i}"))
-            }],
+        commands.extend((0..4).map(|i| Command {
+            capped_s: Some(1800),
+            ..command("laws", &format!("capped_{i}"))
         }));
-        let drawn = plan("w", &units, 4);
+        let drawn = plan("w", &commands, 4);
         for shard in &drawn.shards {
             let capped = shard
                 .iter()
-                .filter(|u| units[**u].commands[0].capped_s.is_some())
+                .filter(|u| commands[**u].capped_s.is_some())
                 .count();
             assert_eq!(capped, 1, "{:?}", drawn.shards);
         }
@@ -801,7 +819,7 @@ mod tests {
     fn merging_a_sharded_fixture_gives_back_the_unsharded_rows() {
         // Pins `merge-refuses-any-gap`'s other half: a complete set of partials is the unsharded pass's rows, in its order.
         let (entries, compiled) = drive::fixture();
-        let units = drive::described(&drive::units(entries.clone(), &compiled.conjunctions), &[]);
+        let units = drive::described(&drive::ordered(entries.clone()), &[]);
         let all: Vec<Computed> = entries
             .iter()
             .map(|e| {
@@ -823,7 +841,7 @@ mod tests {
                     let mut p = p.expect("the partial reads back");
                     p.rows = mine
                         .iter()
-                        .flat_map(|u| &units[*u].commands)
+                        .map(|u| &units[*u])
                         .map(|c| {
                             all.iter()
                                 .find(|r| r.row.module == c.module && r.row.name == c.label)
@@ -944,14 +962,14 @@ mod tests {
     fn a_row_of_no_command_of_the_document_refuses() {
         // Pins `merge-refuses-any-gap`: the union holds nothing the document does not compile to.
         let mut found = sharded(&document(), 3);
-        let ghost = measured(&unit("laws", &["ghost"], None).commands[0], 9);
+        let ghost = measured(&command("laws", "ghost"), 9);
         partial(&mut found, 0).rows.push(ghost);
         assert!(refused(&found).contains("holds laws.ghost, which is no command of w"));
     }
 
     #[test]
     fn a_row_outside_its_shards_share_refuses() {
-        // Pins `unit-is-a-command-bound-to-its-conjunction`: a row comes from the process its plan named.
+        // Pins `shard-plan-is-a-pure-function-of-committed-input`: every process drew one plan and solved its own share.
         let mut found = sharded(&document(), 2);
         let moved = partial(&mut found, 0).rows.remove(0);
         partial(&mut found, 1).rows.push(moved.clone());

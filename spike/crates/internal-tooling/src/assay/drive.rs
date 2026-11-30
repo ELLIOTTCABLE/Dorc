@@ -319,10 +319,10 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
         });
     }
     let options = options(&survey.entries);
-    let mut units = units(slice(survey.entries, job.target), job.conjunctions);
+    let mut queue = ordered(slice(survey.entries, job.target));
     let mut plan = None;
     if let Some(share) = job.share {
-        let drawn = shard::plan(job.stem, &described(&units, job.measured), share.count);
+        let drawn = shard::plan(job.stem, &described(&queue, job.measured), share.count);
         let mine: BTreeSet<usize> = drawn
             .shards
             .get(share.index)
@@ -330,14 +330,14 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
             .flatten()
             .copied()
             .collect();
-        units = units
+        queue = queue
             .into_iter()
             .enumerate()
-            .filter_map(|(i, u)| mine.contains(&i).then_some(u))
+            .filter_map(|(i, e)| mine.contains(&i).then_some(e))
             .collect();
         plan = Some(drawn);
     }
-    let rows = execute(jvm, adapter, job, units)?;
+    let rows = execute(jvm, adapter, job, queue)?;
     Ok(Ran {
         rows,
         stops: Stops::default(),
@@ -346,17 +346,17 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
     })
 }
 
-/// What a merge recomputes from the checkout without solving: the units a shard plan is drawn
+/// What a merge recomputes from the checkout without solving: the commands a shard plan is drawn
 /// over, the options every shard must have solved under, and what would stop a pass.
 pub(super) fn layout(
     jvm: &Jvm,
     job: &Job<'_>,
-) -> Result<(Vec<shard::Unit>, Vec<String>, Stops), String> {
+) -> Result<(Vec<shard::Command>, Vec<String>, Stops), String> {
     let mut adapter = Adapter::new(jvm, job.caps.machine)?;
     let survey = survey(&mut adapter, job)?;
     let options = options(&survey.entries);
-    let units = described(&units(survey.entries, job.conjunctions), job.measured);
-    Ok((units, options, survey.stops))
+    let commands = described(&ordered(survey.entries), job.measured);
+    Ok((commands, options, survey.stops))
 }
 
 fn options(entries: &[Entry]) -> Vec<String> {
@@ -364,14 +364,10 @@ fn options(entries: &[Entry]) -> Vec<String> {
     distinct.into_iter().map(str::to_owned).collect()
 }
 
-/// The work a child takes whole, in the order children take it: one command, except that a
-/// book's conjunction and the lines it conjoins are one unit, because the official tier compares
-/// their verdicts and the lower tiers entail the lines from it. Cheapest module first, and within
-/// a module the conjunction first, then by recorded size (`notes/30Y` § 3).
-pub(super) fn units(
-    entries: Vec<Entry>,
-    conjunctions: &[(String, Vec<String>)],
-) -> Vec<Vec<Entry>> {
+/// The order children take commands in, one at a time: cheapest module first, and within a
+/// module the conjunction first, then by recorded size (`notes/30Y` § 3). One child therefore
+/// solves a conjunction before the lines the lower tiers entail from it.
+pub(super) fn ordered(entries: Vec<Entry>) -> Vec<Entry> {
     let mut modules: Vec<Vec<Entry>> = Vec::new();
     for e in entries {
         match modules.last_mut() {
@@ -380,69 +376,62 @@ pub(super) fn units(
         }
     }
     modules.sort_by_key(|g| g.iter().map(Entry::cost).min().unwrap_or(u64::MAX));
-    let mut units = Vec::new();
-    for mut group in modules {
+    for group in &mut modules {
         group.sort_by_key(|e| (e.info.label != EVERY_SITE, e.cost()));
-        let conjoined = group.first().is_some_and(|e| e.info.label == EVERY_SITE);
-        let members = conjunctions
-            .iter()
-            .find(|(m, _)| group.first().is_some_and(|e| &e.module == m))
-            .map_or(&[][..], |(_, ls)| ls.as_slice());
-        let (joint, alone): (Vec<Entry>, Vec<Entry>) = group.into_iter().partition(|e| {
-            conjoined && (e.info.label == EVERY_SITE || members.contains(&e.info.label))
-        });
-        if !joint.is_empty() {
-            units.push(joint);
-        }
-        units.extend(alone.into_iter().map(|e| vec![e]));
     }
-    units
+    modules.into_iter().flatten().collect()
 }
 
-/// Each unit's commands with what the committed lock and `<stem>.measured.json` say they cost.
-pub(super) fn described(units: &[Vec<Entry>], measured: &[measured::Record]) -> Vec<shard::Unit> {
-    let timed = |e: &Entry| {
-        measured
-            .iter()
-            .find(|r| r.module == e.module && r.name == e.info.label)
-            .and_then(|r| r.wall_ms)
-    };
-    units
+/// Each command with what the committed lock and `<stem>.measured.json` say it costs.
+pub(super) fn described(entries: &[Entry], measured: &[measured::Record]) -> Vec<shard::Command> {
+    entries
         .iter()
-        .map(|unit| shard::Unit {
-            commands: unit
+        .map(|e| shard::Command {
+            module: e.module.clone(),
+            label: e.info.label.clone(),
+            key: e.key.clone(),
+            wall_ms: measured
                 .iter()
-                .map(|e| shard::Command {
-                    module: e.module.clone(),
-                    label: e.info.label.clone(),
-                    key: e.key.clone(),
-                    wall_ms: timed(e),
-                    capped_s: e.capped().map(|c| c.budget.unwrap_or(CEILING_CPU_S)),
-                    clauses: e
-                        .committed
-                        .as_ref()
-                        .filter(|_| e.capped().is_none())
-                        .and_then(|c| c.size)
-                        .map(|s| s.clauses),
-                })
-                .collect(),
+                .find(|r| r.module == e.module && r.name == e.info.label)
+                .and_then(|r| r.wall_ms),
+            capped_s: e.capped().map(|c| c.budget.unwrap_or(CEILING_CPU_S)),
+            clauses: e
+                .committed
+                .as_ref()
+                .filter(|_| e.capped().is_none())
+                .and_then(|c| c.size)
+                .map(|s| s.clauses),
         })
         .collect()
+}
+
+/// Whether the lower tiers answer a line from its book's conjunction without solving it: only
+/// after the conjunction completed green in this pass (`30Yf:book-conjunction-entails-the-lines`).
+fn entailed(
+    tier: Tier,
+    green: &BTreeSet<String>,
+    conjunctions: &[(String, Vec<String>)],
+    e: &Entry,
+) -> bool {
+    tier != Tier::Official
+        && green.contains(&e.module)
+        && conjunctions
+            .iter()
+            .any(|(m, members)| *m == e.module && members.contains(&e.info.label))
 }
 
 fn execute(
     jvm: &Jvm,
     adapter: Adapter,
     job: &Job<'_>,
-    units: Vec<Vec<Entry>>,
+    queue: Vec<Entry>,
 ) -> Result<Vec<Computed>, String> {
     let tally = Tally {
         finished: AtomicUsize::new(0),
-        total: units.iter().map(Vec::len).sum(),
+        total: queue.len(),
     };
-    let capped_before = units
+    let capped_before = queue
         .iter()
-        .flatten()
         .filter(|e| {
             e.committed
                 .as_ref()
@@ -458,30 +447,30 @@ fn execute(
     for _ in 1..job.caps.children.unwrap_or_else(|| parallelism(job.caps)) {
         adapters.push(Adapter::new(jvm, job.caps.machine)?);
     }
-    let modules: BTreeSet<&str> = units.iter().flatten().map(|e| e.module.as_str()).collect();
+    let modules: BTreeSet<&str> = queue.iter().map(|e| e.module.as_str()).collect();
     tracing::info!(
         "{}",
         plan_line(
             job,
             &Outline {
                 commands: tally.total,
-                units: units.len(),
                 modules: modules.len(),
                 children: adapters.len(),
                 capped_before,
             },
         )
     );
-    let queue = Mutex::new(units.into_iter().rev().collect::<Vec<_>>());
+    let queue = Mutex::new(queue.into_iter().rev().collect::<Vec<_>>());
+    let green = Mutex::new(BTreeSet::new());
     let done = Mutex::new(Vec::new());
     std::thread::scope(|s| {
         for adapter in &mut adapters {
-            let (queue, done, tally) = (&queue, &done, &tally);
+            let (queue, green, done, tally) = (&queue, &green, &done, &tally);
             s.spawn(move || {
-                while let Some(unit) = queue.lock().ok().and_then(|mut q| q.pop()) {
-                    let rows = run_unit(adapter, job, unit, deadline, tally);
+                while let Some(e) = queue.lock().ok().and_then(|mut q| q.pop()) {
+                    let row = run_one(adapter, job, &e, deadline, tally, green);
                     if let Ok(mut d) = done.lock() {
-                        d.extend(rows);
+                        d.push(row);
                     }
                 }
             });
@@ -507,7 +496,6 @@ pub(super) fn in_document_order(rows: &mut [Computed], modules: &[(String, Rende
 #[derive(Debug, Clone, Copy)]
 struct Outline {
     commands: usize,
-    units: usize,
     modules: usize,
     children: usize,
     capped_before: usize,
@@ -522,10 +510,9 @@ fn plan_line(job: &Job<'_>, outline: &Outline) -> String {
         .batch_s
         .map_or_else(|| "no batch cap".to_owned(), |s| format!("batch {s}s"));
     format!(
-        "{} tier{share}, {} commands in {} units of {} modules, {} children, cpu {}s wall {}s per command, {batch}, {} last recorded timeout or out-of-memory",
+        "{} tier{share}, {} commands in {} modules, {} children, cpu {}s wall {}s per command, {batch}, {} last recorded timeout or out-of-memory",
         job.tier.name(),
         outline.commands,
-        outline.units,
         outline.modules,
         outline.children,
         job.caps.budget.cpu_s,
@@ -595,47 +582,41 @@ fn parallelism(caps: Caps) -> usize {
         .unwrap_or(1)
 }
 
-fn run_unit(
+fn run_one(
     adapter: &mut Adapter,
     job: &Job<'_>,
-    unit: Vec<Entry>,
+    e: &Entry,
     deadline: Option<Instant>,
     tally: &Tally,
-) -> Vec<Computed> {
-    let members: Vec<String> = job
-        .conjunctions
-        .iter()
-        .find(|(m, _)| unit.first().is_some_and(|e| &e.module == m))
-        .map(|(_, ls)| ls.clone())
-        .unwrap_or_default();
-    let mut conjunction_green = false;
-    let mut out = Vec::new();
-    for e in unit {
-        let entailed =
-            job.tier != Tier::Official && conjunction_green && members.contains(&e.info.label);
-        // Concurrent children interleave by line, so every line inside names document and command;
-        // a row answered without a solve emits nothing, so its span prints nothing.
-        let _span = tracing::info_span!(
-            "solve",
-            stem = %job.stem,
-            module = %e.module,
-            label = %e.info.label
-        )
-        .entered();
-        let c = decide(adapter, job, &e, entailed, deadline);
-        if e.info.label == EVERY_SITE && c.row.result == Outcome::NoCounterexample {
-            conjunction_green = true;
-        }
-        let finished = tally
-            .finished
-            .fetch_add(1, Ordering::Relaxed)
-            .saturating_add(1);
-        if c.provenance == Provenance::Fresh {
-            tracing::info!("{}", solve_ends_line(&c, finished, tally.total));
-        }
-        out.push(c);
+    green: &Mutex<BTreeSet<String>>,
+) -> Computed {
+    let entailed = green
+        .lock()
+        .is_ok_and(|g| entailed(job.tier, &g, job.conjunctions, e));
+    // Concurrent children interleave by line, so every line inside names document and command;
+    // a row answered without a solve emits nothing, so its span prints nothing.
+    let _span = tracing::info_span!(
+        "solve",
+        stem = %job.stem,
+        module = %e.module,
+        label = %e.info.label
+    )
+    .entered();
+    let c = decide(adapter, job, e, entailed, deadline);
+    if e.info.label == EVERY_SITE
+        && c.row.result == Outcome::NoCounterexample
+        && let Ok(mut g) = green.lock()
+    {
+        g.insert(e.module.clone());
     }
-    out
+    let finished = tally
+        .finished
+        .fetch_add(1, Ordering::Relaxed)
+        .saturating_add(1);
+    if c.provenance == Provenance::Fresh {
+        tracing::info!("{}", solve_ends_line(&c, finished, tally.total));
+    }
+    c
 }
 
 fn row(e: &Entry, result: Outcome, job: &Job<'_>) -> Row {
@@ -971,85 +952,70 @@ pub(super) fn fixture() -> (Vec<Entry>, super::Compiled) {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::{BTreeMap, BTreeSet};
+    use std::collections::BTreeSet;
 
-    use super::{EVERY_SITE, deferral, described, fixture, units};
+    use super::{EVERY_SITE, deferral, entailed, fixture, ordered};
     use crate::alloy_jvm::adapter::Size;
     use crate::assay::lock::{Outcome, Row};
-    use crate::assay::shard;
+    use crate::assay::tier::Tier;
 
     #[test]
-    fn a_conjunction_and_the_lines_it_conjoins_never_separate() {
-        // Pins `unit-is-a-command-bound-to-its-conjunction`: the official tier compares their verdicts.
+    fn one_child_meets_each_conjunction_before_the_lines_it_entails() {
+        // Pins that the hot and gate tiers entail as they did when a child took a whole module:
+        // modules still come whole and in turn, each conjunction ahead of its own lines.
         let (entries, compiled) = fixture();
-        let units = units(entries, &compiled.conjunctions);
-        let mut joint = Vec::new();
-        for (module, members) in &compiled.conjunctions {
-            let holding: Vec<&Vec<super::Entry>> = units
-                .iter()
-                .filter(|u| {
-                    u.iter().any(|e| {
-                        &e.module == module
-                            && (e.info.label == EVERY_SITE || members.contains(&e.info.label))
-                    })
-                })
-                .collect();
-            let [unit] = holding.as_slice() else {
-                panic!(
-                    "{module}'s conjunction and lines sit in {} units",
-                    holding.len()
-                );
-            };
-            let labels: BTreeSet<&str> = unit.iter().map(|e| e.info.label.as_str()).collect();
-            let want: BTreeSet<&str> = members
-                .iter()
-                .map(String::as_str)
-                .chain([EVERY_SITE])
-                .collect();
-            assert_eq!(labels, want, "{module}'s unit holds nothing else");
-            assert_eq!(unit[0].info.label, EVERY_SITE, "the conjunction runs first");
-            joint.push((module.clone(), want.len()));
-        }
-        assert_eq!(
-            joint.len(),
-            3,
-            "the corpus and both books conjoin: {joint:?}"
-        );
-        let described = described(&units, &[]);
-        for count in 1..=8 {
-            let plan = shard::plan("widgets", &described, count);
-            let mut shard_of: BTreeMap<(&str, &str), usize> = BTreeMap::new();
-            for (s, mine) in plan.shards.iter().enumerate() {
-                for c in mine.iter().flat_map(|u| &described[*u].commands) {
-                    shard_of.insert((c.module.as_str(), c.label.as_str()), s);
-                }
+        let total = entries.len();
+        let queue = ordered(entries);
+        assert_eq!(queue.len(), total);
+        let mut seen: Vec<&str> = Vec::new();
+        for e in &queue {
+            if seen.last() != Some(&e.module.as_str()) {
+                assert!(!seen.contains(&e.module.as_str()), "{} split", e.module);
+                seen.push(&e.module);
             }
-            for (module, members) in &compiled.conjunctions {
-                let every = shard_of[&(module.as_str(), EVERY_SITE)];
-                for m in members {
-                    assert_eq!(
-                        shard_of[&(module.as_str(), m.as_str())],
-                        every,
-                        "{count} shards"
-                    );
-                }
+        }
+        let at = |module: &str, label: &str| {
+            queue
+                .iter()
+                .position(|e| e.module == module && e.info.label == label)
+                .expect("the fixture holds the command")
+        };
+        for (module, members) in &compiled.conjunctions {
+            for m in members {
+                assert!(at(module, EVERY_SITE) < at(module, m), "{module}.{m}");
             }
         }
     }
 
     #[test]
-    fn every_command_outside_a_conjunction_is_a_unit_of_its_own() {
-        // Pins `official-tier-parallel-by-command`: a module of many laws spreads over children.
+    fn a_line_is_entailed_only_below_the_official_tier_and_after_its_green_conjunction() {
+        // Pins `30Yf:book-conjunction-entails-the-lines` under single-command units: the green
+        // conjunction is remembered for the pass, not for the unit that solved it.
         let (entries, compiled) = fixture();
-        let laws = entries.iter().filter(|e| e.module == "laws").count();
-        assert!(laws >= 2, "the fixture has several laws");
-        let units = units(entries, &compiled.conjunctions);
-        let holding_laws: Vec<&Vec<super::Entry>> = units
+        let (module, members) = compiled
+            .conjunctions
             .iter()
-            .filter(|u| u.iter().any(|e| e.module == "laws"))
-            .collect();
-        assert_eq!(holding_laws.len(), laws);
-        assert!(holding_laws.iter().all(|u| u.len() == 1));
+            .find(|(m, _)| m.starts_with("book_") && m != "book_corpus")
+            .expect("the fixture has a book with a conjunction");
+        let find = |label: &str| {
+            entries
+                .iter()
+                .find(|e| &e.module == module && e.info.label == label)
+                .expect("the fixture holds the command")
+        };
+        let line = find(&members[0]);
+        let run = find(module.strip_prefix("book_").expect("a book module"));
+        let green = BTreeSet::from([module.clone()]);
+        let none = BTreeSet::new();
+        let conj = &compiled.conjunctions;
+        assert!(entailed(Tier::Gate, &green, conj, line));
+        assert!(entailed(Tier::Hot, &green, conj, line));
+        assert!(!entailed(Tier::Official, &green, conj, line));
+        assert!(!entailed(Tier::Gate, &none, conj, line));
+        assert!(
+            !entailed(Tier::Gate, &green, conj, run),
+            "a book's run is no line"
+        );
     }
 
     fn row(result: Outcome, clauses: Option<u64>) -> Row {
