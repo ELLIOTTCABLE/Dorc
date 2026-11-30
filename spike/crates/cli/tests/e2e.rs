@@ -825,7 +825,7 @@ fn framed_results(harness: &Harness, dir: &Path, args: &[String]) -> String {
         harness
             .dorc(dir)
             .arg("probe")
-            .arg(format!("--book={}", dir.join("book.sh").display()))
+            .arg("--book=book.sh")
             .args(args)
             .stdout(Stdio::piped())
             .stderr(Stdio::null()),
@@ -1268,7 +1268,7 @@ fn run_closed_loop(harness: &Harness) -> Result<(), Failed> {
         .arg(format!("--host={CLOSED_LOOP_HOST}"))
         .arg(format!("--shim-dir={}", shim_dir.display()))
         .arg(format!("--book={}", dir.join("book.sh").display()))
-        .args(&args);
+        .args(anchored_to(dir, &args));
     let shipped = capture(shipped.stdout(Stdio::piped()).stderr(Stdio::piped()));
     if shipped.code != 0 {
         return Err(Failed::from(format!(
@@ -1300,7 +1300,7 @@ fn run_closed_loop(harness: &Harness) -> Result<(), Failed> {
         .arg("plan")
         .arg(format!("--shim-dir={}", shim_dir.display()))
         .arg(format!("--book={}", dir.join("book.sh").display()))
-        .args(args_reading_stdin_records(&args));
+        .args(args_reading_stdin_records(&anchored_to(dir, &args)));
     let fixture_fed = capture(
         fixture_fed
             .stdin(Stdio::from(results))
@@ -2091,10 +2091,18 @@ struct CaseRun {
     failures: Vec<String>,
 }
 
-/// The shared argv every dorc invocation of a case reads: `-o <oracle>` (glob-sorted) plus the
-/// case's own `flags` (from [`RoundTripInputs`]). Single-source threading makes a flag MISMATCH
-/// between gates structurally impossible — load-bearing for gate-6's attribution, and for the extra
-/// replay blocks, whose framed stdin must be the one the battery itself consumed.
+/// The shared argv every dorc invocation of a case reads: `--pre-source <oracle>` (glob-sorted)
+/// plus the case's own `flags` (from [`RoundTripInputs`]). Single-source threading makes a flag
+/// MISMATCH between gates structurally impossible — load-bearing for gate-6's attribution, and for
+/// the extra replay blocks, whose framed stdin must be the one the battery itself consumed.
+///
+/// Oracles are spelled relative to the case dir the drives stand in, as a user types them: an
+/// absolute spelling through a symlinked temp root (macOS `/var`) splits one file's load keys.
+/// A drive standing elsewhere re-anchors them ([`anchored_to`]).
+///
+/// Route not taken (human-nacked for now, though the better design): take the book and the
+/// `--pre-source` operands from the session's own `$ dorc` line, in authored order, so the case
+/// file decides what these drives load; the glob makes every oracle a root and fixes the order.
 fn shared_args(dir: &Path, flags: &[String]) -> Vec<String> {
     let mut args: Vec<String> = Vec::new();
     let mut oracles: Vec<PathBuf> = std::fs::read_dir(dir)
@@ -2109,10 +2117,28 @@ fn shared_args(dir: &Path, flags: &[String]) -> Vec<String> {
     oracles.sort();
     for oracle in oracles {
         args.push("--pre-source".to_owned());
-        args.push(oracle.display().to_string());
+        let name = oracle
+            .file_name()
+            .expect("a read_dir entry has a file name");
+        args.push(name.to_string_lossy().into_owned());
     }
     args.extend(flags.iter().cloned());
     args
+}
+
+/// [`shared_args`] for a drive standing outside `dir`: each `--pre-source` operand joined onto it.
+fn anchored_to(dir: &Path, args: &[String]) -> Vec<String> {
+    let mut anchored = Vec::with_capacity(args.len());
+    let mut operand_follows = false;
+    for arg in args {
+        anchored.push(if operand_follows {
+            dir.join(arg).display().to_string()
+        } else {
+            arg.clone()
+        });
+        operand_follows = arg == "--pre-source";
+    }
+    anchored
 }
 
 /// The shared argv PLUS the stdin claim, for a drive that really feeds framed records on stdin
@@ -2169,7 +2195,7 @@ fn run_round_trip(
     let mut command = harness.dorc(dir);
     command
         .arg(format!("--shim-dir={}", shim_dir.display()))
-        .arg(format!("--book={}", book.display()));
+        .arg("--book=book.sh");
     if let Some(root) = &artifact_root {
         command.arg(format!("--artifact-dir={}", root.display()));
     }
