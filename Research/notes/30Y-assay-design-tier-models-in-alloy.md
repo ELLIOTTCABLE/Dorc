@@ -406,7 +406,12 @@ belt: keys ignored, no replay, no entailment, every line solved on its own besid
 conjunction, at the project's ceiling budget and heap, several children in parallel; a
 conjunction whose verdict disagrees with its lines' own (green against a red line, or red
 against all-green lines) is a finding against the construction and exits 1 [CONDUCTOR, ruled at
-the lane's report].
+the lane's report]. An official pass may be split [TYPED 2026-11-30, with the tooling change
+that hands a child less than a module: "easy "just do it""]: `--official --shard <i>/<n>`
+measures one fixed share of the commands and writes a partial file, never judging and never
+touching the lock, and `--official --merge` with `--check` or `--write` reads every partial,
+refuses any gap, and then judges and writes exactly as an unsharded official pass does (§ 3).
+Either flag at another tier, or with a targeted run, is a usage error.
 
 ### § 2.6-lints
 
@@ -469,14 +474,25 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   was measured under (a command cut short by the batch clip records the budget it actually had);
   `heap`, in megabytes, on a timeout or an out-of-memory; `size`, the translation's primary
   variables, variables, and clauses, on a fresh solve and on a timeout past translation (a
-  replayed or entailed row carries none); `key` (below); `platform` (`windows`, `linux`, or
-  `macos`: recorded, never keyed, since verdicts are platform-independent and parse failures are
-  not [CONDUCTOR `30Yf:key-platform-recorded-not-keyed`]); `solver_build`, which glucose solved
-  the row (`local-release glucose@<rev> alloy@<rev>` for one built from the pinned source, or
-  `jar-bundled`), recorded and never keyed on the same ground; `message` on an error or a platform
-  failure, with the out directory's paths made relative. No timing: wall-clock and solve time
-  are report columns. The premise is not stored either: the report derives it from the twin's
-  row, or the book's run's (§ 2.5).
+  replayed or entailed row carries none); `key` (below); `message` on an error or a platform
+  failure, with the out directory's paths made relative. The lock holds what a judgement reads
+  and nothing else [TYPED 2026-11-30: "I'd prefer the *actual lock* contain nothing that
+  churns"]: no timing, no platform, and no solver build; those are the sidecar's (below) and the
+  report's. The premise is not stored either: the report derives it from the twin's row, or the
+  book's run's (§ 2.5).
+- **The sidecar** [TYPED 2026-11-30: "move the *non-results, churn metadata* into a separate,
+  sibling file"; and "all non-decision-driving metadata goes into the sidecar file"]:
+  `<stem>.measured.json` beside the lock (the name is strawman), committed with it. Its header is
+  `{"measured": 1, "commit", "jar", "adapter", "solver"}`, and it has one line per locked row:
+  `module`, `name`, `platform` (`windows`, `linux`, or `macos`), `solver_build` (which glucose
+  solved the row: `local-release glucose@<rev> alloy@<rev>` for one built from the pinned source,
+  or `jar-bundled`), and where known `wall_ms` and `solve_ms`. Both are recorded and never keyed,
+  since verdicts are platform-independent [CONDUCTOR `30Yf:key-platform-recorded-not-keyed`].
+  Only an official `--write` writes it, the merge included, right after the lock: a row that
+  pass solved fresh gets that pass's record, any other keeps its last one, and a row the lock
+  dropped loses its record. Its timings are CI's locking timings and nothing to the hot loop
+  [TYPED]. Only the shard planner (§ 3) reads it; nothing that judges, keys, caches, or replays
+  does, and a damaged or missing sidecar reads as no records.
 - **The key** [ACKED `30Yf:key-composition`]: SHA-256 over the loaded closure exactly as Alloy
   loaded it (every module, bundled `util/*` included, each with its command paragraphs removed
   textually), the command's own generated text, its scope as Alloy renders it, the jar's pinned
@@ -538,7 +554,9 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   stays possible, and `--check` never refuses on this. It lists the rows it changed (`+` new, `~`
   moved, `-` gone) in the stdout summary under the lock's repo-relative path, or on stderr under
   `--json -`, and exits 0 once the lock is written, or 1 on the official tier's construction
-  finding (§ 2.5). A targeted run never writes.
+  finding (§ 2.5). An official write also writes the sidecar; if either file cannot be written
+  the status is `unwritten` and the exit 1. A targeted run never writes, and neither does a
+  shard, which refuses uncommitted input exactly as `--write` does.
 - **A schema-1 lock** (no `schema` element) is read for its results alone: its `budget`, `heap`,
   `size`, and `key` read as unknown, and its `premise` and `hash` columns are ignored. No such row
   matches a key, so nothing is cached, carried, or owed from it: every row re-solves, a definite
@@ -548,11 +566,12 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   a solving pass ran on (`HEAD`; `null` outside git), the generated files, the word table, the
   class table, the corpus and books summaries, the lint results, and on `--check` or `--write`
   every command's row with its `premise`, `provenance` (`fresh`, `cached`, `entailed`,
-  `replayed`, or `unrun`), `standing`, `expect` where the command has one, `wall_ms`,
-  `solve_ms`, and a `note` (on a timeout, how far translation got; on a deferral, the measurement
-  that deferred it), then the lock's summary: the tier, the status (`matches`, `mismatch`,
-  `unmeasured`, `missing`, `unreadable`, `written`), and the rows under each standing, the `gone`
-  rows, and the official tier's `construction_disagreements`. `--staged` adds `key_diff`. No
+  `replayed`, or `unrun`), `standing`, `expect` where the command has one, `platform`,
+  `solver_build`, `wall_ms`, `solve_ms`, and a `note` (on a timeout, how far translation got; on
+  a deferral, the measurement that deferred it), then the lock's summary: the tier, the status
+  (`matches`, `mismatch`, `unmeasured`, `missing`, `unreadable`, `written`, `unwritten`), and the
+  rows under each standing, the `gone` rows, the official tier's `construction_disagreements`,
+  and on a merge its refusals under `merge`. `--staged` adds `key_diff`. No
   prose, no suspicion, no ranking [TYPED]. Where it goes [TYPED 2026-09-29: a person had to save
   an hour-and-a-half pass's stdout by hand]: `--parse`, `--staged`, and a bare compile print it
   on stdout, as sub-second hook and agent surfaces; `--check` and `--write` write it to
@@ -566,8 +585,8 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   --instances --command <name> <module.als>` on it.
 - **Progress** is stderr's, loud by default like any tool [TYPED 2026-09-29: agents and hooks
   pass `--quiet`, and an agent that forgets is a praxis defect, not the tool's]. A `--check` or
-  `--write` prints a start line before the survey; a plan line after it (tier, commands,
-  modules, children, the per-command caps, the batch cap, and how many rows the committed lock
+  `--write` prints a start line before the survey; a plan line after it (tier, the share on a
+  shard, commands, modules, children, the per-command caps, the batch cap, and how many rows the committed lock
   last recorded as a timeout or an out-of-memory); for each fresh solve its start (the budget it
   has, the row's last result and size), its translation's end (clauses, primary variables), a
   still-alive line every five minutes (wall time waited; CPU against the budget once the child
@@ -599,7 +618,11 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   ceiling, distinct from 1 because the reader's next act differs: run the official tier, where 1
   says fix the model [CONDUCTOR, ruled at the breakpoint]; rows the hot tier defers do not count
   toward it · `75` the heavy-work lock is held elsewhere: contention, not a failure; do other
-  work. Over several documents the most severe wins, in the order 0, 4, 1, 3, 75, 2.
+  work. Over several documents the most severe wins, in the order 0, 4, 1, 3, 75, 2. A shard
+  exits 0 once its partial is written, whatever its rows say (a timeout is a completed
+  measurement), 2 on a usage error, a lint, or uncommitted input, 3 when it could not run or
+  write, and 75 on contention. A merge that refuses exits 2 and names what is wrong; one that
+  does not exits as the unsharded pass it stands for.
 
 ### § 2.8-two-examples
 
@@ -763,7 +786,9 @@ The builder has latitude on everything not marked.
 
   Each child may use two processors. The official tier runs as many children as the machine's
   available RAM holds at the heap plus 512 MB each, at least one and at most four, each taking
-  whole modules from one queue; the pass preflights for one child's worth before it starts. The
+  one command at a time from one queue; the cap `--children <n>` sets the count at any tier, and
+  with more than one child below the official tier a line whose conjunction has not yet finished
+  is solved and not entailed. The pass preflights for one child's worth before it starts. The
   batch cap is a hard bound on wall time [CONDUCTOR, ruled at
   the lane's report]: a command starts only with its wall cap clipped to what the batch has left,
   one cut short by the clip is a `timeout` at the budget it had (which reads as early and owed),
@@ -778,15 +803,39 @@ The builder has latitude on everything not marked.
   the next `--check` reads those rows as owed, and the route to them is a longer
   `--batch-timeout`. Caps after assay's own `--` override the tier: `--cpu` (alone, it sets the
   wall cap to twice itself), `--timeout` (the wall cap; alone, it sets the CPU cap to itself too),
-  `--heap`, `--procs`, `--batch-timeout`. Assay always solves with glucose.
-- **Ordering and deferral.** Modules run cheapest first, by the smallest translation size the
-  lock records for any of their commands (a module with none recorded runs last); within a
-  module the `every_site` conjunction runs first, then its commands by recorded size. The hot
+  `--heap`, `--procs`, `--batch-timeout`, `--children`. Assay always solves with glucose.
+- **Ordering and deferral.** The queue holds modules cheapest first, by the smallest translation
+  size the lock records for any of their commands (a module with none recorded goes last); within
+  a module the `every_site` conjunction comes first, then its commands by recorded size. The hot
   tier's deferral threshold is 2,000,000 clauses, a starting figure, not a measured one.
+- **Shards and the merge** (official tier only). A unit is one command
+  [CONDUCTOR `316a:rul-a-unit-is-one-command`, acked]. *The plan*, which shard takes which
+  command, is a pure function of committed input: the document's commands in queue order, the
+  committed lock, the committed sidecar, the count `n`, and the stem; every shard and the merge
+  compute it independently, and its digest travels in each partial. Each command gets an
+  estimate, the first that applies: its last official wall time from the sidecar, used even
+  where the key has moved; else, for a committed timeout or out-of-memory, its whole CPU budget;
+  else its committed clause count times the document's median time per clause over rows that
+  have both (120 µs per clause where none do, a starting figure); else the median of the other
+  estimates [TYPED: "a combination of heuristics - past runs where available, clause-counts ...
+  as a fallback"]. The heaviest command goes to the least-loaded shard, ties broken from a
+  rotation the stem fixes. *A shard* preflights, takes the heavy-work lock, measures its share
+  under the official caps (the batch cap is per process), and writes
+  `<partials>/<stem>.shard-<i>-of-<n>.json`, by default under `<repo root>/.tmp/assay-shards/`
+  (`--partials <dir>`), to a temporary name first: a header (stem, commit, share, plan digest,
+  jar, adapter, options, caps) and its rows as measured, with each row's provenance, platform,
+  and solver build. *The merge* parses and solves nothing. It refuses, naming the cause, unless
+  every share is present once, every partial is of this document and names this checkout's
+  commit, count, plan digest, jar, adapter, options, and one set of caps, and the rows are
+  exactly the document's commands, each once, each in its planned share, each under the key the
+  checkout computes; a missing shard is never read as `not-run`. Then the merged rows enter the
+  one judging and writing path of § 2.5 and § 2.7, and a conjunction is compared with its lines
+  there, whichever shards measured them.
 - **The Rust**, under `spike/crates/internal-tooling/src/`: `alloy_jvm.rs` (the JVM paths and
   their cache, the jar's and the adapter's digests, the platform name, directory arguments);
   `alloy_jvm/adapter.rs` (the child, its four verbs, budget enforcement, the compiled class);
-  `alloy_jvm/runner.rs` (`mise run alloy`); `assay.rs` (the command line, the compiler, the
+  `alloy_jvm/runner.rs` (`mise run alloy`); `alloy_jvm/glucose.rs` (the solver's build from
+  pinned source); `assay.rs` (the command line, the compiler, the
   module layout, exit severities); `assay/sh.rs` (`sh` fences, map lines, and structure lines); `assay/alloy.rs`
   (the tokenizer, heads and binders, the munge, command stripping); `assay/emit.rs` (the
   one-item-per-line rendering and the line map); `assay/book.rs` (the conjunction);
@@ -795,6 +844,8 @@ The builder has latitude on everything not marked.
   ceiling, the deferral threshold); `assay/lock.rs` (the lock's rows, schemas, matching, and
   writing); `assay/drive.rs` (the survey, slices, ordering, and the per-row decision of § 2.5);
   `assay/pass.rs` (one document's pass, the documents it opens, the report, the exit);
+  `assay/shard.rs` (the plan, the partial file, the merge and its refusals); `assay/measured.rs`
+  (the sidecar);
   `assay/progress.rs` (the `tracing` subscriber and the human duration); `assay/report.rs`
   (where the report goes, and the stdout summary rendered from it); `assay/commit.rs` (`HEAD`,
   and the uncommitted-input check `--write` refuses on). `json.rs` and `sha256.rs` are the
@@ -812,8 +863,13 @@ The builder has latitude on everything not marked.
   `assay-lock` step (profile `slow`), runs `mise run assay-quiet -- --check` at the gate tier
   over the same paths. `--parse` alone is Alloy's parse lint in one child, no heavy-work lock.
   `--check` and `--write` preflight in-process for the tier's heap plus one child's overhead, take
-  the heavy-work lock, and exit 75 when another task holds it. The official tier's standup in CI
-  (runner choice) is separate work.
+  the heavy-work lock, and exit 75 when another task holds it. CI runs the official tier as a
+  matrix of shard jobs (`mise run ci:assay-shard <i> <n>`: one child, the solver built on that
+  runner and required) and one merge job (`mise run ci:assay`, `--check --write --official
+  --merge`) that downloads every partial; the shard count is the length of the matrix's list
+  and the runner's label one anchor, both in the workflow. The merge job uploads the written
+  locks, the sidecars, and the reports as the artifact `assay-lock`, pass or fail: only a commit
+  accepts them. A change to the workflow or to `mise.toml` alone does not route the lane.
 - **The solver** [TYPED 2026-11-28]: glucose, for assay and as the runner's default. The solver
   a lock was written with is the solver that validates against it, with no fallback: the key
   hashes the solver, so another one re-solves every row. On Windows it is the jar's own library.
@@ -827,10 +883,12 @@ The builder has latitude on everything not marked.
   builder's CPU features nor its glibc version, cached under the target
   directory by a name hashing every input, and handed to the adapter JVM through Alloy's
   `alloy.native.lib.glucose` property, after a trivial solve has shown that JVM maps that library
-  and no other glucose. A task that sets `ALLOY_GLUCOSE=require` (CI's assay pass) refuses with
+  and no other glucose. A task that sets `ALLOY_GLUCOSE=require` (CI's shard jobs) refuses with
   exit 3 when it is unavailable; any other run says why once on stderr and solves with the jar's.
-  The build is recorded in each row's `solver_build`, never in its key: the effective options the
-  key hashes are the same either way. The choice rests on correctness, and on
+  The merge solves nothing and builds nothing; its parse loads the jar's own native libraries
+  only as Alloy lists the solvers it has. The build is recorded per row in the sidecar's
+  `solver_build` (§ 2.7), never in the lock and never in a key: the effective options the key
+  hashes are the same either way. The choice rests on correctness, and on
   speed where speed yields correctness, never on platform support; a platform the solver does
   not load on does not solve, and a change of solver is a change for the whole project. Measured
   at the choice: every definite row of the 311 specification's lock had the same result under
@@ -884,7 +942,7 @@ twin, slice reuse of unsat results) is `30Yf` § 11's.
 - **The mutation lane** [TYPED: negative verification and mutation testing are a required
   guard]: line-drop mutants over the `alloy` fences with the laws and books re-run; a mutant no
   check or book kills is reported. Opt-in and slow.
-- The official tier on a schedule or in CI, and larger scopes there; a deterministic budget unit
+- Larger scopes in CI's official pass; a deterministic budget unit
   (a SAT conflict limit, in the manner of Lean's heartbeats) refining `budget` so that
   "unmeasured at K conflicts" is machine-independent; unification with the catalogue lock;
   conditional loads (`if [ -f local.sh ]; then . ./local.sh; fi`) as two speech sets per later
