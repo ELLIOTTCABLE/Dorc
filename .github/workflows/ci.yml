@@ -5,7 +5,7 @@ name: ci
 
 on:
   push:
-    branches: [ai/main]
+    branches: [ai/main, ai/assay-ci-shards]
   pull_request:
 
 permissions:
