@@ -316,3 +316,39 @@ fn two_commands_of_one_label_in_a_module_refuse() {
     assert_eq!(hit["label"], "k");
     assert_eq!(hit["module"], "laws.als");
 }
+
+#[test]
+fn a_shard_or_a_merge_is_the_official_tier_whole_or_a_usage_error() {
+    // Pins `shards-are-official-tier-only`: refused before anything compiles, so no partial and no lock.
+    let spec = fixture().join("widgets.assay.md");
+    for flags in [
+        &["--shard", "0/2"][..],
+        &["--hot", "--shard", "0/2"],
+        &[
+            "--official",
+            "--shard",
+            "0/2",
+            "--only",
+            "laws.wobblyNeedsAWobble",
+        ],
+        &["--official", "--shard", "0/2", "--module", "laws"],
+        &["--official", "--shard", "2/2"],
+        &["--official", "--shard", "0/2", "--check"],
+        &["--check", "--write", "--merge"],
+        &["--official", "--merge"],
+        &["--official", "--check", "--merge", "--module", "laws"],
+        &["--official", "--check", "--partials", "elsewhere"],
+    ] {
+        let run = Command::new(env!("CARGO_BIN_EXE_internal-tooling"))
+            .arg("assay")
+            .arg(&spec)
+            .args(flags)
+            .env_remove("MISE_ORIGINAL_CWD")
+            .output()
+            .expect("internal-tooling should spawn");
+        let stderr = String::from_utf8_lossy(&run.stderr);
+        assert_eq!(run.status.code(), Some(2), "{flags:?}: {stderr}");
+        assert!(stderr.contains("usage: assay"), "{flags:?}: {stderr}");
+        assert!(run.stdout.is_empty(), "{flags:?} wrote a report");
+    }
+}

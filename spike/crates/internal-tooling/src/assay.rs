@@ -15,6 +15,7 @@ mod progress;
 mod replay;
 mod report;
 mod sh;
+mod shard;
 mod tier;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -163,6 +164,8 @@ enum Mode {
     Staged,
     Check,
     Write,
+    /// Measure one share of an official pass into a partial; judge nothing, write no lock.
+    Shard(shard::Share),
 }
 
 /// Exit codes (`30Y` § 2.7); the worst over several documents wins.
@@ -192,6 +195,10 @@ struct Ask {
     target: drive::Target,
     caps: Vec<String>,
     report: report::Sink,
+    /// `--merge`: the rows come from every shard's partial instead of from solving.
+    merge: bool,
+    /// Where `--shard` writes its partial and `--merge` reads them all.
+    partials: PathBuf,
 }
 
 /// Assay's own arguments, and the runner caps after its `--`.
@@ -220,9 +227,12 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         target: drive::Target::All,
         caps: caps.to_vec(),
         report: report::Sink::Stdout,
+        merge: false,
+        partials: PathBuf::new(),
     };
     let mut json = None;
     let mut quiet = false;
+    let mut partials = None;
     let mut it = ours.iter();
     while let Some(arg) = it.next() {
         let wanted = match arg.as_str() {
@@ -230,6 +240,22 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
                 out = it.next().map(|d| resolve(d));
                 continue;
             }
+            "--partials" => {
+                let Some(dir) = it.next() else {
+                    return usage("--partials names a directory");
+                };
+                partials = Some(resolve(dir));
+                continue;
+            }
+            "--merge" => {
+                ask.merge = true;
+                continue;
+            }
+            "--shard" => match it.next().map(|s| shard::Share::parse(s)) {
+                Some(Ok(share)) => Mode::Shard(share),
+                Some(Err(why)) => return usage(&why),
+                None => return usage("--shard names <index>/<count>"),
+            },
             "--quiet" => {
                 quiet = true;
                 continue;
@@ -285,7 +311,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
                 (Mode::Check, Mode::Write) | (Mode::Write, Mode::Check)
             ) {
                 return usage(
-                    "--parse, --staged, --check, and --write exclude each other, bar --check --write",
+                    "--parse, --staged, --shard, --check, and --write exclude each other, bar --check --write",
                 );
             }
             ask.mode = Mode::Write;
@@ -297,10 +323,27 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
     if ask.target != drive::Target::All {
         match ask.mode {
             Mode::Write => return usage("a targeted run never writes the lock"),
+            Mode::Shard(_) => return usage("--only and --module never shard"),
             Mode::Compile => ask.mode = Mode::Check,
             Mode::Parse | Mode::Staged | Mode::Check => {}
         }
     }
+    let sharded = matches!(ask.mode, Mode::Shard(_)) || ask.merge;
+    if sharded && ask.tier != tier::Tier::Official {
+        return usage("--shard and --merge split the official tier's pass; name --official");
+    }
+    if ask.merge && !matches!(ask.mode, Mode::Check | Mode::Write) {
+        return usage(
+            "--merge judges or writes what the shards measured; name --check, --write, or both",
+        );
+    }
+    if ask.merge && ask.target != drive::Target::All {
+        return usage("--only and --module never merge");
+    }
+    if partials.is_some() && !sharded {
+        return usage("--partials is where --shard writes and --merge reads");
+    }
+    ask.partials = partials.unwrap_or_else(shard::default_dir);
     let specs = documents(&specs);
     if specs.is_empty() {
         return usage("no spec document named");
@@ -324,7 +367,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         Some(Some(to)) => report::Sink::named(to, specs.len()),
         None => report::Sink::Dir(report::default_dir()),
     };
-    if solving {
+    if solving || matches!(ask.mode, Mode::Shard(_)) {
         progress::install(quiet);
     }
     let worst = specs
@@ -415,6 +458,12 @@ const HELP: &str = "usage: assay <spec.assay.md>... [flags] [-- <caps>]
   --official                   tier: 1800s CPU per command, 4096 MB, keys ignored, 8h batch
   --module <m>                 solve every command of one module; never writes
   --only <[module.]command>    solve one command, its premise twin, and its book's run; never writes
+  --shard <i>/<n>              with --official: solve shard i (from 0) of n of the pass and write the
+                               rows to <partials>/<stem>.shard-<i>-of-<n>.json; never the lock
+  --merge                      with --official and --check and/or --write: judge and write the rows
+                               every shard's partial holds, refusing any missing or foreign one
+  --partials <dir>             where --shard writes and --merge reads; default .tmp/assay-shards/
+                               under the repository
   --json <path|->              where --check or --write puts its JSON report, - for stdout; a
                                directory when several documents are named; default
                                .tmp/assay/<stem>-<UTC time>.json under the repository
@@ -426,12 +475,13 @@ caps, after a second --:
   --heap <MB>                  each child JVM's heap
   --procs <n>                  processors each child JVM may use
   --batch-timeout <s>          wall-clock for the whole pass; later commands get what is left, or none
+  --children <n>               child JVMs solving at once (official default: 1 to 4, as RAM allows)
 ";
 
 fn usage(problem: &str) -> ExitCode {
     eprintln!(
         "assay: {problem}
-usage: assay <spec.assay.md>... [--out <dir>] [--parse | --staged | --check | --write | --check --write] [--hot | --gate | --official] [--module <m>] [--only <[module.]command>] [--json <path|->] [--quiet] [-- <runner caps>]"
+usage: assay <spec.assay.md>... [--out <dir>] [--parse | --staged | --shard <i>/<n> | --check | --write | --check --write] [--hot | --gate | --official] [--merge] [--partials <dir>] [--module <m>] [--only <[module.]command>] [--json <path|->] [--quiet] [-- <runner caps>]"
     );
     ExitCode::from(REFUSED)
 }

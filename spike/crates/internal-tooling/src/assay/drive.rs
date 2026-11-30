@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -9,6 +9,7 @@ use super::emit::Rendered;
 use super::key::{self, Fixed};
 use super::lock::{Outcome, Row};
 use super::replay;
+use super::shard::{self, Share};
 use super::tier::{Caps, DEFER_CLAUSES, Tier};
 use crate::alloy_jvm::adapter::{
     Adapter, Ask, Budget, CommandInfo, Parsed, Refusal, Solved, Warning, human,
@@ -43,9 +44,21 @@ impl Provenance {
             Self::Unrun => "unrun",
         }
     }
+
+    pub(super) fn parse(name: &str) -> Option<Self> {
+        [
+            Self::Fresh,
+            Self::Cached,
+            Self::Entailed,
+            Self::Replayed,
+            Self::Unrun,
+        ]
+        .into_iter()
+        .find(|p| p.name() == name)
+    }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Computed {
     pub(super) row: Row,
     pub(super) provenance: Provenance,
@@ -67,6 +80,8 @@ pub(super) struct Job<'a> {
     pub(super) caps: Caps,
     pub(super) target: &'a Target,
     pub(super) stem: &'a str,
+    /// One shard's share of an official pass; `None` solves every unit.
+    pub(super) share: Option<Share>,
 }
 
 /// Rows answered so far across every child, for the `[n/total]` on each solve's end line.
@@ -98,6 +113,16 @@ impl Entry {
             .as_ref()
             .and_then(|c| c.size)
             .map_or(u64::MAX, |s| s.clauses)
+    }
+
+    /// The recorded translation size, standing in for solving time; a command last cut short by
+    /// a cap, or never measured, has none.
+    fn weight(&self) -> Option<u64> {
+        self.committed
+            .as_ref()
+            .filter(|c| !matches!(c.result, Outcome::Timeout | Outcome::OutOfMemory))
+            .and_then(|c| c.size)
+            .map(|s| s.clauses)
     }
 }
 
@@ -272,21 +297,139 @@ fn slice(entries: Vec<Entry>, target: &Target) -> Vec<Entry> {
         .collect()
 }
 
-pub(super) type Ran = (Vec<Computed>, Stops);
+/// What a pass measured; for a shard, also the plan its share was drawn from.
+#[derive(Debug, Default)]
+pub(super) struct Ran {
+    pub(super) rows: Vec<Computed>,
+    pub(super) stops: Stops,
+    pub(super) plan: Option<shard::Plan>,
+    /// Every option set the adapter reported across the document's modules.
+    pub(super) options: Vec<String>,
+}
 
 pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
     let mut adapter = Adapter::new(jvm, job.caps.machine)?;
     let survey = survey(&mut adapter, job)?;
     if !survey.stops.is_empty() {
-        return Ok((Vec::new(), survey.stops));
+        return Ok(Ran {
+            stops: survey.stops,
+            ..Ran::default()
+        });
     }
-    let entries = slice(survey.entries, job.target);
+    let options = options(&survey.entries);
+    let mut units = units(slice(survey.entries, job.target), job.conjunctions);
+    let mut plan = None;
+    if let Some(share) = job.share {
+        let drawn = shard::plan(job.stem, &described(&units), share.count);
+        let mine: BTreeSet<usize> = drawn
+            .shards
+            .get(share.index)
+            .into_iter()
+            .flatten()
+            .copied()
+            .collect();
+        units = units
+            .into_iter()
+            .enumerate()
+            .filter_map(|(i, u)| mine.contains(&i).then_some(u))
+            .collect();
+        plan = Some(drawn);
+    }
+    let rows = execute(jvm, adapter, job, units)?;
+    Ok(Ran {
+        rows,
+        stops: Stops::default(),
+        plan,
+        options,
+    })
+}
+
+/// What a merge recomputes from the checkout without solving: the units a shard plan is drawn
+/// over, the options every shard must have solved under, and what would stop a pass.
+pub(super) fn layout(
+    jvm: &Jvm,
+    job: &Job<'_>,
+) -> Result<(Vec<shard::Unit>, Vec<String>, Stops), String> {
+    let mut adapter = Adapter::new(jvm, job.caps.machine)?;
+    let survey = survey(&mut adapter, job)?;
+    let options = options(&survey.entries);
+    let units = described(&units(survey.entries, job.conjunctions));
+    Ok((units, options, survey.stops))
+}
+
+fn options(entries: &[Entry]) -> Vec<String> {
+    let distinct: BTreeSet<&str> = entries.iter().map(|e| e.options.as_str()).collect();
+    distinct.into_iter().map(str::to_owned).collect()
+}
+
+/// The work a child takes whole, in the order children take it: one command, except that a
+/// book's conjunction and the lines it conjoins are one unit, because the official tier compares
+/// their verdicts and the lower tiers entail the lines from it. Cheapest module first, and within
+/// a module the conjunction first, then by recorded size (`notes/30Y` § 3).
+pub(super) fn units(
+    entries: Vec<Entry>,
+    conjunctions: &[(String, Vec<String>)],
+) -> Vec<Vec<Entry>> {
+    let mut modules: Vec<Vec<Entry>> = Vec::new();
+    for e in entries {
+        match modules.last_mut() {
+            Some(g) if g.first().is_some_and(|f| f.module == e.module) => g.push(e),
+            _ => modules.push(vec![e]),
+        }
+    }
+    modules.sort_by_key(|g| g.iter().map(Entry::cost).min().unwrap_or(u64::MAX));
+    let mut units = Vec::new();
+    for mut group in modules {
+        group.sort_by_key(|e| (e.info.label != EVERY_SITE, e.cost()));
+        let conjoined = group.first().is_some_and(|e| e.info.label == EVERY_SITE);
+        let members = conjunctions
+            .iter()
+            .find(|(m, _)| group.first().is_some_and(|e| &e.module == m))
+            .map_or(&[][..], |(_, ls)| ls.as_slice());
+        let (joint, alone): (Vec<Entry>, Vec<Entry>) = group.into_iter().partition(|e| {
+            conjoined && (e.info.label == EVERY_SITE || members.contains(&e.info.label))
+        });
+        if !joint.is_empty() {
+            units.push(joint);
+        }
+        units.extend(alone.into_iter().map(|e| vec![e]));
+    }
+    units
+}
+
+pub(super) fn described(units: &[Vec<Entry>]) -> Vec<shard::Unit> {
+    units
+        .iter()
+        .map(|unit| shard::Unit {
+            commands: unit
+                .iter()
+                .map(|e| shard::Command {
+                    module: e.module.clone(),
+                    label: e.info.label.clone(),
+                    key: e.key.clone(),
+                })
+                .collect(),
+            weight: unit
+                .iter()
+                .map(Entry::weight)
+                .try_fold(0u64, |sum, w| Some(sum.saturating_add(w?))),
+        })
+        .collect()
+}
+
+fn execute(
+    jvm: &Jvm,
+    adapter: Adapter,
+    job: &Job<'_>,
+    units: Vec<Vec<Entry>>,
+) -> Result<Vec<Computed>, String> {
     let tally = Tally {
         finished: AtomicUsize::new(0),
-        total: entries.len(),
+        total: units.iter().map(Vec::len).sum(),
     };
-    let capped_before = entries
+    let capped_before = units
         .iter()
+        .flatten()
         .filter(|e| {
             e.committed
                 .as_ref()
@@ -298,40 +441,32 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
             .checked_add(Duration::from_secs(s))
             .unwrap_or_else(Instant::now)
     });
-    let mut groups: Vec<Vec<Entry>> = Vec::new();
-    for e in entries {
-        match groups.last_mut() {
-            Some(g) if g.first().is_some_and(|f| f.module == e.module) => g.push(e),
-            _ => groups.push(vec![e]),
-        }
-    }
-    groups.sort_by_key(|g| g.iter().map(Entry::cost).min().unwrap_or(u64::MAX));
     let mut adapters = vec![adapter];
-    if job.tier == Tier::Official {
-        for _ in 1..parallelism(job.caps) {
-            adapters.push(Adapter::new(jvm, job.caps.machine)?);
-        }
+    for _ in 1..job.caps.children.unwrap_or_else(|| parallelism(job.caps)) {
+        adapters.push(Adapter::new(jvm, job.caps.machine)?);
     }
+    let modules: BTreeSet<&str> = units.iter().flatten().map(|e| e.module.as_str()).collect();
     tracing::info!(
         "{}",
         plan_line(
             job,
-            &Plan {
+            &Outline {
                 commands: tally.total,
-                modules: groups.len(),
+                units: units.len(),
+                modules: modules.len(),
                 children: adapters.len(),
                 capped_before,
             },
         )
     );
-    let queue = Mutex::new(groups.into_iter().rev().collect::<Vec<_>>());
+    let queue = Mutex::new(units.into_iter().rev().collect::<Vec<_>>());
     let done = Mutex::new(Vec::new());
     std::thread::scope(|s| {
         for adapter in &mut adapters {
             let (queue, done, tally) = (&queue, &done, &tally);
             s.spawn(move || {
-                while let Some(group) = queue.lock().ok().and_then(|mut q| q.pop()) {
-                    let rows = run_group(adapter, job, group, deadline, tally);
+                while let Some(unit) = queue.lock().ok().and_then(|mut q| q.pop()) {
+                    let rows = run_unit(adapter, job, unit, deadline, tally);
                     if let Ok(mut d) = done.lock() {
                         d.extend(rows);
                     }
@@ -340,38 +475,49 @@ pub(super) fn run(jvm: &Jvm, job: &Job<'_>) -> Result<Ran, String> {
         }
     });
     let mut rows: Vec<Computed> = done.into_inner().unwrap_or_default();
+    in_document_order(&mut rows, job.modules);
+    Ok(rows)
+}
+
+/// Module by module as the document compiles them, each in Alloy's command order: the order a
+/// report and a lock list rows in, however the solving was spread.
+pub(super) fn in_document_order(rows: &mut [Computed], modules: &[(String, Rendered)]) {
     let module_at = |m: &str| {
-        job.modules
+        modules
             .iter()
             .position(|(n, _)| stem(n) == m)
             .unwrap_or(usize::MAX)
     };
     rows.sort_by_key(|c| (module_at(&c.row.module), c.index));
-    Ok((rows, Stops::default()))
 }
 
 #[derive(Debug, Clone, Copy)]
-struct Plan {
+struct Outline {
     commands: usize,
+    units: usize,
     modules: usize,
     children: usize,
     capped_before: usize,
 }
 
-fn plan_line(job: &Job<'_>, plan: &Plan) -> String {
+fn plan_line(job: &Job<'_>, outline: &Outline) -> String {
+    let share = job.share.map_or_else(String::new, |s| {
+        format!(", shard {} of {}", s.index, s.count)
+    });
     let batch = job
         .caps
         .batch_s
         .map_or_else(|| "no batch cap".to_owned(), |s| format!("batch {s}s"));
     format!(
-        "{} tier, {} commands in {} modules, {} children, cpu {}s wall {}s per command, {batch}, {} last recorded timeout or out-of-memory",
+        "{} tier{share}, {} commands in {} units of {} modules, {} children, cpu {}s wall {}s per command, {batch}, {} last recorded timeout or out-of-memory",
         job.tier.name(),
-        plan.commands,
-        plan.modules,
-        plan.children,
+        outline.commands,
+        outline.units,
+        outline.modules,
+        outline.children,
         job.caps.budget.cpu_s,
         job.caps.budget.wall_s,
-        plan.capped_before,
+        outline.capped_before,
     )
 }
 
@@ -436,23 +582,22 @@ fn parallelism(caps: Caps) -> usize {
         .unwrap_or(1)
 }
 
-fn run_group(
+fn run_unit(
     adapter: &mut Adapter,
     job: &Job<'_>,
-    mut group: Vec<Entry>,
+    unit: Vec<Entry>,
     deadline: Option<Instant>,
     tally: &Tally,
 ) -> Vec<Computed> {
-    group.sort_by_key(|e| (e.info.label != EVERY_SITE, e.cost()));
     let members: Vec<String> = job
         .conjunctions
         .iter()
-        .find(|(m, _)| group.first().is_some_and(|e| &e.module == m))
+        .find(|(m, _)| unit.first().is_some_and(|e| &e.module == m))
         .map(|(_, ls)| ls.clone())
         .unwrap_or_default();
     let mut conjunction_green = false;
     let mut out = Vec::new();
-    for e in group {
+    for e in unit {
         let entailed =
             job.tier != Tier::Official && conjunction_green && members.contains(&e.info.label);
         // Concurrent children interleave by line, so every line inside names document and command;
@@ -725,11 +870,170 @@ pub(super) fn portable(message: &str, out: &Path) -> String {
     slashed(message).replace(&dir, "")
 }
 
+/// The assay fixture's commands as a survey would list them, each with a committed row of a
+/// distinct size so a plan has something to balance. Compiled, never parsed: no JVM.
+#[cfg(test)]
+pub(super) fn fixture() -> (Vec<Entry>, super::Compiled) {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests")
+        .join("assay_fixture");
+    let read = |name: &str| std::fs::read_to_string(dir.join(name)).expect("the fixture reads");
+    let (doc, shared, laws) = (
+        read("widgets.assay.md"),
+        read("shared.assay.md"),
+        read("shared-laws.assay.md"),
+    );
+    let siblings = BTreeMap::new();
+    let source = |name, text| super::Source { name, text };
+    let compiled = super::compile(&super::Inputs {
+        doc: source("widgets.assay.md", &doc),
+        shared: Some(source("shared.assay.md", &shared)),
+        laws: Some(source("shared-laws.assay.md", &laws)),
+        siblings: &siblings,
+    })
+    .expect("the fixture compiles");
+    let mut entries = Vec::new();
+    for (name, rendered) in &compiled.modules {
+        let module = stem(name).to_owned();
+        let commands = super::alloy::items(&rendered.text, 1)
+            .into_iter()
+            .filter_map(|item| match item.head() {
+                super::Head::Command {
+                    check,
+                    name: Some(label),
+                    ..
+                } => Some((check, label)),
+                _ => None,
+            });
+        for ((check, label), index) in commands.zip(0u64..) {
+            let clauses = u64::try_from(entries.len())
+                .unwrap_or(0)
+                .saturating_mul(7919)
+                .rem_euclid(10_007);
+            let committed = Row {
+                module: module.clone(),
+                name: label.clone(),
+                kind: if check { "check" } else { "run" }.to_owned(),
+                scope: String::new(),
+                result: Outcome::NoCounterexample,
+                phase: None,
+                budget: Some(1800),
+                heap: None,
+                size: Some(alloy_jvm::adapter::Size {
+                    primary_vars: 1,
+                    vars: 1,
+                    clauses,
+                }),
+                key: None,
+                platform: None,
+                message: None,
+            };
+            entries.push(Entry {
+                module: module.clone(),
+                info: CommandInfo {
+                    index,
+                    label: label.clone(),
+                    check,
+                    expects: None,
+                    scope: String::new(),
+                    bitwidth: 0,
+                    unbounded_steps: false,
+                    synthesized: false,
+                },
+                key: Some(format!("key of {module}.{label}")),
+                guard: None,
+                sigs: Vec::new(),
+                committed: Some(committed),
+                options: "{}".to_owned(),
+                platform_fail: None,
+            });
+        }
+    }
+    (entries, compiled)
+}
+
 #[cfg(test)]
 mod tests {
-    use super::deferral;
+    use std::collections::{BTreeMap, BTreeSet};
+
+    use super::{EVERY_SITE, deferral, described, fixture, units};
     use crate::alloy_jvm::adapter::Size;
     use crate::assay::lock::{Outcome, Row};
+    use crate::assay::shard;
+
+    #[test]
+    fn a_conjunction_and_the_lines_it_conjoins_never_separate() {
+        // Pins `unit-is-a-command-bound-to-its-conjunction`: the official tier compares their verdicts.
+        let (entries, compiled) = fixture();
+        let units = units(entries, &compiled.conjunctions);
+        let mut joint = Vec::new();
+        for (module, members) in &compiled.conjunctions {
+            let holding: Vec<&Vec<super::Entry>> = units
+                .iter()
+                .filter(|u| {
+                    u.iter().any(|e| {
+                        &e.module == module
+                            && (e.info.label == EVERY_SITE || members.contains(&e.info.label))
+                    })
+                })
+                .collect();
+            let [unit] = holding.as_slice() else {
+                panic!(
+                    "{module}'s conjunction and lines sit in {} units",
+                    holding.len()
+                );
+            };
+            let labels: BTreeSet<&str> = unit.iter().map(|e| e.info.label.as_str()).collect();
+            let want: BTreeSet<&str> = members
+                .iter()
+                .map(String::as_str)
+                .chain([EVERY_SITE])
+                .collect();
+            assert_eq!(labels, want, "{module}'s unit holds nothing else");
+            assert_eq!(unit[0].info.label, EVERY_SITE, "the conjunction runs first");
+            joint.push((module.clone(), want.len()));
+        }
+        assert_eq!(
+            joint.len(),
+            3,
+            "the corpus and both books conjoin: {joint:?}"
+        );
+        let described = described(&units);
+        for count in 1..=8 {
+            let plan = shard::plan("widgets", &described, count);
+            let mut shard_of: BTreeMap<(&str, &str), usize> = BTreeMap::new();
+            for (s, mine) in plan.shards.iter().enumerate() {
+                for c in mine.iter().flat_map(|u| &described[*u].commands) {
+                    shard_of.insert((c.module.as_str(), c.label.as_str()), s);
+                }
+            }
+            for (module, members) in &compiled.conjunctions {
+                let every = shard_of[&(module.as_str(), EVERY_SITE)];
+                for m in members {
+                    assert_eq!(
+                        shard_of[&(module.as_str(), m.as_str())],
+                        every,
+                        "{count} shards"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn every_command_outside_a_conjunction_is_a_unit_of_its_own() {
+        // Pins `official-tier-parallel-by-command`: a module of many laws spreads over children.
+        let (entries, compiled) = fixture();
+        let laws = entries.iter().filter(|e| e.module == "laws").count();
+        assert!(laws >= 2, "the fixture has several laws");
+        let units = units(entries, &compiled.conjunctions);
+        let holding_laws: Vec<&Vec<super::Entry>> = units
+            .iter()
+            .filter(|u| u.iter().any(|e| e.module == "laws"))
+            .collect();
+        assert_eq!(holding_laws.len(), laws);
+        assert!(holding_laws.iter().all(|u| u.len() == 1));
+    }
 
     fn row(result: Outcome, clauses: Option<u64>) -> Row {
         Row {

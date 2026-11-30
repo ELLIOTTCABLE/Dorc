@@ -4,14 +4,15 @@ use std::time::Instant;
 
 use super::drive::{self, Computed, Job, Stops, Target};
 use super::lock::{self, Row, Standing};
+use super::tier::Caps;
 use super::{
     Ask, CONTENTION, DOC_SUFFIX, Finding, Inputs, LAWS_HALF, LOCK_SUFFIX, Lint, Mode, RED, REFUSED,
     RUNNER_FAILED, SHARED_HALF, Source, UNMEASURED, compile, display_path, emit, is_shared_half,
     lints_json, opened_documents, stem_atom, write_modules,
 };
-use super::{commit, report};
-use crate::alloy_jvm::Jvm;
-use crate::alloy_jvm::adapter::{Adapter, Machine, Refusal, Warning};
+use super::{commit, report, shard};
+use crate::alloy_jvm::adapter::{Adapter, Machine, Refusal, Warning, human};
+use crate::alloy_jvm::{self, Jvm};
 use crate::json::Json;
 
 type Fields = Vec<(String, Json)>;
@@ -28,13 +29,14 @@ struct PassLog {
 impl PassLog {
     fn begin(stem: &str, ask: &Ask) -> Self {
         let mode = match ask.mode {
-            Mode::Check => Some("check"),
-            Mode::Write if ask.checked => Some("check and write"),
-            Mode::Write => Some("write"),
+            Mode::Check => Some("check".to_owned()),
+            Mode::Write if ask.checked => Some("check and write".to_owned()),
+            Mode::Write => Some("write".to_owned()),
+            Mode::Shard(s) => Some(format!("shard {} of {}", s.index, s.count)),
             Mode::Compile | Mode::Parse | Mode::Staged => None,
         };
         let span = tracing::info_span!("assay", stem = %stem).entered();
-        if let Some(mode) = mode {
+        if let Some(mode) = &mode {
             tracing::info!("{mode} at the {} tier, begins", ask.tier.name());
         }
         Self {
@@ -129,21 +131,26 @@ fn locked_inputs<'a>(doc_name: &'a str, opened: &'a Opened) -> Vec<&'a str> {
 
 /// The `HEAD` a solving pass answers for. `--write` refuses, before any solve, while the text it
 /// would lock differs from that commit, so a lock never records verdicts about text no commit has.
+/// A shard refuses as `--write` does, since what it measures is bound for a lock.
 fn measured_against(spec: &Path, inputs: &[&str], ask: &Ask) -> Result<Option<String>, ()> {
     let dir = dir_of(spec);
+    let refusing = match ask.mode {
+        Mode::Shard(_) => "--shard measures",
+        _ => "--write locks",
+    };
     match ask.mode {
         Mode::Check => Ok(commit::head(dir)),
-        Mode::Write => match commit::dirty_inputs(dir, inputs) {
+        Mode::Write | Mode::Shard(_) => match commit::dirty_inputs(dir, inputs) {
             Ok(dirty) if dirty.is_empty() => Ok(commit::head(dir)),
             Ok(dirty) => {
                 eprintln!(
-                    "assay: --write locks committed text only; uncommitted: {}",
+                    "assay: {refusing} committed text only; uncommitted: {}",
                     dirty.join(", ")
                 );
                 Err(())
             }
             Err(why) => {
-                eprintln!("assay: --write locks committed text only; {why}");
+                eprintln!("assay: {refusing} committed text only; {why}");
                 Err(())
             }
         },
@@ -323,6 +330,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             caps,
             target: &target,
             stem: &stem,
+            share: None,
         };
         let mut adapter = match Adapter::new(&jvm, caps.machine) {
             Ok(a) => a,
@@ -364,22 +372,9 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         return reporter.emit(fields, REFUSED);
     }
 
-    if !crate::preflight::gate(
-        "alloy",
-        Some(crate::preflight::jvm_ram(caps.machine.heap_mb)),
-    ) {
-        return reporter.emit(runner_failed(fields, "preflight refused"), RUNNER_FAILED);
-    }
-    let _hold = match crate::exclusive::hold("assay") {
-        Ok(hold) => hold,
-        Err(code) => {
-            let code = if code == CONTENTION {
-                CONTENTION
-            } else {
-                RUNNER_FAILED
-            };
-            return reporter.emit(runner_failed(fields, "the heavy-work lock"), code);
-        }
+    let share = match ask.mode {
+        Mode::Shard(share) => Some(share),
+        _ => None,
     };
     let job = Job {
         out: &out,
@@ -390,20 +385,64 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         caps,
         target: &target,
         stem: &stem,
+        share,
     };
-    let (rows, stops) = match drive::run(&jvm, &job) {
-        Ok(ran) => ran,
-        Err(why) => return reporter.emit(runner_failed(fields, &why), RUNNER_FAILED),
+    let ran = if ask.merge {
+        // The merge only parses, to recompute the plan and the keys; the parse lint's heap does.
+        let mut parsing = job;
+        parsing.caps.machine.heap_mb = caps.machine.heap_mb.min(1024);
+        match shard::merged(&jvm, &parsing, commit.as_deref(), &ask.partials) {
+            Ok(ran) => ran,
+            Err(shard::Refusal::Runner(why)) => {
+                return reporter.emit(runner_failed(fields, &why), RUNNER_FAILED);
+            }
+            Err(shard::Refusal::Gap(problems)) => {
+                for problem in &problems {
+                    eprintln!("assay: {problem}");
+                }
+                fields.push((
+                    "merge".to_owned(),
+                    Json::Arr(problems.into_iter().map(Json::Str).collect()),
+                ));
+                return reporter.emit(fields, REFUSED);
+            }
+        }
+    } else {
+        if !crate::preflight::gate(
+            "alloy",
+            Some(crate::preflight::jvm_ram(caps.machine.heap_mb)),
+        ) {
+            return reporter.emit(runner_failed(fields, "preflight refused"), RUNNER_FAILED);
+        }
+        let _hold = match crate::exclusive::hold("assay") {
+            Ok(hold) => hold,
+            Err(code) => {
+                let code = if code == CONTENTION {
+                    CONTENTION
+                } else {
+                    RUNNER_FAILED
+                };
+                return reporter.emit(runner_failed(fields, "the heavy-work lock"), code);
+            }
+        };
+        match drive::run(&jvm, &job) {
+            Ok(ran) => ran,
+            Err(why) => return reporter.emit(runner_failed(fields, &why), RUNNER_FAILED),
+        }
     };
-    log.counts = Some(drive::row_counts(&rows));
-    if !stops.is_empty() {
+    log.counts = Some(drive::row_counts(&ran.rows));
+    if !ran.stops.is_empty() {
         set(
             &mut fields,
             "lints",
-            lints_json(&stopped(&stops, &compiled.modules, &doc_name, &out)),
+            lints_json(&stopped(&ran.stops, &compiled.modules, &doc_name, &out)),
         );
         return reporter.emit(fields, REFUSED);
     }
+    if let Some(share) = share {
+        return partial(ran, share, &stem, commit, caps, &ask.partials, began);
+    }
+    let rows = ran.rows;
     let judged: Vec<(Standing, Option<&Row>)> = rows
         .iter()
         .map(|c| {
@@ -523,6 +562,61 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
     ));
     fields.push(("lock".to_owned(), Json::Obj(summary)));
     reporter.emit(fields, code)
+}
+
+/// A shard's last act: its rows, as measured, into a partial. Judging and the lock are the merge's.
+fn partial(
+    ran: drive::Ran,
+    share: shard::Share,
+    stem: &str,
+    commit: Option<String>,
+    caps: Caps,
+    dir: &Path,
+    began: Instant,
+) -> u8 {
+    let digests = alloy_jvm::jar_digest().and_then(|jar| Ok((jar, alloy_jvm::adapter_digest()?)));
+    let (jar, adapter) = match digests {
+        Ok(digests) => digests,
+        Err(why) => {
+            eprintln!("assay: {why}");
+            return RUNNER_FAILED;
+        }
+    };
+    let drive::Ran {
+        rows,
+        plan,
+        options,
+        ..
+    } = ran;
+    let header = shard::Header {
+        stem: stem.to_owned(),
+        commit: commit.unwrap_or_default(),
+        share,
+        plan: plan.map(|p| p.digest).unwrap_or_default(),
+        jar,
+        adapter,
+        options,
+        caps,
+    };
+    match shard::write(dir, &header, &rows) {
+        Ok(path) => {
+            println!(
+                "{stem}: official tier, shard {} of {}, {} rows in {}",
+                share.index,
+                share.count,
+                rows.len(),
+                human(began.elapsed())
+            );
+            println!("commit: {}", header.commit);
+            println!("rows: {}", drive::row_counts(&rows));
+            println!("partial: {}", path.display());
+            0
+        }
+        Err(e) => {
+            eprintln!("assay: writing a partial under {}: {e}", dir.display());
+            RUNNER_FAILED
+        }
+    }
 }
 
 fn disagreements(rows: &[Computed], conjunctions: &[(String, Vec<String>)]) -> Vec<String> {
