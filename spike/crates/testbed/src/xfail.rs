@@ -501,6 +501,21 @@ pub const PINS: &[Pin] = &[
         },
         state: PinState::Live,
     },
+    Pin {
+        name: "p-x-contested-helper-withholds-every-copy",
+        trigger: "`30Xc:fnd-duplicate-declarer-composes-contested-helper` traced and fixed: once \
+                  `helper-declaration-contested` fires, a helper whose declaring file is loaded \
+                  under a second load key (a byte-identical copy at another path, a symlinked or \
+                  case-variant spelling) is withheld exactly as under one key, so the dependent \
+                  vouch does not compose and its site runs. Today the second key composes the \
+                  vouch and guards with a body a shell would not bind — the under-execute direction",
+        horizon: Horizon::Unscheduled {
+            marker: "end-of-r31",
+            why: "the root cause is untraced and no stage schedules the fix; this boundary is \
+                  where the census should force the question",
+        },
+        state: PinState::Live,
+    },
 ];
 
 /// The pin registered under `name`.

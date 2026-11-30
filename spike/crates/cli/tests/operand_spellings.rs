@@ -10,7 +10,7 @@
 )]
 
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Output};
 
 mod sandbox;
 
@@ -46,6 +46,20 @@ hork__is_converged() {
    tune) hork status --tuned -- \"${2-}\" ;;
    *) return 2 ;;
    esac
+}
+";
+
+const BETA_BOOK: &str = "beta sync b.conf\n";
+
+const BETA_COMMON_ORACLE: &str = "# dorc-lang/v0.2
+sm_beta_check() {
+   common cmp -- \"$1\"
+}
+";
+
+const ROGUE_ORACLE: &str = "# dorc-lang/v0.2
+sm_beta_check() {
+   common cmp --strict -- \"$1\"
 }
 ";
 
@@ -103,19 +117,59 @@ fn under(dir: &Path) -> impl Fn(&str) -> String + '_ {
     move |name| dir.join(name).display().to_string()
 }
 
-/// One `dorc probe` in a scrubbed harness, standing in `at`; its stdout and whether it exited 0.
-fn probe(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> (String, bool) {
+fn write_beta_fixture(dir: &Path, dependency: &str) {
+    let beta_oracle = format!(
+        "# dorc-lang/v0.2
+. {dependency}
+
+beta__is_converged() {{
+   sm_beta_check \"$2\"
+}}
+"
+    );
+    write_files(
+        dir,
+        &[
+            ("book.sh", BETA_BOOK),
+            ("beta-common.oracle.sh", BETA_COMMON_ORACLE),
+            ("beta.oracle.sh", &beta_oracle),
+            ("rogue.oracle.sh", ROGUE_ORACLE),
+        ],
+    );
+}
+
+fn beta_operands() -> Vec<String> {
+    [
+        "--book=book.sh",
+        "--pre-source",
+        "beta-common.oracle.sh",
+        "--pre-source",
+        "beta.oracle.sh",
+        "--pre-source",
+        "rogue.oracle.sh",
+    ]
+    .map(str::to_owned)
+    .to_vec()
+}
+
+/// One `dorc probe` in a scrubbed harness, standing in `at`.
+fn probe_output(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> Output {
     let mut command = Command::new(env!("CARGO_BIN_EXE_dorc-harness"));
     command.current_dir(at);
     sandbox::scrub_harness_env(&mut command, sandbox.root());
     for (name, value) in dorc_loom::runner_seams::value_seam_pairs(0) {
         command.env(name, value);
     }
-    let out = command
+    command
         .arg("probe")
         .args(operands)
         .output()
-        .expect("the built harness runs");
+        .expect("the built harness runs")
+}
+
+/// [`probe_output`]'s stdout and whether it exited 0.
+fn probe(sandbox: &ProfileSandbox, at: &Path, operands: &[String]) -> (String, bool) {
+    let out = probe_output(sandbox, at, operands);
     (
         String::from_utf8_lossy(&out.stdout).into_owned(),
         out.status.success(),
@@ -179,6 +233,63 @@ fn an_absolute_book_resolves_its_dollar_zero_relative_load() {
         relative.0
     );
     assert_eq!(absolute, relative);
+}
+
+/// A contested helper's declarer loaded under a second key must withhold as it does under one
+/// (`30Xc:fnd-duplicate-declarer-composes-contested-helper`).
+#[test]
+fn a_contested_helper_withholds_a_declarer_loaded_under_two_keys() {
+    let sandbox = ProfileSandbox::new("operand-spellings-contested-copy");
+    let single = Scratch::new("contested-single");
+    write_beta_fixture(&single.path, "./beta-common.oracle.sh");
+    let copied = Scratch::new("contested-copy");
+    std::fs::create_dir(copied.path.join("copy")).expect("the copy's directory");
+    write_beta_fixture(&copied.path, "./copy/beta-common.oracle.sh");
+    write_files(
+        &copied.path,
+        &[("copy/beta-common.oracle.sh", BETA_COMMON_ORACLE)],
+    );
+
+    let control = probe_output(&sandbox, &single.path, &beta_operands());
+    let control_stdout = String::from_utf8_lossy(&control.stdout);
+    assert!(
+        control.status.success()
+            && String::from_utf8_lossy(&control.stderr).contains("helper-declaration-contested")
+            && !ships_a_call_to(&control_stdout, "beta__is_converged"),
+        "non-vacuity: with one key the contest fires and withholds beta's check; got:\n{control_stdout}"
+    );
+
+    let without_rogue = [
+        "--book=book.sh",
+        "--pre-source",
+        "beta-common.oracle.sh",
+        "--pre-source",
+        "beta.oracle.sh",
+    ]
+    .map(str::to_owned);
+    let uncontested = probe(&sandbox, &copied.path, &without_rogue);
+    assert!(
+        uncontested.1 && ships_a_call_to(&uncontested.0, "beta__is_converged"),
+        "non-vacuity: uncontested, the copy composes beta's check, so only withholding can green \
+         the pin; got:\n{}",
+        uncontested.0
+    );
+
+    let copy = probe_output(&sandbox, &copied.path, &beta_operands());
+    let copy_stdout = String::from_utf8_lossy(&copy.stdout).into_owned();
+    let copy_stderr = String::from_utf8_lossy(&copy.stderr);
+    assert!(copy.status.success(), "the copy probe must complete");
+    assert!(
+        copy_stderr.contains("helper-declaration-contested"),
+        "the copy world must contest `sm_beta_check`; stderr:\n{copy_stderr}"
+    );
+
+    dorc_testbed::xfail::xfail_until("p-x-contested-helper-withholds-every-copy", || {
+        assert!(
+            !ships_a_call_to(&copy_stdout, "beta__is_converged"),
+            "a second key must not un-withhold the contested helper; got:\n{copy_stdout}"
+        );
+    });
 }
 
 /// Unix only: a symlinked directory needs no privileges, and `getcwd` reads it back physical.
