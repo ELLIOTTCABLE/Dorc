@@ -2818,13 +2818,17 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > A third law: where an MSite invalidates an MKey by the lifecycle rule, the MSite invalidates that MKey by the token rule.
 > The premise twin of `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` asks for a world where an MSite invalidates an MKey by the lifecycle rule.
 
-Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, the scope of the law's earlier form. At nine statements that earlier form's twin had no instance while the law had no counterexample; at thirteen the twin had an instance. The least count that seats either twin is not measured.
+Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, where the first law takes about six minutes and the second about five. Five atoms seat the probe and four MExecutions, which the first twin's world needs: an MSite that executes twice beside an MSite that never executes. At nine statements an earlier form of the first twin had no instance while its law had no counterexample; at thirteen each twin has an instance. The least count that seats either twin is not measured.
 
 UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
 can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
 by instant: `holds`, `owns`, `affects`, and `passes` stay timeless, so each reads as "at some
-instant", which makes a closure over them a stronger statement than its speaker may mean. Each of
-the two new holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
+instant", which makes a closure over them a stronger statement than its speaker may mean. An
+instant is read as the state after an MExecution, and an MExecution's writes are read against
+the instant before it; which instant each truth sentence of § 1 and § 2 speaks about is not
+ruled. A position is the conductor's device for asking the law where an MSite does not execute,
+and it is wider than the places where the shell would reach that MSite. Each of
+the two holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
 asks whether an MKey's reference can rest on anything that its lookups do not name, the MKey's
 own MReferent included, and who says that it cannot. The second asks what the invalidation rules
 owe when an MKey that they compare is itself no longer what the probe measured: the rules read
