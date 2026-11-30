@@ -230,6 +230,7 @@ jobs:
           name: assay-lock
           path: |
             specs/*.lock.json
+            specs/*.measured.json
             .tmp/assay/
           if-no-files-found: warn
 
