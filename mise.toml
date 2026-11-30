@@ -830,10 +830,11 @@ dir = "spike"
 run = "cargo run -q -p dorc-verify -- report --with-lean"
 
 [tasks."ci:assay"]
-description = "Every spec at the official tier, its batch capped at five hours to fit inside a hosted runner's six; rows it does not reach report `not-run`. Judges the committed lock and writes the one this pass measured, so a red run carries the lock that would pass."
+description = "Every spec at the official tier, its batch capped at five hours to fit inside a hosted runner's six; rows it does not reach report `not-run`. Judges the committed lock and writes the one this pass measured, so a red run carries the lock that would pass. Requires the glucose built from pinned source (exit 3 without it), so CI never measures with the jar's unoptimised one."
 raw = true
 dir = "spike"
 run = "cargo run -q --profile tooling -p internal-tooling -- assay --check --write --official {{ config_root }}/specs/shared.assay.md -- --batch-timeout 18000"
+env = { ALLOY_GLUCOSE = "require" }
 
 [tasks."ci:path-filters"]
 description = "Render the path filters of the CI lanes that run only on relevant changes, from the hk.pkl steps that route the same checks into the local gates."
