@@ -1770,3 +1770,103 @@ run kill_unstale_key_refers_as_at_the_probe_where_its_site_executes_by_an_order_
 > A satisfiable third kill says that the second persistence law rests on the engine's axiom.
 > No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.
 > Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
+
+#### § 3.6.2-a-book-a-link-repointed-in-a-loop
+
+A loop makes runtime order differ from book order. The first MSite reads a file through a link,
+and the second re-points the link, so on the second pass the second MSite has executed before the
+first. Tessa describes files, paths, and link names thinly, as in
+3.2.5-a-book-two-files-scoped-in-the-route; her path lookup emits the link it crosses and closes
+the emission. Tova describes `test` and Lars describes `ln`. The engine's order is the whole loop
+body: each MSite may execute before each, itself included. The book pins two MExecutions of each
+MSite and a world that moves at each re-pointing. Its last MSite says what book order alone would
+miss, and that the world is outside both holes of
+`311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+
+```alloy
+run bookScope_a_link_repointed_in_a_loop {} for 5 but 4 Int
+```
+
+```sh
+# a_link_repointed_in_a_loop.sh
+for release in r2 r3; do
+   test -s /srv/current/config
+#} test dash_s srv_current_config
+#= one sig tessa, tova, lars extends Speaker {}
+#= one sig sm_File extends MSort {} { sortOwner = tessa }
+#= one sig sm_Inode, sm_Path, sm_LinkName extends MScheme {} { schemeOwner = tessa }
+#= one sig inode_shape extends MShape {} { ofScheme = sm_Inode }
+#= one sig slash_path_shape extends MShape {} { ofScheme = sm_Path }
+#= one sig link_shape extends MShape {} { ofScheme = sm_LinkName }
+#= one sig link_current, config_r1, config_r2, config_r3 extends MReferent {}
+#= one sig r0 extends MRoute {}
+#= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= one sig k_link extends MKey {} { mValue = srv_current and scheme = sm_LinkName and no cellSort and shape = link_shape and no yielded and at = v0 and mRefersTo = Instant -> link_current }
+#= one sig k_config_inode extends MKey {} { mValue = ino_41 and scheme = sm_Inode and no cellSort and shape = inode_shape and no yielded and at = v0 and mRefersTo = Instant -> config_r1 }
+#= one sig k_config_path extends MKey {} { mValue = srv_current_config and scheme = sm_Path and no cellSort and shape = slash_path_shape and yielded = k_config_inode and at = v0 and mRefersTo = (ProbeInstant + x_at_the_first_test) -> config_r1 + (x_at_the_first_link + x_at_the_second_test) -> config_r2 + x_at_the_second_link -> config_r3 }
+#= Speaker = tessa + tova + lars
+#= MSort = sm_File
+#= MScheme = sm_Inode + sm_Path + sm_LinkName
+#= MShape = inode_shape + slash_path_shape + link_shape
+#= MReferent = link_current + config_r1 + config_r2 + config_r3
+#= MKey = k_link + k_config_inode + k_config_path
+#= MVantage = v0 and MRoute = r0 and no MRootWorld
+#= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
+#= no Engine.lookupReadSetOpen and no GivenWhole
+#= Engine.mayExecuteBefore = MSite -> MSite
+#= no holds and no owns and no affects
+#= passes = link_current -> (config_r1 + config_r2 + config_r3)
+#= one sig tessa__the_inode_number_is_primary_of_the_file extends DeclaresPrimaryOf {} { speaker = tessa and primaryScheme = sm_Inode and ofSort = sm_File }
+#= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
+#= one sig tessa__the_config_path_crosses_the_link extends EmitsCrossed {} { speaker = tessa and crossedFor = k_config_path and crossedKey = k_link }
+#= one sig tessa__the_config_path_crosses_nothing_else extends ClosesTraversal {} { speaker = tessa and closedFor = k_config_path }
+#= one sig tova__the_config_is_not_empty extends VerdictFact {} { speaker = tova and topic = k_config_path and atSite = this and markedReads = k_config_path and dependsOn = config_r1 }
+#= one sig x_at_the_first_test extends MExecution {} { ofSite = this and no executionsBefore and no writes }
+#= one sig x_at_the_second_test extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_test + x_at_the_first_link and no writes }
+#= MExecution = x_at_the_first_test + x_at_the_first_link + x_at_the_second_test + x_at_the_second_link
+#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and no this.sitesBefore and (let f = atSite.this | identity[f.topic] = k_config_inode and traversalMembers[f.topic] = k_link)
+
+   ln -sfn "/srv/$release" /srv/current
+#} ln dash_sfn srv_release srv_current
+#= one sig lars__ln_writes_the_link extends DeclaresMayWrite {} { speaker = lars and writeSite = this and writeEntry = k_link }
+#= one sig lars__ln_writes_nothing_else extends ClosesMayWrite {} { speaker = lars and closedSite = this }
+#= one sig x_at_the_first_link extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_test and writes = link_current }
+#= one sig x_at_the_second_link extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_test + x_at_the_first_link + x_at_the_second_test and writes = link_current }
+#= let f = tova__the_config_is_not_empty, a = f.atSite, k = f.topic | everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and atMostClosed[this] and isPositionOf[x_at_the_first_link, a] and k.mRefersTo[x_at_the_first_link] != k.mRefersTo[ProbeInstant] and (no l: a.sitesBefore | routingInvalidatedBy[l, k] or tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k]) and routingInvalidatedBy[this, k] and staleAt[a, k] and finalInstant = x_at_the_second_link and k.mRefersTo[finalInstant] = config_r3 and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and not hole_an_invalidation_rule_reads_a_key_that_has_moved
+done
+```
+
+<!-- prose-translation -->
+> This book's ceiling is five atoms of every kind the specification owns and integers of four bits.
+> The book is a loop of two passes over two MSites.
+> Tessa owns the file.
+> The inode number's MScheme is `:primary-of` the file, and its shape carries no warrant, no `:identified-in`, and no `:root`.
+> A slash path `:yields` an inode, and nothing says where a path is looked up.
+> The link name's MScheme declares nothing, so it is a floor.
+> Tessa's lookup of the configuration path emits the link's MKey as the one member it crossed, and closes the emission.
+> Tova's `test` measures the configuration file as a read of its path, marks that path as its read, and depends on the first release's file.
+> Lars's `ln` may-writes the link's MKey, not given whole, and writes nothing else.
+> The book holds no world object besides those its MSites name.
+> The world holds one link and the configuration files of three releases.
+> A route through the link passes to each configuration file.
+> No store holds anything, and no write affects another MReferent.
+> Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and without the flag.
+> The book holds no composite MKey and no role.
+> No lookup's read set is open, and no entry is given whole.
+> Each MSite of this book may execute before each MSite of this book, itself included.
+> Each MSite has two MExecutions, and the runtime order is: the first `test`, the first `ln`, the second `test`, the second `ln`.
+> Each MExecution of `ln` writes the link, and each MExecution of `test` writes nothing.
+> At every instant, the link's MKey MRefers to the link, and the inode's MKey MRefers to the first release's file.
+> At the probe and at the first `test`, the configuration path MRefers to the first release's file.
+> At the first `ln` and at the second `test`, the configuration path MRefers to the second release's file.
+> At the second `ln`, the configuration path MRefers to the third release's file.
+> MSite 1, `test`: at the probe, every statement in force is true and the engine's axioms hold.
+> No MSite is before MSite 1 in the book.
+> The path's identity is the inode MKey that its lookup emitted, and its one MTraversal member is the link's MKey.
+> MSite 2, `ln`: every completion record is true where its MSite executes, and the engine's order covers the runtime order.
+> The at-most set of MSite 2 is closed.
+> The first `ln` is a position of MSite 1, and the configuration path MRefers there to other than what it MRefers to at the probe.
+> No MSite before MSite 1 in the book invalidates the configuration path.
+> MSite 2 invalidates the MResolution of the configuration path, and the configuration path is stale at MSite 1.
+> The final instant is the second `ln`, and the configuration path MRefers there to the third release's file.
+> The world of this book is outside both holes of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
