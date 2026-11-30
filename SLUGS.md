@@ -572,7 +572,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## arch-three-platforms
 - defined: —
-- cited: 30Yc 30Yf (2)
+- cited: 30Yc 30Yf 316a (3)
 
 ## oracle/AGENTS:argparse-is-the-vouch-typechecker
 - defined: spike/crates/oracle/AGENTS.md:18 — — the oracle author's own argparse is the
@@ -4410,13 +4410,17 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 311o (1)
 
+## key-any-definition-moves-every-key
+- defined: —
+- cited: 314 316a (2)
+
 ## key-hashes-what-the-jvm-parses
 - defined: —
 - cited: 30Y 30Yf (2)
 
 ## key-platform-recorded-not-keyed
 - defined: —
-- cited: 30Y 30Yf (2)
+- cited: 30Y 30Yf 316a (3)
 
 ## key-why-stripping-commands-is-sound
 - defined: —
@@ -5883,6 +5887,10 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ORACLE_PROVIDES:provides-wrapper-map
 - defined: ORACLE_PROVIDES.md:163 — — "here is what my wrapper does to each context dimension"
+
+## prx-four-atoms-is-not-five
+- defined: —
+- cited: 314 316a (2)
 
 ## 30R:publication-and-dispatch-boundary
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:355

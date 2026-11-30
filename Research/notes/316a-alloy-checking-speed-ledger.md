@@ -1,0 +1,322 @@
+# 316a — Alloy checking speed: the solver, its build, shards, and CI: a ledger
+
+> AI-authored (Fable 5.2, 2026-11-28 to 2026-11-30, the human present). Notes-tier ledger of the
+> arc that ran beside the sittings of `notes/316`: how fast, and how trustworthily, assay checks
+> `specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md`. **[TYPED]** is the
+> human's own words, verbatim, in double quotes. **[HUMAN]** is the human's position in the
+> conductor's wording. **[CONDUCTOR]** is the conductor's and is not acked unless a human line
+> beside it says so. **[BUILDER]** is a builder's or scout's report, taken as reported and not
+> re-run by the conductor. Every measurement is AI-run process evidence, and most are a single
+> run. Grades: +SURE / ~SUSPECT / -GUESS / --WONDER. What assay is stays `notes/30Y`; the macOS
+> lane's own record stays `notes/30Xc`. Successors append sections; they do not rewrite an
+> earlier one.
+
+## § 1-the-remit-and-the-posture
+
+- **[TYPED]** "The goal here is correctness, not wallclock; but in this arena, performance
+  *feeds* correctness, as it increases confidence in green results / increases the available
+  timeout-budget for the adversarial solver."
+- **[HUMAN]** doing nothing was a valid outcome of the arc, and the better one wherever a
+  committed change carried any correctness risk.
+- **[TYPED]** on what the specification tier is for: "this spec-suite isn't battle-bound, it
+  primarily exists to *prevent LLMs from churning backwards*." And: "This is a *tool to derive
+  design monotonicity*, not a spec bound for publication and re-implementation by 4 vendors with
+  a collective two-million users."
+- `lean-scope-six-is-probably-enough` **[TYPED]**, a lean and expressly not a ruling: "My lean is
+  "no counterexample at 6" is probably fine-enough by our standards to move on to more productive
+  things, for example - that's not a ruling, just an example of my head-space."
+- **[TYPED]** 2026-11-30, when the wall-clock became the subject: "Again, correctness is
+  inflexible: no path forward that actually weakes our safety here can be taken; I'm *exclusively*
+  searching for safe options. There may be none."
+- **[TYPED]** "At some point recently the bottleneck stopped being my design-attention and started
+  being CI-work; that's bad."
+- **[TYPED]** on the limit of any solver change: "the spec will continue to grow, and it's clear at
+  this point that it's substantially pushing the bounds of what Alloy is appropriate for;
+  *regardless* of solver, this has been a 3-4+ hour CI step every time the lock needs to be
+  bumped, during active work."
+
+## § 2-what-the-locks-held-before-any-change
+
+Read first-hand from the committed locks of 2026-11-28, both written by CI under sat4j.
+
+- `fnd-two-laws-had-no-answer` (+SURE) — of 311's 31 rows, 28 were definite and as expected, one
+  was the accepted counterexample (`law_exclusion_readings_agree`), and two were timeouts at the
+  1800 s ceiling, both in the solving phase at about 650,000 clauses:
+  `law_compare_disjoint_is_sound` and `law_region_disjoint_is_sound`. A timeout is no answer; an
+  edit that broke either law would have turned nothing red.
+- `fnd-kills-below-their-laws-scope` (+SURE) — of 311w's 95 rows, two kills were timeouts and five
+  kills that expect a bad world found none. Four of those five ran at scope 5 against laws asked
+  at scope 6.
+- `fnd-the-sparing-law-is-asked-at-four` (+SURE) — `law_sparing_is_sound` runs at scope 4, below
+  `314:prx-four-atoms-is-not-five`.
+- **[CONDUCTOR]** on `313` § 1.2 (a defining fact becomes a named premise), set aside:
+  - It is sound for a `check`, which can only go redder when asked about more worlds. The hazard
+    is a `run` (a premise twin, a kill, a hole witness) that reads a table through other
+    definitions and omits the premise: it can be satisfied by a world whose table is garbage.
+    Nothing mechanical finds such a run today.
+  - For a command that does read the tables, a premise and a fact are the same formula. So it
+    cannot be what made the two laws finish in `314` § 5; § 3.2 below shows glucose alone does
+    that (+SURE).
+  - It buys the roughly 20 s of translation, per command, for commands that read no table. That
+    is the hot loop's gain and a small part of an official pass.
+  - If it is ever done, the guard goes first, in the adapter, from Alloy's own resolved program.
+
+## § 3-the-solver
+
+### § 3.1-rulings
+
+- **[TYPED]** "The cross-platform requirement is for the product; not for the back-rooms tooling
+  that checks our logic against ourselves when doing design-work."
+- `rul-the-locks-solver-has-no-fallback` **[TYPED]** — "There should not be solver 'fall back',
+  for the reason you stated. Whatever solver we commit to the lock, must be required to validate
+  against that lock, full stop."
+- `rul-solver-choice-rests-on-correctness` **[TYPED]** — "The decision should rest only on
+  correctness (and performance-where-it-yields-correctness), not platform-support." **[HUMAN]**
+  a contributor rarely needs to run assay; if a platform ever becomes a barrier, the solver
+  changes for the whole project. This replaces `30Yf:arch-three-platforms` as far as assay's
+  solver goes.
+- **[TYPED]** "you're green to apply the change." Assay and the runner solve with glucose;
+  `notes/30Y` § 3 says so.
+- **[CONDUCTOR]** returning to sat4j was weighed on 2026-11-30 and not taken: it would be even
+  across platforms by being slow on all of them, and it gives the two laws of § 2 back to
+  timeouts.
+
+### § 3.2-what-was-measured
+
+On the workstation under Windows, glucose, 600 s per command, over the generated modules of the
+text the sat4j locks were written from.
+
+- `fnd-glucose-agrees-on-every-definite-row` (+SURE) — the 29 definite rows of 311 returned the
+  same results as the sat4j lock.
+- `fnd-glucose-answers-the-two-laws` (+SURE) — `law_compare_disjoint_is_sound` returned no
+  counterexample in 126 s and `law_region_disjoint_is_sound` in 163 s.
+- The two timed-out kills of 311w stayed timeouts at 600 s.
+- `fnd-the-sparing-law-holds-at-five` — on a copy with the scope raised to 5,
+  `law_sparing_is_sound` returned no counterexample and its premise twin an instance, each in
+  about five minutes. Not in the lock; the specification still asks at 4.
+- `fnd-three-dead-kills-are-not-starved` — on a copy with the scope raised to 6,
+  `kill_same_is_sound_identified_in`, `kill_same_is_sound_root`, and
+  `kill_same_is_sound_closes_lends` still found no world; `kill_disjoint_is_sound_identified_in`
+  timed out. **[CONDUCTOR]** so at scope 6 the walk's SAME law does not rest on those three
+  statements, or the model does not connect them; which one is a reading of the design.
+- **[CONDUCTOR]** a kill that finds a world at a smaller scope stays a valid witness when its
+  law's scope grows, so raising a law's scope does not oblige moving its satisfied kills. An
+  earlier statement of the conductor's to the contrary was wrong.
+
+### § 3.3-the-first-glucose-lock
+
+- CI's official pass under glucose took 3 h 02 min; the sat4j pass over the same text before it
+  took 4 h 12 min and matched the then-committed locks.
+- `fnd-the-first-glucose-lock-moved-two-rows` (+SURE) — against the sat4j locks: 311 had 29 rows
+  equal and the two laws of § 2 now `no-counterexample`; 311w had all 95 results equal, its two
+  timeouts included. No definite result changed and none was lost.
+- `fnd-book-rows-count-two-fewer-clauses` — the 47 book rows of 311w each report two fewer
+  clauses under glucose than under sat4j, variables and results equal; the law rows do not
+  differ. ~SUSPECT the two solvers count clauses differently; not confirmed.
+- **[HUMAN]** that lock was accepted and committed. The specification has moved since, so it
+  describes earlier text.
+
+## § 4-where-the-wall-clock-goes
+
+### § 4.1-findings-from-the-ci-log
+
+- `fnd-official-children-take-whole-modules` (+SURE) — the official tier hands each child a whole
+  module. 30 of 311's 31 commands are in `laws`, so they ran one after another on one child: 77
+  minutes. 311w's 16 modules shared three children: 105 minutes.
+- Every command pays about 20 s of translation before it solves.
+- `fnd-ci-solves-far-slower-than-the-workstation` (+SURE of the figures) — same text, same
+  solver id: `law_compare_disjoint_is_sound` 126 s on the workstation and 899 s in CI;
+  `law_region_disjoint_is_sound` 163 s and 1039 s. Translation took about 20 s in both places.
+  § 5 is the cause.
+- **[CONDUCTOR]** the cap that `316` § 7.4 records on the two persistence laws (384 s on the
+  workstation, over 1800 CPU s in CI) is that same gap, so the defect of § 5 forced it and not
+  the laws.
+
+### § 4.2-three-things-called-a-split
+
+**[CONDUCTOR]**, put to the human on 2026-11-30:
+
+- *Split the work.* Each command is an independent question, so answering them in more processes
+  or on more machines changes no answer. Tooling only.
+- *Split the keys.* A row's key covers every definition of its document
+  (`314:key-any-definition-moves-every-key`). A command's answer depends on every signature,
+  every fact, and the definitions that the command or a fact calls; a definition nothing calls
+  cannot matter. A key narrowed to that, computed from Alloy's resolved program and never from
+  text, would let an added law, hole, kill, or book re-solve only its own rows. It would not
+  help an edit to a fact, a signature, or a widely called truth predicate. The key is the lock's
+  honesty, and the official tier, which ignores keys, is the belt.
+- *Split the model.* `notes/313a` stands: every fact and signature bears on every command, so a
+  part checked alone has not been checked. No safe form was found.
+
+Rulings:
+
+- **[TYPED]** "I ack obvious tooling-fix, as well as A, as easy "just do it."" The tooling fix is
+  children that take less than a module; A is the first split.
+- `lean-narrower-keys-stay-tabled` **[TYPED]** — "B sounds more invasive and is worth keeping as
+  a tabled option, at first blush, I suspect?"
+- **[CONDUCTOR]**, said and not ruled on: narrower keys take nothing off CI's official pass.
+  What they could change is who waits: an additive edit could be locked from a local pass, with
+  CI's full pass confirming afterwards, if a lock committed that way is accepted.
+
+## § 5-the-linux-and-macos-solver-libraries-are-unoptimized
+
+- `fnd-the-gap-is-the-operating-system-not-the-machine` (+SURE of the figure, one run) — the same
+  law on the same workstation under WSL took 641 s, against 126 s under Windows.
+- `fnd-the-jars-linux-glucose-is-built-without-optimization` **[BUILDER]** (+SURE by its account:
+  it disassembled both libraries and hashed the ones each JVM had loaded) — the Alloy 6.2 jar
+  holds one glucose library per platform. The Linux one is compiled with no optimization and
+  with assertions on; the Windows one is optimized with assertions off. Alloy's build never asks
+  for a release build, and the Windows cross-toolchain adds one by default where the Linux one
+  does not.
+  - The clauses handed to the solver hash the same on both platforms, and the binding passes no
+    options.
+  - On a satisfiable problem, optimized and unoptimized builds on both systems returned the
+    same model bit for bit, so the gap is speed per step and not a different search.
+  - An identical sat4j search ran slightly faster under WSL than under Windows, so WSL is not
+    slow at this work in general.
+  - Building glucose twice from Alloy's source with one compiler, optimized and not, gave a gap
+    of 3.3 to 5.4 times.
+  - The macOS libraries show the same signs (~SUSPECT; not disassembled or timed).
+- The upstream report is [B-alloytools-issue-352-2026] (the conductor read it: opened
+  2026-10-15, open, with an open pull request to build the natives optimized).
+- `fnd-the-heavy-work-lock-is-per-platform` **[BUILDER]** — Windows and WSL each keep their own
+  lock file, so one heavy task per machine is not enforced across the two.
+- `fnd-the-solver-writes-on-the-reply-channel` **[BUILDER]** — glucose's native code prints
+  status text on the stream the adapter uses for its replies. In 2 of 300 satisfiable solves a
+  reply arrived glued behind that text and was dropped; the solve was then recorded as a timeout
+  it was not, and a parse call would wait without end. The reader now recovers the reply
+  (§ 6.3).
+
+## § 6-the-solver-is-built-from-pinned-source
+
+### § 6.1-rulings
+
+- **[HUMAN]** macOS is a platform the human works on, and the fast solver is wanted there.
+  **[TYPED]** "I use both Intel and ARM macOSes, unfortunately."
+- **[TYPED]** "Ack the custom build of glucose." And: "Ack on loud-fail, ack on
+  record-but-don't-key."
+- `rul-the-solver-build-is-recorded-never-keyed` — **[TYPED]** "I do not necessarily feel that the
+  lock-results need to match on a local dev's hot-loop machine. I need agents to be able to
+  *experiment* against the Alloy; but the final run in CI is what the lock, well, locks against."
+  **[CONDUCTOR]** `30Yf:key-platform-recorded-not-keyed` already covers it: the jar holds a
+  different glucose library per platform under one key. So the key is untouched, each row
+  records which build solved it, and a lock matches by key on every machine.
+- `rul-loud-when-the-built-library-is-absent` **[HUMAN]** — a pass told to require the built
+  library refuses before it solves; any other pass warns once and solves with the jar's copy.
+  CI's assay tasks require it.
+- How the library reaches a machine was settled in three steps:
+  - a release on this repository was set aside. **[TYPED]** "That also avoids publishing a
+    version of someone else's project, as a 'release' of *this* project, which is fairly
+    nonsensical to me."
+  - **[HUMAN]** an expiring CI artifact was preferred for a time, its expiry wanted as a
+    forcing function against keeping the mechanism.
+  - then, **[TYPED]** "building glucose becomes a part of the build; each
+    platform/builder/contributor caches it themselves locally." **[CONDUCTOR]** taken: no fetch
+    of a binary, no credentials, nothing that expires, every architecture covered, and each
+    machine compiles pinned source itself.
+- `rul-one-pinned-compiler-builds-the-solver` **[TYPED]** — "I mean a stable base for any
+  contributor who clones the project. This *should be temporary*, so it shouldn't be
+  overcomplicated; but it should also be singular/straightforward/one-path-forward." And:
+  "(C++ should not become a dependency for Rust builds, though.)"
+- **[HUMAN]** a builder may install C++ tooling through mise in its own worktree; a need for
+  system-wide setup is brought to the human.
+
+### § 6.2-as-built
+
+**[BUILDER]** throughout; what is, is `notes/30Y` § 3.
+
+- On Linux and macOS a solving pass fetches glucose's source and Alloy's JNI glue at exact
+  commits, each file checked against a digest, compiles them in release mode with the zig
+  release the root `mise.toml` pins for those two systems, and caches the library under the
+  build directory, named by everything that determines it. Windows builds nothing and keeps the
+  jar's library.
+- zig puts one binary on the path. With and without the pin, every compiler and linker name a
+  Rust build looks for resolves the same.
+- Before a pass solves, a probe JVM launched as the adapter is checks that the built library is
+  the only glucose mapped.
+- A row's `solver_build` reads `local-release` with the two source revisions, or `jar-bundled`.
+- No key moved: every key of both documents, and one solved row across three set-ups, came out
+  the same before and after.
+- It builds for a fixed baseline target and not the machine's own processor. A native build
+  carried instructions and a C-library requirement that a cache restored on an older machine
+  would not meet, and it solved no faster.
+- Glucose's source includes zlib and never calls it; the build supplies a two-line stand-in
+  header and links none.
+
+### § 6.3-what-it-measured
+
+**[BUILDER]**, `law_compare_disjoint_is_sound`, same verdict in every row.
+
+| where | the jar's library | built from the pins |
+| --- | --- | --- |
+| the workstation, Windows | 126 s | (not built there) |
+| the workstation, WSL | 641 s and 673 s | 136 s |
+| CI, Linux, fresh runner | 899 s (inside a three-child pass) | 143 s |
+| CI, macOS on Apple silicon, fresh runner | not measured | 212 s |
+
+- The build takes 6 s under WSL, about 25 s on a Linux runner, and about a minute on a macOS
+  runner. zig is about 55 MB to fetch and about 415 MB installed.
+- Not verified at the time of writing: Intel macOS, Linux on ARM, other macOS releases, a machine
+  behind a proxy. A cached library that is later damaged is not rebuilt until its directory is
+  removed.
+
+## § 7-shards
+
+- The human's ack is § 4.2's. A builder was given these rulings by the conductor
+  (**[CONDUCTOR]**, none acked one by one):
+  - `rul-a-unit-is-a-command-bound-to-its-conjunction` — a child takes one command, except that a
+    book's conjunction and the commands it covers stay together, since the official tier
+    compares the two verdicts.
+  - `rul-the-shard-plan-is-a-pure-function-of-committed-input` — every shard and the merge
+    compute the same assignment from the compiled document, the committed lock, and the count.
+  - `rul-a-shard-writes-a-partial-never-a-lock`, and `rul-the-merge-refuses-any-gap`: a missing,
+    doubled, or mismatched shard is a refusal and never a `not-run`; merged rows enter the one
+    judging and writing path an unsharded official pass uses.
+  - per-command caps unchanged; one child per shard job, so a neighbour does not inflate a
+    command's CPU-second budget; the shard count and the runner's label one parameter each.
+- **[TYPED]** "we've changed the sharding algorithm a bit at my direction." The change was made
+  between the human and the builder and is not known to this ledger.
+- **[CONDUCTOR]** CI's shard tasks need the require setting of § 6.1, or a shard job would fall
+  back to the jar's library in silence.
+
+## § 8-ci-capacity-and-the-rest-of-ci
+
+- `fnd-the-free-tier-allows-twenty-concurrent-jobs` (+SURE, read 2026-11-30) — for a public
+  repository on the free plan: 20 concurrent jobs on standard runners (5 of them macOS), a
+  matrix of up to 256 jobs a run, six hours a job [A-github-actions-limits-2026]; standard
+  runners "free and unlimited on public repositories", four processors and 16 GB for Linux and
+  for Windows, with free Intel macOS runners listed beside the Apple silicon ones
+  [A-github-hosted-runners-reference-2026]. Larger runners are for organizations on paid plans
+  only.
+- **[HUMAN]** a paid runner would be considered only per use, never by the month. **[BUILDER]**
+  (a scout's reading of each vendor's page, not re-read): several providers bill by the minute
+  at fractions of a cent to a few cents for a four-processor runner. Not needed while the free
+  tier holds.
+- GitHub's own guidance is against self-hosted runners on a public repository
+  [A-github-hosted-runners-reference-2026 and its security pages, read by the scout].
+- In passing, since it is not this round's subject: the `rust` lane had gone red on Linux from
+  newly published advisories and on Windows from a moved layout in Git for Windows, both outside
+  the repository; both are repaired, the advisories by the security lane's dated exceptions. The
+  audit runs as its own job, so a red one cannot hide the Linux tests. The macOS half is
+  `notes/30Xc`'s.
+- `rul-ci-installs-a-pinned-mise` — **[TYPED]** "we should pin mise, agreed. I suspect we should
+  pin *the project*, not CI specifically, but I'm open to pushback." **[CONDUCTOR]** nothing
+  named a mise release before; CI now installs one named release. A project file can state only
+  a floor, and a floor above the release the human's machines run would stop them until they
+  are upgraded, so none was added. The human has not answered that.
+- On folding lanes: **[TYPED]** "(Scaffolding changes stay in, history is valuable.)" And, for a
+  lane that arrives as a pull request: "ensure it's a type of pull/merge/rebase/integration that
+  will cause GH to mark the PR as green/completed when all of this merges into main".
+  **[CONDUCTOR]** GitHub marks a pull request merged only when its own head commit is reachable
+  from the base, so that lane's commits land unchanged and every other lane is rebased onto
+  them, never the reverse.
+
+## § 9-sources
+
+- [A-github-actions-limits-2026] — docs.github.com, "Actions limits"; read by the conductor
+  2026-11-30; not archived.
+- [A-github-hosted-runners-reference-2026] — docs.github.com, "GitHub-hosted runners reference";
+  read by the conductor 2026-11-30; not archived.
+- [B-alloytools-issue-352-2026] — github.com/AlloyTools/org.alloytools.alloy, issue 352, "Native
+  SAT solvers in 6.2.0 are built without optimization"; read by the conductor 2026-11-30; not
+  archived.
