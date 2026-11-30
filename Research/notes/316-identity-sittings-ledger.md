@@ -1231,3 +1231,10 @@ measured.
   `law_exclusion_readings_agree`, `law_sparing_is_sound_with_a_store_on_the_chain`, and
   `law_compare_disjoint_is_sound` timed out at 120 s, each a ceiling item before this branch. No
   book was run: the work on `ai/main` rewrites most of them.
+- Measured on the scratch copy alone, the gate tier, the unequal-depth law and its twin under
+  three smaller scopes, each with eleven statements, six levels, and one instant. At four atoms
+  of every other kind: no counterexample, twin satisfiable, 4 m 50 s for the two rows. At five:
+  no counterexample, twin satisfiable, 8 m 34 s. At six with one instant and no other cap: a
+  timeout. The sibling conductor reports that CI solves an unsatisfiable check about 5.5 times
+  slower than this machine, so the law as the specification scopes it cannot finish at CI's
+  ceiling. Nothing in `specs/` was changed: a scope is part of what a law claims.
