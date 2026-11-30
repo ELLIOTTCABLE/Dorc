@@ -712,3 +712,10 @@ for it and nothing was run.
   - The second hole and its exclusion stand untouched. `compareAt` is still read by nothing.
 - Checked: both documents compile and parse with no lint and no Alloy warning. Not measured: no
   command was solved.
+- **[TYPED]** on a fence that is wider than the rule it stands for: "The intent needs to be
+  encoded in the spec, precisely and unambiguously, *even when it cannot be represented or
+  tested in Alloy.*" And on its form: "Can your narrowing be expressed as a normative,
+  non-mechanical *modification statement* against a prior, mechanized ground-truth, instead of
+  two versions side-by-side?" Applied as `311:3.3.2`: the engine's rule as three changes to the
+  fences, each of which withdraws an answer only where the fences do, and the sentence that no
+  law reads the engine's rule where the two differ.
