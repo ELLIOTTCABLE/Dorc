@@ -1,0 +1,69 @@
+# TEMPORARY scaffolding for one branch, removed before it lands: from a fresh runner, the usual
+# mise setup and then `mise run alloy` build glucose from pinned source, load it, and solve.
+name: glucose-check
+
+on:
+  push:
+    branches: [ai/glucose-native-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          install: false
+          cache: false
+      - name: mise install, timed
+        run: |
+          start=$(date +%s)
+          mise install
+          echo "mise install took $(( $(date +%s) - start ))s"
+          du -sh "$(mise where zig)"
+          ls "$(mise where zig)/bin"
+      - name: compile the law as CI last measured it with the jar's glucose (7eb7912)
+        run: |
+          mkdir -p .tmp/spec
+          for f in 311-identity.assay.md shared.assay.md shared-laws.assay.md; do
+            git show 7eb7912f643b8a4835750deb090a9e71b3151031:specs/$f > .tmp/spec/$f
+          done
+          mise run assay -- --out "$PWD/.tmp/law" .tmp/spec/311-identity.assay.md > .tmp/compile.json
+          printf 'module small\nsig A { f: set A }\nrun { some f } for 3\ncheck { all a: A | a in A } for 3\n' > .tmp/small.als
+      - name: a small model, building glucose on first use, with the built one required
+        env:
+          ALLOY_GLUCOSE: require
+        run: mise run alloy -- --timeout 120 --batch-timeout 300 .tmp/small.als
+      - name: the law, with the adapter's mapped glucose listed mid-solve
+        env:
+          ALLOY_GLUCOSE: require
+        run: |
+          mise run alloy -- --solver glucose --timeout 2400 --heap 4096 --batch-timeout 3000 \
+            --command law_compare_disjoint_is_sound .tmp/law/laws.als > .tmp/law.json &
+          runner=$!
+          sleep 90
+          for pid in $(pgrep -f AlloyAdapter); do
+            echo "adapter $pid maps:"
+            if [ "$RUNNER_OS" = Linux ]; then
+              awk '{print $6}' "/proc/$pid/maps" | grep glucose | sort -u
+            else
+              lsof -p "$pid" -Fn | sed -n 's/^n//p' | grep glucose | sort -u
+            fi | while read -r lib; do echo "  $lib $(shasum -a 256 "$lib" | cut -c1-64)"; codesign -dv "$lib" 2>&1 | head -3 || true; done
+          done
+          wait "$runner"
+          rc=$?
+          cat .tmp/law.json
+          exit $rc
