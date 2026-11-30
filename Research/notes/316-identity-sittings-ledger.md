@@ -622,3 +622,38 @@ nothing was run.
   for the run of the book as written has no law that reads it. **[TYPED]** "I ack leaving out
   work that has no meaningful consumer; I am happy to table such and get back to all the open
   holes."
+
+### § 9.1-an-instant-holds-the-sites-the-shell-arrived-at-and-did-not-execute
+
+- Two encodings were put for the place where a removed MSite stands: an MExecution of an empty
+  kind, which is an instant of its own; and a relation from an instant to the MSites that the
+  shell arrived at there and did not execute. Costs put for the first: the world must be stated
+  not to change across it, again for each relation that is later indexed by instant; one atom
+  and a meaningless order for each such MSite; and either a false sentence about MExecution or a
+  named parent kind. **[TYPED]** "I lean against that, then, based on some of the downsides."
+- **[HUMAN]** proposed slots that an MExecution fills or that point to the MSites which got none.
+  **[CONDUCTOR]** an instant already is that slot: the state after one MExecution and before the
+  next. **[TYPED]** "I forgot Instant exists, that's exactly what I meant."
+- **[HUMAN]** every such MSite of one instant is after the MExecution that the instant is and
+  before the MExecution after it; among themselves they have no order. Confirmed as following
+  from what an instant is.
+- **[TYPED]** the field's name: "I'd say `arrivedAtUnrun` is simply `skipped: set MSite`."
+- **[TYPED]** "yes, proceed to implementation. No running the solver right now (syntax-check is
+  fine), siblings are working".
+- Applied on `ai/r31-identity-two-runs-conductor`: "(AI dsn re) Ask persistence where the shell
+  arrives at a site, run or not" and "(AI dsn tests) Turn the removed-site hole's witness into a
+  kill of the order axiom".
+  - `311:1.11.3`: an instant holds `skipped`; `arrivedAt` is those MSites and the MSite of the
+    MExecution after the instant. Both are fence names.
+  - `311:3.3`: the engine's axiom speaks of every instant and every MSite that the shell arrives
+    at there. For an MSite that the shell then executes it says what it said before.
+  - `311:3.6`: one persistence law, under that axiom, asked at every arrival. The law over
+    positions, `isPositionOf`, the law at the instant before a real MExecution, the third hole,
+    and its witness are gone. The cap of § 7.4 is carried over unchanged.
+  - `311w`: the third hole's world is a kill that removes the axiom before a removed MSite; the
+    kill before an executed MSite stays. The loop book and the reboot book, which state the
+    axiom, pin `no skipped`. No other book pins it.
+- Checked: both documents compile and parse with no lint and no Alloy warning. Not measured: no
+  command was solved. **[CONDUCTOR]** by hand: where the axiom holds, each arrival is a position
+  in the old sense, so the new law follows from the law over positions, which had no
+  counterexample at this scope (§ 7.4).
