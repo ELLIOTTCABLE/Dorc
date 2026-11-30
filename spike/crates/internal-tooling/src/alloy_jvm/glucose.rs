@@ -110,15 +110,17 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 
 public class Fetch {
    public static void main(String[] args) throws Exception {
-      HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
+      HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(30)).build();
       Path dir = Path.of(args[0]);
       for (int i = 1; i + 1 < args.length; i += 2) {
          Path to = dir.resolve(args[i + 1]);
          Files.createDirectories(to.getParent());
-         HttpResponse<Path> r = http.send(HttpRequest.newBuilder(URI.create(args[i])).build(), HttpResponse.BodyHandlers.ofFile(to));
+         HttpRequest get = HttpRequest.newBuilder(URI.create(args[i])).timeout(Duration.ofSeconds(60)).build();
+         HttpResponse<Path> r = http.send(get, HttpResponse.BodyHandlers.ofFile(to));
          if (r.statusCode() != 200) {
             System.err.println(args[i] + ": HTTP " + r.statusCode());
             System.exit(1);
