@@ -471,7 +471,9 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   variables, variables, and clauses, on a fresh solve and on a timeout past translation (a
   replayed or entailed row carries none); `key` (below); `platform` (`windows`, `linux`, or
   `macos`: recorded, never keyed, since verdicts are platform-independent and parse failures are
-  not [CONDUCTOR `30Yf:key-platform-recorded-not-keyed`]); `message` on an error or a platform
+  not [CONDUCTOR `30Yf:key-platform-recorded-not-keyed`]); `solver_build`, which glucose solved
+  the row (`local-release glucose@<rev> alloy@<rev>` for one built from the pinned source, or
+  `jar-bundled`), recorded and never keyed on the same ground; `message` on an error or a platform
   failure, with the out directory's paths made relative. No timing: wall-clock and solve time
   are report columns. The premise is not stored either: the report derives it from the twin's
   row, or the book's run's (§ 2.5).
@@ -812,10 +814,21 @@ The builder has latitude on everything not marked.
   `--check` and `--write` preflight in-process for the tier's heap plus one child's overhead, take
   the heavy-work lock, and exit 75 when another task holds it. The official tier's standup in CI
   (runner choice) is separate work.
-- **The solver** [TYPED 2026-11-28]: glucose, a native solver the jar bundles for Windows and
-  Linux (macOS and Apple Silicon unverified), for assay and as the runner's default. The solver
+- **The solver** [TYPED 2026-11-28]: glucose, for assay and as the runner's default. The solver
   a lock was written with is the solver that validates against it, with no fallback: the key
-  hashes the solver, so another one re-solves every row. The choice rests on correctness, and on
+  hashes the solver, so another one re-solves every row. On Windows it is the jar's own library.
+  On Linux and macOS the jar's libraries are built without optimisation and solve several times
+  slower (AlloyTools/org.alloytools.alloy#352), so until a pinned jar carries optimised ones a
+  solving pass builds glucose itself (`internal-tooling`'s `alloy_jvm/glucose.rs`): the
+  AlloyTools glucose fork and Alloy's JNI glue are fetched at pinned commits and checked file by
+  file against SHA-256, compiled in release mode by the `zig` the root `mise.toml` pins (which
+  puts only `zig` on `PATH`) against the pinned JDK's JNI headers, cached under the target
+  directory by a name hashing every input, and handed to the adapter JVM through Alloy's
+  `alloy.native.lib.glucose` property, after a trivial solve has shown that JVM maps that library
+  and no other glucose. A task that sets `ALLOY_GLUCOSE=require` (CI's assay pass) refuses with
+  exit 3 when it is unavailable; any other run says why once on stderr and solves with the jar's.
+  The build is recorded in each row's `solver_build`, never in its key: the effective options the
+  key hashes are the same either way. The choice rests on correctness, and on
   speed where speed yields correctness, never on platform support; a platform the solver does
   not load on does not solve, and a change of solver is a change for the whole project. Measured
   at the choice: every definite row of the 311 specification's lock had the same result under
