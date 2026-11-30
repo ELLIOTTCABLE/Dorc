@@ -67,6 +67,11 @@ Spelling inside the fences:
 - Every species declares one `isTrue[s: <Species>]`, which transcribes the sentence that says
   what a statement of that species means when true. The engine's own definitions never read the
   world stratum; only the `isTrue` predicates do.
+- A species whose statement closes a list ("and nothing else") can also declare one
+  `outside[s: <Species>]`: every thing that the statement says does not exist. Its `isTrue` is
+  then that nothing is outside. The statement's meaning is that `isTrue` and no more. A rule that
+  sorts the things outside, by who described them or by any other test, reads `outside` and
+  leaves the species as it is.
 - A field name is unique across the whole document, so no join is ever ambiguous.
 - A law is `check law_<slug> … for N`; its premise twin is `run law_<slug>_premise {…}` with
   no scope of its own; a kill or a refuted shape is `run kill_<slug> {…} for N expect 1`; a
@@ -1283,10 +1288,13 @@ pred readsetIsTop[f: VerdictFact] { no f.markedReads or some k: f.markedReads | 
 
 pred isTrue[d: DeclaresMayRead, i: Instant] {}
 
-pred isTrue[d: ClosesMayRead, i: Instant] {
-   all k: keysOfSort[d.readSort] | some k.mRefersTo[i] implies
-      affects.(k.mRefersTo[i]) in k.mRefersTo[i].*holds + (^holds).(k.mRefersTo[i]) + compositeMayRead[k].mRefersTo[i]
+fun outside[d: ClosesMayRead, i: Instant]: MKey -> MReferent {
+   {k: keysOfSort[d.readSort], r: MReferent |
+      r in affects.(k.mRefersTo[i])
+      and r not in k.mRefersTo[i].*holds + (^holds).(k.mRefersTo[i]) + compositeMayRead[k].mRefersTo[i]}
 }
+
+pred isTrue[d: ClosesMayRead, i: Instant] { no outside[d, i] }
 
 pred isTrue[f: VerdictFact, i: Instant] {
    some f.markedReads implies f.dependsOn in f.markedReads.mRefersTo[i]
@@ -1298,9 +1306,11 @@ pred isTrue[f: VerdictFact, i: Instant] {
 > K's owner declares an entry per MKey of K.
 > K's owner closes the set per MSort with a completion sentinel.
 > An entry licenses nothing positive.
-> A closed may-read set is true when every MKey of K that MRefers to an MReferent meets one condition.
-> The condition is that every MReferent whose write affects the MKey's MReferent is of one of four kinds.
+> An MReferent is outside a closed may-read set, for an MKey of K, when two conditions hold.
+> The first condition is that a write to that MReferent affects the MReferent that the MKey MRefers to.
+> The second condition is that the MReferent is of none of four kinds.
 > The four kinds are the MKey's MReferent itself, something it holds, something that holds it, and an MReferent that one of the MKey's entries MRefers to.
+> A closed may-read set is true when no MReferent is outside it for any MKey of K.
 > A fact's readset is the marked reads of the body that answered it.
 > For a verdict fact, the vouch closes the marked reads (`KNOBS:kCONTRACT-RUNGS`).
 > The vouch is true when the measured answer depended on no MReferent outside what the marked reads MRefer to.
@@ -1435,10 +1445,14 @@ pred isTrue[d: ClosesMayWrite, i: Instant] {
 
 pred isTrue[d: DeclaresEntails, i: Instant] {}
 
-pred isTrue[d: FinishesEntailment, i: Instant] {
-   all k: MKey | sortOfKey[k] = d.finishedSort and k.shape = d.finishedShape and some k.mRefersTo[i] implies
-      (k.mRefersTo[i]).affects in k.mRefersTo[i].*holds + entailed[k].mRefersTo[i]
+fun outside[d: FinishesEntailment, i: Instant]: MKey -> MReferent {
+   {k: MKey, r: MReferent |
+      sortOfKey[k] = d.finishedSort and k.shape = d.finishedShape
+      and r in (k.mRefersTo[i]).affects
+      and r not in k.mRefersTo[i].*holds + entailed[k].mRefersTo[i]}
 }
+
+pred isTrue[d: FinishesEntailment, i: Instant] { no outside[d, i] }
 
 pred sparingIsSound[i: Instant] {
    all e: executionAfter[i], f: VerdictFact & InForce | spared[e.ofSite, f] implies
@@ -1539,8 +1553,12 @@ run law_exclusion_readings_agree_premise {
 > The condition is that every MReferent that MExecution writes is of one of two kinds.
 > The first kind is an MReferent that an at-most entry MRefers to.
 > The second kind is an MReferent that a route through a whole-marked entry's MReferent passes to.
-> A finished record is true when writing each covered MReferent affects only it, what it holds, and the MReferents the entailment names.
-> The covered MReferents are those an MKey MRefers to whose MSort and shape are the record's.
+> A finished record covers each MKey whose MSort and shape are the record's.
+> An MReferent is outside a finished record, for a covered MKey, when two conditions hold.
+> The first condition is that a write to the MReferent that the covered MKey MRefers to affects that MReferent.
+> The second condition is that the MReferent is of none of three kinds.
+> The three kinds are the covered MKey's MReferent itself, something it holds, and an MReferent that the entailment names for the covered MKey.
+> A finished record is true when no MReferent is outside it for any covered MKey.
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A held hole concerns two MKeys that `compare()` reads DISJOINT, in one of three cases.
