@@ -35,11 +35,12 @@ cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration c
 sentence). Logical time is in the fences from 2026-11-29 (`notes/316` § 3 and § 4): what an MKey
 MRefers to is indexed by instant (the probe and the MExecutions, `311:1.11.3`), every earlier law
 is asked at each instant, and `311:3.6` holds the laws across instants, with two new holes;
-ten holes remain, and three design questions are held in `notes/316` § 4.4. Runtime order is in
+eleven holes remain, and six design questions are held in `notes/316` § 4.4 and § 7.3. Runtime order is in
 the fences too (`notes/316` § 6): an MExecution holds what it writes, the engine reads its own
 order over MSites (`mayExecuteBefore`, an engine's axiom, `311:3.3`) and not the book's, and the
-persistence law is asked wherever an MSite could stand, executed or not, so a loop and an elided
-command are inside it. Assay's harness field for book order is `sitesBefore`, and a book may hold
+persistence law is asked wherever an MSite could stand, executed or not, so a loop is inside it.
+An elided command is inside it only as far as the engine's order is right for that MSite, which
+no fence can yet say (the third hole of `311:3.6`; `notes/316` § 7). Assay's harness field for book order is `sitesBefore`, and a book may hold
 a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those edits moved
 every key of both identity documents again, after the solver change, and neither lock holds a
 row for the new commands; the human's lean is one official pass for all of it. Assay solves with glucose (`notes/30Y` § 3); the committed locks of

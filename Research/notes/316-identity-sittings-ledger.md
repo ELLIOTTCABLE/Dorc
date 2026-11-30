@@ -439,3 +439,83 @@ All **[CONDUCTOR]**; the first two are marked UNACKED in `311:3.6`.
   hole and is now not a world of the model.
 - `fnd-assay-copies-the-reserved-words` — assay's test for a structure line copies the syntax
   crate's private list of reserved words.
+
+## § 7-the-review-of-the-runtime-order-edits
+
+2026-11-29 to 30, the same conductor, the human away. **[TYPED]** "If everything is satisfactory
+to you and you're solid in your work, while that runs, you may dispatch 1x Fable-adversarial, 2x
+Astra review via 'adversarial-crosscheck'/'foreign-models'". And: "attempt to resolve any
+reviewer concerns you find to be critically important (and anything that the CI-run uncovers)
+autonomously where it's within your capabilities." Three clean-context lanes, run one after
+another and read together: GPT-6-Astra neutral, GPT-6-Astra adversarial (both read-only, no
+solver), and Fable adversarial (with solver runs). Each read the documents at "(AI dsn) Bank
+runtime order in the fences: the acks, the edits, and what was measured". Their reports were not
+kept. Everything below is a lane's finding as delivered, with the conductor's check beside it;
+none is acked. § 6 describes the fences before this section's edit.
+
+### § 7.1-what-the-lanes-found
+
+- All three: the two persistence laws are true as written, the instant helpers have no
+  off-by-one, the laws that only followed the change kept their meaning, and no engine definition
+  changed but the MSites that staleness and sparing range over. Fable re-ran both laws, both
+  twins, the sparing law, and the five commands of `311w` § 3.6, with the conductor's results.
+- `fnd-the-order-axiom-skips-a-site-that-never-executes` (all three; Fable with two solver worlds)
+  — the engine's axiom speaks of MExecutions, so it leaves the engine's order free for an MSite
+  that has none. Staleness and positions read that one relation, so a missing pair shrinks both,
+  and the first law stays true while a removed command reads a moved MKey as fresh. Fable's free
+  world: a straight line `l; s`, one MExecution of `l`, `s` removed, the engine's order empty,
+  every premise true. **[CONDUCTOR]** +SURE of the reading. § 6.4's
+  `read-a-position-is-wider-than-a-place-the-shell-reaches` was false as written: a position is
+  wider only where the engine's order is right for that MSite.
+- `fnd-the-second-hole-grants-the-conclusion-for-named-keys` (Astra adversarial; Astra neutral;
+  Fable on the reboot book) — outside the second hole, every MKey that a lookup names MRefers as
+  at the probe before each MExecution. The hole also removes worlds in which the rules already
+  made every dependent stale. The reboot book is inside the second hole as well as the first.
+  Inherited from § 4.2.
+- `fnd-sparing-compares-a-stale-entry-as-fresh` (Fable, with a pinned world) — `sparedBy` asks
+  whether the fact's reads are stale at the fact's MSite, and never whether the writing MSite's
+  own entry is stale at that MSite. In sh: `ln -sfn /srv/r2 /srv/current; cp ./new.conf
+  /srv/current/config; cmp -s ./golden.conf /srv/r2/config`. The fact about the last command is
+  spared past both writers, and `cp` writes what it depended on. No law is refuted: the
+  persistence laws exclude the world by the second hole, and the sparing law's premise fails once
+  the path has moved. Not introduced by § 6.
+- `fnd-the-sparing-order-conjunct-is-untested` (Fable, with a solver run) — with the conjunct that
+  puts the engine's order into `sparedBy` deleted, the sparing law and fourteen of fifteen books
+  keep their results. The same held of book order before § 6.
+- `fnd-single-instant-laws-are-silent-after-a-move` (Fable) — in the loop book the vouch and
+  `:yields` are false from the first re-pointing, so every law that premises all statements true
+  at its instant is silent there. A loop is inside the persistence laws only.
+- `fnd-the-loop-book-was-stale-through-top` (both Astra lanes; Fable) — both MSites of the loop
+  book had a ⊤ writeset, so the book stayed green with the traversal test broken.
+- Smaller: the second law's twin asked for no store and no write; the first law's twin admitted
+  an engine's order that is wrong for an MSite that executes; no kill removed the first law's one
+  premise; one sparing sentence named the wrong MSite for staleness; "the engine's axioms hold"
+  in nine sentences excludes the order axiom; one sentence had no antecedent at the probe; the
+  Scope paragraph of `311:3.6` overstated what the first twin needs; `spared ... only when` gives
+  necessary conditions where the fence is a definition (an older unacked reading).
+
+### § 7.2-the-edit
+
+"(AI dsn fix) Hold the removed-site gap as a hole with its witness, and answer the reviews":
+
+- `hole_a_site_never_executes_and_the_engine_order_omits_an_executed_site_before_it` in
+  `311:3.6`, with its witness in `311w`. No law excludes it, since no law reaches it; the UNACKED
+  text says why.
+- Both twins of the persistence laws ask for more. A kill removes the first law's premise.
+- The loop book declares a finished record for the link and a closed, empty at-most set for
+  `test`, and its last MSite says that no writeset is ⊤ and that the link's MKey touches the
+  path's MTraversal. The reboot book's last MSite says that its world is inside the second hole.
+- Prose: the sparing sentence names the fact's MSite; the order axiom is said to be apart from
+  the axioms that hold at an instant; `311:5.2` lists it.
+
+### § 7.3-the-design-questions-held
+
+**[CONDUCTOR]**, each held and ruled by nobody; they join § 4.4.
+
+- `ask-where-a-removed-command-stands` — the third hole. The model has MExecutions and no place
+  where the shell would have executed an MSite that it does not execute. Whether the modelled run
+  is the book as written or the plan after elision is not said anywhere.
+- `ask-does-sparing-owe-staleness-of-the-writers-entry` — whether `sparedBy` must refuse where
+  the writing MSite's own entry is stale at that MSite.
+- `ask-which-pairs-the-engine-must-ask-of-a-site-before-itself` — in a loop an MSite may execute
+  before itself, and the sparing test then asks whether a fact survives its own MSite's write.
