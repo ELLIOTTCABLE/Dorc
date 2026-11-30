@@ -4,7 +4,7 @@ name: ci
 
 on:
   push:
-    branches: [ai/main]
+    branches: [ai/main, ai/rust-ci-diagnosis]
   pull_request:
 
 permissions:
