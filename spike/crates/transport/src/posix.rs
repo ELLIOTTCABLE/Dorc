@@ -119,9 +119,10 @@ impl Posix {
 
 /// Git's bundled POSIX userland, derived from the one path git will tell us about.
 ///
-/// `git --exec-path` reports `<root>/mingw64/libexec/git-core` (or `mingw32`); the
-/// userland is `<root>/usr/bin`. Derived rather than hardcoded so a non-default install
-/// location works, and checked so a layout change fails loudly instead of silently.
+/// `git --exec-path` reports `<root>/ucrt64/libexec/git-core` (Git for Windows 2.56 onward),
+/// or `mingw64`/`mingw32` before it; the userland is `<root>/usr/bin`. Derived rather than
+/// hardcoded so a non-default install location works, and checked so a layout change fails
+/// loudly instead of silently.
 fn git_usr_bin() -> Result<PathBuf, String> {
     let out = Command::new("git")
         .arg("--exec-path")
@@ -131,6 +132,7 @@ fn git_usr_bin() -> Result<PathBuf, String> {
         .trim()
         .replace('\\', "/");
     let root = [
+        "/ucrt64/libexec/git-core",
         "/mingw64/libexec/git-core",
         "/mingw32/libexec/git-core",
         "/libexec/git-core",
