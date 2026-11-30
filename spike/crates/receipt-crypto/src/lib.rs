@@ -110,6 +110,7 @@ impl ReceiptVerificationKey for Ed25519Verifier {
 
 /// Seals one region to a single recipient, in canonical armor.
 pub struct AgeSealer {
+    // Until RUSTSEC-2026-0387 clears: X25519 only; no P-256/tag recipients (spike/deny.toml).
     recipient: x25519::Recipient,
 }
 
@@ -165,6 +166,7 @@ impl OverlaySealer for AgeSealer {
 
 /// Opens one region with one identity.
 pub struct AgeOpener {
+    // Until RUSTSEC-2026-0387 clears: keep X25519-only dispatch, not discovery (spike/deny.toml).
     identity: x25519::Identity,
 }
 
