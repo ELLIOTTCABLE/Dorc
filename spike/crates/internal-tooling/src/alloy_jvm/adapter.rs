@@ -212,6 +212,13 @@ fn still_alive_line(
     )
 }
 
+/// Glucose's native code prints status lines to this same descriptor through C's own buffer,
+/// which flushes mid-line when full, so a reply can arrive glued behind a partial line; that text
+/// holds no `{`, so the reply starts at the first.
+fn reply_line(text: &str) -> Option<Value> {
+    Value::parse(text).or_else(|| Value::parse(text.get(text.find('{')?..)?))
+}
+
 impl Adapter {
     pub(crate) fn new(jvm: &Jvm, machine: Machine) -> Result<Self, String> {
         let classes = compiled(jvm)?;
@@ -313,7 +320,7 @@ impl Adapter {
             };
             match live.lines.recv_timeout(POLL) {
                 Ok(text) => {
-                    let Some(value) = Value::parse(&text) else {
+                    let Some(value) = reply_line(&text) else {
                         continue;
                     };
                     match value.str("event") {
@@ -649,8 +656,19 @@ fn compiled(jvm: &Jvm) -> Result<PathBuf, String> {
 mod tests {
     use std::time::Duration;
 
-    use super::{Budget, Effort, human, still_alive_due, still_alive_line};
+    use super::{Budget, Effort, human, reply_line, still_alive_due, still_alive_line};
     use crate::json::Value;
+
+    #[test]
+    fn a_reply_glued_to_the_solvers_own_output_still_arrives() {
+        // Measured: of 300 satisfiable solves in one child, two replies arrived after a partial
+        // status line from glucose's native buffer; dropping them stalls a call to its wall cap.
+        let reply = r#"{"ok":true,"result":"sat","solve_ms":0,"verb":"solve"}"#;
+        let glued = format!("c last restart ## conflict{reply}");
+        assert_eq!(reply_line(&glued), Value::parse(reply));
+        assert_eq!(reply_line(reply), Value::parse(reply));
+        assert_eq!(reply_line("c last restart ## conflicts  :  0 3 "), None);
+    }
 
     #[test]
     fn still_alive_speaks_once_per_five_minutes_from_the_last_line() {
