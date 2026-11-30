@@ -320,3 +320,64 @@ Rulings:
 - [B-alloytools-issue-352-2026] — github.com/AlloyTools/org.alloytools.alloy, issue 352, "Native
   SAT solvers in 6.2.0 are built without optimization"; read by the conductor 2026-11-30; not
   archived.
+
+## § 10-shards-as-built-and-the-sidecar
+
+2026-11-30, after § 7. What is, is `notes/30Y` § 2.7 and § 3.
+
+### § 10.1-rulings
+
+- The human ruled the balancing and the lock's contents with the builder directly, and
+  confirmed them to the conductor afterwards as "All intended and acked." As typed to the
+  builder and relayed by it:
+  - `rul-the-lock-holds-nothing-that-churns` **[TYPED]** — "I'd prefer the *actual lock* contain
+    nothing that churns ... move the *non-results, churn metadata* into a separate, sibling
+    file." And, on balancing: "use a combination of heuristics - past runs where available,
+    clause-counts as you suggested as a fallback."
+  - **[TYPED]** "Commit is judgement material ... I'd say that stays in the actual lock."
+  - **[TYPED]** "timings recorded here are *specifically CI-locking timings*, none of this is
+    relevant to local/hot-loop alloy tooling."
+- `rul-non-decision-metadata-lives-in-the-sidecar` **[TYPED]**, to the conductor — "my intent is
+  that all non-decision-driving metadata goes into the sidecar file, incl. the platform
+  information from the sibling's work." So the solver build of § 6 is recorded in the sidecar
+  beside the platform, and the lock row carries neither.
+- `rul-a-unit-is-one-command` — replaces `rul-a-unit-is-a-command-bound-to-its-conjunction` of
+  § 7, which the conductor withdrew: the comparison of a conjunction with its lines reads
+  results only, and the merge holds every row. **[TYPED]** "Ack your un-ruling of your own rule,
+  lol, I don't see it as a correctness issue."
+- **[HUMAN]** the first sharded run's comparison with an unsharded pass is waived for any
+  document the unsharded pass did not finish.
+- **[TYPED]** "There will be a final CI-run when *all of these threads*, in total, land; and that
+  will produce a new lock to be promoted." **[HUMAN]** other work proceeds on the folded branch
+  meanwhile and does not wait for that lock.
+
+### § 10.2-findings
+
+**[BUILDER]** unless marked.
+
+- `fnd-the-first-sharded-pass-took-a-third-of-the-time` — sixteen shards and a merge, on the
+  jar's unoptimized Linux library and before the sidecar: every shard finished, the merge
+  refused nothing, and the run took 2 h 14 min end to end. The unsharded official pass over the
+  same text was stopped by the six-hour limit of its job, having locked 311 and not 311w
+  (+SURE, the conductor read both runs' states).
+- Fifteen shards took 8 to 73 minutes and one took 133: it held a book's conjunction and lines,
+  four solves of about twenty minutes run one after another under the withdrawn rule, and a law
+  that ran to its cap.
+- `fnd-clause-count-predicts-time-poorly` — a law of 648,000 clauses ran to the 1800 s cap while
+  one of 677,000 took 80 seconds.
+- `fnd-sharded-and-unsharded-agree-on-311` — the same 37 rows on both sides, no definite result
+  differing, no construction disagreement on either. One row is a timeout on one side only:
+  `law_compare_same_is_sound`, 749,000 clauses, finished at 1783 s in the unsharded pass and ran
+  past 1800 CPU seconds in the sharded one.
+- The merge solves nothing and builds no solver; its parse still loads the jar's native
+  libraries, as Alloy lists the solvers it has.
+- No key moved under the sidecar change: every key of both documents was the same before and
+  after.
+- `fnd-the-built-solver-works-on-intel-macos` — on a fresh Intel macOS runner the project's
+  usual setup built glucose in about a minute, the adapter mapped only that library, and
+  `law_compare_disjoint_is_sound` returned no counterexample in 434 s (one run; no figure for
+  the jar's library on that runner). The Intel library is unsigned (~SUSPECT) where the Apple
+  silicon one is signed ad hoc; both load. Setup itself took twelve minutes there, nearly all of
+  it compiling the hook tool from source, which has no prebuilt Intel macOS binary pinned.
+- With the CI-repair, macOS, and solver lanes folded and pushed, every CI job but the assay pass
+  was green on Linux, Windows, and macOS (+SURE, the conductor read the run).

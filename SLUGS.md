@@ -6727,6 +6727,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/oracle/AGENTS.md:176 — (r30) — a top-level `unset -f` removes every
 - cited: 30Q 30Qc (2)
 
+## rul-a-unit-is-one-command
+- defined: —
+- cited: 30Y 316a (2)
+
 ## analysis/AGENTS:rul-acquiring-bytes-is-not-modelling-them
 - defined: spike/crates/analysis/AGENTS.md:249 — (`30P:principle-book-code-source-is-inclusion`,
 - cited: 30Q 30Qc 30Qf (3)

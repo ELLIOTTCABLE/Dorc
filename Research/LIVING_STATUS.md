@@ -46,10 +46,15 @@ a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Tha
 that the human means to review with every other such cap (`notes/316` § 7.4,
 `30Z:bound-lowering-needs-the-human`). Those edits moved
 every key of both identity documents again, after the solver change, and neither lock holds a
-row for the new commands; the human's lean is one official pass for all of it. Assay solves with glucose (`notes/30Y` § 3); the committed locks of
-`specs/311-identity.assay.md` and `specs/311w-identity.tests.assay.md` hold what CI's official
-pass measured under glucose at `7eb7912f`, before that edit, so every row is owed CI's official
-pass again and `--check` is not green until that lock is committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
+row for the new commands; the human's lean is one official pass for all of it. The
+checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
+Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
+unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
+build, and timings live in a `<stem>.measured.json` sidecar beside each lock, never in it
+(`notes/30Y` § 2.7 and § 3). The committed locks of `specs/311-identity.assay.md` and
+`specs/311w-identity.tests.assay.md` predate all of that and the logical-time text, so every
+row is owed CI's official pass and `--check` is not green until that lock and its sidecar are
+committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
 it.
 
 The assay progress lane (`notes/30Yg`, Fable conductor, worktree
