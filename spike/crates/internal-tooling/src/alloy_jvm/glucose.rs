@@ -348,16 +348,27 @@ fn jni_platform_dir(os: &str) -> &'static str {
     if os == "macos" { "darwin" } else { "linux" }
 }
 
+/// An explicit target: a native one bakes in the builder's CPU features and glibc version, and a
+/// cache restored onto an older machine would then hand its JVM instructions or symbols it lacks.
+pub(crate) fn target(os: &str, arch: &str) -> String {
+    if os == "macos" {
+        format!("{arch}-macos")
+    } else {
+        format!("{arch}-linux-gnu.2.17")
+    }
+}
+
 /// `zig c++` and everything after it.
 pub(crate) fn compile_args(
     os: &str,
+    arch: &str,
     src: &Path,
     include: &Path,
     jdk: &Path,
     out: &Path,
 ) -> Vec<String> {
     let jni = jdk.join("include");
-    let mut args = vec!["c++".to_owned()];
+    let mut args = vec!["c++".to_owned(), "-target".to_owned(), target(os, arch)];
     args.extend(FLAGS.iter().map(|f| (*f).to_owned()));
     for dir in [
         src.join("repo"),
@@ -386,7 +397,7 @@ fn jni_digest(jdk: &Path, os: &str) -> String {
 }
 
 fn built(root: &Path, src: &Path, zig: &Path, jvm: &Jvm) -> Result<PathBuf, Unavailable> {
-    let os = std::env::consts::OS;
+    let (os, arch) = (std::env::consts::OS, std::env::consts::ARCH);
     let jdk = jvm.java_home();
     let version = Command::new(zig)
         .arg("version")
@@ -394,11 +405,11 @@ fn built(root: &Path, src: &Path, zig: &Path, jvm: &Jvm) -> Result<PathBuf, Unav
         .map_err(|e| Unavailable::NoCompiler(format!("{}: {e}", zig.display())))?;
     let inputs = Inputs {
         pins: pin_digest(),
-        flags: format!("{} {}", FLAGS.join(" "), ZLIB_STAND_IN),
+        flags: format!("{} {} {}", target(os, arch), FLAGS.join(" "), ZLIB_STAND_IN),
         compiler: format!("zig {}", String::from_utf8_lossy(&version.stdout).trim()),
         jni: jni_digest(&jdk, os),
         os: os.to_owned(),
-        arch: std::env::consts::ARCH.to_owned(),
+        arch: arch.to_owned(),
     };
     let name = cache_name(&inputs);
     let dir = root.join(&name);
@@ -439,6 +450,7 @@ fn built(root: &Path, src: &Path, zig: &Path, jvm: &Jvm) -> Result<PathBuf, Unav
     let out = Command::new(zig)
         .args(compile_args(
             os,
+            arch,
             src,
             &include,
             &jdk,
@@ -612,10 +624,25 @@ mod tests {
     #[test]
     fn the_build_is_release_mode_against_the_platforms_jni_headers() {
         // Optimised and assertions off is the point of the build; the JDK's per-platform header
-        // directory is the one JNI piece that differs between the two platforms that build.
+        // directory and the explicit target are what differ between the platforms that build, and
+        // the target, never `native`, keeps the builder's CPU and glibc out of the library.
         let (src, inc, jdk) = (Path::new("/s"), Path::new("/i"), Path::new("/j"));
-        let linux = compile_args("linux", src, inc, jdk, Path::new("/o/libglucose.so"));
-        let macos = compile_args("macos", src, inc, jdk, Path::new("/o/libglucose.dylib"));
+        let linux = compile_args(
+            "linux",
+            "x86_64",
+            src,
+            inc,
+            jdk,
+            Path::new("/o/libglucose.so"),
+        );
+        let macos = compile_args(
+            "macos",
+            "aarch64",
+            src,
+            inc,
+            jdk,
+            Path::new("/o/libglucose.dylib"),
+        );
         for args in [&linux, &macos] {
             assert_eq!(args.first().map(String::as_str), Some("c++"));
             for flag in ["-O3", "-DNDEBUG", "-shared", "-fPIC"] {
@@ -636,6 +663,14 @@ mod tests {
         assert!(platform_dir(&linux, "linux") && !platform_dir(&linux, "darwin"));
         assert!(platform_dir(&macos, "darwin") && !platform_dir(&macos, "linux"));
         assert_eq!(linux.last().map(String::as_str), Some("/o/libglucose.so"));
+        assert_eq!(
+            linux.get(1..3),
+            Some(&["-target".to_owned(), "x86_64-linux-gnu.2.17".to_owned()][..])
+        );
+        assert_eq!(
+            macos.get(1..3),
+            Some(&["-target".to_owned(), "aarch64-macos".to_owned()][..])
+        );
         assert_eq!(library_file("macos"), "libglucose.dylib");
         assert_eq!(library_file("linux"), "libglucose.so");
     }
