@@ -822,7 +822,9 @@ The builder has latitude on everything not marked.
   solving pass builds glucose itself (`internal-tooling`'s `alloy_jvm/glucose.rs`): the
   AlloyTools glucose fork and Alloy's JNI glue are fetched at pinned commits and checked file by
   file against SHA-256, compiled in release mode by the `zig` the root `mise.toml` pins (which
-  puts only `zig` on `PATH`) against the pinned JDK's JNI headers, cached under the target
+  puts only `zig` on `PATH`) against the pinned JDK's JNI headers, for a fixed target (the
+  architecture's baseline CPU, and glibc 2.17 on Linux) so that the library carries neither the
+  builder's CPU features nor its glibc version, cached under the target
   directory by a name hashing every input, and handed to the adapter JVM through Alloy's
   `alloy.native.lib.glucose` property, after a trivial solve has shown that JVM maps that library
   and no other glucose. A task that sets `ALLOY_GLUCOSE=require` (CI's assay pass) refuses with
