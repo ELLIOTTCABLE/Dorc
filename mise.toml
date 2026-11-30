@@ -100,6 +100,13 @@ actionlint = "1.7.12"
 # under spike/verify/alloy/ straight from source, so nothing is compiled or cached by hand.
 java = "temurin-21.0.12+8.0.LTS"
 "http:alloy" = { version = "6.2.0", url = "https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v{{ version }}/org.alloytools.alloy.dist.jar", checksum = "sha256:6b8c1cb5bc93bedfc7c61435c4e1ab6e688a242dc702a394628d9a9801edb78d" }
+# TEMPORARY: that jar's Linux and macOS glucose libraries are built without optimisation
+# (AlloyTools/org.alloytools.alloy#352), so the `alloy` and `assay` tasks build glucose themselves
+# with this compiler, as `zig c++`. It adds only `zig` to PATH, so what a Rust build or its build
+# scripts find under `cc`, `c++`, `ld`, or `ar` is unchanged. Delete this pin, and the build in
+# `internal-tooling`'s `alloy_jvm/glucose.rs`, once the pinned jar carries optimised ones.
+# Windows keeps the jar's own library, which already is.
+zig = { version = "0.17.1", os = ["linux", "macos"] }
 
 [env]
 # elan's toolchain store: mise-adjacent user-local state, deliberately OUTSIDE the
