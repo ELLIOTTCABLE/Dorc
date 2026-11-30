@@ -782,8 +782,9 @@ readset member whose MFullyQualifiedKey ends at it is ⊤ (2.5-may-read-the-read
 once per MEntryChain and shared" is by construction: a vantage holds one ambient instance per
 MParent-Catalog MSort, so every MKey the vantage scopes in that MSort has the one instance as
 its MParent, and two same-spelled leaf MKeys are two atoms, SAME only by warrant. The engine does
-not speak: its one axiom, about where the shell resolves, is a premise of every law
-(3.2-compare-one-chokepoint-four-answers). The placeholder and the standup `witness()` are two instants the
+not speak: its axiom about where the shell resolves is a premise of every law that reads the
+world at one instant (3.2-compare-one-chokepoint-four-answers), and its axiom about the order of
+MSites is 3.3-invalidation-three-mutator-species's. The placeholder and the standup `witness()` are two instants the
 fences do not hold (1.10.1-placeholder-and-witness).
 
 ```alloy
@@ -943,7 +944,7 @@ fun finalInstant: one Instant { no MExecution implies ProbeInstant else MExecuti
 > No MExecution is before itself.
 > Where a first MExecution is before a second, and the second is before a third, the first is before the third.
 > Of two different MExecutions, one is before the other.
-> The MExecutions that the shell has executed by an instant are that MExecution and the MExecutions before it.
+> Where an instant is an MExecution, the shell has executed by that instant that MExecution and each MExecution before it.
 > The shell has executed no MExecution by the probe.
 > The instant before an MExecution is the latest MExecution that is before it.
 > Where no MExecution is before it, the instant before an MExecution is the probe.
@@ -1501,7 +1502,7 @@ run law_exclusion_readings_agree_premise {
 > An elision is spared past an MSite only under `--risk-faultless-skips` (3.2-compare-one-chokepoint-four-answers).
 > An elision is spared past an MSite only when the MSite may execute before the fact's MSite (3.3-invalidation-three-mutator-species).
 > An elision is spared past an MSite only when neither the readset nor the writeset against any readset member is ⊤.
-> An elision is spared past an MSite only when no readset member is stale at that MSite (3.3-invalidation-three-mutator-species).
+> An elision is spared past an MSite only when no readset member is stale at the fact's MSite (3.3-invalidation-three-mutator-species).
 > An elision is spared past an MSite only when `compare()` answers DISJOINT for every pair of a writeset member and a readset member.
 > The pairs include pairs of one MSort and pairs of two MSorts.
 > Where the writeset member is an entry given whole, the region test gives that answer in place of `compare()` (2.9-the-traversal-and-the-region-test).
@@ -2447,7 +2448,8 @@ run law_unstale_route_is_untouched_premise {
 > An MSite can be among the MSites that may execute before itself.
 > The engine's order covers the runtime order when one condition holds for each MExecution.
 > The condition is that the MSite of every MExecution before it may execute before its own MSite.
-> Differential test makes that axiomatic, and nobody speaks it.
+> That condition is an engine's axiom about the whole book, and nobody speaks it.
+> It is apart from the engine's axioms that hold at an instant (3.2-compare-one-chokepoint-four-answers), and only a law that names it has it as a premise.
 > An MKey is stale at an MSite when an MSite that may execute before it invalidated the MKey's MResolution, MToken, or MWorld.
 > Every MFullyQualifiedKey built on a stale MKey reads unknown at that MSite.
 > A held hole: some level of an MKey has no closing act and no MKey for its MParent-Catalog.
@@ -2698,7 +2700,8 @@ account of what happens between the two, so this is the law that a missing inval
 refutes. The law is asked at positions and not at MExecutions: an instant is a position of an
 MSite when every MSite the shell has executed by then may execute before that MSite. An MSite
 that Dorc removes has no MExecution and still has positions, so the law speaks where an elision
-is consumed. The fences fix neither how often an MSite executes nor in what order, so a loop is
+is consumed, as far as the engine's order is right for that MSite; the third hole below holds
+where it is not. The fences fix neither how often an MSite executes nor in what order, so a loop is
 inside the law. The first law has no premise about the engine's order; the second is the first
 at the instant before a real MExecution, and the engine's axiom of § 3.3 is what puts that
 instant among the positions. Beyond that the law rests on little: a completion record that is
@@ -2741,6 +2744,11 @@ pred outsideThePersistenceHoles {
    not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
 }
 
+pred hole_a_site_never_executes_and_the_engine_order_omits_an_executed_site_before_it {
+   some s: MSite, e: MExecution | no ofSite.s and e.ofSite in s.sitesBefore
+      and e.ofSite not in sitesThatMayExecuteBefore[s]
+}
+
 pred isPositionOf[i: Instant, s: MSite] { executedBy[i].ofSite in sitesThatMayExecuteBefore[s] }
 
 check law_unstale_key_refers_as_at_the_probe {
@@ -2751,6 +2759,7 @@ check law_unstale_key_refers_as_at_the_probe {
 
 run law_unstale_key_refers_as_at_the_probe_premise {
    everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   engineOrderCoversRuntimeOrder
    some i: Instant, s: MSite, k: MKey | isPositionOf[i, s] and not staleAt[s, k] and some k.mRefersTo[i]
       and no ofSite.s and some identity[k].^mParent & MKey
       and (some e: executedBy[i] | some e.writes)
@@ -2767,7 +2776,8 @@ check law_unstale_key_refers_as_at_the_probe_where_its_site_executes {
 run law_unstale_key_refers_as_at_the_probe_where_its_site_executes_premise {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
    some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and some k.mRefersTo[instantBefore[e]]
-      and some e.executionsBefore & ofSite.(e.ofSite)
+      and some e.executionsBefore & ofSite.(e.ofSite) and some identity[k].^mParent & MKey
+      and (some a: e.executionsBefore | some a.writes)
       and (some a: e.executionsBefore | some movedAcross[a])
 }
 
@@ -2797,6 +2807,9 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > The second kind is an MKey that the lookups of some MKey name.
 > A world is outside the persistence holes when it is outside four holes.
 > The four are those two holes, the region hole, and the one-thing-beneath hole read at the probe (2.9-the-traversal-and-the-region-test, 2.6-may-write-the-writeset).
+> A third held hole concerns an MSite that has no MExecution.
+> In the third hole, the MSite of some MExecution is before that MSite in the book, and is not among the MSites that may execute before it.
+> No law of this section excludes the third hole.
 > An instant is a position of an MSite when one condition holds for each MExecution that the shell has executed by that instant.
 > The condition is that the MSite of that MExecution may execute before the MSite (3.3-invalidation-three-mutator-species).
 > The persistence law has one premise: every completion record is true where its MSite executes.
@@ -2805,6 +2818,7 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > Such an MKey MRefers at that position to what it MRefers to at the probe, or MRefers to none at both.
 > The law does not ask that the MSite has an MExecution.
 > The premise twin of `law_unstale_key_refers_as_at_the_probe` asks for that premise, outside the persistence holes.
+> The twin also asks that the engine's order covers the runtime order.
 > The twin asks for a world where such an MKey MRefers to an MReferent at a position of an MSite that has no MExecution.
 > In that world, an MKey is above the identity of the MKey.
 > In that world, the shell has executed, by that position, an MExecution that writes something and an MExecution at which some MKey has moved.
@@ -2814,11 +2828,12 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > Such an MKey MRefers at the instant before that MExecution to what it MRefers to at the probe, or MRefers to none at both.
 > The premise twin of the second law asks for its premises, outside the persistence holes.
 > That twin asks for a world where such an MKey MRefers to an MReferent at the instant before that MExecution.
-> In that world, an MExecution before that MExecution is an MExecution of the same MSite, and some MKey has moved at an MExecution before it.
+> In that world, an MExecution before that MExecution is an MExecution of the same MSite, and an MKey is above the identity of the MKey.
+> In that world, an MExecution before that MExecution writes something, and some MKey has moved at an MExecution before it.
 > A third law: where an MSite invalidates an MKey by the lifecycle rule, the MSite invalidates that MKey by the token rule.
 > The premise twin of `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` asks for a world where an MSite invalidates an MKey by the lifecycle rule.
 
-Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, where the first law takes about six minutes and the second about five. Five atoms seat the probe and four MExecutions, which the first twin's world needs: an MSite that executes twice beside an MSite that never executes. At nine statements an earlier form of the first twin had no instance while its law had no counterexample; at thirteen each twin has an instance. The least count that seats either twin is not measured.
+Scope: the two persistence laws and their twins run at five atoms of the model's kinds and at thirteen statements, where the first law takes about six minutes and the second about five. Five atoms seat the probe and up to four MExecutions; the first twin's world needs two, of one MSite, beside an MSite that never executes. At nine statements an earlier form of the first twin had no instance while its law had no counterexample; at thirteen each twin has an instance. The least count that seats either twin is not measured.
 
 UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
 can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
@@ -2826,14 +2841,23 @@ by instant: `holds`, `owns`, `affects`, and `passes` stay timeless, so each read
 instant", which makes a closure over them a stronger statement than its speaker may mean. An
 instant is read as the state after an MExecution, and an MExecution's writes are read against
 the instant before it; which instant each truth sentence of § 1 and § 2 speaks about is not
-ruled. A position is the conductor's device for asking the law where an MSite does not execute,
-and it is wider than the places where the shell would reach that MSite. Each of
-the two holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
+ruled. A position is the conductor's device for asking the law where an MSite does not execute.
+It is only as good as the engine's order for that MSite, and the engine's axiom says nothing of
+an MSite with no MExecution: the fences cannot say where the shell would have executed it. So
+where the engine's order omits a pair for such an MSite, the positions shrink with the staleness,
+and the first law stays true while a removed command reads a moved MKey as fresh. The third hole
+names the plainest such world and its witness is in the tests document; no law excludes it,
+because no law reaches it, and closing it needs vocabulary this model does not have. Each of
+the first two holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
 asks whether an MKey's reference can rest on anything that its lookups do not name, the MKey's
 own MReferent included, and who says that it cannot. The second asks what the invalidation rules
 owe when an MKey that they compare is itself no longer what the probe measured: the rules read
 `compare()` and never `compareAt`, and the hole's fence is wider than that gap, since it also
 removes every world in which such an MKey moved and the rules did make its dependents stale.
+Outside the second hole, every MKey that a lookup names already MRefers as at the probe before
+each MExecution, so for those MKeys the hole's exclusion grants what the laws conclude. The
+sparing test has the same gap as the rules: it compares a writing MSite's entries as the probe
+knew them, and never asks whether an entry is stale at that MSite.
 
 ## § 4-relation-to-other-documents
 
@@ -3078,6 +3102,7 @@ consumer, the unflagged rows come first.
 | `:corresponds`                         | route    | the transition owner | pair            | decl       | SAME         | wSAME           | no       | 2.7           |
 | `:observer-independence` of O          | warrant  | T's owner            | sort, O         | decl       | SAME         | wSAME           | no       | 2.8           |
 | the local-route axiom                  | axiom    | the engine           | span            | —          | SAME         | wSAME           | no       | 1.5, 1.10     |
+| the engine's order of MSites           | axiom    | the engine           | book            | —          | INVAL        | stale           | no       | 3.3           |
 | `:lends`                               | route    | the wrapper's author | wrapper, sort   | decl       | SAME         | vantage         | no       | 3.4           |
 | `:yields` with the supplied instance   | route    | the lookup's owner   | shape           | decl, eval | SAME · DISJ  | wSAME · wDISJ   | no · yes | 1.6, 2.1      |
 | `:identified-in`                       | route    | T's owner            | shape           | decl       | SAME · DISJ  | wSAME · wDISJ   | no · yes | 1.6, 2.2, 3.2 |
