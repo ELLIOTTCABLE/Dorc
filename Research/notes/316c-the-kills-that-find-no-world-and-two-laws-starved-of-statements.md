@@ -194,6 +194,26 @@ Not re-derived here. `kill_same_is_sound_root` (`312e` § 6); `kill_same_is_soun
   and the MRoute that every MVantage has, so the written MKey, its supplied store, the read MKey,
   the second store, and two MWorlds are six levels.
 
+## § 10-what-the-conductor-asks-for
+
+All **[CONDUCTOR]**, put to the human 2026-12-01, no reaction yet. Each is an edit under `specs/`
+and waits for the human's authorization of that one edit.
+
+- `ask-a-second-command-at-twelve-statements` — each soundness law that runs at six statements
+  gains a second command at `5 but 4 Int, 12 Claim`, as the sparing law and the walk's DISJOINT
+  law already have a second command. A raise, no bound lowered. Six of the eight are green there
+  today; the two of § 3 and § 4 land as counterexamples until repaired or held.
+- `ask-the-route-law-names-the-composite-hole` — the untouched-route law's premise and twin name
+  `hole_composite_keys_with_same_parts_refer_differently`, as the laws of `compare()` do.
+- `ask-the-supplied-parent-kill-gets-a-sixth-level` — only if § 8's probe finds a world there.
+- `ask-the-region-form-reads-the-leaf`, `ask-invalidation-reads-a-whole-entry-by-region`, and
+  `ask-the-supply-answers-for-the-instance-alone` — the probed repairs of § 3, § 4, and § 5. Each
+  changes a definition or a truth sentence, so each is a design act for a sitting and none is a
+  sizing change. Until then the worlds of § 3 and § 4 are owed a `hole_` predicate each, if the
+  second commands above are to be green.
+- The kills of § 5 and the alias kill of § 3 stay accepted reds until the sitting that works
+  their statements.
+
 ## § 9-the-lock-that-ci-holds-ready
 
 - The official pass over the three raised laws and the two-hour ceiling ended as
