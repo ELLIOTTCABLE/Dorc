@@ -1238,3 +1238,37 @@ measured.
   timeout. The sibling conductor reports that CI solves an unsatisfiable check about 5.5 times
   slower than this machine, so the law as the specification scopes it cannot finish at CI's
   ceiling. Nothing in `specs/` was changed: a scope is part of what a law claims.
+
+## § 18-the-rebase-over-the-time-work-and-what-it-measured
+
+2026-11-30, the same conductor, alone, on the human's instruction of § 17. Nothing here is ruled.
+
+- The branch is rebased over `ai/main` at "(AI doc) Bring the identity status up to the arrivals,
+  the held rule, and ten holes". Four conflicts, each resolved by hand, none a disagreement of
+  meaning: this ledger (both sides kept; § 12 to § 17 are this branch's sections, renumbered);
+  the persistence law's hole list and its translation, twice (the text of `ai/main` taken, which
+  lists neither hole that this branch deletes); and the finished record's `isTrue` beside the
+  sparing predicate (this branch's `outside` form, then the predicate of `ai/main`). Against
+  `ai/main` the branch changes, under `specs/`, the closure `:identified-in nothing-else` with
+  its conjunct, kill, and second command; the chain fact; the two deleted holes; the two
+  `outside` functions; and one line of `specs/AGENTS.md`. Eight holes stand.
+- Measured after the rebase (Windows, glucose, each a targeted slice solved fresh). Both
+  documents compile and parse with no lint and no Alloy warning. At the hot tier, no
+  counterexample and a satisfiable twin: `law_same_is_sound`, `law_disjoint_is_sound`,
+  `law_sparing_is_sound`, both natural-key laws, `law_compare_same_is_sound`,
+  `law_nobody_spoke_declines`, and the two-tops law. At the gate tier, the same for
+  `law_unstale_key_refers_as_at_the_probe` and `law_unstale_route_is_untouched`. Every hole
+  witness of `311w` is satisfiable. Of its kills, every one is satisfiable except: the four the
+  lock accepts as unsatisfiable (the finished record; `:identified-in` and `:root` against SAME;
+  the sentinel); two the hot tier deferred (`kill_sparing_is_sound_supplies_parent`,
+  `kill_region_disjoint_is_sound_alias_nothing_else`); and two that timed out at 120 s
+  (`kill_disjoint_is_sound_identified_in`, and the persistence kill by an order that misses a
+  pair before a removed site). Fifteen of the sixteen books are green on every site.
+- `fnd-one-book-exceeds-the-translator` — the book `two_files_one_filesystem` reports an error on
+  every row: at its scope of ten the universe holds 217 atoms, and Alloy refuses a relation of
+  arity four there. An untouched copy of the documents of `ai/main` gives the same error, so the
+  time work brought it and this branch did not. Nothing was changed for it.
+- Not measured after the rebase: the five commands that timed out before it
+  (`law_disjoint_is_sound_at_unequal_depth`, the region law, the exclusion-readings law, the
+  second sparing command, `law_compare_disjoint_is_sound`). Both locks hold text older than
+  either arc, and an official pass is owed for every row.
