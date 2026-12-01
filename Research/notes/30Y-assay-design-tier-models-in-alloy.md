@@ -232,32 +232,49 @@ One spec document becomes one directory of Alloy modules [CONDUCTOR, STRAWMAN la
   no book, law, or corpus check, so none of its commands runs as part of the opener. This
   document's words, classes, and corpus speech are its own, as for a document that opens
   nothing. A document whose munged stem is the name of a module assay generates (`assay`,
-  `shared`, `species`, `words`, `claims`, `laws`, or any `book_…`) cannot be opened.
-- `words.als` — opens `shared`; one atom per distinct literal on any map line in the document,
-  per braced class, and per name a `#=` line or a claim atom's body introduces, with the class
-  memberships the map lines state and no others. An introduced name is an identifier that no
-  declaration in the document, the shared halves, or the harness binds, that is not an Alloy
-  keyword, and that is not a quantifier's or `let`'s bound name; a cell a claim names
+  `shared`, `species`, `words`, `claims`, `laws`, or any `book_…` or `words_…`) cannot be opened.
+- `words.als` — opens `shared`; the words and classes `claims.als` spells, and every class one of
+  those words carries, since every module that opens `claims` holds them. The document's words
+  are one atom per distinct literal on any map line, per name a `#=` line or a claim atom's body
+  introduces, and the null command's word (below); its classes are one atom per braced class,
+  with the memberships the map lines state and no others. An introduced name is an identifier
+  that no declaration in the document, the shared halves, or the harness binds, that is not an
+  Alloy keyword, and that is not a quantifier's or `let`'s bound name; a cell a claim names
   (`cells = pkg_index`) is the common case. Nothing else declares a literal. A misspelled
   declared name therefore becomes a word and fails in Alloy as a type error; a misspelled
   word becomes a second word, visible only in the report's word table.
+- `words_<name>.als` — opens `words`; one per book fence: every word and class of the book's
+  universe that `words.als` does not declare, and one fact stating the memberships of every word
+  in that universe. A book's universe is what `words.als` declares, every word on the book's own
+  map lines, every word and class its own `#=` lines spell, and every class any of those words
+  carries anywhere in the document. A spelling counts wherever it stands, under a binder or not:
+  an extra atom costs only scope, and a missing one fails to resolve. A word only another book
+  names is no atom of this book's universe, so the words of every other book never count
+  toward this book's atom ceiling. The words take a module apart from the book's own because a
+  map word may be spelled like a sig the book declares (the word `sudo` beside a wrapper sig
+  `sudo`): Alloy resolves the two by type across modules and refuses two sigs of one name in one
+  module.
+- `words_corpus.als` — the same for the corpus book, whose universe is every word and class of
+  the document.
 - `claims.als` — opens `species` and `words`; every `one sig … extends <sig under Claim>` atom
   from an `alloy` fence, and one named set per load file, so a book's loads are set expressions.
 - `laws.als` — opens `species` only, so the claim universe is free; every spec-authored `check`
   that carries a scope clause, and every spec-authored `run` that does other than a corpus
   check's twin (a premise twin of a law written without its own clause takes its law's), followed by the shared append half spliced
   verbatim (§ 2.2).
-- `book_corpus.als` — the corpus book: a generated book of one line, the null command `:`
-  (a real sh word nothing describes, so no claim matches it and no species fact fires; its
-  word is minted by assay under a name of assay's own, STRAWMAN `assay_colon`), whose
+- `book_corpus.als` — opens `claims` and `words_corpus`; the corpus book: a generated book of one
+  line, the null command `:` (a real sh word nothing describes, so no claim matches it and no
+  species fact fires; its word is minted by assay under a name of assay's own, STRAWMAN
+  `assay_colon`), whose
   speech is every claim atom the document declares. Every spec-authored `check` written without
   a scope clause is an outcome of that line, so it runs at exact bounds over the actual claims
   with all of them in force, through the same mechanism as any book (§ 2.4); truth-in-force is
   defined there, which a lineless universe cannot offer [ACKED 2026-09-28]. A corpus check's
   premise twin lands here beside it. The module ends with the corpus `every_site` conjunction
   (below) and the inhabitation run `run book_corpus {}`.
-- `book_<name>.als` — opens `claims`; one per book fence (§ 2.4): the line checks `site_<n>`, the
-  book's `every_site` conjunction, and the book's run, named after the book.
+- `book_<name>.als` — opens `claims` and `words_<name>`; one per book fence (§ 2.4): the line
+  checks `site_<n>`, the book's `every_site` conjunction, and the book's run, named after the
+  book.
 - `assay.als` and `shared.als` — the harness and the tree-global module, written into the same
   directory. Every module is a root Alloy runs on its own, and Alloy resolves every `open`,
   from any module in the graph, against the root file's directory alone (an opened module
@@ -303,8 +320,9 @@ are a refusal: the lock's row is `(module, name)`, and Alloy accepts the duplica
 
 A book fence compiles as follows.
 
-- Literals, classes, introduced names, and class memberships are `words.als`'s, shared by every
-  book in the document; a book module declares none.
+- A book's literals, classes, introduced names, and class memberships are its `words_<name>.als`'s
+  and `words.als`'s (§ 2.3); the book module declares none, and its universe holds only the
+  words its own lines and the claims spell.
 - Each line whose `#=` holds an outcome is a `MSite` atom with `cmd`, `argv`, and `sitesBefore`
   (the sites above it in the book's text). Every `#=` declaration is emitted at module level.
   Every `#=` world fact is emitted as a fact, verbatim. Sites are numbered among the book's
@@ -668,11 +686,18 @@ measurement its verdict rests on, as a claim, and then states its outcome:
 ```
 
 `w.a_path` is the spec being explicit that a key is a first-class thing with a word, not a
-string. The document's words module and the book's generated module, abridged:
+string. The document's words module, the book's own, and the book's generated module, abridged:
 
 ```alloy
 module words
 open shared
+one sig bare_word extends Class {}
+one sig slash_path extends Class {}
+```
+
+```alloy
+module words_siblings_across_filesystems
+open words
 one sig stat extends Shword {}
 one sig dash_c extends Shword {}
 one sig fmt_i_d extends Shword {}
@@ -683,29 +708,32 @@ one sig inode_x extends Shword {}
 one sig chmod extends Shword {}
 one sig g_dash_w extends Shword {}
 one sig g_plus_w extends Shword {}
-…
-one sig slash_path extends Class {}
-one sig bare_word extends Class {}
-fact { class = a_path->slash_path + d_path->slash_path + … }
+fact { class = a_path->slash_path + d_path->slash_path }
 ```
 
 ```alloy
 module book_siblings_across_filesystems
 open claims
+open words_siblings_across_filesystems
 fact { w.inode_x.scheme = Inode and w.inode_z.scheme = Inode }
 fact { w.a_path.reaches = w.inode_x.reaches and w.d_path.reaches = w.inode_z.reaches }
 fact { w.inode_x.worldParent = w.fs_1 and w.inode_z.worldParent = w.fs_2 and w.fs_1.worldParent = w.boot_1 and w.fs_2.worldParent = w.boot_1 }
 one sig site_2, site_3 extends MSite {}
 one sig carl__the_file_at_d_path_has_the_mode extends Verdict {} { of = site_3 }
-fact { site_2.cmd = chmod site_2.argv = 0->g_dash_w + 1->a_path no site_2.sitesBefore }
-fact { site_3.cmd = chmod site_3.argv = 0->g_plus_w + 1->d_path site_3.sitesBefore = site_2 }
+fact { site_2.cmd = chmod and site_2.argv = 0->g_dash_w + 1->a_path and no site_2.sitesBefore }
+fact { site_3.cmd = chmod and site_3.argv = 0->g_plus_w + 1->d_path and site_3.sitesBefore = site_2 }
 fact { site_2.speech = tessa_fs + simon_fs + stdlib_boot + carl_chmod }
 fact { site_3.speech = site_2.speech + carl__the_file_at_d_path_has_the_mode }
-check site_2 { (site_2 in Ran) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
-check site_3 { (site_2 in Ran) implies (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
-check every_site { { (site_2 in Ran) } and { (site_2 in Ran) implies (site_3 in Elided) } } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
-run siblings_across_filesystems { (site_2 in Ran) and (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 20 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+check site_2 { (site_2 in Ran) } for 12 but 4 Int, 7 seq, exactly 13 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+check site_3 { (site_2 in Ran) implies (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 13 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+check every_site { { (site_2 in Ran) } and { (site_2 in Ran) implies (site_3 in Elided) } } for 12 but 4 Int, 7 seq, exactly 13 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
+run siblings_across_filesystems { (site_2 in Ran) and (site_3 in Elided) } for 12 but 4 Int, 7 seq, exactly 13 Shword, exactly 2 Class, exactly 2 MSite, exactly 17 Claim
 ```
+
+`words` holds the two classes because Tessa's claims spell them. No claim spells a word, so the
+book's own module holds all thirteen of its words: the five of the `stat` line, the five its
+world facts introduce, and the three the `chmod` lines add. A word only another book names is
+in neither module.
 
 The `stat` line is the book's first command and states only world facts, so it is `site_1` and
 has no atom; the two `chmod` lines are `site_2` and `site_3`. The `12 but 4 Int` is copied from
@@ -910,7 +938,8 @@ The builder has latitude on everything not marked.
   under `internal-tooling`'s tests, compiled byte-for-byte against committed expected modules and
   their `assay-map.json`, with negative documents for the join-key, stray-run, and
   duplicate-label refusals; a second document beside it opens it and is compiled the same way,
-  a third opens the second, and negative documents pin the two `open` refusals; no committed test
+  a third opens the second, negative documents pin the two `open` refusals, and two books sharing
+  no word pin a book's universe to its own words and what the claims spell; no committed test
   runs a JVM. The two strawmen,
   `notes/30Ya-strawman-3` (the outcome algebra past a wall; every command finishes in seconds at
   the shared ceiling of twelve) and `notes/30Ya-strawman-2` (the identity model's first cut;
