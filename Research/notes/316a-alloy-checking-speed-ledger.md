@@ -534,3 +534,98 @@ this section, and no item is acked.
   as mechanized, the record's truth follows from the may-read closure outside the
   one-thing-beneath hole, where `311` prices the premature record as the sparing knife), which
   did not finish at six atoms in 17400 s.
+
+## § 13-other-hardware-weighed-and-turned-down
+
+2026-12-01, a third conductor (Fable 5.2), the human present. Nothing was built or measured for
+this section; what the conductor read from the web was search-result excerpts and is graded so.
+
+### § 13.1-what-was-asked
+
+- **[TYPED]** on where the hot loop waits: "*Most* of the local/hot-loop development work seems
+  constrained by a single extremely slow law at a given time, usually one that's being evaluated
+  for being 'too wide', where the whole point is to see whether it hits timeout."
+- **[HUMAN]** two routes to more compute were put for evaluation. The first: the idle machines
+  that the human owns, either as a cluster that takes work as CI's shards do, or as one better
+  target for solving. The second: a very large rented machine, provisioned for one solve and kept
+  for a few more questions.
+- **[TYPED]** on what a hot loop asks: "it feels like many hot-loop questions aren't *yet* the
+  precise CI-question; they're often feasibility/satisfiability of an approach *at all*, or
+  timing questions about how badly a particular question bites, which is still an
+  orders-of-magnitude/ranged answer even if the solving-machine is much (ideally a vaguely-known
+  factor) faster than the eventual CI".
+
+### § 13.2-what-the-human-read
+
+All **[CONDUCTOR]**, read by the human before the rulings of § 13.3.
+
+- `fnd-one-command-does-not-divide` — a lock bump is many independent commands, which is why
+  shards paid. One slow law is one command, and nothing in the toolchain divides it. ~SUSPECT of
+  the mechanism the conductor gave, that translation and search each run on one thread: it was
+  not read from source and not measured.
+- `fnd-the-workstation-has-the-fastest-thread` (~SUSPECT; general benchmarks, not this workload)
+  — of the machines offered, the workstation that the work already runs on rates about two times
+  the better idle machine on one thread [C-geekbench-browser-processor-pages-2026]
+  [C-askgeek-cpu-benchmark-aggregator-2026].
+- `fnd-rented-cores-are-wide-not-fast` (~SUSPECT, the same kind of evidence) — the fastest x86
+  core that the largest vendor rents rates 4,258 on one aggregator's single-thread mark, against
+  about 4,800 for the workstation's class of processor, and it is offered at two virtual
+  processors for about twenty cents an hour [C-runs-on-ec2-cpu-benchmarks-2026]
+  [C-aws-x8aedz-product-page-2026]. A second vendor's fast line is described only as "3GHz+"
+  [C-vultr-pricing-page-2026]. What a large instance sells is width.
+- `fnd-a-hosted-runner-is-near-the-workstation` (+SURE of the figures, one run each) — § 6.3's
+  own table: one law took 126 s and 136 s on the workstation and 143 s on a hosted Linux runner.
+- `fnd-a-parallel-solver-buys-a-small-multiple` (-GUESS of what it would do on these problems) —
+  one parallel solver reports 4.7 times on 64 cores, and another a median of two to four times
+  over a sequential solver on twelve [C-prs-efficient-parallel-sat-framework-2026]
+  [C-schreiber-sanders-scalable-sat-cloud-2022]. It would need a second solver path, it speeds
+  search and never translation, and its timeout says nothing of the solver that the locks are
+  keyed to (§ 3.1).
+- `fnd-four-kinds-of-question` — a command has a verdict, which no machine, solver, or budget
+  changes, and a cost, which all three change. Is there a world; is there no world at this
+  scope; how does cost grow; will the committed check finish under the project's limit. Only the
+  last is bound to CI's runner, solver, and ceiling. The human did not rule on this division;
+  asked which kind the present waits are, **[TYPED]** "It varies, I'm not entirely sure."
+
+### § 13.3-rulings
+
+- `rul-parallel-work-goes-to-ci` **[TYPED]** — "At those numbers, CI still rules, because doing the
+  parallel work on *actual CI*, if we can't beat it on serial, then gains, 'for free', the correct
+  timing data for CI itself - if it does all that work, churns for an hour, and returns
+  something, that 'something' now also includes the eventually-necessary data to decide "is this
+  test appropriate to encode and lock on", i.e. does it time out within the bounds we've chosen
+  for our project, which are tightly coupled to the CI."
+- **[HUMAN]** neither route is taken: no cluster, no other target machine, no rented instance.
+  **[CONDUCTOR]**, said and not ruled on: a machine with no job time limit and more memory than a
+  hosted runner can hold a command that no hosted job can (§ 12.2's persistence law at six
+  atoms), which is the one case where other hardware changes what can be asked at all.
+- **[TYPED]** on the pricing instrument of § 12.2: "it was built for purpose and not intended to
+  be kept; it's probably full of cruft and not well-ruled. i'd review it carefully and tune
+  whatever actually goes into main to be a slimmed, purpose-built version. try to make it general
+  to the kinds of work the project has been doing."
+- **[TYPED]** on the two times that a measured row records: "your subagent(s) may briefly
+  investigate splitting the recording into timing-pairs, but don't chase it too far if it's
+  difficult. low priority afaic."
+- **[TYPED]** on tuning praxis, which is now `.claude/skills/using-alloy/performance.md`: "a
+  supplement that is only loaded *after* performance has become a barrier and the human has
+  acked; because weaking-for-performance-purposes proactively is a horrible failure-mode to
+  avoid." And: "I *do*, however, want future agents aware that these options exist and have been
+  tabled, so that if we're in the middle of something important and about to make a painful
+  correctness/safety decision due to performance, they can re-raise a tabled item that might get
+  us over the finish-line in that goal-at-the-time."
+
+### § 13.4-sources
+
+Each was read by the conductor on 2026-12-01 as a search-result excerpt only, and none is
+archived.
+
+- [C-geekbench-browser-processor-pages-2026] — browser.geekbench.com, processor pages.
+- [C-askgeek-cpu-benchmark-aggregator-2026] — askgeek.io, a processor page that quotes PassMark's
+  single-thread mark and the mark of the top desktop part.
+- [C-runs-on-ec2-cpu-benchmarks-2026] — runs-on.com, "Fastest AWS EC2 Instances (CPU Benchmark)".
+- [C-aws-x8aedz-product-page-2026] — aws.amazon.com, "Amazon EC2 X8aedz instances".
+- [C-vultr-pricing-page-2026] — vultr.com, the pricing page.
+- [C-prs-efficient-parallel-sat-framework-2026] — dl.acm.org, "PRS: An Efficient Parallel SAT
+  Framework", abstract.
+- [C-schreiber-sanders-scalable-sat-cloud-2022] — arxiv.org, "Scalable SAT Solving in the Cloud",
+  one table.
