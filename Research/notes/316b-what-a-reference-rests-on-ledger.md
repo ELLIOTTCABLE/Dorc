@@ -687,3 +687,78 @@ of `specs/311-identity.assay.md` (cited as `311`). Nothing here is ruled beyond 
 - **[TYPED]** "Proceed."
 - Applied: "(AI dsn rm) Back out the kill test, to rebuild invalidation as the sparing test asked
   of a resolution". Both specification documents equal `ai/main`'s, checked by diff.
+
+## § 9-resolutions-through-state-as-built
+
+2026-12-01, the same conductor, written at the commits. The human has not read the fences, and
+nothing in this section is acked. The commits are "(AI dsn re) Make a resolution a vouched fact
+that the sparing test is asked of; invalidation is that fact not surviving" and "(AI dsn re)
+Restate the books and kills over one invalidation; two books gain vouched resolutions", over
+`specs/311-identity.assay.md` (cited as `311`) and `specs/311w-identity.tests.assay.md` (cited as
+`311w`), with a later commit of prose that followed them.
+
+### § 9.1-what-the-commits-hold
+
+- `311:1.11-site-and-claim-species`: a vouched fact is a measured answer with marked reads and a
+  world-side set that the answer depended on. A verdict fact is one kind.
+- `311:1.7-resolution-and-its-traversal`: a resolution fact is the other kind, the MResolution of
+  one MKey. The lookup's owner vouches it; for a cell's MKey, the owner of the cell's MSort. The
+  emitted MTraversal and its closing act are as on `ai/main`, and only the region test reads them.
+- `311:2.5-may-read-the-readset`: the readset, ⊤, and the vouch's truth are stated of any vouched
+  fact. A MResolution's readset is also ⊤ where the lookup read set of its MScheme is open.
+- `311:2.6-may-write-the-writeset`: a fact reads through the MResolutions of each level of each
+  marked read. Three layers, as § 8.2: an MSite disturbs a fact or does not (no flag); a fact
+  survives an MSite under the flag, where every level read through has a MResolution and no fact
+  that it reads through is disturbed; an elision is spared where the MSite may execute before,
+  the fact survives, and no read is stale. The survival law covers every vouched fact.
+- `311:3.3-invalidation-three-mutator-species`: the three rules, the three route holes, and the
+  untouched-route law leave. An MSite invalidates an MKey where a level of the MKey has no
+  MResolution, or where a MResolution of a level does not survive the MSite.
+  `law_a_surviving_resolution_is_unaffected` asks the survival law again at nine statements and
+  at twelve, with twins that demand a MResolution, in place of the law that left.
+- `311:3.6-a-key-not-stale-refers-as-at-the-probe`: the first hole and the lifecycle law leave.
+  The second hole narrows to a writer's own entry and is renamed
+  `hole_a_site_writes_through_a_key_that_has_moved`. The law's premises are the order axiom,
+  completion records true where their MSites execute, the new premise of § 8.4, every statement
+  true at the probe, the engine's axioms at the probe, and no store among its own contents.
+  `311` holds four holes.
+- `311w`: the book of two volumes gains one MResolution and spares; the book that writes through
+  a re-pointed link gains two, so that the wrong sparing of the held hole still shows. In the
+  loop book, the reboot book, and both stage-five books that name the list file, nobody vouches a
+  MResolution, and every MSite invalidates. The reboot book's world is now outside the hole. The
+  kills that removed a rule are replaced by a kill with a move that no write accounts for and a
+  kill with one false MResolution.
+
+### § 9.2-readings-the-conductor-made
+
+All **[CONDUCTOR]**, each a choice that the remit did not fix.
+
+- `rdg-a-cells-sort-owner-vouches-its-resolution` — a cell's MKey has no MScheme, so the speaker
+  fact names the owner of the cell's MSort. Without it no cell's MKey outlives an MSite.
+- `rdg-the-persistence-law-reads-statements-at-the-probe` — the law before it read no statement
+  but a completion record. A statement such as `:yields` is false after the MKey that it speaks
+  of moves, so the law asks truth where the statement was made.
+- `rdg-every-resolution-of-a-level-must-survive` — where two MResolutions are in force for one
+  level, one that does not survive invalidates the MKey.
+- `rdg-an-open-lookup-read-set-is-top` — the earlier rule "any write invalidates" becomes "any
+  MSite invalidates", as for any fact with a ⊤ readset.
+- `rdg-a-root-level-id-marks-itself` — in the book of two volumes the MResolution marks its own
+  MKey, which says that a write to the volume can re-point the id.
+- Encoding, apart from design: the disturbance relation, the surviving facts, and the
+  invalidated MKeys are functions of no argument, so that a translation shares each. Sizing: the
+  second sparing command is raised from fourteen statements to seventeen, by hand count.
+
+### § 9.3-not-done-and-not-measured
+
+- Not done: the two non-normative indexes of `311` § 5, which still list the closing act under
+  invalidation; a red record of the value that this build loses; the status document; any lock.
+  The loop book no longer shows that one MSite invalidates and the other does not, since nothing
+  in its thin world is vouched.
+- Measured: both documents parse with no lint and no Alloy warning. One slice was solved before
+  the encoding note above: `law_a_surviving_resolution_is_unaffected` and its twin both timed
+  out at the hot tier while still translating. After the re-encoding no command was solved: the
+  machine's heavy-work lock, and then its memory, were held by a gate run in another worktree.
+  So no command of this build has a result.
+- **[HUMAN]** conduct, restated in this sitting: edits go through the harness's editing tool. The
+  first commit of this section was spliced by script, against that rule; the later edits were
+  not.
