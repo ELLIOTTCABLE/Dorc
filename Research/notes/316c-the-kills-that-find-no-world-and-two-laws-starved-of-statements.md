@@ -214,6 +214,18 @@ and waits for the human's authorization of that one edit.
 - The kills of § 5 and the alias kill of § 3 stay accepted reds until the sitting that works
   their statements.
 
+- **[HUMAN]** the simple changes are acked, each one, to be done at once; the design acts go in
+  the pile. Applied under that ack, one commit: a second command and twin at
+  `5 but 4 Int, 12 Claim` for the eight laws of § 2, each twin asking for its law's first twin's
+  world with more than six statements in force (a new predicate,
+  `moreThanSixStatementsAreInForce`, seven different statements in force); the composite hole in
+  the premise and twin of both commands of the untouched-route law and in its two kills of
+  `311w`. Measured before the commit, on the workstation: every new twin satisfiable, the first
+  route twin and both edited kills still satisfiable. The second commands of the region law and
+  of the untouched-route law return the counterexamples of § 3 and § 4; they stand as stated
+  laws that are not yet true, and the next lock records them so. The sixth level for the
+  supplied-parent kill waits for § 8's probe.
+
 ## § 9-the-lock-that-ci-holds-ready
 
 - The official pass over the three raised laws and the two-hour ceiling ended as

@@ -1424,6 +1424,7 @@ run kill_unstale_route_is_untouched_closes_traversal {
       not hole_natural_key_catalog_off_the_route[i]
       not hole_a_route_off_the_catalog_reaches_the_thing[i]
       not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
       axiomaticByDifferentialTest[i]
       some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
@@ -1438,6 +1439,7 @@ run kill_unstale_route_is_untouched_closes_may_write {
       not hole_natural_key_catalog_off_the_route[i]
       not hole_a_route_off_the_catalog_reaches_the_thing[i]
       not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
       axiomaticByDifferentialTest[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
          and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
@@ -1448,7 +1450,7 @@ run kill_unstale_route_is_untouched_closes_may_write {
 
 <!-- prose-translation -->
 > The untouched-route law dies with a statement it rests on.
-> Each kill of the untouched-route law asks outside the law's four holes, with the engine's axioms holding.
+> Each kill of the untouched-route law asks outside the law's five holes, with the engine's axioms holding.
 > Each such kill also asks while no store is among its own contents and no route passes through itself.
 > The law dies with one traversal's closing act false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.

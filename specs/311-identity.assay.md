@@ -1053,6 +1053,36 @@ run law_natural_disjoint_is_sound_premise {
       some x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
    }
 }
+
+check law_natural_same_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | naturalKeyAnswer[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_natural_same_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some disj x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = SAME and some x.mRefersTo[i]
+   }
+}
+
+check law_natural_disjoint_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | naturalKeyAnswer[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_natural_disjoint_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some x, y: MKey | isNaturalKey[x] and naturalKeyAnswer[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+   }
+}
 ```
 
 <!-- prose-translation -->
@@ -1077,6 +1107,11 @@ run law_natural_disjoint_is_sound_premise {
 > The premise twin of `law_natural_same_is_sound` asks for a world where a natural MKey reads SAME with another MKey by the natural-key license and MRefers to an MReferent.
 > A DISJOINT licensed before the primary MScheme is reached is never false while every statement in force is true and the engine's axioms hold.
 > The premise twin of `law_natural_disjoint_is_sound` asks for a world where the natural-key license reads a natural MKey DISJOINT with an MKey, and each MRefers to an MReferent.
+> A second command asks each of the two laws over worlds of five atoms of each kind and twelve statements.
+> The premise twin of each second command asks for the world of the first twin of that law.
+> In that world, more than six statements are in force (3.2-compare-one-chokepoint-four-answers).
+
+Scope: the second command of each law runs at twelve statements, because a statement in force is an atom, and a command at the six that every other command shares reads no world with more than six statements in force (`notes/316c` § 2). Five atoms with twelve statements is neither a larger nor a smaller claim than six atoms with six, so the first command stands beside it.
 
 UNACKED READING, temporary (`312d:ask-catalog-sort-declaration`): 311 names three seats that
 supply the MParent-Catalog INSTANCE and presupposes its MSort ("the MEntryChain's instance for
@@ -1798,6 +1833,27 @@ run law_region_disjoint_is_sound_premise {
          and (some l: levelsOf[x] | some traversalMembers[l])
    }
 }
+
+check law_region_disjoint_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and not hole_region_closure_with_unknown_leaf_pair
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all D, x: MKey | regionTest[D, x] = DISJOINT implies
+            no x.mRefersTo[i] & (D.mRefersTo[i] + D.mRefersTo[i].passes)
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_region_disjoint_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some D, x: MKey | regionTest[D, x] = DISJOINT and some x.mRefersTo[i] and some D.mRefersTo[i].passes
+         and (some l: levelsOf[x] | some traversalMembers[l])
+   }
+}
 ```
 
 <!-- prose-translation -->
@@ -1836,6 +1892,11 @@ run law_region_disjoint_is_sound_premise {
 > The premise twin of `law_region_disjoint_is_sound` asks for a world where the region test reads DISJOINT for D and x.
 > In that world, x MRefers to an MReferent, D's MReferent passes to an MReferent, and a level of x has MTraversal members.
 > The twin also asks for the region law's premises, outside the two holes.
+> A second command asks the region law over worlds of five atoms of each kind and twelve statements.
+> The premise twin of the second command asks for the world of the first twin.
+> In that world, more than six statements are in force (3.2-compare-one-chokepoint-four-answers).
+
+Scope: the second command runs at twelve statements for the reason that 2.1-yields-into-another-scheme gives. It returns a counterexample there, in which the closed MTraversal of D's MSort is on a level above x and x's own lookup emitted nothing (`notes/316c` § 3).
 
 UNACKED READING, temporary (`312d:ask-alias-closure-instance-scope`): 311 scopes `alias
 nothing-else` to "the instance the lookup ran in"; the fence's truth ranges over every MKey of
@@ -2217,6 +2278,75 @@ pred noStoreIsAmongItsOwnContents { no r: MReferent | r in r.^holds }
 
 pred noRoutePassesThroughItself { no r: MReferent | r in r.^passes }
 
+pred moreThanSixStatementsAreInForce {
+   some disj s1, s2, s3, s4, s5, s6, s7: InForce | some s1 + s2 + s3 + s4 + s5 + s6 + s7
+}
+
+check law_compare_same_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all x, y: MKey | compare[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_compare_same_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some disj x, y: MKey | compare[x, y] = SAME and walkOfKeys[x, y] != SAME and some x.mRefersTo[i]
+   }
+}
+
+check law_compare_disjoint_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all x, y: MKey | compare[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_compare_disjoint_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some x, y: MKey | compare[x, y] = DISJOINT and walkOfKeys[x, y] != DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+   }
+}
+
+check law_same_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
+         all x, y: MKey | walkOfKeys[x, y] = SAME implies x.mRefersTo[i] = y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_same_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i]
+      some disj x, y: MKey | walkOfKeys[x, y] = SAME and some x.mRefersTo[i]
+   }
+}
+
+check law_disjoint_is_sound_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents implies
+         all x, y: MKey | walkOfKeys[x, y] = DISJOINT implies no x.mRefersTo[i] & y.mRefersTo[i]
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_disjoint_is_sound_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      some x, y: MKey | walkOfKeys[x, y] = DISJOINT and some x.mRefersTo[i] and some y.mRefersTo[i]
+         and some (x.^mParent + y.^mParent) & MKey
+   }
+}
+
 check law_same_is_sound {
    all i: Instant {
       axiomaticByContract[i] and axiomaticByDifferentialTest[i] implies
@@ -2335,6 +2465,12 @@ run law_different_sorts_never_same_premise {
 > Differential test makes them axiomatic, and nobody speaks them.
 > A store is never among its own contents when no MReferent holds itself, directly or through others.
 > No route passes through itself when no MReferent passes to itself, directly or through others.
+> More than six statements are in force when seven different statements are in force.
+> A second command asks each of four laws over worlds of five atoms of each kind and twelve statements.
+> The four laws are the SAME law and the DISJOINT law of `compare()`, and the SAME law and the DISJOINT law of the walk.
+> Each second command asks outside the holes that its law names, and under the premises of its law.
+> The premise twin of each second command asks for the world of the first twin of that law.
+> In that world, more than six statements are in force.
 > A held hole: two composite MKeys that are SAME by their parts MRefer to two MReferents.
 > Each held hole in this section that says what an MKey MRefers to reads the world at one instant.
 > Each law below is asked only outside the holes its sentence names.
@@ -2364,6 +2500,8 @@ run law_different_sorts_never_same_premise {
 > The premise twin of `law_different_sorts_never_same` asks for a world where two MKeys of different MSorts have known chains in one MWorld.
 
 Scope: the second command of the walk's DISJOINT law runs at eleven statements because the six that every other command shares cannot seat two legs of unequal length beneath a shared MKey. By hand count such a world holds ten in force at once (two `:primary-of`, one `:identified-in`, one `:guarantees-unique-name`, one `:identified-in nothing-else`, one cell declaration, three supplied MParents, and one `:aliases-nothing-else`), so eleven is that count plus one.
+
+Scope: the four commands at twelve statements run there for the reason that 2.1-yields-into-another-scheme gives.
 
 UNACKED READING, temporary (`312d:ask-contradiction-reads-unknown`, `312d:enc-one-instance-is-one-atom-for-now`,
 and the laws' premise): 311 says a contradiction is "refuse both and attribute both authors",
@@ -2484,7 +2622,8 @@ check law_unstale_route_is_untouched {
          and not hole_unclosed_traversal_without_a_key_catalog
          and not hole_natural_key_catalog_off_the_route[i]
          and not hole_a_route_off_the_catalog_reaches_the_thing[i]
-         and not hole_region_closure_with_unknown_leaf_pair implies
+         and not hole_region_closure_with_unknown_leaf_pair
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
          all e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite] implies
             no e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
    }
@@ -2497,6 +2636,34 @@ run law_unstale_route_is_untouched_premise {
       not hole_natural_key_catalog_off_the_route[i]
       not hole_a_route_off_the_catalog_reaches_the_thing[i]
       not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
+      some e: executionAfter[i], k: MKey |
+         not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite] and some e.writes and some crossed[levelsOf[k]]
+   }
+}
+
+check law_unstale_route_is_untouched_among_twelve_statements {
+   all i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+         and not hole_unclosed_traversal_without_a_key_catalog
+         and not hole_natural_key_catalog_off_the_route[i]
+         and not hole_a_route_off_the_catalog_reaches_the_thing[i]
+         and not hole_region_closure_with_unknown_leaf_pair
+         and not hole_composite_keys_with_same_parts_refer_differently[i] implies
+         all e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite] implies
+            no e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+   }
+} for 5 but 4 Int, 12 Claim
+
+run law_unstale_route_is_untouched_among_twelve_statements_premise {
+   moreThanSixStatementsAreInForce
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
+      not hole_unclosed_traversal_without_a_key_catalog
+      not hole_natural_key_catalog_off_the_route[i]
+      not hole_a_route_off_the_catalog_reaches_the_thing[i]
+      not hole_region_closure_with_unknown_leaf_pair
+      not hole_composite_keys_with_same_parts_refer_differently[i]
       some e: executionAfter[i], k: MKey |
          not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite] and some e.writes and some crossed[levelsOf[k]]
    }
@@ -2536,14 +2703,20 @@ run law_unstale_route_is_untouched_premise {
 > The law applies where the MSite of that MExecution closed its at-most set and invalidates no MResolution of an MKey.
 > Such an MExecution writes nothing that a route to that MKey's MReferents passes through.
 > The untouched-route law is asked outside those three holes and the region hole (2.9-the-traversal-and-the-region-test).
+> The untouched-route law is also asked outside the composite hole (3.2-compare-one-chokepoint-four-answers).
 > Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
 > Each premise twin of such a law asks for a world and for one instant of that world.
 > The premise twin of `law_unstale_route_is_untouched` asks for a world where the MExecution after the instant writes something.
 > In that world, the MSite of that MExecution closed its at-most set and invalidates no MResolution of an MKey.
 > In that world, a level of that MKey has an emitted member.
-> The twin also asks for the law's premises, outside the law's four holes.
+> The twin also asks for the law's premises, outside the law's five holes.
+> A second command asks the untouched-route law over worlds of five atoms of each kind and twelve statements.
+> The premise twin of the second command asks for the world of the first twin.
+> In that world, more than six statements are in force (3.2-compare-one-chokepoint-four-answers).
 
 Scope: the untouched-route law runs at nine statements because its twin's witness needs seven in force at once (three traversal closures, one emitted member, the MSite's at-most entry and its completion, and the name warrant that separates the written key from the crossed one) and is unsat at the six every other command shares.
+
+Scope: the second command runs at twelve statements for the reason that 2.1-yields-into-another-scheme gives. It returns a counterexample there: under a finished record, an MSite that writes an entry given whole writes an MReferent beneath that entry and invalidates no MResolution that crosses it (`notes/316c` § 4).
 
 #### § 3.3.1-what-invalidation-withdraws
 
