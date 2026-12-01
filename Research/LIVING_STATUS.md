@@ -52,18 +52,19 @@ else") is written with a function `outside`, what the statement says does not ex
 when nothing is outside; the two effects closures have that form, and a later sitting gives it
 to each other closure it works, so that a rule which sorts a lost bet from a broken promise
 reads `outside` and edits no statement (`311` Conventions; `notes/316` § 16 and § 17, where
-"promise" and "bet" are vocabulary of the sittings only and the laws name no flag). Two things
-are known broken or unmeasured and a successor takes both (`notes/316` § 17 to § 19): the book
+"promise" and "bet" are vocabulary of the sittings only and the laws name no flag). One thing
+is known broken and a successor takes it (`notes/316` § 19): the book
 `two_files_one_filesystem` errors, since assay gives every book an atom for every word of the
 whole tests document and a newer book's words took this book's universe past what Alloy
-translates; and `law_disjoint_is_sound_at_unequal_depth` does not finish at its written scope.
-The human's lean for both is tooling and more CI time before any smaller scope. Assay's harness field for book order is `sitesBefore`, and a book may hold
+translates. The human's lean is tooling before any smaller scope. Assay's harness field for book order is `sitesBefore`, and a book may hold
 a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those arcs are closed
-(`notes/316` § 8 and § 11); the persistence law carries a cost cap of three MSites and four instants
-that the human means to review with every other such cap (`notes/316` § 7.4,
-`30Z:bound-lowering-needs-the-human`). The committed locks and their sidecars hold CI's
-official pass over this text: they record that book's five rows as errors, and three commands
-that time out at the tier's 1800 s (the unequal-depth law and two kills of `311w`). The
+(`notes/316` § 8 and § 11). The cost caps are priced and partly lifted (`notes/316a` § 12): the
+official tier allows a command 7200 CPU seconds, the first sparing command runs at the
+document's six atoms, and two laws still run at five for cost alone, the second sparing command
+and the persistence law (`30Z:bound-lowering-needs-the-human`). The committed locks hold the
+text and the 1800 s ceiling before that, so an official pass is owed for the three raised laws
+and for the three commands that timed out there: the unequal-depth law, and two kills of `311w`
+that, given the time, find no world where each expects one. The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
@@ -81,7 +82,7 @@ is the hook and agent spelling and silences exactly that); its JSON report goes 
 `.tmp/assay/<stem>-<UTC stamp>.json` (`--json <path|->`) and stdout is a summary ending in that
 path, carrying the `HEAD` commit; `--write` refuses uncommitted document or shared-half text
 (exit 2) and writes the commit into the lock's header (`{"schema": 2, "commit": …}`); `--help`
-lists the flags; the official tier has an eight-hour batch cap and is not resumable by ruling;
+lists the flags; the official tier has an eight-hour batch cap, counted over every document of one run, and is not resumable by ruling;
 preflight is sized from the tier's heap; the tooling binary builds under `--profile tooling` so
 no workspace build can replace a running tooling exe (`spike/AGENTS.md`
 `tooling-runs-under-its-own-profile`). Posed, unfixed: `30Yg:finding-gate-e2e-harness-uplift-race` (the
@@ -100,7 +101,7 @@ The assay build closed 2026-09-28 and its hot-loop lane 2026-09-29, every lane f
 `<stem>.lock.json`, so a `--check` with nothing changed costs a parse; a set of reds the lock
 records is still a pass. The tiers are `--hot` (120 CPU s per command, deferring what last timed
 out or is large), `--gate` (600 s; the default and the `assay-lock` completion step) and
-`--official` (1800 s and 4096 MB, from scratch); exit 4 means no mismatch but rows unmeasured or
+`--official` (7200 s and 4096 MB, from scratch); exit 4 means no mismatch but rows unmeasured or
 owed a run at the ceiling, which the official tier answers. Pre-commit's hk
 `assay` step runs `--staged` (compile, parse, and a key-diff warning); `mise run alloy --
 --timeout <s> <dir>` runs a directory bounded. Every heavy task
