@@ -406,3 +406,91 @@ word.
   similar in spirit would be appropriate if this were implementation code". Or "the equivalent
   of an xfail - a red-test that tests some of the value we're *losing* by doing this, which gives
   the next stage an additional concrete goal."
+
+## § 6-the-kill-test-as-built
+
+2026-12-01, the same conductor after a rewind, written from the commit and its working notes. The
+human has not read the fences, and nothing in this section is acked. The commit is "(AI dsn re)
+Replace the three invalidation rules with one kill test; a closing act answers for movement", on
+`ai/r31-identity-resolution-as-state`, over `specs/311-identity.assay.md` (cited as `311`) and
+`specs/311w-identity.tests.assay.md` (cited as `311w`).
+
+### § 6.1-what-the-commit-holds
+
+- `311:3.3-invalidation-three-mutator-species`: the three rules and their helpers leave. An MSite
+  kills the MResolution of a level in three cases: its writeset is ⊤; it writes and the reads of
+  that level are not closed; a member of its writeset answers other than DISJOINT against one of
+  the reads, by the answer that the sparing test reads for the pair. The reads of a level are the
+  members that its lookup emitted and the MKeys of its `looked-up-in` records. They are closed
+  when the closing act is given and the lookup read set of the MScheme is not open. An MSite
+  kills an MKey when it kills a level of that MKey.
+- `311:1.7-resolution-and-its-traversal`: a closing act's truth gains a second condition. Where
+  the MKey moves at the MExecution after an instant, that MExecution writes an MReferent that an
+  emitted member MRefers to.
+- `311:3.6-a-key-not-stale-refers-as-at-the-probe`: the first hole leaves. The law gains two
+  premises: the second condition of every closing act in force; and that no MKey moves at an
+  MExecution that writes nothing, which is `rul-host-state-changes-only-at-book-actions` of
+  `314a-world-side-naming-sittings-ledger`. The law that compared the lifecycle rule with the
+  token rule leaves with the rules. The other hole of that section stays.
+- `law_unkilled_resolution_is_unwritten` replaces `law_unstale_route_is_untouched`, after the
+  steer of § 5.2: an MSite that closed its at-most set and kills no level of an MKey writes no
+  MReferent that a member of a closed level MRefers to, and writes nothing where a level is not
+  closed. The three route holes of `311:3.3` leave. `311` holds four holes.
+- `law_sparing_is_sound_with_a_store_on_the_chain` is asked at sixteen statements, raised from
+  fourteen by hand count, since each level of a read MKey now needs a closing act.
+- `311w`: the book of two volumes gains one closing act and spares again; in the thin twin of
+  stage five the status path is now stale; the book that writes through a re-pointed link has a
+  narrower `passes` and two closing acts, so that it still shows the wrong sparing of the held
+  hole; in the reboot book the boot's MKey is now stale. The kills that removed a rule are
+  replaced by a kill with a false closing act and a kill with a move where nothing is written.
+
+### § 6.2-where-it-departs-from-the-list-of-section-5-2
+
+All **[CONDUCTOR]**.
+
+- `dep-the-movement-condition-is-added-and-not-swapped` — the closing act keeps its condition
+  over `passes`, since `law_region_disjoint_is_sound` reads it. One statement now carries two
+  promises: containment, for the region test, and movement, for the kill test. `311:3.6` marks
+  as unacked whether the two are one statement.
+- `dep-the-kill-test-is-still-a-test-of-its-own` — it is not the sparing test asked of a fact. It
+  shares the writeset, ⊤, and the answer for a pair. Three things of the sparing test are absent.
+  A killed read does not kill the MKey that reads it; that is left inside the held hole, for
+  solver cost. A read whose MState a write changes without writing it is not ⊤; the movement
+  condition reads what an MExecution writes and not what those writes affect, so such a member
+  makes an honest closing act false. No container is excluded at a shared level.
+- `dep-one-book-spares` — § 5.2 expected that no book spares. The book of two volumes was tuned,
+  after the steer, and spares.
+- Not done: the steer's second form, a red record of value that the edit loses; any lock; the
+  status document.
+
+### § 6.3-what-the-fences-give-up-by-construction
+
+All **[CONDUCTOR]**, hand walks over the committed fences (~SUSPECT).
+
+- `loss-every-level-needs-a-closing-act` — a level that nobody closed is killed by every MSite
+  that writes, whatever it writes. Nothing survives a write until each level of each chain is
+  closed.
+- `loss-a-cell-cannot-be-closed` — a cell's MKey has no MScheme, so no party can close its level.
+- `loss-a-primary-level-must-emit-its-store` — the closing act of a primary MKey must also meet
+  the condition over `passes`. In a world where a store passes to its members, an honest act
+  emits the store; a write to a sibling then answers UNKNOWN against the store, and kills. So
+  USER_STORY stage 5 inside one filesystem is not reached by speech while the two conditions are
+  one statement.
+- `loss-no-exclusion-at-a-shared-level` — the kill test reads the writeset with every container
+  contributing.
+
+### § 6.4-measured
+
+AI-run, Windows, the hot tier, at the commit, each a targeted slice.
+
+- Green on every MSite, with a satisfiable run: the books of two volumes, the thin twin of stage
+  five, the reboot, the loop, the link written through, and the directory removed beside a file.
+- `law_unkilled_resolution_is_unwritten`: its twin is satisfiable; the law timed out at 120 s.
+- Not finished when this section was written: the book of stage five with the list file named;
+  `law_sparing_is_sound`; the replaced law at the gate tier; its two kills; the persistence law;
+  the held hole's witness; the two new persistence kills.
+
+### § 6.5-what-follows
+
+- **[TYPED]** the remit of the next conductor: "focus on moving this new tip forward,
+  investigating all the places where reasonable-feeling value was thrown away in the refactor."
