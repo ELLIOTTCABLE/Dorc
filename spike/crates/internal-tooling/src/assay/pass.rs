@@ -747,7 +747,8 @@ fn command_json(c: &Computed, standing: Standing, rows: &[Computed]) -> Json {
         fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
         fields.push(("standing".to_owned(), Json::str(standing.name())));
         fields.push(("wall_ms".to_owned(), ms(c.wall_ms)));
-        fields.push(("solve_ms".to_owned(), ms(c.solve_ms)));
+        fields.push(("translation_ms".to_owned(), ms(c.translation_ms)));
+        fields.push(("search_ms".to_owned(), ms(c.search_ms)));
         if let Some(note) = &c.note {
             fields.push(("note".to_owned(), Json::str(note)));
         }
@@ -937,7 +938,8 @@ mod tests {
             },
             provenance: Provenance::Fresh,
             wall_ms: None,
-            solve_ms: None,
+            translation_ms: None,
+            search_ms: None,
             note: None,
             index: 0,
             expects: None,

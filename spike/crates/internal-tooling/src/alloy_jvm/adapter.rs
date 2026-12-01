@@ -103,6 +103,8 @@ pub(crate) enum Solved {
     Found {
         sat: bool,
         solve_ms: u64,
+        /// The child's own count to the end of translation; absent when no `translated` event came.
+        translated_ms: Option<u64>,
         size: Option<Size>,
         options: Value,
         xml: Option<String>,
@@ -368,7 +370,7 @@ impl Adapter {
                                 }
                             }
                         }
-                        None => return Call::Reply(value),
+                        None => return Call::Reply(value, translated),
                     }
                 }
                 Err(RecvTimeoutError::Timeout) => {}
@@ -423,7 +425,7 @@ impl Adapter {
     ) -> Result<Parsed, Refusal> {
         let request = request("parse", root, opens, &[("solver", Json::str(solver))]);
         let reply = match self.call(&request, None, false) {
-            Call::Reply(v) => v,
+            Call::Reply(v, _) => v,
             other => return Err(other.refusal()),
         };
         if reply.bool("ok") != Some(true) {
@@ -467,10 +469,10 @@ impl Adapter {
         opens: &[(String, PathBuf)],
     ) -> Result<(String, Vec<Warning>), Refusal> {
         match self.call(&request("parse-only", root, opens, &[]), None, false) {
-            Call::Reply(v) if v.bool("ok") == Some(true) => {
+            Call::Reply(v, _) if v.bool("ok") == Some(true) => {
                 Ok((v.str("module").unwrap_or_default().to_owned(), warnings(&v)))
             }
-            Call::Reply(v) => Err(refusal(&v)),
+            Call::Reply(v, _) => Err(refusal(&v)),
             other => Err(other.refusal()),
         }
     }
@@ -489,10 +491,11 @@ impl Adapter {
             ("text", Json::Bool(ask.text)),
         ];
         match self.call(&request("solve", root, opens, &extra), Some(budget), true) {
-            Call::Reply(v) => match v.str("result") {
+            Call::Reply(v, translated) => match v.str("result") {
                 Some(r @ ("sat" | "unsat")) => Solved::Found {
                     sat: r == "sat",
                     solve_ms: v.u64("solve_ms").unwrap_or(0),
+                    translated_ms: translated.as_ref().and_then(|t| t.u64("ms")),
                     size: v.get("size").and_then(Size::read),
                     options: v.get("options").cloned().unwrap_or(Value::Null),
                     xml: v.str("instance_xml").map(str::to_owned),
@@ -531,7 +534,7 @@ impl Adapter {
             ("instance_xml", Json::str(xml)),
         ];
         match self.call(&request("eval", root, &[], &extra), Some(budget), false) {
-            Call::Reply(v) if v.bool("ok") == Some(true) => v.bool("value"),
+            Call::Reply(v, _) if v.bool("ok") == Some(true) => v.bool("value"),
             _ => None,
         }
     }
@@ -552,7 +555,7 @@ pub(crate) struct Ask<'a> {
 }
 
 enum Call {
-    Reply(Value),
+    Reply(Value, Option<Value>),
     Exceeded(Exceeded, Option<Value>),
     OutOfMemory(String),
     Died(String),
@@ -561,7 +564,7 @@ enum Call {
 impl Call {
     fn refusal(self) -> Refusal {
         let message = match self {
-            Self::Reply(v) => return refusal(&v),
+            Self::Reply(v, _) => return refusal(&v),
             Self::Exceeded(..) => "the adapter exceeded its budget".to_owned(),
             Self::OutOfMemory(m) | Self::Died(m) => m,
         };

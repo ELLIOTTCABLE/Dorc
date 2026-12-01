@@ -16,6 +16,7 @@ use crate::alloy_jvm::adapter::{
     Adapter, Ask, Budget, CommandInfo, Parsed, Refusal, Solved, Warning, human,
 };
 use crate::alloy_jvm::{self, Jvm};
+use crate::json::{Json, Value};
 
 pub(super) const SOLVER: &str = "glucose";
 
@@ -64,7 +65,9 @@ pub(super) struct Computed {
     pub(super) row: Row,
     pub(super) provenance: Provenance,
     pub(super) wall_ms: Option<u64>,
-    pub(super) solve_ms: Option<u64>,
+    /// Which of the two dominates says whether the encoding or the solver is the remedy.
+    pub(super) translation_ms: Option<u64>,
+    pub(super) search_ms: Option<u64>,
     pub(super) note: Option<String>,
     pub(super) index: u64,
     /// The command's `expect`, reported beside the row and never written to the lock.
@@ -72,6 +75,45 @@ pub(super) struct Computed {
     /// Where the row was answered, and with which glucose; recorded beside the lock, never in it.
     pub(super) platform: String,
     pub(super) solver_build: String,
+}
+
+impl Computed {
+    /// A row as measured, the way a shard's partial and a price file both carry it.
+    pub(super) fn json(&self) -> Json {
+        let mut row = self.row.json();
+        if let Json::Obj(fields) = &mut row {
+            fields.push(("provenance".to_owned(), Json::str(self.provenance.name())));
+            fields.push(("platform".to_owned(), Json::str(&self.platform)));
+            fields.push(("solver_build".to_owned(), Json::str(&self.solver_build)));
+            fields.push(("index".to_owned(), Json::Num(self.index)));
+            let mut opt = |k: &str, v: Option<Json>| {
+                if let Some(v) = v {
+                    fields.push((k.to_owned(), v));
+                }
+            };
+            opt("expect", self.expects.map(Json::Num));
+            opt("wall_ms", self.wall_ms.map(Json::Num));
+            opt("translation_ms", self.translation_ms.map(Json::Num));
+            opt("search_ms", self.search_ms.map(Json::Num));
+            opt("note", self.note.as_deref().map(Json::str));
+        }
+        row
+    }
+
+    pub(super) fn read(v: &Value) -> Option<Self> {
+        Some(Self {
+            row: super::lock::read_row(v)?,
+            provenance: Provenance::parse(v.str("provenance")?)?,
+            wall_ms: v.u64("wall_ms"),
+            translation_ms: v.u64("translation_ms"),
+            search_ms: v.u64("search_ms"),
+            note: v.str("note").map(str::to_owned),
+            index: v.u64("index")?,
+            expects: v.u64("expect"),
+            platform: v.str("platform")?.to_owned(),
+            solver_build: v.str("solver_build")?.to_owned(),
+        })
+    }
 }
 
 #[derive(Debug)]
@@ -643,7 +685,8 @@ fn unrun(e: &Entry, result: Outcome, job: &Job<'_>, note: &str) -> Computed {
         row: row(e, result, job),
         provenance: Provenance::Unrun,
         wall_ms: None,
-        solve_ms: None,
+        translation_ms: None,
+        search_ms: None,
         note: Some(note.to_owned()),
         index: e.info.index,
         expects: e.info.expects,
@@ -718,7 +761,8 @@ fn decide(
             row,
             provenance: Provenance::Cached,
             wall_ms: None,
-            solve_ms: None,
+            translation_ms: None,
+            search_ms: None,
             note: None,
             index: e.info.index,
             expects: e.info.expects,
@@ -772,7 +816,8 @@ fn decide(
             row: row(e, found(e, true), job),
             provenance: Provenance::Replayed,
             wall_ms: Some(elapsed(started)),
-            solve_ms: None,
+            translation_ms: None,
+            search_ms: None,
             note: None,
             index: e.info.index,
             expects: e.info.expects,
@@ -793,7 +838,8 @@ fn decide(
         row: row(e, Outcome::Error, job),
         provenance: Provenance::Fresh,
         wall_ms,
-        solve_ms: None,
+        translation_ms: None,
+        search_ms: None,
         note: None,
         index: e.info.index,
         expects: e.info.expects,
@@ -813,13 +859,15 @@ fn decide(
         Solved::Found {
             sat,
             solve_ms,
+            translated_ms,
             size,
             xml,
             ..
         } => {
             c.row.result = found(e, sat);
             c.row.size = size;
-            c.solve_ms = Some(solve_ms);
+            c.translation_ms = translated_ms;
+            c.search_ms = translated_ms.map(|t| solve_ms.saturating_sub(t));
             match (&xml, &e.guard) {
                 (Some(xml), Some(guard)) => {
                     replay::store(job.out, &e.module, &e.info.label, guard, xml);
@@ -834,6 +882,7 @@ fn decide(
             translated_ms,
         } => {
             c.row.result = Outcome::Timeout;
+            c.translation_ms = translated_ms;
             if clipped {
                 c.row.budget = Some(budget.cpu_s.min(budget.wall_s));
             }

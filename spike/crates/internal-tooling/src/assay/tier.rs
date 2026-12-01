@@ -1,4 +1,5 @@
 use crate::alloy_jvm::adapter::{Budget, Machine};
+use crate::json::{Json, Value};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Tier {
@@ -20,6 +21,45 @@ pub(super) struct Caps {
     pub(super) batch_s: Option<u64>,
     /// `None`: as many as the machine's available RAM holds, one to four.
     pub(super) children: Option<usize>,
+}
+
+impl Caps {
+    pub(super) fn json(&self) -> Json {
+        let opt = |n: Option<u64>| n.map_or(Json::Null, Json::Num);
+        Json::obj([
+            ("cpu_s", Json::Num(self.budget.cpu_s)),
+            ("wall_s", Json::Num(self.budget.wall_s)),
+            ("heap_mb", Json::Num(self.machine.heap_mb)),
+            ("procs", Json::Num(u64::from(self.machine.procs))),
+            ("batch_s", opt(self.batch_s)),
+            (
+                "children",
+                opt(self.children.and_then(|c| u64::try_from(c).ok())),
+            ),
+        ])
+    }
+
+    pub(super) fn read(v: &Value) -> Option<Self> {
+        let nullable = |key: &str| match v.get(key)? {
+            Value::Null => Some(None),
+            _ => v.u64(key).map(Some),
+        };
+        Some(Self {
+            budget: Budget {
+                cpu_s: v.u64("cpu_s")?,
+                wall_s: v.u64("wall_s")?,
+            },
+            machine: Machine {
+                heap_mb: v.u64("heap_mb")?,
+                procs: u32::try_from(v.u64("procs")?).ok()?,
+            },
+            batch_s: nullable("batch_s")?,
+            children: match nullable("children")? {
+                Some(n) => Some(usize::try_from(n).ok()?),
+                None => None,
+            },
+        })
+    }
 }
 
 impl Tier {

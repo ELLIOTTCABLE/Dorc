@@ -6,10 +6,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use super::drive::{self, Computed, Job, Provenance, Ran};
-use super::lock;
+use super::drive::{self, Computed, Job, Ran};
 use super::tier::Caps;
-use crate::alloy_jvm::adapter::{Budget, Machine};
 use crate::alloy_jvm::{self, Jvm};
 use crate::json::{Json, Value};
 use crate::sha256::{self, Sha256};
@@ -182,43 +180,6 @@ fn names_a_partial_of(name: &str, stem: &str) -> bool {
         .is_some_and(|(i, n)| digits(i) && digits(n))
 }
 
-fn caps_json(caps: &Caps) -> Json {
-    let opt = |n: Option<u64>| n.map_or(Json::Null, Json::Num);
-    Json::obj([
-        ("cpu_s", Json::Num(caps.budget.cpu_s)),
-        ("wall_s", Json::Num(caps.budget.wall_s)),
-        ("heap_mb", Json::Num(caps.machine.heap_mb)),
-        ("procs", Json::Num(u64::from(caps.machine.procs))),
-        ("batch_s", opt(caps.batch_s)),
-        (
-            "children",
-            opt(caps.children.and_then(|c| u64::try_from(c).ok())),
-        ),
-    ])
-}
-
-fn read_caps(v: &Value) -> Option<Caps> {
-    let nullable = |key: &str| match v.get(key)? {
-        Value::Null => Some(None),
-        _ => v.u64(key).map(Some),
-    };
-    Some(Caps {
-        budget: Budget {
-            cpu_s: v.u64("cpu_s")?,
-            wall_s: v.u64("wall_s")?,
-        },
-        machine: Machine {
-            heap_mb: v.u64("heap_mb")?,
-            procs: u32::try_from(v.u64("procs")?).ok()?,
-        },
-        batch_s: nullable("batch_s")?,
-        children: match nullable("children")? {
-            Some(n) => Some(usize::try_from(n).ok()?),
-            None => None,
-        },
-    })
-}
-
 /// One element per line, like the lock, so two partials diff by row.
 pub(super) fn render(header: &Header, rows: &[Computed]) -> String {
     let count = |n: usize| Json::Num(u64::try_from(n).unwrap_or(u64::MAX));
@@ -235,28 +196,10 @@ pub(super) fn render(header: &Header, rows: &[Computed]) -> String {
             "options",
             Json::Arr(header.options.iter().map(Json::str).collect()),
         ),
-        ("caps", caps_json(&header.caps)),
+        ("caps", header.caps.json()),
     ]);
     let mut lines = vec![format!("  {}", head.line())];
-    for c in rows {
-        let mut row = c.row.json();
-        if let Json::Obj(fields) = &mut row {
-            fields.push(("provenance".to_owned(), Json::str(c.provenance.name())));
-            fields.push(("platform".to_owned(), Json::str(&c.platform)));
-            fields.push(("solver_build".to_owned(), Json::str(&c.solver_build)));
-            fields.push(("index".to_owned(), Json::Num(c.index)));
-            let mut opt = |k: &str, v: Option<Json>| {
-                if let Some(v) = v {
-                    fields.push((k.to_owned(), v));
-                }
-            };
-            opt("expect", c.expects.map(Json::Num));
-            opt("wall_ms", c.wall_ms.map(Json::Num));
-            opt("solve_ms", c.solve_ms.map(Json::Num));
-            opt("note", c.note.as_deref().map(Json::str));
-        }
-        lines.push(format!("  {}", row.line()));
-    }
+    lines.extend(rows.iter().map(|c| format!("  {}", c.json().line())));
     format!("[\n{}\n]\n", lines.join(",\n"))
 }
 
@@ -287,24 +230,9 @@ pub(super) fn parse(text: &str) -> Option<Partial> {
                 _ => None,
             })
             .collect::<Option<_>>()?,
-        caps: read_caps(head.get("caps")?)?,
+        caps: Caps::read(head.get("caps")?)?,
     };
-    let rows = rows
-        .iter()
-        .map(|v| {
-            Some(Computed {
-                row: lock::read_row(v)?,
-                provenance: Provenance::parse(v.str("provenance")?)?,
-                wall_ms: v.u64("wall_ms"),
-                solve_ms: v.u64("solve_ms"),
-                note: text_of(v, "note"),
-                index: v.u64("index")?,
-                expects: v.u64("expect"),
-                platform: text_of(v, "platform")?,
-                solver_build: text_of(v, "solver_build")?,
-            })
-        })
-        .collect::<Option<_>>()?;
+    let rows = rows.iter().map(Computed::read).collect::<Option<_>>()?;
     Some(Partial { header, rows })
 }
 
@@ -625,7 +553,8 @@ mod tests {
             },
             provenance: Provenance::Fresh,
             wall_ms: Some(1200),
-            solve_ms: Some(900),
+            translation_ms: Some(300),
+            search_ms: Some(600),
             note: None,
             index,
             expects: None,

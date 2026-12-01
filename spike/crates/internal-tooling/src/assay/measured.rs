@@ -18,7 +18,8 @@ pub(super) struct Record {
     /// Which glucose solved it (`jar-bundled`, or the pinned build's identifier).
     pub(super) solver_build: String,
     pub(super) wall_ms: Option<u64>,
-    pub(super) solve_ms: Option<u64>,
+    pub(super) translation_ms: Option<u64>,
+    pub(super) search_ms: Option<u64>,
 }
 
 /// What built the measurements: the commit, and the digests a key already hashes, kept here so a
@@ -48,8 +49,13 @@ pub(super) fn render(header: &Header, records: &[Record]) -> String {
             ("platform".to_owned(), Json::str(&r.platform)),
             ("solver_build".to_owned(), Json::str(&r.solver_build)),
         ];
-        fields.extend(r.wall_ms.map(|ms| ("wall_ms".to_owned(), Json::Num(ms))));
-        fields.extend(r.solve_ms.map(|ms| ("solve_ms".to_owned(), Json::Num(ms))));
+        for (key, ms) in [
+            ("wall_ms", r.wall_ms),
+            ("translation_ms", r.translation_ms),
+            ("search_ms", r.search_ms),
+        ] {
+            fields.extend(ms.map(|ms| (key.to_owned(), Json::Num(ms))));
+        }
         lines.push(format!("  {}", Json::Obj(fields).line()));
     }
     format!("[\n{}\n]\n", lines.join(",\n"))
@@ -71,7 +77,8 @@ pub(super) fn parse(text: &str) -> Vec<Record> {
                 platform: v.str("platform")?.to_owned(),
                 solver_build: v.str("solver_build")?.to_owned(),
                 wall_ms: v.u64("wall_ms"),
-                solve_ms: v.u64("solve_ms"),
+                translation_ms: v.u64("translation_ms"),
+                search_ms: v.u64("search_ms"),
             })
         })
         .collect()
@@ -96,7 +103,8 @@ pub(super) fn next(previous: &[Record], computed: &[Computed], written: &[Row]) 
                     platform: c.platform.clone(),
                     solver_build: c.solver_build.clone(),
                     wall_ms: c.wall_ms,
-                    solve_ms: c.solve_ms,
+                    translation_ms: c.translation_ms,
+                    search_ms: c.search_ms,
                 }),
                 None => previous
                     .iter()
@@ -136,7 +144,8 @@ mod tests {
             row,
             provenance,
             wall_ms: Some(wall_ms),
-            solve_ms: Some(wall_ms / 2),
+            translation_ms: Some(wall_ms / 4),
+            search_ms: Some(wall_ms / 2),
             note: None,
             index: 0,
             expects: None,
@@ -152,7 +161,8 @@ mod tests {
             platform: platform.to_owned(),
             solver_build: "jar-bundled".to_owned(),
             wall_ms: Some(wall_ms),
-            solve_ms: None,
+            translation_ms: None,
+            search_ms: None,
         }
     }
 
