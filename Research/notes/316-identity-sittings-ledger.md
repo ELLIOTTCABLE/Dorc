@@ -771,7 +771,7 @@ for it and nothing was run.
 - Not run: the arc gate. Its specification step compares against the lock, which this text
   cannot match before that pass.
 
-## § 3-the-nested-tops-hole-and-the-open-cell
+## § 12-the-nested-tops-hole-and-the-open-cell
 
 2026-11-29, a successor conductor (Fable 5.2), over
 `hole_world_scoped_top_aliases_into_a_store` (`311:3.2-compare-one-chokepoint-four-answers`).
@@ -823,7 +823,7 @@ Every finding is a hand derivation from the fences; nothing was run.
   individual statement from a child, that mean the same thing. we've been leaning towards keeping
   both, because there's significant performance/ergonomics implications in many cases."
 
-## § 4-the-closure-named-the-adjudicator-kept-the-placement-row-tabled
+## § 13-the-closure-named-the-adjudicator-kept-the-placement-row-tabled
 
 The same sitting. Nothing in this section is ruled: the human's lines are leans and reactions,
 and no plan below has an ack. Hand derivations only.
@@ -871,7 +871,7 @@ and no plan below has an ack. Hand derivations only.
   says that a placement is a claim. **[TYPED]** "I'll tentatively accept your lean that this
   isn't spec-work." Tabled, open.
 
-## § 5-the-closure-applied-unmeasured
+## § 14-the-closure-applied-unmeasured
 
 - **[TYPED]** "Ack the overall plan of adding the missing warrant/nothing-else. I will not be
   able to thoroughly review your changes; please keep them surgical and minimal."
@@ -905,7 +905,7 @@ and no plan below has an ack. Hand derivations only.
 - Owed before this folds: the rebase over the sibling's work, which edits the same hole lists;
   the measurement above; both locks, every key of which this change moves.
 
-## § 6-the-effects-closures-are-each-checked-alone
+## § 15-the-effects-closures-are-each-checked-alone
 
 2026-11-29, the same conductor after a rewind, starting from
 `hole_a_write_affects_through_a_third_thing` (`311:2.6-may-write-the-writeset`). Hand derivations
@@ -1079,7 +1079,7 @@ ruled.
 - **[TYPED]** conduct: "ledger is exclusively for
   things-I've-already-seen-and-had-the-opportunity-to-respond-to, or things-I've-said."
 
-## § 7-fault-the-flag-and-a-world-wide-uniqueness-promise
+## § 16-fault-the-flag-and-a-world-wide-uniqueness-promise
 
 2026-11-29, a successor conductor (Fable 5.2) after a rewind. Hand reasoning from the fences;
 nothing was run and nothing in `specs/` was edited. Nothing in this section is ruled.
@@ -1161,7 +1161,7 @@ nothing was run and nothing in `specs/` was edited. Nothing in this section is r
   an implementation detail that can be swapped for nearly any warrant in the spec. I'm just
   nattering."
 
-## § 8-a-closure-says-what-is-outside-it
+## § 17-a-closure-says-what-is-outside-it
 
 The same sitting. Hand reasoning; one solver run was refused for contention and nothing was
 measured.
@@ -1222,7 +1222,7 @@ measured.
   `5 but 4 Int`: each reworded `isTrue` agrees with its old body in every world, no
   counterexample, and a world with something outside each closure exists. On the documents:
   `law_disjoint_is_sound`, `law_same_is_sound`, and `law_sparing_is_sound` have no counterexample
-  and satisfiable twins, the first without the exclusion that `316` § 5 deleted and the third
+  and satisfiable twins, the first without the exclusion that `316` § 14 deleted and the third
   without the third-thing exclusion and under the chain fact; `kill_disjoint_is_sound_closes_identified_in`
   is satisfiable; four other sparing and DISJOINT kills are satisfiable as the lock has them;
   `kill_sparing_is_sound_finishes_entailment` is unsatisfiable, the red the lock accepts.
