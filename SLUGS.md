@@ -512,6 +512,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 181 236c ANALYZER-NEEDS ORACLE_PROVIDES (5)
 
+## an-effective-world-reach
+- defined: —
+- cited: 311 ANALYZER-NEEDS (5)
+
 ## an-env-identity-carriage
 - defined: —
 - cited: 30S 310 ANALYZER-NEEDS ORACLE_PROVIDES (4)
@@ -1325,6 +1329,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## constraint-one-red-window-no-intermediate-landing
 - defined: —
 - cited: 30Ia 30K (2)
+
+## constraint-semantic-acts-not-dispositions
+- defined: —
+- cited: 30K 311 (2)
 
 ## constraints-on-other-components
 - defined: —
@@ -7738,6 +7746,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 26B AID-NEEDS (3)
 
+## rul-one-call-site-is-not-one-evaluation
+- defined: —
+- cited: 30L 311 (2)
+
 ## rul-one-checkpoint-after-machinery
 - defined: —
 - cited: 28A (2)
@@ -8147,13 +8159,17 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/28K-oracle-loading-and-resolution.md:53 — [ACKED] — oracles enter by ordinary sourcing; the oracle
 - cited: 28P (1)
 
+## rul-shared-agreement-precedes-wall-retirement
+- defined: —
+- cited: 30L 311 (2)
+
 ## rul-shared-influence-never-launders
 - defined: —
 - cited: 30L 30Qd (3)
 
 ## rul-shared-region-needs-universal-must
 - defined: —
-- cited: 30L 30Qa (3)
+- cited: 30L 30Qa 311 (4)
 
 ## 28K:rul-silent-shadowing-refuses
 - defined: Research/plans/28K-oracle-loading-and-resolution.md:58 — [ACKED] — when one unit's definition overrides a role
@@ -8363,7 +8379,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-two-identities-never-conflated
 - defined: —
-- cited: 30L 30N 30Nd 30Vd spike/AGENTS (5)
+- cited: 30L 30N 30Nd 30Vd 311 spike/AGENTS (6)
 
 ## rul-typeless-floor
 - defined: —
@@ -9289,6 +9305,10 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 30R:target-crate-boundaries
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:386
+
+## target-effective-reach-replaces-walks
+- defined: —
+- cited: 30K 311 (2)
 
 ## spike/AGENTS:task-bodies-are-shell-free
 - defined: spike/AGENTS.md:1012 — — mise pipes an inline task `run` through `sh -c` on

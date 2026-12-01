@@ -909,6 +909,8 @@ command is executed even when it names no command (POSIX.1-2024, XCU 2.9.1, Simp
 > In a loaded file, an MSite can have one MExecution each time the shell loads the file.
 > When the book runs again, its MSites have new MExecutions.
 
+MSite and MExecution: `30L:rul-two-identities-never-conflated`, `30L:rul-one-call-site-is-not-one-evaluation`, `30L:rul-shared-region-needs-universal-must`.
+
 #### § 1.11.3-instants-and-their-order
 
 The index of everything in the world stratum that can change while a book runs. Today one
@@ -2588,6 +2590,8 @@ checker does not reach it.
 Routing mutations: a mount, a symlink replacement, a rename, a user added, a hostname change, a write to any environment variable, cwd, or configuration a lookup reads. `userdel alice; useradd alice` invalidates every MResolution of the old MKey. Lifecycle mutations: a reboot, a re-provision; the MRoot-adjacent MKey they write is a boot's or a tenure's.
 
 `lookupReadSetOpen`: `30S:model-pin-or-sever-composition`, `30S:rul-transport-wall-alone-is-banned`, `GOTCHAS:an-env-variable-selects-the-referent`, `GOTCHAS:a-binary-reads-environment-you-cannot-see`, `26Ob:res-the-destination-denotes-a-resolution-cell`, `ANALYZER-NEEDS:an-read-set-closure`.
+
+`mayExecuteBefore`: `30K:target-effective-reach-replaces-walks`, `30K:constraint-semantic-acts-not-dispositions`, `ANALYZER-NEEDS:an-effective-world-reach`, `30L:rul-shared-agreement-precedes-wall-retirement`.
 
 ### § 3.4-entry-and-lends
 
