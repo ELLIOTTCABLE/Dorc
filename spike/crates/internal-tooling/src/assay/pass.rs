@@ -201,7 +201,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         Mode::Price(asked) => match price::rescope(&mut texts, asked) {
             Ok(written) => written,
             Err(why) => {
-                eprintln!("assay: {}: {} {why}", spec.display(), asked.command);
+                eprintln!("assay: {}: {} {why}", display_path(spec), asked.command);
                 return REFUSED;
             }
         },
