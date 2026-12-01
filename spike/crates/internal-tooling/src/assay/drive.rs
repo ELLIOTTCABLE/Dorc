@@ -858,16 +858,16 @@ fn decide(
         }
         Solved::Found {
             sat,
-            solve_ms,
-            translated_ms,
+            translation_ms,
+            search_ms,
             size,
             xml,
             ..
         } => {
             c.row.result = found(e, sat);
             c.row.size = size;
-            c.translation_ms = translated_ms;
-            c.search_ms = translated_ms.map(|t| solve_ms.saturating_sub(t));
+            c.translation_ms = translation_ms;
+            c.search_ms = search_ms;
             match (&xml, &e.guard) {
                 (Some(xml), Some(guard)) => {
                     replay::store(job.out, &e.module, &e.info.label, guard, xml);

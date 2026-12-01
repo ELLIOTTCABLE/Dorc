@@ -288,7 +288,8 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
                     ("scope".to_owned(), Json::Null),
                     ("result".to_owned(), Json::str("error")),
                     ("wall_ms".to_owned(), Json::Null),
-                    ("solve_ms".to_owned(), Json::Null),
+                    ("translation_ms".to_owned(), Json::Null),
+                    ("search_ms".to_owned(), Json::Null),
                     ("message".to_owned(), Json::str(&r.message)),
                 ]);
                 println!("{}{}", row_start(&mut first), row.line());
@@ -310,12 +311,12 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
             if let Some(e) = c.expects {
                 fields.push(("expect".to_owned(), Json::Num(e)));
             }
-            let (result, wall_ms, solve_ms, message, instance) =
+            let (result, wall_ms, (translation_ms, search_ms), message, instance) =
                 if batch.elapsed().as_secs() >= o.batch_s {
                     (
                         "not-run".to_owned(),
                         None,
-                        None,
+                        (None, None),
                         Some(format!(
                             "the batch cap of {}s was reached before this command started",
                             o.batch_s
@@ -335,7 +336,8 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
                     match solved {
                         Solved::Found {
                             sat,
-                            solve_ms,
+                            translation_ms,
+                            search_ms,
                             text,
                             ..
                         } => {
@@ -345,7 +347,8 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
                                 (false, true) => "no-counterexample",
                                 (false, false) => "unsat",
                             };
-                            (result.to_owned(), Some(wall), Some(solve_ms), None, text)
+                            let times = (translation_ms, search_ms);
+                            (result.to_owned(), Some(wall), times, None, text)
                         }
                         Solved::Timeout {
                             exceeded,
@@ -367,7 +370,7 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
                             (
                                 "timeout".to_owned(),
                                 Some(wall),
-                                None,
+                                (translated_ms, None),
                                 Some(format!("exceeded {exceeded}; {progress}")),
                                 None,
                             )
@@ -375,11 +378,13 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
                         Solved::OutOfMemory(m) => (
                             "error".to_owned(),
                             Some(wall),
-                            None,
+                            (None, None),
                             Some(format!("out of memory: {m}")),
                             None,
                         ),
-                        Solved::Error(m) => ("error".to_owned(), Some(wall), None, Some(m), None),
+                        Solved::Error(m) => {
+                            ("error".to_owned(), Some(wall), (None, None), Some(m), None)
+                        }
                     }
                 };
             if !agrees(&result, c.expects) {
@@ -388,7 +393,8 @@ fn solve_all(adapter: &mut Adapter, o: &Opts, solver_build: &str) -> ExitCode {
             let ms = |n: Option<u64>| n.map_or(Json::Null, Json::Num);
             fields.push(("result".to_owned(), Json::str(result)));
             fields.push(("wall_ms".to_owned(), ms(wall_ms)));
-            fields.push(("solve_ms".to_owned(), ms(solve_ms)));
+            fields.push(("translation_ms".to_owned(), ms(translation_ms)));
+            fields.push(("search_ms".to_owned(), ms(search_ms)));
             if o.solver == "glucose" {
                 fields.push(("solver_build".to_owned(), Json::str(solver_build)));
             }

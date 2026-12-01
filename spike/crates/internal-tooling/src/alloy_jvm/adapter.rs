@@ -102,9 +102,8 @@ pub(crate) struct Warning {
 pub(crate) enum Solved {
     Found {
         sat: bool,
-        solve_ms: u64,
-        /// The child's own count to the end of translation; absent when no `translated` event came.
-        translated_ms: Option<u64>,
+        translation_ms: Option<u64>,
+        search_ms: Option<u64>,
         size: Option<Size>,
         options: Value,
         xml: Option<String>,
@@ -156,6 +155,16 @@ pub(crate) fn jvm_args(machine: Machine, glucose: Option<&Path>) -> Vec<String> 
 /// holds no `{`, so the reply starts at the first.
 fn reply_line(text: &str) -> Option<Value> {
     Value::parse(text).or_else(|| Value::parse(text.get(text.find('{')?..)?))
+}
+
+/// A solve's translation and search time, from the child's own clock: its `translated` event
+/// counts from the same start as the reply's `solve_ms`. Without the event, neither is known.
+fn split(reply: &Value, translated: Option<&Value>) -> (Option<u64>, Option<u64>) {
+    let translation_ms = translated.and_then(|t| t.u64("ms"));
+    let search_ms = translation_ms
+        .zip(reply.u64("solve_ms"))
+        .map(|(t, solve)| solve.saturating_sub(t));
+    (translation_ms, search_ms)
 }
 
 struct LiveHandle(Live);
@@ -492,15 +501,18 @@ impl Adapter {
         ];
         match self.call(&request("solve", root, opens, &extra), Some(budget), true) {
             Call::Reply(v, translated) => match v.str("result") {
-                Some(r @ ("sat" | "unsat")) => Solved::Found {
-                    sat: r == "sat",
-                    solve_ms: v.u64("solve_ms").unwrap_or(0),
-                    translated_ms: translated.as_ref().and_then(|t| t.u64("ms")),
-                    size: v.get("size").and_then(Size::read),
-                    options: v.get("options").cloned().unwrap_or(Value::Null),
-                    xml: v.str("instance_xml").map(str::to_owned),
-                    text: v.str("instance").map(str::to_owned),
-                },
+                Some(r @ ("sat" | "unsat")) => {
+                    let (translation_ms, search_ms) = split(&v, translated.as_ref());
+                    Solved::Found {
+                        sat: r == "sat",
+                        translation_ms,
+                        search_ms,
+                        size: v.get("size").and_then(Size::read),
+                        options: v.get("options").cloned().unwrap_or(Value::Null),
+                        xml: v.str("instance_xml").map(str::to_owned),
+                        text: v.str("instance").map(str::to_owned),
+                    }
+                }
                 Some("out-of-memory") => {
                     self.kill();
                     Solved::OutOfMemory(v.str("message").unwrap_or_default().to_owned())
@@ -682,9 +694,21 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        Budget, Effort, Machine, human, jvm_args, reply_line, still_alive_due, still_alive_line,
+        Budget, Effort, Machine, human, jvm_args, reply_line, split, still_alive_due,
+        still_alive_line,
     };
     use crate::json::Value;
+
+    #[test]
+    fn a_solve_splits_at_the_children_translated_event_or_not_at_all() {
+        // Every measured row's pair comes from here; a guessed split would mislead the remedy.
+        let reply = Value::parse(r#"{"result":"sat","solve_ms":900}"#).expect("json");
+        let event = Value::parse(r#"{"event":"translated","ms":300}"#).expect("json");
+        assert_eq!(split(&reply, Some(&event)), (Some(300), Some(600)));
+        assert_eq!(split(&reply, None), (None, None));
+        let unclocked = Value::parse(r#"{"result":"sat"}"#).expect("json");
+        assert_eq!(split(&unclocked, Some(&event)), (Some(300), None));
+    }
 
     #[test]
     fn a_reply_glued_to_the_solvers_own_output_still_arrives() {
