@@ -717,26 +717,26 @@ fn resolve_target(target: &Target, modules: &[(String, emit::Rendered)]) -> Resu
     let Target::Only { module, label } = target else {
         return Ok(target.clone());
     };
-    if !module.is_empty() {
-        return Ok(target.clone());
-    }
     let holders: Vec<String> = modules
         .iter()
+        .map(|(n, r)| (n.trim_end_matches(super::MODULE_SUFFIX), r))
+        .filter(|(n, _)| module.is_empty() || n == module)
         .filter(|(_, r)| {
             super::alloy::items(&r.text, 1).iter().any(
                 |i| matches!(i.head(), super::Head::Command { name: Some(n), .. } if n == *label),
             )
         })
-        .map(|(n, _)| n.trim_end_matches(super::MODULE_SUFFIX).to_owned())
+        .map(|(n, _)| n.to_owned())
         .collect();
     match holders.as_slice() {
         [one] => Ok(Target::Only {
             module: one.clone(),
             label: label.clone(),
         }),
-        [] => Err(format!("--only {label} names no command")),
+        [] if module.is_empty() => Err(format!("{label} names no command")),
+        [] => Err(format!("{module}.{label} names no command")),
         many => Err(format!(
-            "--only {label} is ambiguous; name one of {}",
+            "{label} is ambiguous; name one of {}",
             many.iter()
                 .map(|m| format!("{m}.{label}"))
                 .collect::<Vec<_>>()
@@ -948,7 +948,7 @@ fn set(fields: &mut [(String, Json)], key: &str, value: Json) {
 #[cfg(test)]
 mod tests {
     use super::premise;
-    use crate::assay::drive::{Computed, Provenance};
+    use crate::assay::drive::{Computed, Provenance, Target};
     use crate::assay::lock::Outcome;
     use crate::assay::lock::Row;
 
@@ -1070,6 +1070,35 @@ mod tests {
                 "widgets.assay.md"
             ]
         );
+    }
+
+    #[test]
+    fn a_target_naming_a_command_its_module_does_not_hold_is_refused() {
+        // A named module once passed unchecked, and a price of a misspelled command wrote no rows.
+        let (_, compiled) = crate::assay::drive::fixture();
+        let only = |module: &str, label: &str| Target::Only {
+            module: module.to_owned(),
+            label: label.to_owned(),
+        };
+        let law = "everyWobbleIsHeardWhenSpoken";
+        assert_eq!(
+            super::resolve_target(&only("", law), &compiled.modules),
+            Ok(only("laws", law))
+        );
+        assert_eq!(
+            super::resolve_target(&only("laws", law), &compiled.modules),
+            Ok(only("laws", law))
+        );
+        for (module, label) in [
+            ("laws", "noSuchLaw"),
+            ("book_corpus", law),
+            ("", "noSuchLaw"),
+        ] {
+            assert!(
+                super::resolve_target(&only(module, label), &compiled.modules).is_err(),
+                "{module}.{label}"
+            );
+        }
     }
 
     #[test]
