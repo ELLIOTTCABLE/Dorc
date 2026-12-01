@@ -494,3 +494,107 @@ AI-run, Windows, the hot tier, at the commit, each a targeted slice.
 
 - **[TYPED]** the remit of the next conductor: "focus on moving this new tip forward,
   investigating all the places where reasonable-feeling value was thrown away in the refactor."
+
+## § 7-the-held-hole-chains-rings-and-who-answers-for-a-ring
+
+2026-12-01, a successor conductor (Fable 5.2), the human present. Hand reasoning over the fences
+of `specs/311-identity.assay.md` (cited as `311`). Nothing under `specs/` was edited in this
+sitting. Nothing here is ruled beyond the typed lines. "The engine" in this ledger is the engine
+that `311` defines; **[HUMAN]** the spike's engine is divorced from it.
+
+### § 7.1-the-remit-turned-from-value-to-the-held-hole
+
+- **[CONDUCTOR]** a triage of the value that the kill test gives up was put, sorted by whether
+  speech can win it back. Not recoverable by any speech today: one write beneath a described
+  MParent kills every MKey beneath it (`loss-nothing-survives-beneath-a-described-parent`, the
+  first pick); a cell has no speaker who can close its level; a level that reads derived state
+  cannot close honestly. Sayable only by a promise that is too strong: the book of two volumes
+  closes with no member, which says that the id never moves. A first step was put: key each
+  level's own table entry as an ordinary thing beside it, in one MScheme, with no new structure.
+- **[CONDUCTOR]** a correction, put: the kill test is a second, simpler test beside the sparing
+  test, and a killed read does not kill the MKey that reads it. That gap is inside the one hole
+  that `311:3.6` still holds.
+- **[TYPED]** "I rescind my focus-on-holes, then; evaluate for me how we progress through that
+  soundness hole." And of the value triage: "I'll return to the above when that's addressed."
+
+### § 7.2-the-hole-as-put-and-the-chain-through-reads
+
+- **[CONDUCTOR]** as put: the engine marks an MKey dead and then keeps using it in two places.
+  As a later MSite's own may-write entry: ruled, `311:3.3.2`, prose only. As a read of another
+  MKey's MResolution: the third rule of § 2.1's first finding, acked there and not built. Three
+  steps were put: chain the kill through reads and shrink the hole's fence to a writer's own
+  entry; put the writer's stale entry in the fences; a sparing law that spans a run, since the
+  sparing law is asked at one instant and is silent after any MKey moves
+  (`316-identity-sittings-ledger` § 7.1).
+- **[TYPED]** "ack, as far as I understand, the chain-through-reads. that seems like the obvious
+  approach that should have been taken first, which makes me suspicious that i'm missing
+  something." And: "Green to edit."
+- **[TYPED]** a lean on cost, then tabled: "coarse checks beside narrow checks for the *same
+  things*"; "I really don't want to fall back to *only* having a coarse check anywhere we're not
+  entirely forced to (i.e. true recursion), normative-text-without-mechanization should stay
+  absolutely minimized in all circumstances." Then: "let's table that"; "for now, target
+  precision, and let perf-improvements/mechanical-coarsenings come when they're forced, is my
+  lean." The conductor's claim that a coarse rule can be shown to track a narrow one is
+  unverified, and **[HUMAN]** building such a feature rests on it.
+
+### § 7.3-what-a-closer-signs-and-rings
+
+- **[CONDUCTOR]** as put: the engine will chain, and the closing act's truth does not. As built,
+  a closer answers for whatever re-points an MKey that its lookup read through, down the whole
+  chain; a describer who follows a path cannot know its links. The narrowing: an MKey moves only
+  where a thing that its lookup read is written, or where an MKey that its lookup read through
+  itself moves. The trap: a ring. An MKey that lists itself, or two MKeys that list each other,
+  can then move with no write behind either, and a list of reads is at-most, so two careful
+  describers can form a ring.
+- **[TYPED]** on `316` § 15: "addressed in substance". "Closure is, like any other human speech,
+  effectively *attribution claimance*: putting your signature on being blamed for something. Dorc
+  *cannot be* in the business of evaluating the truth or quality or sufficiency of human claims,
+  dorc can *only* be in the business of clearly documenting what's expected of a claimer".
+- **[TYPED]** on the narrowing: "the answer comes from epistemics, as it usually does"; "it's the
+  only route forward."
+- Four ways through a ring were put: the engine treats a ring as not closed; a listing of itself
+  keeps its meaning (a write to the thing that the MKey names re-points it); a fact forbids
+  rings; the closer answers for the chain. **[TYPED]** "Acking 3 and 4 are nopes, they're not
+  actual paths, both are cop-outs." And: "my intuition leans 1+2 together? In particular, I
+  suspect the correct reaction may vary based on *how the ring distributes over speakers*."
+  **[HUMAN]** a ring of one thing, and a ring whose statements all come from one oracle body,
+  are not subject to the frame problem, so their speaker can answer for the chain.
+- **[CONDUCTOR]** as put after it (~SUSPECT, by hand): a ring whose every link comes from one
+  speaker is answered whole (its MKeys move only where a thing that a member read is written, or
+  where an MKey outside the ring that a member read through moves); a listing of itself is the
+  case of one member; any other ring is not closed, and any MSite that writes kills it. This
+  closes the half of the hole about reads, and not the half about a writer's own entry. One
+  value is left: a ring across two speakers cannot in fact move without a write, since a lookup
+  that followed an MKey that followed it back would not finish; a premise that every move traces
+  to a write would recover it, and nobody signs that premise.
+- **[TYPED]** "ack your notch. I'd say we leave that recorded, but it may graduate from "hole in
+  our current work of Alloying" to a full FORFEITS entry".
+- **[TYPED]** a nack of the conductor's "one MScheme" as the unit: "choosing that *because you
+  can't type oracle body into the spec yet*". The ruling for now: "consider my ruling to be as I
+  wrote it: "an oracle."" **[HUMAN]** whether that is a file or a function body is left open on
+  purpose; how Dorc maps what it can see onto a responsible human is a tuning knob outside this
+  specification.
+- **[TYPED]** praxis, a nack of a conductor's bullet that an option was hard to check: such a
+  point "should never serve as a bullet-point in a design-argument. Deciding how to encode the
+  ruled design comes *after* deciding on the correct, ruled design." **[HUMAN]** a part of the
+  ruled design that cannot be mechanized goes into a normative block and is never removed.
+- OPEN, put by the human: analyze, by what is best for the product, whether the rule over rings
+  keys on (1) the concept of a speaker that other Dorc mechanisms share, under a heuristic that
+  the model does not define, or (2) a second, separate rule. This ledger holds no answer to it.
+
+### § 7.4-measured-and-the-branch
+
+- AI-run, Windows, on the commit of § 6, each a targeted slice. Six books green at the hot tier.
+  The stage-five book with the list file named: one row green, three timeouts at the hot tier.
+  `law_sparing_is_sound`: timeout at 600 CPU seconds. `law_unkilled_resolution_is_unwritten`: no
+  counterexample at 1500 seconds, twin satisfiable, both kills satisfiable.
+  `law_unstale_key_refers_as_at_the_probe`: timeout at 1500 seconds, twin satisfiable. The held
+  hole's witness and the two new persistence kills: satisfiable. A later run of the persistence
+  law at 7200 seconds returned an error on both rows; its cause was not read.
+- The branch is rebased over `ai/main` at "(AI doc) Bring the status to the current locks and the
+  two laws they hold as not yet true", which brings
+  `316c-the-kills-that-find-no-world-and-two-laws-starved-of-statements`. The kill-test commit
+  conflicted in both specification documents. **[CONDUCTOR]** this conductor resolved the
+  conflict in a part of the sitting that a rewind removed, and did not review it afterward: both
+  documents parse with no lint, no command was solved over the result, and the resolution owes
+  a review against both parents.
