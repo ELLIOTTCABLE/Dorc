@@ -7444,7 +7444,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-guard-resolves-like-its-mutation
 - defined: —
-- cited: 307 30P 30Pd 30Q 30Qb 30Qc 30Qf Research/LIVING_STATUS plan/AGENTS (17)
+- cited: 307 30P 30Pd 30Q 30Qb 30Qc 30Qf ANALYZER-NEEDS Research/LIVING_STATUS plan/AGENTS (18)
 
 ## analysis/AGENTS:rul-guarded-source-compares-the-sentinel-value
 - defined: spike/crates/analysis/AGENTS.md:258 — (`30I:rul-load-semantics-stay-full-fidelity`)
