@@ -12,6 +12,7 @@ mod key;
 mod lock;
 mod measured;
 mod pass;
+pub(crate) mod price;
 mod progress;
 mod replay;
 mod report;
@@ -168,6 +169,8 @@ enum Mode {
     Write,
     /// Measure one share of an official pass into a partial; judge nothing, write no lock.
     Shard(shard::Share),
+    /// Measure one command into a price file; judge nothing, read and write no lock.
+    Price(price::Asked),
 }
 
 /// Exit codes (`30Y` § 2.7); the worst over several documents wins.
@@ -237,6 +240,8 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
     let mut json = None;
     let mut quiet = false;
     let mut partials = None;
+    let mut tier = None;
+    let mut scope = None;
     let mut it = ours.iter();
     while let Some(arg) = it.next() {
         let wanted = match arg.as_str() {
@@ -260,6 +265,21 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
                 Some(Err(why)) => return usage(&why),
                 None => return usage("--shard names <index>/<count>"),
             },
+            "--price" => match it.next() {
+                Some(command) => Mode::Price(price::Asked {
+                    command: command.clone(),
+                    scope: None,
+                }),
+                None => return usage("--price names a [module.]command"),
+            },
+            "--scope" => {
+                match it.next().map(|s| price::Clause::parse(s)) {
+                    Some(Ok(clause)) => scope = Some(clause),
+                    Some(Err(why)) => return usage(&why),
+                    None => return usage("--scope names a clause"),
+                }
+                continue;
+            }
             "--quiet" => {
                 quiet = true;
                 continue;
@@ -273,27 +293,21 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
                 return ExitCode::SUCCESS;
             }
             "--hot" | "--gate" | "--official" => {
-                ask.tier = match arg.as_str() {
+                tier = Some(match arg.as_str() {
                     "--hot" => tier::Tier::Hot,
                     "--official" => tier::Tier::Official,
                     _ => tier::Tier::Gate,
-                };
+                });
                 continue;
             }
             "--module" | "--only" => {
                 let Some(name) = it.next() else {
                     return usage(&format!("{arg} names a module or command"));
                 };
-                ask.target = match (arg.as_str(), name.split_once('.')) {
-                    ("--module", _) => drive::Target::Module(name.clone()),
-                    (_, Some((module, label))) => drive::Target::Only {
-                        module: module.to_owned(),
-                        label: label.to_owned(),
-                    },
-                    (_, None) => drive::Target::Only {
-                        module: String::new(),
-                        label: name.clone(),
-                    },
+                ask.target = if arg == "--module" {
+                    drive::Target::Module(name.clone())
+                } else {
+                    only(name)
                 };
                 continue;
             }
@@ -315,7 +329,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
                 (Mode::Check, Mode::Write) | (Mode::Write, Mode::Check)
             ) {
                 return usage(
-                    "--parse, --staged, --shard, --check, and --write exclude each other, bar --check --write",
+                    "--parse, --staged, --shard, --price, --check, and --write exclude each other, bar --check --write",
                 );
             }
             ask.mode = Mode::Write;
@@ -324,12 +338,29 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         }
         ask.mode = wanted;
     }
+    if let Mode::Price(asked) = &mut ask.mode {
+        if ask.target != drive::Target::All {
+            return usage("--price names its own command; drop --only and --module");
+        }
+        if tier.is_some_and(|t| t != tier::Tier::Official) {
+            return usage("--price solves as the official tier does; its caps go after --");
+        }
+        if out.is_some() {
+            return usage("--price compiles into a directory of its own");
+        }
+        asked.scope = scope.take();
+        ask.target = only(&asked.command);
+        tier = Some(tier::Tier::Official);
+    } else if scope.is_some() {
+        return usage("--scope is the clause a --price asks for");
+    }
+    ask.tier = tier.unwrap_or(tier::Tier::Gate);
     if ask.target != drive::Target::All {
         match ask.mode {
             Mode::Write => return usage("a targeted run never writes the lock"),
             Mode::Shard(_) => return usage("--only and --module never shard"),
             Mode::Compile => ask.mode = Mode::Check,
-            Mode::Parse | Mode::Staged | Mode::Check => {}
+            Mode::Parse | Mode::Staged | Mode::Check | Mode::Price(_) => {}
         }
     }
     let sharded = matches!(ask.mode, Mode::Shard(_)) || ask.merge;
@@ -364,6 +395,9 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
     if out.is_some() && specs.len() > 1 {
         return usage("--out names one document's directory, and more than one was named");
     }
+    if matches!(ask.mode, Mode::Price(_)) && specs.len() > 1 {
+        return usage("--price prices a command of one document, and more than one was named");
+    }
     let solving = matches!(ask.mode, Mode::Check | Mode::Write);
     ask.report = match json {
         Some(_) if !solving => return usage("--json is where --check or --write reports"),
@@ -371,7 +405,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         Some(Some(to)) => report::Sink::named(to, specs.len()),
         None => report::Sink::Dir(report::default_dir()),
     };
-    if solving || matches!(ask.mode, Mode::Shard(_)) {
+    if solving || matches!(ask.mode, Mode::Shard(_) | Mode::Price(_)) {
         progress::install(quiet);
     }
     let worst = specs
@@ -380,6 +414,20 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         .max_by_key(|code| severity(*code))
         .unwrap_or(0);
     ExitCode::from(worst)
+}
+
+/// `[module.]command`; without a module, the pass finds the one module that holds the command.
+fn only(name: &str) -> drive::Target {
+    match name.split_once('.') {
+        Some((module, label)) => drive::Target::Only {
+            module: module.to_owned(),
+            label: label.to_owned(),
+        },
+        None => drive::Target::Only {
+            module: String::new(),
+            label: name.to_owned(),
+        },
+    }
 }
 
 /// The documents a list of paths stands for: a shared half stands for every document beside it,
@@ -469,6 +517,12 @@ const HELP: &str = "usage: assay <spec.assay.md>... [flags] [-- <caps>]
                                every shard's partial holds, refusing any missing or foreign one
   --partials <dir>             where --shard writes and --merge reads; default .tmp/assay-shards/
                                under the repository
+  --price <[module.]command>   one document's command, its premise twin, and its book's run, solved
+                               as the official tier solves them, one child, under its caps or those
+                               after --; writes .tmp/assay-price/<stem>.<command>.<digest>.json under
+                               the repository and prints a Markdown table; judges nothing
+  --scope <clause>             with --price: the clause, without `for`, put in place of the written
+                               one in memory; the command's `expect` stays
   --json <path|->              where --check or --write puts its JSON report, - for stdout; a
                                directory when several documents are named; default
                                .tmp/assay/<stem>-<UTC time>.json under the repository
@@ -487,7 +541,7 @@ caps, after a second --:
 fn usage(problem: &str) -> ExitCode {
     eprintln!(
         "assay: {problem}
-usage: assay <spec.assay.md>... [--out <dir>] [--parse | --staged | --shard <i>/<n> | --check | --write | --check --write] [--hot | --gate | --official] [--merge] [--partials <dir>] [--module <m>] [--only <[module.]command>] [--json <path|->] [--quiet] [-- <runner caps>]"
+usage: assay <spec.assay.md>... [--out <dir>] [--parse | --staged | --shard <i>/<n> | --price <[module.]command> [--scope <clause>] | --check | --write | --check --write] [--hot | --gate | --official] [--merge] [--partials <dir>] [--module <m>] [--only <[module.]command>] [--json <path|->] [--quiet] [-- <runner caps>]"
     );
     ExitCode::from(REFUSED)
 }

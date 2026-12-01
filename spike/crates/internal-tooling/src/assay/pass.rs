@@ -10,7 +10,7 @@ use super::{
     RUNNER_FAILED, SHARED_HALF, Source, UNMEASURED, compile, display_path, emit, is_shared_half,
     lints_json, opened_documents, stem_atom, write_modules,
 };
-use super::{commit, measured, report, shard};
+use super::{commit, measured, price, report, shard};
 use crate::alloy_jvm::adapter::{Adapter, Machine, Refusal, Warning, human};
 use crate::alloy_jvm::{self, Jvm};
 use crate::json::Json;
@@ -28,11 +28,12 @@ struct PassLog {
 
 impl PassLog {
     fn begin(stem: &str, ask: &Ask) -> Self {
-        let mode = match ask.mode {
+        let mode = match &ask.mode {
             Mode::Check => Some("check".to_owned()),
             Mode::Write if ask.checked => Some("check and write".to_owned()),
             Mode::Write => Some("write".to_owned()),
             Mode::Shard(s) => Some(format!("shard {} of {}", s.index, s.count)),
+            Mode::Price(asked) => Some(format!("price of {}", asked.command)),
             Mode::Compile | Mode::Parse | Mode::Staged => None,
         };
         let span = tracing::info_span!("assay", stem = %stem).entered();
@@ -131,16 +132,18 @@ fn locked_inputs<'a>(doc_name: &'a str, opened: &'a Opened) -> Vec<&'a str> {
 
 /// The `HEAD` a solving pass answers for. `--write` refuses, before any solve, while the text it
 /// would lock differs from that commit, so a lock never records verdicts about text no commit has.
-/// A shard refuses as `--write` does, since what it measures is bound for a lock.
+/// A shard refuses as `--write` does, since what it measures is bound for a lock, and so does a
+/// price, whose every row names the commit it measured.
 fn measured_against(spec: &Path, inputs: &[&str], ask: &Ask) -> Result<Option<String>, ()> {
     let dir = dir_of(spec);
     let refusing = match ask.mode {
         Mode::Shard(_) => "--shard measures",
+        Mode::Price(_) => "--price measures",
         _ => "--write locks",
     };
     match ask.mode {
         Mode::Check => Ok(commit::head(dir)),
-        Mode::Write | Mode::Shard(_) => match commit::dirty_inputs(dir, inputs) {
+        Mode::Write | Mode::Shard(_) | Mode::Price(_) => match commit::dirty_inputs(dir, inputs) {
             Ok(dirty) if dirty.is_empty() => Ok(commit::head(dir)),
             Ok(dirty) => {
                 eprintln!(
@@ -189,10 +192,23 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         eprintln!("assay: {}: unreadable", spec.display());
         return REFUSED;
     };
-    let (shared, laws) = (
+    let mut texts = [
+        Some(doc),
         read(&spec.with_file_name(SHARED_HALF)),
         read(&spec.with_file_name(LAWS_HALF)),
-    );
+    ];
+    let written = match &ask.mode {
+        Mode::Price(asked) => match price::rescope(&mut texts, asked) {
+            Ok(written) => written,
+            Err(why) => {
+                eprintln!("assay: {}: {} {why}", spec.display(), asked.command);
+                return REFUSED;
+            }
+        },
+        _ => None,
+    };
+    let [doc, shared, laws] = texts;
+    let doc = doc.unwrap_or_default();
     let lossy = |s: Option<&std::ffi::OsStr>| {
         s.map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_default()
@@ -212,10 +228,11 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         changes: Vec::new(),
     };
     let out = out.unwrap_or_else(|| {
-        let dir = if ask.mode == Mode::Staged {
-            format!("{stem}.staged")
-        } else {
-            stem.clone()
+        // A price's modules and the instances its solves store stay where no other pass looks.
+        let dir = match ask.mode {
+            Mode::Staged => format!("{stem}.staged"),
+            Mode::Price(_) => format!("{stem}.price"),
+            _ => stem.clone(),
         };
         internal_tooling::target_dir().join("alloy").join(dir)
     });
@@ -282,10 +299,10 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         Err(why) => return reporter.emit(runner_failed(fields, &why), RUNNER_FAILED),
     };
     let lock_path = spec.with_file_name(format!("{stem}{LOCK_SUFFIX}"));
-    let committed_text = if ask.mode == Mode::Staged {
-        staged(&lock_path)
-    } else {
-        std::fs::read_to_string(&lock_path).ok()
+    let committed_text = match ask.mode {
+        Mode::Staged => staged(&lock_path),
+        Mode::Price(_) => None,
+        _ => std::fs::read_to_string(&lock_path).ok(),
     };
     let committed = match committed_text.as_deref().map(lock::parse) {
         None => Vec::new(),
@@ -305,7 +322,11 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
     let measured_before = std::fs::read_to_string(&measured_path)
         .map(|t| measured::parse(&t))
         .unwrap_or_default();
-    let mut caps = match super::tier::with_overrides(ask.tier.caps(), &ask.caps) {
+    let caps = match ask.mode {
+        Mode::Price(_) => price::caps(&ask.caps),
+        _ => super::tier::with_overrides(ask.tier.caps(), &ask.caps),
+    };
+    let mut caps = match caps {
         Ok(caps) => caps,
         Err(why) => {
             eprintln!("assay: {why}");
@@ -459,6 +480,16 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
     }
     if let Some(share) = share {
         return partial(ran, share, &stem, commit, caps, &ask.partials, began);
+    }
+    if let Mode::Price(asked) = &ask.mode {
+        return price::record(&price::Priced {
+            spec: spec_path,
+            asked: asked.clone(),
+            written,
+            commit: commit.unwrap_or_default(),
+            caps,
+            rows: ran.rows,
+        });
     }
     let rows = ran.rows;
     let judged: Vec<(Standing, Option<&Row>)> = rows

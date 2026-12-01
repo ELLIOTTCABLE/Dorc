@@ -54,6 +54,7 @@ fn main() -> ExitCode {
         Some("doctor") => doctor::run(args.get(1..).unwrap_or_default()),
         Some("alloy") => alloy_jvm::runner::run(args.get(1..).unwrap_or_default()),
         Some("assay") => assay::run(args.get(1..).unwrap_or_default()),
+        Some("assay-price") => assay::price::request(args.get(1..).unwrap_or_default()),
         Some("exclusive") => exclusive::run(args.get(1..).unwrap_or_default()),
         // The rendered inventory only; the GATE is `xfail_census_is_coherent` in the lib, and this
         // shares its one renderer rather than re-deriving the screen.
@@ -68,7 +69,8 @@ fn main() -> ExitCode {
             );
             eprintln!(
                 "tasks: hook-selftest, prose-census, coverage, bless, livetest, baselines, \
-                 preflight, gate-floor, doctor, xfail-census, fmt-detached, docids, slugs, assay, exclusive"
+                 preflight, gate-floor, doctor, xfail-census, fmt-detached, docids, slugs, assay, \
+                 assay-price, exclusive"
             );
             ExitCode::from(2)
         }
