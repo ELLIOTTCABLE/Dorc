@@ -59,15 +59,14 @@ official tier allows a command 7200 CPU seconds, the first sparing command runs 
 document's six atoms, and two laws still run at five for cost alone, the second sparing command
 and the persistence law (`30Z:bound-lowering-needs-the-human`). The committed locks hold the
 raised laws at that ceiling: the unequal-depth law has no counterexample, and seven kills of
-`311w` find no world where each expects one (`notes/316c` says why for each). A law at the shared scope sees at
-most six statements in force, and two laws that the locks hold green have a counterexample at
-five atoms and twelve statements: the region law (`311:2.9`) and the untouched-route law
-(`311:3.3`). `notes/316c` holds both worlds, a probed repair for each, and why each kill that
-finds no world finds none; nothing in `specs/` is changed for them, and each is the human's to
-rule. Assay now gives a book only its own words (`notes/30Y` § 2.3), which moves every book
-row's key and takes `two_files_one_filesystem` back under what Alloy translates; the committed
-lock of `311w` predates that, holds that book's five rows as errors, and is owed an official
-pass for every book row. The
+`311w` find no world where each expects one (`notes/316c` says why for each). A law at the
+shared scope sees at most six statements in force, so each of eight soundness laws has a second
+command at five atoms and twelve statements. Six are green there. Two return a counterexample
+that the locks accept as stated laws not yet true: the region law (`311:2.9`) and the
+untouched-route law (`311:3.3`). `notes/316c` holds both worlds and a probed repair for each;
+the repairs are design acts and are the human's to rule. Assay gives a book only its own words
+(`notes/30Y` § 2.3), and every book of `311w` is green, `two_files_one_filesystem` included.
+The locks are current with the text. The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
