@@ -361,8 +361,13 @@ the license-contamination map. Cross-references are `docID:slug`.
   `311:3.6`, two new holes), with the three-lane review of those edits and what it changed;
   runtime order, arrivals, and the two runs of a book and its plan (§ 5 to § 11); the closure
   `:identified-in nothing-else` (§ 12 to § 14); the effects closures, promise against bet, and a
-  closure written as what is outside it (§ 15 to § 17); and a book that outgrew what Alloy
-  translates (§ 19).
+  closure written as what is outside it (§ 15 to § 17); a book that outgrew what Alloy
+  translates (§ 19); and a reading survey of the r27 to r30 designs against the model, with the
+  positions the human typed in it and one tabled question, who can strengthen another author's
+  names (§ 20).
+  **`plans/317`** is the register of ops mechanisms that the identity model does not hold (loads
+  chosen while the book runs, concurrency that the shell starts, effects that land later, order
+  that only an author could tighten); it rules nothing and schedules nothing.
   **`notes/316a`** is the ledger of the checking-speed arc that ran beside it: the solver
   rulings and the move to glucose, what the locks held, where an official pass spends its time,
   the unoptimized solver libraries Alloy ships for Linux and macOS and the build from pinned
