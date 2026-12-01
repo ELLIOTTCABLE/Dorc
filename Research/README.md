@@ -371,7 +371,9 @@ the license-contamination map. Cross-references are `docID:slug`.
   **`notes/316a`** is the ledger of the checking-speed arc that ran beside it: the solver
   rulings and the move to glucose, what the locks held, where an official pass spends its time,
   the unoptimized solver libraries Alloy ships for Linux and macOS and the build from pinned
-  source that replaces them, shards, and CI's limits.
+  source that replaces them, shards, CI's limits, the caps priced and three laws raised, the
+  other hardware that was weighed and turned down, and a measurement that translation is now
+  most of a solve.
   **`notes/316c`** is the ledger of an autonomous diagnosis of the commands the locks hold as other
   than green: a law at the shared scope sees six statements; the region law and the
   untouched-route law each have a counterexample at twelve; why each kill that finds no world
