@@ -63,14 +63,6 @@ it, and `notes/312f` § 12 is the path the human acked for it (park, firm the id
 the effect world in a time box, else take the floor and freeze). `plans/317` registers the ops
 mechanisms the model leaves out.
 
-Two sibling identity conductors hold unmerged specification edits (2026-11-30), each in its
-worktree under `.tmp/trees/`: `ai/r31-identity-two-runs-conductor` (on the `ai/main` tip; the
-book against the plan, the removed-site hole, a writer's stale entry) and
-`ai/r31-identity-sittings-conductor` (77 commits behind `ai/main`; a statement's third result
-and the effects closures). Both move the fences `notes/316` describes, so read the branch
-before trusting a hole count here. CI's `rust` and `translate` jobs fail on every run for causes
-outside the identity arc (`notes/316` § 8).
-
 The assay progress lane (`notes/30Yg`, Fable conductor) folded into `ai/main` the evening of 2026-09-29
 with both gate legs green, in two folds: a `--check`/`--write` reports itself on stderr as
 `tracing` events (a begin line, a plan line, each fresh solve's start, translation, five-minute
