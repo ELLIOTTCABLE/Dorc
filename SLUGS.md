@@ -554,7 +554,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-read-set-closure
 - defined: —
-- cited: 27Xf 311 311a AID-NEEDS ANALYZER-NEEDS (8)
+- cited: 27Xf 311 311a 316 AID-NEEDS ANALYZER-NEEDS (9)
 
 ## an-redirection-effect
 - defined: —
@@ -4017,7 +4017,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-cells-sparing-or-freshness
 - defined: —
-- cited: 311 312cg 312f 315 (13)
+- cited: 311 312cg 312f 315 316 (14)
 
 ## hold-cross-world-entry-cost
 - defined: —
@@ -5053,7 +5053,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 30S:model-pin-or-sever-composition
 - defined: Research/plans/30S-environment-identity-and-vouch-envelopes.md:66 — — a site below a book env-delta is probeable iff
-- cited: 311 (1)
+- cited: 311 316 (2)
 
 ## model-seams-are-one-bundle
 - defined: —
@@ -6176,7 +6176,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 311u:refuted-parent-partitions-its-children
 - defined: Research/notes/311u-refuted-shapes-register.md:204
-- cited: 311 312cg (2)
+- cited: 311 312cg 316 (3)
 
 ## 311u:refuted-read-side-shared-level-exclusion
 - defined: Research/notes/311u-refuted-shapes-register.md:315
@@ -6515,7 +6515,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## res-the-destination-denotes-a-resolution-cell
 - defined: —
-- cited: 26Ob 311 (2)
+- cited: 26Ob 311 316 (3)
 
 ## 28P:res-the-file-test-head-reads-program-text
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:622
@@ -6858,7 +6858,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-availability-is-universal
 - defined: —
-- cited: 28Q 28Rf 311 (5)
+- cited: 28Q 28Rf 311 316 (6)
 
 ## 271:rul-axis-vocabulary-v1
 - defined: Research/plans/271-block-settle-rulings-ledger.md:106 — (task 4; 2026-07-10; typed)

@@ -1301,3 +1301,108 @@ measured.
 - **[TYPED]** on the status document: "I don't like churn-y counts"; "please *remove* counts that
   will simply continue to churn and be out-of-date. Only *important* things new conductors need to
   know about your work."
+
+## § 20-a-survey-of-the-earlier-designs-against-the-model
+
+2026-11-30 to 12-01, a Fable 5.2 conductor, the human present. A reading survey of the designs of
+r27 to r30 against `specs/311-identity.assay.md`, with no fence edit and no solver run. Every
+conductor line is hand reasoning from the fences and is unacked unless a human line beside it says
+otherwise.
+
+### § 20.1-what-was-changed
+
+- `specs/311-identity.assay.md` § 4.2 gains one entry, for `plans/28Q` § 0 and § 3. **[TYPED]** "you
+  may promote your 'candidate' item to a normal entry".
+- Each document under `plans/` and `notes/` that § 4.2 names carries one fixed banner that points
+  at § 4.2. **[TYPED]** ""Only notes/ and plans/" seems like a good line".
+- Seven seats of the specification carry one commentary line each: a fence name, then the slugs
+  of the product statements behind it. **[TYPED]** "an index of holes is a todo list, and todo
+  lists have served this project poorly. Instead, I'd only annotate the *actual source-code
+  holes* with pointers".
+
+### § 20.2-positions-the-human-typed
+
+- On sparing. **[TYPED]** "*sparing at all ever* is not toy-tier, but the idea of a 'whole book' /
+  arbitrary-external-command, real-world, sparing is." **[HUMAN]** sparing stays real for three
+  shapes: simple or wholly Dorc-owned infrastructure; the early part of a book; internal tools
+  whose owner can meet a total model.
+- On the flag. **[TYPED]** "I believe "DISJOINT is consumed only under the flag." to only be a
+  temporary/floor state in the spec"; "*some* disjointness must eventually become genuinely
+  expressible in net / in simple books." **[CONDUCTOR]** this agrees with `313e` § 1 and with § 16
+  here; the fences hold the flag as the first conjunct of `sparedBy`.
+- On the vouch. **[TYPED]** "there *epistemically cannot be* a completeness burden against the
+  world. it's impossible."; "that's probably, basically, a hole in 311". The sentence concerned is
+  the truth of a verdict fact in `311:2.5-may-read-the-readset`.
+- On two cells of one MParent, which cannot separate today
+  (`312cg:hold-cells-sparing-or-freshness`). **[TYPED]** "I believe this mostly needs to be sat in
+  thorough detail, with/alongside 312f-identity-effects-sittings. This entire category of
+  sparing-killing is a bit incoherent and overly-broad".
+- On a wrapper's two statements. **[TYPED]** ""I lend A" is always a 'promise' in our current
+  terminology; "I lend nothing else besides what I just said" is the bet."
+- On where an opinion about identity may live. **[TYPED]** "*engine* holds no identity, but
+  *stdlib* certainly can."; "We don't get to be opinionated until stdlib, and even then we have a
+  lot of care to take." **[HUMAN]** two layers: how exactly the model handles rootness that a user
+  supplies, down to a worst case that withholds nearly every elision; then how far a standard
+  library unlocks value with assumptions that fit most users.
+- On a switch. **[TYPED]** "I *think* the engine shouldn't have branching that changes what e.g. a
+  warrant authorizes, which kinda leaves the only option for a flag or config to do is to *change
+  which warrant is sitting there*". Not a ruling.
+- On values. **[TYPED]** "Bog-standard shell analysis gets us strings, strings feed into a robust,
+  rich, thoroughly-tested identity-model, mapped onto carefully-constructed user-speech."; "I'm
+  fine with that seam."
+- On transport. **[TYPED]** "'network in general' is outside 311, but not necessarily outside
+  Alloy."
+
+### § 20.3-findings-the-human-read
+
+All **[CONDUCTOR]**.
+
+- `fnd-one-stdlib-boot-is-two-sorts` — a per-boot identifier and a machine identifier are two
+  rows of `26Ob:10e-witness-inventory-and-identity-classes`, with two horizons: a snapshot
+  restored twice, and a cloned image. **[TYPED]** "a fantastic note, I'm squirreling that away."
+- `fnd-two-locks-hold-sibling-cells` — nothing warrants that two cells of one declarer are two
+  things; and a write to one cell compares UNKNOWN with the MParent that both share, so the token
+  rule of `311:3.3-invalidation-three-mutator-species` makes the other stale. The second is the
+  item of `312f` § 12. A cell's MKey holds no value that its MParent issues.
+- `fnd-a-key-built-from-a-capture-rests-on-a-read` — the bytes of an MKey that a captured value
+  supplied rest on a read, and no rule makes that MKey stale when the read is disturbed. The value
+  plane's own rule covers the case today, outside the specification.
+- `fnd-three-designs-meet-at-the-lookup-read-set` — `30S:model-pin-or-sever-composition`,
+  `26Ob:res-the-destination-denotes-a-resolution-cell`, and `ANALYZER-NEEDS:an-read-set-closure`
+  each state what a lookup read. The fences hold that as one uninterpreted relation, and an open
+  read set makes every MResolution through it stale after any write.
+- `fnd-the-reboot-and-the-creation-are-in-the-first-hole` — a transit verb writes the MKey that
+  it names, or makes an MKey that MRefers to nothing come to MRefer
+  (`311w:3.3.2-a-book-a-reboot-between-two-reads`). The removed-site persistence law is the
+  soundness half of `28Q:rul-availability-is-universal`.
+- `fnd-the-fixed-dimension-list-closed-a-negative` — with the four dimensions of `plans/27C`, a
+  wrapper's "only the user changes" was a finite list. With no engine list, the same sentence is
+  the closure of `311:3.4-entry-and-lends`.
+
+### § 20.4-who-can-strengthen-another-authors-names
+
+Put by the human, tabled, and ruled by nobody.
+
+- **[TYPED]** "warrants are static, issued at the time the type is created". **[HUMAN]** the ssh
+  author binds a hostname and cannot promise that two hostnames are two machines; a Kubernetes
+  author knows that two nodes of one cluster are two machines and does not know that ssh exists.
+  The same shape as an admin whose own DNS zone holds one registration for each name.
+- **[CONDUCTOR]** in the fences, `compare()` carries a DISJOINT across a SAME, so a statement that
+  the entered thing is a given node would be enough. Nobody can make it: a MCorrespondence is
+  closed to the owner of either MScheme (`311:2.7-corresponds-across-a-transition`), and the
+  upward lookup of `311:2.10-places-the-upward-lookup` gives containment only.
+- **[CONDUCTOR]** proposed, a lookup that any author publishes and that runs inside the entered
+  context. **[TYPED]** "I think you broke referential agnosticism a bit." And of a new entry point:
+  "I wouldn't say it's off the table, exactly".
+- **[CONDUCTOR]**, at the human's request, shapes that such a lookup does not reach: a path on a
+  filesystem with no hard links, a package name in a repository with no `provides`, a login name in
+  one directory realm, a hostname in one zone, a container name under one daemon, a device name in
+  one volume group, a resource name in one account. In each, the party who knows describes the
+  MParent instance in which the names are looked up. Of the warrants, only `:aliases-nothing-else`
+  is declared for a store instance by its describer; the two lookup warrants are declared on a
+  shape by the MScheme's owner. Not of this shape: a statement that a lookup's answer does not
+  change; two vocabularies over one cell; `:observer-independence` of an MSort that the owner never
+  heard of. A neighbour is refuted (`311u:refuted-parent-partitions-its-children`).
+- **[TYPED]** "I'm not acking your read, but it's certainly interesting."
+- **[HUMAN]** standing beside it: `312f` § 11 (store-side responsibility for naming effects) and
+  the questions of `312f` § 13.4.
