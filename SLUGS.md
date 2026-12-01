@@ -13,6 +13,10 @@ defined. Advisory `near:` lines (pointers to related discussion that does not ci
 are NOT generated yet — the seam exists but no embedding backend is wired. When one lands, a
 row's `near:` line refreshes only when that row's other lines change.
 
+## a-binary-reads-environment-you-cannot-see
+- defined: —
+- cited: 311 311l Research/GOTCHAS Research/notes/312b-exercises/an-emulated-authority-presents-the-real-id (5)
+
 ## cli/AGENTS:a-case-is-a-shell-session
 - defined: spike/crates/cli/AGENTS.md:336 — (`30X` §5) — a loom's replay is a POSIX shell session: its `$` lines
 - cited: 30Xa (1)
@@ -37,9 +41,17 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 30Rk (1)
 
+## a-name-is-not-a-target-over-time
+- defined: —
+- cited: 311 312ca Research/GOTCHAS (3)
+
 ## core/AGENTS:a-record-says-what-its-population-holds
 - defined: spike/crates/core/AGENTS.md:133 — (the `30Nd` meaning-audit) — the census proves
 - cited: 30N 30Nd 30Qa 30Qd (5)
+
+## a-recreated-name-is-a-new-referent
+- defined: —
+- cited: 311 311u 312ca Research/GOTCHAS (4)
 
 ## aid/AGENTS:a-registry-row-need-not-mint-a-span
 - defined: spike/crates/aid/AGENTS.md:128 — — a seat may read registry words as PLAIN TEXT
@@ -142,7 +154,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ack-cross-world-wall-is-the-floor
 - defined: —
-- cited: 04 26Ob 311a 311c 312a 312b 315 (12)
+- cited: 04 26Ob 311 311a 311c 312a 312b 315 (13)
 
 ## ack-entered-kind-is-declared-never-host
 - defined: —
@@ -470,7 +482,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-backing-selfframing
 - defined: —
-- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch ANALYZER-NEEDS (13)
+- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch ANALYZER-NEEDS (14)
 
 ## an-claim-tier
 - defined: —
@@ -499,6 +511,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## an-env-identity-carriage
 - defined: —
 - cited: 30S 310 ANALYZER-NEEDS ORACLE_PROVIDES (4)
+
+## an-env-variable-selects-the-referent
+- defined: —
+- cited: 311 311l 312ca Research/GOTCHAS Research/notes/312b-exercises/an-emulated-authority-presents-the-real-id Research/notes/312b-exercises/containment-by-path-prefix-lies (8)
 
 ## an-host-capability-handshake
 - defined: —
@@ -789,6 +805,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## ask-wall-narration-ratify-or-mint
 - defined: —
 - cited: 307 (1)
+
+## ask-what-a-reference-rests-on
+- defined: —
+- cited: 311 316 (2)
 
 ## 28I:ask-why-carries-risk-flag-or-reads-receipt
 - defined: Research/notes/28I-webhost-redline-extraction.md:39 — (--WONDER, needs the human):
@@ -1193,7 +1213,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## comp-backing-detector
 - defined: —
-- cited: 30T 310 ORACLE_PROVIDES ROADMAP (6)
+- cited: 30T 310 311 ORACLE_PROVIDES ROADMAP (7)
 
 ## comp-channel-relative-speech
 - defined: —
@@ -3757,7 +3777,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## FORFEITS:forfeit-no-host-merging
 - defined: FORFEITS.md:109 — — RULE (`28Q` §3): host identity never merges at v0
-- cited: 26Lb 26M 26Ob 310 311a (5)
+- cited: 26Lb 26M 26Ob 310 311 311a (6)
 
 ## FORFEITS:forfeit-plain-sh-inclusion-analysis
 - defined: FORFEITS.md:53 — — RULE (`30P:principle-book-code-source-is-inclusion`,
@@ -4086,6 +4106,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## spike/AGENTS:identity-declared-never-inferred
 - defined: spike/AGENTS.md:519 — — the engine parses NO tool argv; the
 - cited: 26G 28K 30P 30Qb 30T ORACLE_PROVIDES Research/notes/r26-glue-strawmen/userdata-boothook-web.note analysis/AGENTS oracle/AGENTS (10)
+
+## identity-tokens-have-clone-horizons
+- defined: —
+- cited: 311 311l 311u 312ca Research/GOTCHAS Research/notes/312b-exercises/a-copy-takes-the-originals-name (7)
 
 ## idiom-demand-guard
 - defined: —
@@ -5017,6 +5041,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 30S:model-pin-or-sever-composition
 - defined: Research/plans/30S-environment-identity-and-vouch-envelopes.md:66 — — a site below a book env-delta is probeable iff
+- cited: 311 (1)
 
 ## model-seams-are-one-bundle
 - defined: —
@@ -5358,7 +5383,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## open-bound-token-same-across-chains
 - defined: —
-- cited: 311a 311b 311c (6)
+- cited: 311 311a 311b 311c (7)
 
 ## open-cell-granted-acquire-ux
 - defined: —
@@ -5430,6 +5455,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## ord-the-wrongness-criterion-before-any-licence-result
 - defined: —
 - cited: 314 314a (2)
+
+## ord-whether-a-facts-dependence-is-a-closure-before-the-flag
+- defined: —
+- cited: 311 314 (3)
 
 ## order-is-carried-not-respelled
 - defined: —
@@ -6297,7 +6326,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## req-verdict-marks-every-read-cell
 - defined: —
-- cited: 30T 311c ORACLE_PROVIDES (4)
+- cited: 30T 311 311c ORACLE_PROVIDES (5)
 
 ## req-wall-narrative-gains-region
 - defined: —
@@ -6396,13 +6425,17 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/28K-oracle-loading-and-resolution.md:354 — — `[ "$(uname)" = … ] && . mac-oracles.sh` forks the
 - cited: 28M 28Q 28Ra 28Re (5)
 
+## res-host-identity-wants-resolve
+- defined: —
+- cited: 28Q 28Rf 311 (4)
+
 ## 28O:res-in-book-survival-roles-not-lifted
 - defined: Research/notes/28O-oracle-loading-build-ledger.md:545
 - cited: 28P (1)
 
 ## res-incarnation-correlation-door
 - defined: —
-- cited: 26Ob 28Q 28R 28Re 28Rf 311c ROADMAP (11)
+- cited: 26Ob 28Q 28R 28Re 28Rf 311 311c ROADMAP (12)
 
 ## 28P:res-instrument-lanes-stay-ambient
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:271
@@ -8282,7 +8315,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 30S:rul-transport-wall-alone-is-banned
 - defined: Research/plans/30S-environment-identity-and-vouch-envelopes.md:61 — — the fence may never ship as the whole
-- cited: 312cb (1)
+- cited: 311 312cb (2)
 
 ## rul-tree-render-is-a
 - defined: —
@@ -8528,6 +8561,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## rule-incarnation-continuity-semantics
 - defined: —
 - cited: 26M 30O ROADMAP (4)
+
+## rule-inherit-or-top-with-sentinel
+- defined: —
+- cited: 311 311a 311c (4)
 
 ## rule-no-privilege-order
 - defined: —

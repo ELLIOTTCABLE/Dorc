@@ -1183,6 +1183,8 @@ replaced (`notes/312d` § 7).
 
 `:root` fails for cloned identifiers. The MParent's type varies per shape: an ext4 filesystem in the MRoute, an NFS filesystem in a host, a tmpfs in a boot.
 
+`DeclaresRoot`: `311a:open-bound-token-same-across-chains`, `316` § 16, `GOTCHAS:identity-tokens-have-clone-horizons`, `28Q:res-host-identity-wants-resolve`, `FORFEITS:forfeit-no-host-merging`.
+
 ### § 2.3-aliases-nothing-else-the-store-warrant
 
 The warrant is self-knowledge: whether another store aliases this one is not claimed, since
@@ -1333,6 +1335,8 @@ conductor's reading, not acked, not authoritative, held only until acked or repl
 (`notes/312d` § 7).
 
 A may-read entry above the leaf: a loop-backed filesystem's state lives in a file of the outer filesystem, and `dd` over the image rewrites every inner fact. A shared entry: two observers' writability cells share the file's mode.
+
+`isTrue[VerdictFact]`: `ANALYZER-NEEDS:an-backing-selfframing`, `30T:req-verdict-marks-every-read-cell`, `30T:comp-backing-detector`, `314:ord-whether-a-facts-dependence-is-a-closure-before-the-flag`.
 
 ### § 2.6-may-write-the-writeset
 
@@ -1607,6 +1611,8 @@ conductor's readings, not acked, not authoritative, held only until acked or rep
 > A may-read entry that names an MKey of another MWorld enters rule 4 where a write in that MWorld collides with the entry (2.5-may-read-the-readset).
 
 Without the exclusion of containers at or above the shared level, a filesystem's entailment, which names its disk, would make two files in one filesystem collide through it. Examples of the entailment: a package's postinst enabling its unit, a restart killing a main process.
+
+`sparedBy`, the flag: `313e` § 1, `314:ord-whether-a-facts-dependence-is-a-closure-before-the-flag`, `316` § 16, `USER_STORY.md` (the bought unsoundness).
 
 ### § 2.7-corresponds-across-a-transition
 
@@ -2579,6 +2585,8 @@ checker does not reach it.
 
 Routing mutations: a mount, a symlink replacement, a rename, a user added, a hostname change, a write to any environment variable, cwd, or configuration a lookup reads. `userdel alice; useradd alice` invalidates every MResolution of the old MKey. Lifecycle mutations: a reboot, a re-provision; the MRoot-adjacent MKey they write is a boot's or a tenure's.
 
+`lookupReadSetOpen`: `30S:model-pin-or-sever-composition`, `30S:rul-transport-wall-alone-is-banned`, `GOTCHAS:an-env-variable-selects-the-referent`, `GOTCHAS:a-binary-reads-environment-you-cannot-see`.
+
 ### § 3.4-entry-and-lends
 
 Dynamic binding: `parameterize`, `fluid-let`.
@@ -2681,6 +2689,8 @@ authoritative, held only until acked or replaced (`notes/312d` § 7).
 > The wrapper author then declares the guest-insensitive default and supplies a policy read that declines on departure.
 
 Examples: a chroot lends a mount namespace. `sudo -u` lends a user. `ip netns exec` lends a network namespace. A lend that depends on the guest: sudoers matches the guest command.
+
+`inherits`, a wrapper that replaces the world: `311a:rule-inherit-or-top-with-sentinel`, `26Ob:ack-cross-world-wall-is-the-floor`.
 
 ### § 3.5-committee-law-and-attribution
 
@@ -2909,6 +2919,8 @@ sparing test has the same gap as the rules: it compares a writing MSite's entrie
 knew them, and never asks whether an entry is stale at that MSite. The second question is ruled,
 and 3.3.2-a-writer-whose-own-lookup-is-stale holds the rule; the hole stands until the fences
 hold it.
+
+`hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: `316:ask-what-a-reference-rests-on`, `28Q:res-incarnation-correlation-door`, `GOTCHAS:a-recreated-name-is-a-new-referent`, `GOTCHAS:a-name-is-not-a-target-over-time`.
 
 ## § 4-relation-to-other-documents
 
