@@ -358,7 +358,11 @@ the license-contamination map. Cross-references are `docID:slug`.
   opens 311; 311 keeps its definitions, laws, premise twins, and hole predicates.
   **`notes/316`** is the identity sittings ledger from 2026-11-28: the cell hole closed (a cell's
   declarer answers for its oneness); logical time indexed (instants, the persistence law of
-  `311:3.6`, two new holes), with the three-lane review of those edits and what it changed.
+  `311:3.6`, two new holes), with the three-lane review of those edits and what it changed;
+  runtime order, arrivals, and the two runs of a book and its plan (§ 5 to § 11); the closure
+  `:identified-in nothing-else` (§ 12 to § 14); the effects closures, promise against bet, and a
+  closure written as what is outside it (§ 15 to § 17); and a book that outgrew what Alloy
+  translates (§ 19).
   **`notes/316a`** is the ledger of the checking-speed arc that ran beside it: the solver
   rulings and the move to glucose, what the locks held, where an official pass spends its time,
   the unoptimized solver libraries Alloy ships for Linux and macOS and the build from pinned

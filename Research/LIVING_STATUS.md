@@ -34,8 +34,8 @@ The identity sittings run in `notes/316` (Fable conductors, on `ai/main`, from 2
 cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
 sentence). Logical time is in the fences from 2026-11-29 (`notes/316` § 3 and § 4): what an MKey
 MRefers to is indexed by instant (the probe and the MExecutions, `311:1.11.3`), every earlier law
-is asked at each instant, and `311:3.6` holds the law across instants, with two holes;
-ten holes remain. Runtime order is in
+is asked at each instant, and `311:3.6` holds the law across instants, outside its own held
+holes. Runtime order is in
 the fences too (`notes/316` § 6): an MExecution holds what it writes, the engine reads its own
 order over MSites (`mayExecuteBefore`, an engine's axiom, `311:3.3`) and not the book's. An
 instant also holds the MSites that the shell arrives at there and does not execute (`skipped`,
@@ -43,14 +43,27 @@ instant also holds the MSites that the shell arrives at there and does not execu
 persistence law is asked at each, so a loop and a removed command are both inside it. A writing
 MSite whose own lookup is stale is ruled and not in the fences: `311:3.3.2` is the rule as
 normative prose, `311w:3.6.3` pins a world that the fences spare wrongly, and the second hole of
-`311:3.6` stands until an encoding of the rule finishes solving (`notes/316` § 10). Four design
-questions stay held (`notes/316` § 4.4 and § 7.3, less the two that § 9 and § 10 rule). Assay's harness field for book order is `sitesBefore`, and a book may hold
+`311:3.6` stands until an encoding of the rule finishes solving (`notes/316` § 10). Design
+questions stay held (`notes/316` § 4.4 and § 7.3, less the two that § 9 and § 10 rule). The
+walk's DISJOINT at unequal depth now needs the closure `:identified-in nothing-else` on the
+shallower top (`311:2.2`, `311:3.2`; `notes/316` § 12 to § 14), and what a write affects is
+closed under chains (`311:1.1`; `notes/316` § 15). A statement that closes a list ("and nothing
+else") is written with a function `outside`, what the statement says does not exist, and is true
+when nothing is outside; the two effects closures have that form, and a later sitting gives it
+to each other closure it works, so that a rule which sorts a lost bet from a broken promise
+reads `outside` and edits no statement (`311` Conventions; `notes/316` § 16 and § 17, where
+"promise" and "bet" are vocabulary of the sittings only and the laws name no flag). Two things
+are known broken or unmeasured and a successor takes both (`notes/316` § 17 to § 19): the book
+`two_files_one_filesystem` errors, since assay gives every book an atom for every word of the
+whole tests document and a newer book's words took this book's universe past what Alloy
+translates; and `law_disjoint_is_sound_at_unequal_depth` does not finish at its written scope.
+The human's lean for both is tooling and more CI time before any smaller scope. Assay's harness field for book order is `sitesBefore`, and a book may hold
 a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those arcs are closed
 (`notes/316` § 8 and § 11); the persistence law carries a cost cap of three MSites and four instants
 that the human means to review with every other such cap (`notes/316` § 7.4,
-`30Z:bound-lowering-needs-the-human`). The edits of `notes/316` § 9 to § 11 moved
+`30Z:bound-lowering-needs-the-human`). The edits of `notes/316` § 9 to § 17 moved
 every key of both identity documents after the locks were last accepted, so the locks hold the
-text before them and an official pass is owed (`notes/316` § 11). The
+text before them and an official pass is owed (`notes/316` § 11 and § 18). The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
