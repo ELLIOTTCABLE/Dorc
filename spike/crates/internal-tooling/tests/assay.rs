@@ -163,6 +163,46 @@ fn words_name_themselves_as_the_human_pictured() {
     );
 }
 
+fn shwords(module: &str) -> Vec<&str> {
+    module
+        .lines()
+        .filter_map(|l| {
+            l.strip_prefix("one sig ")?
+                .strip_suffix(" extends Shword {}")
+        })
+        .collect()
+}
+
+#[test]
+fn a_book_universe_holds_its_own_words_and_what_claims_names() {
+    // A book's universe holds what its own lines and the opened claims name, so one book's words
+    // never count toward another book's atom ceiling.
+    let out = fresh_dir("assay_two_books");
+    let run = assay(&fixture().join("two_books.assay.md"), &out);
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stdout)
+    );
+    let read = |name: &str| std::fs::read_to_string(out.join(name)).expect("module should read");
+
+    assert_eq!(shwords(&read("words.als")), vec!["drone"]);
+    assert_eq!(shwords(&read("words_low.als")), vec!["grind", "cog"]);
+    assert_eq!(
+        shwords(&read("words_high.als")),
+        vec!["whirl", "spindle", "rotor"]
+    );
+
+    // `high` loads nothing, yet `drone` counts: `claims` names it, and every book opens `claims`.
+    let low = read("book_low.als");
+    let high = read("book_high.als");
+    assert!(low.contains("exactly 3 Shword"), "{low}");
+    assert!(high.contains("exactly 4 Shword"), "{high}");
+
+    // `high` declares a sig spelled `rotor`; Alloy refuses two sigs of one name in one module.
+    assert!(shwords(&high).is_empty(), "{high}");
+}
+
 #[test]
 fn a_self_named_literal_whose_atom_another_literal_holds_refuses() {
     // `-c` names itself, and its atom `w__dash_c` joins the key space every bare name lives in,
