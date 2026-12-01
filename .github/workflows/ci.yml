@@ -17,6 +17,7 @@ env:
   CARGO_INCREMENTAL: "0"
   CARGO_TERM_COLOR: always
   # Unpinned, mise-action takes each release a day after it ships, and one of those broke `translate`.
+  # assay-price.yml carries the same pin by hand, so that a price is measured as a shard is.
   CI_MISE_VERSION: "2026.11.15"
 
 jobs:
@@ -172,6 +173,8 @@ jobs:
       matrix:
         # The shard count is this list's length (`strategy.job-total`).
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    # assay-price.yml's price jobs carry the same label by hand, so that a price is measured as a
+    # shard is.
     runs-on: &assay-runner ubuntu-24.04
     timeout-minutes: 360
     concurrency:

@@ -1,0 +1,112 @@
+# Prices what a request asks for: each entry, one written command of one spec at its written scope
+# or another, solved on a runner of its own as a shard of ci.yml's official assay pass solves, and
+# one table of every entry in the run's summary. It judges nothing and writes no lock. What a price
+# is lives in mise.toml (`ci:assay-price*`) and `Research/notes/30Y`; steps are only checkout, mise,
+# a cache, artifact transfer, and `mise run <task>` with its stdout sent where GitHub reads it.
+#
+# A push of a branch under ai/price/ prices the request committed at .github/assay-price.json on
+# that branch; ci.yml runs on ai/main and pull requests only, so a price branch starts nothing else.
+# A dispatch reaches this file only once it is on the default branch; its `request` input, spelled
+# as that file is, then stands in for the file.
+name: assay-price
+
+on:
+  push:
+    branches: ["ai/price/**"]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "A request spelled as .github/assay-price.json is; empty reads that file on the ref"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: always
+  # Equal to ci.yml's CI_MISE_VERSION by hand, so that a price is measured as a shard is.
+  CI_MISE_VERSION: "2026.11.15"
+  # Empty on a push, where the tooling reads the committed request instead.
+  ASSAY_PRICE_REQUEST: ${{ inputs.request }}
+
+jobs:
+  # A missing or malformed request fails here, naming what is wrong, before any runner solves.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      entries: ${{ steps.plan.outputs.entries }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          version: ${{ env.CI_MISE_VERSION }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: spike
+          shared-key: rust
+          save-if: false
+      - id: plan
+        run: |
+          entries="$(mise run ci:assay-price-matrix)"
+          echo "entries=$entries" >> "$GITHUB_OUTPUT"
+
+  price:
+    name: price ${{ matrix.name }}
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.entries) }}
+    # Equal to ci.yml's assay runner (`&assay-runner`) by hand, so that a price is measured as a
+    # shard is.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          version: ${{ env.CI_MISE_VERSION }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: spike
+          shared-key: rust
+          save-if: false
+      - run: mise run ci:assay-price ${{ matrix.index }}
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: assay-price-${{ matrix.index }}
+          path: .tmp/assay-price/
+          if-no-files-found: warn
+
+  table:
+    needs: [plan, price]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5.0.0
+        with:
+          version: ${{ env.CI_MISE_VERSION }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: spike
+          shared-key: rust
+          save-if: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: assay-price-*
+          merge-multiple: true
+          path: .tmp/assay-price
+      # An entry whose job left no price is a `no result` line, and fails the step.
+      - run: mise run ci:assay-price-table >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: assay-price
+          path: .tmp/assay-price/
+          if-no-files-found: warn
