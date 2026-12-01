@@ -381,3 +381,35 @@ Rulings:
   it compiling the hook tool from source, which has no prebuilt Intel macOS binary pinned.
 - With the CI-repair, macOS, and solver lanes folded and pushed, every CI job but the assay pass
   was green on Linux, Windows, and macOS (+SURE, the conductor read the run).
+
+## § 11-the-lock-under-the-new-tooling
+
+2026-11-30 and 2026-12-01; the arc's close. **[HUMAN]** the conductor was given `ai/main` and its
+push, to fold the lanes, push, and lock; with the lock landed the arc is done.
+
+All +SURE, read or compared by the conductor, over the text the logical-time and runtime-order
+sittings of `notes/316` left (37 commands in 311, 106 in 311w).
+
+- `fnd-sharded-and-unsharded-agree-on-every-row` — two official passes over that text, both on
+  the solver built from pinned source: one unsharded, one as sixteen shards and a merge. All 143
+  rows have the same result on both sides, the two timeouts included, and the same key.
+- The unsharded pass took 2 h 53 min. The sharded pass's shards took 6 to 51 minutes, planned
+  without a sidecar, and its merge under a minute.
+- `fnd-every-law-of-311-answers` — 311's 37 rows: 20 `sat`, 16 `no-counterexample`, and the one
+  accepted counterexample, `law_exclusion_readings_agree`. No row is unmeasured. The two
+  persistence laws are among the 16, at the cap `316` § 7.4 records.
+- 311w's 106 rows: 49 `sat`, 50 `no-counterexample`, five kills that find no world
+  (`kill_sparing_is_sound_finishes_entailment` and the four of § 2), and two kills that time out
+  at the ceiling on the built solver too: `kill_sparing_is_sound_supplies_parent` and
+  `kill_region_disjoint_is_sound_alias_nothing_else`.
+- The sharded pass's locks carry no platform, solver build, or timing; each sidecar holds one
+  record per locked row, every one `linux` and built from the pins. Those locks and sidecars
+  were accepted and committed.
+- `fnd-a-linux-lock-matches-by-key-on-windows` — the staged key comparison on the Windows
+  workstation found no key differing from the lock CI wrote on Linux.
+- `fnd-the-first-wholly-green-run` — the CI run on the commit that carries those locks ended
+  green in every job, the assay lane included: the `rust` lane on Linux, Windows, and macOS, the
+  audit, sixteen shards, and the merge. With the sidecar's timings to plan from, its shards took
+  14 to 36 minutes, and the lane 37 minutes from start to the end of the merge.
+- The specification has moved since, so those locks describe earlier text; what the next pass
+  owes is `Research/LIVING_STATUS.md`'s to say.
