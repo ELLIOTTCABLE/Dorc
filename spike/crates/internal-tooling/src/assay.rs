@@ -22,6 +22,7 @@ mod tier;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::time::Instant;
 
 use crate::json::{Json, Value};
 use alloy::{Head, Item};
@@ -200,6 +201,7 @@ struct Ask {
     merge: bool,
     /// Where `--shard` writes its partial and `--merge` reads them all.
     partials: PathBuf,
+    began: Instant,
 }
 
 /// Assay's own arguments, and the runner caps after its `--`.
@@ -230,6 +232,7 @@ pub(crate) fn run(args: &[String]) -> ExitCode {
         report: report::Sink::Stdout,
         merge: false,
         partials: PathBuf::new(),
+        began: Instant::now(),
     };
     let mut json = None;
     let mut quiet = false;
@@ -475,7 +478,8 @@ caps, after a second --:
   --timeout <s>                wall-clock per command; alone, the CPU cap becomes it too
   --heap <MB>                  each child JVM's heap
   --procs <n>                  processors each child JVM may use
-  --batch-timeout <s>          wall-clock for the whole pass; later commands get what is left, or none
+  --batch-timeout <s>          wall-clock for the whole run, every document named; later commands get
+                               what is left, or none
   --children <n>               child JVMs solving at once (official default: 1 to 4, as RAM allows)
 ";
 

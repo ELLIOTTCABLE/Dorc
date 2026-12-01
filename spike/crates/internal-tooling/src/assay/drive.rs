@@ -89,6 +89,8 @@ pub(super) struct Job<'a> {
     pub(super) solver_build: &'static str,
     /// One shard's share of an official pass; `None` solves every unit.
     pub(super) share: Option<Share>,
+    /// When the invocation began: one batch cap bounds every document it names.
+    pub(super) began: Instant,
 }
 
 /// Rows answered so far across every child, for the `[n/total]` on each solve's end line.
@@ -440,7 +442,7 @@ fn execute(
         })
         .count();
     let deadline = job.caps.batch_s.map(|s| {
-        Instant::now()
+        job.began
             .checked_add(Duration::from_secs(s))
             .unwrap_or_else(Instant::now)
     });

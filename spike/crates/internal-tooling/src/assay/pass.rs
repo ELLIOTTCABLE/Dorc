@@ -337,6 +337,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
             stem: &stem,
             solver_build: jvm.solver_build(),
             share: None,
+            began: ask.began,
         };
         let mut adapter = match Adapter::new(&jvm, caps.machine) {
             Ok(a) => a,
@@ -394,6 +395,7 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         stem: &stem,
         solver_build: jvm.solver_build(),
         share,
+        began: ask.began,
     };
     let ran = if ask.merge {
         // The merge only parses, to recompute the plan and the keys; the parse lint's heap does.
