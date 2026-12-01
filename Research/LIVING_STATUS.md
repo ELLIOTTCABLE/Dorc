@@ -34,19 +34,23 @@ The identity sittings run in `notes/316` (Fable conductors, on `ai/main`, from 2
 cell hole of `specs/311-identity.assay.md` is closed there (a cell declaration carries a truth
 sentence). Logical time is in the fences from 2026-11-29 (`notes/316` § 3 and § 4): what an MKey
 MRefers to is indexed by instant (the probe and the MExecutions, `311:1.11.3`), every earlier law
-is asked at each instant, and `311:3.6` holds the laws across instants, with two new holes;
-eleven holes remain, and six design questions are held in `notes/316` § 4.4 and § 7.3. Runtime order is in
+is asked at each instant, and `311:3.6` holds the law across instants, with two holes;
+ten holes remain. Runtime order is in
 the fences too (`notes/316` § 6): an MExecution holds what it writes, the engine reads its own
-order over MSites (`mayExecuteBefore`, an engine's axiom, `311:3.3`) and not the book's, and the
-persistence law is asked wherever an MSite could stand, executed or not, so a loop is inside it.
-An elided command is inside it only as far as the engine's order is right for that MSite, which
-no fence can yet say (the third hole of `311:3.6`; `notes/316` § 7). Assay's harness field for book order is `sitesBefore`, and a book may hold
-a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). That arc is closed
-(`notes/316` § 8); its two persistence laws carry a cost cap of three MSites and four instants
+order over MSites (`mayExecuteBefore`, an engine's axiom, `311:3.3`) and not the book's. An
+instant also holds the MSites that the shell arrives at there and does not execute (`skipped`,
+`311:1.11.3`; `notes/316` § 9), the engine's axiom speaks of every arrival, and the one
+persistence law is asked at each, so a loop and a removed command are both inside it. A writing
+MSite whose own lookup is stale is ruled and not in the fences: `311:3.3.2` is the rule as
+normative prose, `311w:3.6.3` pins a world that the fences spare wrongly, and the second hole of
+`311:3.6` stands until an encoding of the rule finishes solving (`notes/316` § 10). Four design
+questions stay held (`notes/316` § 4.4 and § 7.3, less the two that § 9 and § 10 rule). Assay's harness field for book order is `sitesBefore`, and a book may hold
+a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those arcs are closed
+(`notes/316` § 8 and § 11); the persistence law carries a cost cap of three MSites and four instants
 that the human means to review with every other such cap (`notes/316` § 7.4,
-`30Z:bound-lowering-needs-the-human`). Those edits moved
-every key of both identity documents again, after the solver change, and neither lock holds a
-row for the new commands; the human's lean is one official pass for all of it. The
+`30Z:bound-lowering-needs-the-human`). The edits of `notes/316` § 9 to § 11 moved
+every key of both identity documents after the locks were last accepted, so the locks hold the
+text before them and an official pass is owed (`notes/316` § 11). The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
