@@ -414,7 +414,7 @@ adapter child per document (§ 3), and answer each command by the first of these
 command, its `<command>_premise` twin, and, in a book module, the book's run (in `book_corpus`,
 `book_corpus`), which is what the green needs beside it to mean anything; in `laws` a law without
 a twin is already `premise: absent`. Without a module, `--only` names the one module holding
-that command and refuses when none or several do. A targeted run checks and never writes: named
+that command and refuses when none or several do; with one, it refuses when that module holds none. A targeted run checks and never writes: named
 without a mode it is a `--check`, and `--write` with a target is a usage error.
 
 **Tiers** [ACKED; the numbers are § 3's]. `--hot` is the author's loop: cached rows, deferral,
@@ -430,6 +430,24 @@ measures one fixed share of the commands and writes a partial file, never judgin
 touching the lock, and `--official --merge` with `--check` or `--write` reads every partial,
 refuses any gap, and then judges and writes exactly as an unsharded official pass does (§ 3).
 Either flag at another tier, or with a targeted run, is a usage error.
+
+**Prices** [CONDUCTOR 2026-12-01, under the human's ruling, as relayed, that such questions go to
+CI; its uses are `316a` § 12 and `316c` § 2 and § 8]. A price answers the question a lock is too heavy for: what one command costs, and
+whether it would lock, before a full official pass. `--price [<module>.]<command>` on one document
+solves the slice a targeted run solves (the command, its premise twin, its book's run) as the
+official tier solves it, fresh, one child, under the official tier's caps unless others follow
+assay's `--`; it judges nothing. `--scope <clause>` asks the command at a clause other than the
+written one: assay puts the clause in place of the command's own in the text it read, in memory,
+before compiling, so the `expect` stays, an unscoped premise twin compiles with its law's new
+clause and is priced at it too, and nothing under `specs/` is written. A command written nowhere,
+written more than once across the document and its shared halves, or written with no clause of its
+own (a corpus check, an unscoped run), is refused (exit 2); so is a `[module.]command` the compiled
+modules do not hold, as a targeted run's is. A price reads no lock and no sidecar, compiles into
+`<stem>.price/` beside the usual out directory, so the instances its solves store are no ordinary
+pass's to replay, and refuses uncommitted input as a shard does, since every row it records names
+its commit. Its one record is a price file (§ 3), a kind the merge does not read; a price never
+reaches a lock, a sidecar, a partial, or anything an ordinary pass reads, since a row asked at
+another scope answers another question under the same `(module, name)`.
 
 ### § 2.6-lints
 
@@ -504,8 +522,12 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   `{"measured": 1, "commit", "jar", "adapter", "solver"}`, and it has one line per locked row:
   `module`, `name`, `platform` (`windows`, `linux`, or `macos`), `solver_build` (which glucose
   solved the row: `local-release glucose@<rev> alloy@<rev>` for one built from the pinned source,
-  or `jar-bundled`), and where known `wall_ms` and `solve_ms`. Both are recorded and never keyed,
-  since verdicts are platform-independent [CONDUCTOR `30Yf:key-platform-recorded-not-keyed`].
+  or `jar-bundled`), and where known `wall_ms`, `translation_ms`, and `search_ms`: the wall clock
+  of the solve, and the child's own count to the end of translation and from there to the answer,
+  split at its `translated` event, so a slow row says whether its encoding or its search is the
+  cost (a row solved without that event, or written before the split, carries neither). All are
+  recorded and never keyed, since verdicts are platform-independent [CONDUCTOR
+  `30Yf:key-platform-recorded-not-keyed`].
   Only an official `--write` writes it, the merge included, right after the lock: a row that
   pass solved fresh gets that pass's record, any other keeps its last one, and a row the lock
   dropped loses its record. Its timings are CI's locking timings and nothing to the hot loop
@@ -585,7 +607,7 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   class table, the corpus and books summaries, the lint results, and on `--check` or `--write`
   every command's row with its `premise`, `provenance` (`fresh`, `cached`, `entailed`,
   `replayed`, or `unrun`), `standing`, `expect` where the command has one, `platform`,
-  `solver_build`, `wall_ms`, `solve_ms`, and a `note` (on a timeout, how far translation got; on
+  `solver_build`, `wall_ms`, `translation_ms`, `search_ms`, and a `note` (on a timeout, how far translation got; on
   a deferral, the measurement that deferred it), then the lock's summary: the tier, the status
   (`matches`, `mismatch`, `unmeasured`, `missing`, `unreadable`, `written`, `unwritten`), and the
   rows under each standing, the `gone` rows, the official tier's `construction_disagreements`,
@@ -640,7 +662,8 @@ A free name in a `#=` that nothing declares is not a lint: it is minted as a wor
   exits 0 once its partial is written, whatever its rows say (a timeout is a completed
   measurement), 2 on a usage error, a lint, or uncommitted input, 3 when it could not run or
   write, and 75 on contention. A merge that refuses exits 2 and names what is wrong; one that
-  does not exits as the unsharded pass it stands for.
+  does not exits as the unsharded pass it stands for. A price exits as a shard does, 0 once its
+  file is written, whatever its rows say.
 
 ### § 2.8-two-examples
 
@@ -859,6 +882,27 @@ The builder has latitude on everything not marked.
   checkout computes; a missing shard is never read as `not-run`. Then the merged rows enter the
   one judging and writing path of § 2.5 and § 2.7, and a conjunction is compared with its lines
   there, whichever shards measured them.
+- **Prices** (§ 2.5). *The file* is `<repo root>/.tmp/assay-price/<stem>.<command>.<digest>.json`,
+  the command as asked and the digest over the clause asked and the caps, so a rerun replaces its
+  own, written to a temporary name first: a header (`price`, the spec, the command and clause
+  asked, the clause written where the two differ, the commit, the caps) and each row as a partial
+  carries one (the lock row, provenance, platform, solver build, `expect`, the three times, the
+  note). The header holds no share and no plan, and the merge reads no file of this kind as a
+  partial. A price prints its Markdown table on stdout, one line per row: spec, command, the scope
+  Alloy ran, the clause written, result, `expect`, phase, translation, search, and wall time,
+  clauses, primary variables, caps, platform, solver build, commit. *On CI*,
+  `.github/workflows/assay-price.yml` runs on a push of a branch under `ai/price/`, and, once on
+  the default branch, by dispatch with a `request` input that stands in for the file. A plan job
+  (`mise run ci:assay-price-matrix`) reads the request, `ASSAY_PRICE_REQUEST` where it is not
+  empty and `.github/assay-price.json` otherwise: a JSON array of entries, each naming `spec` (a
+  repository-relative document) and `command`, and at will `scope` and `caps` (`cpu`, `timeout`,
+  `heap`). It refuses an entry one hosted job cannot hold (more than 18000 s of CPU or wall clock,
+  the shard's batch, or a heap above 12288 MB) and emits one job per entry, carrying only its
+  index. Each job (`ci:assay-price <index>`) prices its entry as a shard is measured (the shard's
+  runner label and mise release, kept equal by hand; the glucose built from pins, required; one
+  child; the shard's batch) and uploads its file. A table job (`ci:assay-price-table`) writes one
+  table of every entry into the run's summary, an entry that left no file as `no result`. `ci.yml`
+  runs on `ai/main` and pull requests only, so a price branch starts nothing else.
 - **The Rust**, under `spike/crates/internal-tooling/src/`: `alloy_jvm.rs` (the JVM paths and
   their cache, the jar's and the adapter's digests, the platform name, directory arguments);
   `alloy_jvm/adapter.rs` (the child, its four verbs, budget enforcement, the compiled class);
@@ -873,7 +917,8 @@ The builder has latitude on everything not marked.
   writing); `assay/drive.rs` (the survey, slices, ordering, and the per-row decision of § 2.5);
   `assay/pass.rs` (one document's pass, the documents it opens, the report, the exit);
   `assay/shard.rs` (the plan, the partial file, the merge and its refusals); `assay/measured.rs`
-  (the sidecar);
+  (the sidecar); `assay/price.rs` (the clause put in place in memory, the price file, the table,
+  and a request's entries and matrix);
   `assay/progress.rs` (the `tracing` subscriber and the human duration); `assay/report.rs`
   (where the report goes, and the stdout summary rendered from it); `assay/commit.rs` (`HEAD`,
   and the uncommitted-input check `--write` refuses on). `json.rs` and `sha256.rs` are the
