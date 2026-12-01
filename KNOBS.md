@@ -1,8 +1,5 @@
 # Knobs (design-tension registry)
 
-> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
-> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
-
 Stable names for the **A-vs-B design-goal tensions** ("knobs") that recur across
 Dorc's research and planning. Each knob is a single shared axis with two opposed
 poles, where pursuing one pole *costs* the other. The purpose is *vocabulary*:

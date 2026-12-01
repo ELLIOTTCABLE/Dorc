@@ -1,6 +1,3 @@
-> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
-> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
-
 > Document tier: AI-written, heavily user-audited (same class as KNOBS.md — every word
 > human-reviewed before it counts; trumps the Research/ planning-ocean; changes rarely.)
 >

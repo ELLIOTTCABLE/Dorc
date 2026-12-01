@@ -50,7 +50,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Ne 30Nh (3)
 
 ## spike/AGENTS:a-section-edge-is-not-an-anchor
-- defined: spike/AGENTS.md:837 — — a variable's anchors are the bytes immediately beside
+- defined: spike/AGENTS.md:834 — — a variable's anchors are the bytes immediately beside
 - cited: 30C (1)
 
 ## a-socket-on-a-shared-mount-is-not-shared
@@ -376,7 +376,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: AGENTS AID-NEEDS (3)
 
 ## spike/AGENTS:agent-surfaces-forced-plain
-- defined: spike/AGENTS.md:1156 — (r30, measured twice) — the token-billed spam in
+- defined: spike/AGENTS.md:1153 — (r30, measured twice) — the token-billed spam in
 - cited: 307 (1)
 
 ## plan/AGENTS:aggregate-mints-carry-the-same-demand
@@ -420,7 +420,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 28D 30Vb AID-NEEDS (3)
 
 ## spike/AGENTS:ambient-dependencies-are-ordinary-shell
-- defined: spike/AGENTS.md:298
+- defined: spike/AGENTS.md:295
 - cited: 30Nh (1)
 
 ## 28U:ambiguity-fails-fast
@@ -541,7 +541,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26D (1)
 
 ## spike/AGENTS:anti-masking-tests
-- defined: spike/AGENTS.md:342 — — no test may hand-inject an observable the check itself
+- defined: spike/AGENTS.md:339 — — no test may hand-inject an observable the check itself
 - cited: 27P 28Vb 30Qc (3)
 
 ## plan/AGENTS:ap-2-runnable
@@ -867,7 +867,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30G 30I 30Ib (3)
 
 ## spike/AGENTS:background-wsl-children-outlive-taskstop
-- defined: spike/AGENTS.md:1111 — (post-mortem 2026-08-15) — stopping a
+- defined: spike/AGENTS.md:1108 — (post-mortem 2026-08-15) — stopping a
 
 ## 28P:bank-28m-stale-wording-at-merge
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:130 — — `res-28m-pre-fold-wording-is-stale` (§5.4/§6 pre-fold
@@ -917,7 +917,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 300 (1)
 
 ## spike/AGENTS:bless-honours-the-trial-filter
-- defined: spike/AGENTS.md:1211 — — the "ALL cases" above is the UNFILTERED run.
+- defined: spike/AGENTS.md:1208 — — the "ALL cases" above is the UNFILTERED run.
 - cited: 30Nc (1)
 
 ## cli/AGENTS:bless-never-first
@@ -1101,14 +1101,14 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/cli/AGENTS.md:39 — (`289:rul-arrangement-home-is-registry-plus-transcripts`) —
 
 ## spike/AGENTS:churn-avoidance-disclosure
-- defined: spike/AGENTS.md:591 — (ru-26) — any implementation shaped by a
+- defined: spike/AGENTS.md:588 — (ru-26) — any implementation shaped by a
 - cited: 27O 27P 28F 28P 30Qd 30Vd (7)
 
 ## 313c:circular-derivations-refute-the-induction
 - defined: Research/notes/313c-cut-plan-review-astra-adversarial.md:98 — — dropped. Induction over finite derivations
 
 ## spike/AGENTS:claim-tier-gating
-- defined: spike/AGENTS.md:103 — — license mints demand `ByVouch<VerdictVouch>` by value
+- defined: spike/AGENTS.md:100 — — license mints demand `ByVouch<VerdictVouch>` by value
 - cited: 26C 28F 30Nd 30Ne (4)
 
 ## core/AGENTS:claim-tier-shape
@@ -1175,13 +1175,13 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## collapse-mints-narrative
 - defined: Research/notes/28Va-aid-extraction-map.md:559 — (`AID-NEEDS:law-collapse-mints-evidence` — law slug
-- defined: spike/AGENTS.md:747 — (née collapse-mints-evidence;
+- defined: spike/AGENTS.md:744 — (née collapse-mints-evidence;
 - defined: spike/crates/aid/AGENTS.md:35 — (`AID-NEEDS:law-collapse-mints-narrative`, née
 - aka: collapse-mints-evidence
 - cited: 289 28Vb 302 307 309 30Ba 30Ne (8)
 
 ## spike/AGENTS:commit-msg-gate-is-mechanical
-- defined: spike/AGENTS.md:1188 — — hk's `commit-msg` step REFUSES a message carrying an
+- defined: spike/AGENTS.md:1185 — — hk's `commit-msg` step REFUSES a message carrying an
 
 ## comp-artifact-injectivity
 - defined: —
@@ -1216,7 +1216,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30T 310 ORACLE_PROVIDES ROADMAP (5)
 
 ## spike/AGENTS:compare-consumer-map
-- defined: spike/AGENTS.md:213 — (née ternary-compare-consumer-map; `277` §2 · `30U`) —
+- defined: spike/AGENTS.md:210 — (née ternary-compare-consumer-map; `277` §2 · `30U`) —
 - aka: ternary-compare-consumer-map
 - cited: 26Ob 311 311a 311c 312cb 312cg 315 (10)
 
@@ -1310,7 +1310,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 307c 30Xc (2)
 
 ## spike/AGENTS:context-entry-probing
-- defined: spike/AGENTS.md:261 — (`plans/27C` — THE wrapper/context spec) — a wrapped site
+- defined: spike/AGENTS.md:258 — (`plans/27C` — THE wrapper/context spec) — a wrapped site
 - cited: ORACLE_PROVIDES (1)
 
 ## context-other-lanes-must-maintain
@@ -1351,7 +1351,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/27D-block-rebuild-landings.md:291 — (HUMAN-TYPED 2026-07-17, superseding the
 
 ## spike/AGENTS:correctness-is-contract-bounded
-- defined: spike/AGENTS.md:83 — — we are exactly as correct as user-authored
+- defined: spike/AGENTS.md:80 — — we are exactly as correct as user-authored
 - cited: 26I (1)
 
 ## cr-artifact-two-funcdefs-letter
@@ -1690,7 +1690,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 28O 28U (3)
 
 ## spike/AGENTS:decline-class-emission
-- defined: spike/AGENTS.md:877 — (`27W`) — an oracle classes a deliberate decline by a
+- defined: spike/AGENTS.md:874 — (`27W`) — an oracle classes a deliberate decline by a
 - cited: 28Va 30Q ORACLE_PROVIDES (3)
 
 ## 111:deepen-domain-1
@@ -1713,7 +1713,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## defining-case-catalog
 - defined: Research/notes/28Va-aid-extraction-map.md:579 — (post-`282`-flip) — every code has exactly ONE defining case;
-- defined: spike/AGENTS.md:805 — (post-`282`-flip; loom-final as-built — `28L`/`28N`) —
+- defined: spike/AGENTS.md:802 — (post-`282`-flip; loom-final as-built — `28L`/`28N`) —
 - defined: spike/crates/aid/AGENTS.md:63 — (post-`282`-flip) — every code has exactly ONE defining case,
 - cited: 28L 28W 30Qe (3)
 
@@ -1907,14 +1907,14 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Ka 30Kb 30Mb (4)
 
 ## spike/AGENTS:diag-api-design-for-keeps
-- defined: spike/AGENTS.md:588 — — the structured diagnostic API is the ONE
+- defined: spike/AGENTS.md:585 — — the structured diagnostic API is the ONE
 - cited: 27R 27S (2)
 
 ## aid/AGENTS:diagnostic-extra-frames-are-provenance-only
 - defined: spike/crates/aid/AGENTS.md:24 — (`30I` step 6) —
 
 ## spike/AGENTS:dialect-quality-law
-- defined: spike/AGENTS.md:719 — (`276:rul-base-dialect-ruling-list`) — the dialect is
+- defined: spike/AGENTS.md:716 — (`276:rul-base-dialect-ruling-list`) — the dialect is
 - cited: 27L 28P 310 (3)
 
 ## did-aggregate-repair-remain-missing
@@ -2094,7 +2094,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 311o (1)
 
 ## spike/AGENTS:doctor-inventories-never-reaps
-- defined: spike/AGENTS.md:1264 — — `mise run doctor` is the read-only answer to
+- defined: spike/AGENTS.md:1261 — — `mise run doctor` is the read-only answer to
 - cited: 30Q 30Qd 30Vd (3)
 
 ## 215:door1-and-form
@@ -2122,11 +2122,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 24C 24I 24L (4)
 
 ## spike/AGENTS:dorc-replay-is-production-semantics
-- defined: spike/AGENTS.md:796 — — `dorc-loom` runs replayed `dorc` argv through
+- defined: spike/AGENTS.md:793 — — `dorc-loom` runs replayed `dorc` argv through
 - cited: 30Rk 30X cli/AGENTS (3)
 
 ## spike/AGENTS:dorc-sh-trio
-- defined: spike/AGENTS.md:670 — (`274` · `271:rul-dorc-prefix-head-synthesis`) — bare `sh -c '…'`
+- defined: spike/AGENTS.md:667 — (`274` · `271:rul-dorc-prefix-head-synthesis`) — bare `sh -c '…'`
 
 ## 17A:dq-entity-algebra
 - defined: Research/notes/17A-k2-type-discipline-research-plan.md:139 — — bounded, with a floor (nit-1)
@@ -2173,18 +2173,18 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 317 Research/GOTCHAS Research/notes/312b-exercises/a-copy-takes-the-originals-name (3)
 
 ## spike/AGENTS:emit-never-class
-- defined: spike/AGENTS.md:725 — — `test -a`/`-o`, and bare `set -o pipefail` on
+- defined: spike/AGENTS.md:722 — — `test -a`/`-o`, and bare `set -o pipefail` on
 - cited: 30Ne (1)
 
 ## spike/AGENTS:emitted-is-measure-once-ground-truth
-- defined: spike/AGENTS.md:1357 — (r30, closing a gap that bit three lanes) — an
+- defined: spike/AGENTS.md:1354 — (r30, closing a gap that bit three lanes) — an
 - cited: 30P 30Xa cli/AGENTS (3)
 
 ## cli/AGENTS:empty-ran-has-two-stable-spellings
 - defined: spike/crates/cli/AGENTS.md:477 — — an empty `expected.ran` exists as ONE blank line (`""`) and
 
 ## empty-world-byte-identical
-- defined: spike/AGENTS.md:258 — — with no oracles loaded, the entire algebra is
+- defined: spike/AGENTS.md:255 — — with no oracles loaded, the entire algebra is
 - defined: spike/crates/plan/AGENTS.md:195 — — no oracles loaded ⇒ output byte-identical;
 - cited: 26C 27D 27G 27K 27L 27N 27O 27P 28L 28Q 300 300a 30F 30G 30Ne 30Qb 30T 310 (21)
 
@@ -2250,13 +2250,13 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## error-authorship-tier
 - defined: Research/notes/28Va-aid-extraction-map.md:584 — (human-typed 2026-07-18) — builders mint codes and case
-- defined: spike/AGENTS.md:862 — (human-typed 2026-07-18) — builders mint codes and
+- defined: spike/AGENTS.md:859 — (human-typed 2026-07-18) — builders mint codes and
 - defined: spike/crates/aid/AGENTS.md:69 — (human-typed 2026-07-18) — builders mint codes and case
 - cited: 26H 28P 28Vb 302 307a 307b 30F 30G 30I 30Ib 30Na 30Nc 30Qb 30Qc 30Vb 30Vd 30X 30Xa (20)
 
 ## error-prose-conductor-flow
 - defined: Research/notes/27U-user-aid-build-phase.md:187 — — the three-state catalog prose protocol
-- defined: spike/AGENTS.md:917 — (`27U` §4/§5; `282`-flip retired the roster,
+- defined: spike/AGENTS.md:914 — (`27U` §4/§5; `282`-flip retired the roster,
 - cited: 28F 28L 28Va 307a 30Qb 30Xa aid/AGENTS (8)
 
 ## error-slugs-are-semantic
@@ -2288,7 +2288,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/syntax/AGENTS.md:85 — — stripped output parses and runs identically
 
 ## spike/AGENTS:execution-priority-order
-- defined: spike/AGENTS.md:65 — (IMPLEMENTATION.md) — 1. NEVER under-execute (eliding a
+- defined: spike/AGENTS.md:62 — (IMPLEMENTATION.md) — 1. NEVER under-execute (eliding a
 
 ## 286:expressions-not-concepts
 - defined: Research/plans/286-explain-teaching-surface.md:131 — — a register entry is one EXPRESSION of a concept for
@@ -2319,11 +2319,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/170-type-naming-research-plan.md:163 — — soft typing (Cartwright/Fagan); pluggable / optional types (Bracha); the stub-library
 
 ## spike/AGENTS:failure-visibility-is-a-task-flag
-- defined: spike/AGENTS.md:1175 — (r30, measured lever table in
+- defined: spike/AGENTS.md:1172 — (r30, measured lever table in
 - cited: 307 (1)
 
 ## spike/AGENTS:families-and-roles
-- defined: spike/AGENTS.md:608 — — a *family* is the name-derived set of `__role` functions
+- defined: spike/AGENTS.md:605 — — a *family* is the name-derived set of `__role` functions
 - cited: 28U (1)
 
 ## 30Ia:fault-conductor-blessed-into-a-red-tree
@@ -2377,7 +2377,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26C (3)
 
 ## spike/AGENTS:fence-divergent-meaning
-- defined: spike/AGENTS.md:253 — — a claim-token is interpreted in the BACKING family's
+- defined: spike/AGENTS.md:250 — — a claim-token is interpreted in the BACKING family's
 - cited: 277 279f 27G 27I 28M (9)
 
 ## fence-no-disjoint
@@ -2892,7 +2892,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/28U-cli-input-surface-and-role-collisions.md:223 — — any duplicate role funcname across the input unit
 
 ## spike/AGENTS:flat-test-tree-and-loom-placement
-- defined: spike/AGENTS.md:844 — (`288` §3, `rul-flat-test-tree` +
+- defined: spike/AGENTS.md:841 — (`288` §3, `rul-flat-test-tree` +
 - cited: 28O 307 30Qe 30X 30Xa (6)
 
 ## core/AGENTS:flat-three-place
@@ -2907,7 +2907,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Q (1)
 
 ## spike/AGENTS:floor-differential-lane-opt-in
-- defined: spike/AGENTS.md:1336 — (`28K` §10 bitem8; `mise run test:floor`) — the SECOND opt-in
+- defined: spike/AGENTS.md:1333 — (`28K` §10 bitem8; `mise run test:floor`) — the SECOND opt-in
 - cited: TODO-ADDTL (1)
 
 ## analysis/AGENTS:floors-are-whole-window-and-demote-only
@@ -2915,7 +2915,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 307c (1)
 
 ## spike/AGENTS:fmt-is-a-task-in-every-session
-- defined: spike/AGENTS.md:1092 — — `mise run fmt` formats, agent session included:
+- defined: spike/AGENTS.md:1089 — — `mise run fmt` formats, agent session included:
 - cited: 307c (1)
 
 ## 28L:fnd-284-landed-state
@@ -3696,7 +3696,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## foreground-final-verification
 - defined: Research/notes/27U-user-aid-build-phase.md:192 — — a builder's last verification runs
-- defined: spike/AGENTS.md:1468 — (`27U` §2) — a builder's FINAL verification
+- defined: spike/AGENTS.md:1465 — (`27U` §2) — a builder's FINAL verification
 - cited: 280 28Vb 30Q (3)
 
 ## FORFEITS:forfeit-ambient-dependency-vouch-composition
@@ -3803,7 +3803,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Z specs/shared.assay (2)
 
 ## spike/AGENTS:four-rung-gate-ladder
-- defined: spike/AGENTS.md:1052 — (r30) — a GATE is what you must pass before you may do
+- defined: spike/AGENTS.md:1049 — (r30) — a GATE is what you must pass before you may do
 - cited: 30Qd 30Qf 310 (3)
 
 ## front-dogfood-ceiling
@@ -3901,7 +3901,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:469
 
 ## guards-mint-no-values
-- defined: spike/AGENTS.md:338 — — a GuardInsert carries no StandIn, no Predicted, no
+- defined: spike/AGENTS.md:335 — — a GuardInsert carries no StandIn, no Predicted, no
 - defined: spike/crates/plan/AGENTS.md:100 — — a GuardInsert carries no StandIn, no Predicted, no
 - cited: 26Lb 30Ia 30L 30Nc (4)
 
@@ -3977,7 +3977,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/cli/AGENTS.md:300 — — `helper_conflict_diagnostics` mints one
 
 ## spike/AGENTS:hk-drives-the-hooks
-- defined: spike/AGENTS.md:1185 — — `hk.pkl` is the one home for every hook step; `mise run
+- defined: spike/AGENTS.md:1182 — — `hk.pkl` is the one home for every hook step; `mise run
 
 ## hold-cells-sparing-or-freshness
 - defined: —
@@ -4080,7 +4080,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 23B 23H (2)
 
 ## spike/AGENTS:identity-declared-never-inferred
-- defined: spike/AGENTS.md:522 — — the engine parses NO tool argv; the
+- defined: spike/AGENTS.md:519 — — the engine parses NO tool argv; the
 - cited: 26G 28K 30P 30Qb 30T ORACLE_PROVIDES Research/notes/r26-glue-strawmen/userdata-boothook-web.note analysis/AGENTS oracle/AGENTS (10)
 
 ## idiom-demand-guard
@@ -4153,7 +4153,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Qd (1)
 
 ## spike/AGENTS:influence-is-carried-by-the-object
-- defined: spike/AGENTS.md:496 — (cross-crate pointer; the law lives in
+- defined: spike/AGENTS.md:493 — (cross-crate pointer; the law lives in
 - cited: 30Q 30Rk (2)
 
 ## Research/notes/28Vc-why-output-strawmen/README:inv-anti-nag-statement
@@ -4176,7 +4176,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/why/AGENTS.md:26 — — `Datum`'s five fields are private behind one
 
 ## spike/AGENTS:inv-debugging-detail-has-no-sensitivity-guarantee
-- defined: spike/AGENTS.md:474 — — Dorc cannot classify arbitrary
+- defined: spike/AGENTS.md:471 — — Dorc cannot classify arbitrary
 
 ## inv-determinism-here
 - defined: Research/notes/28Va-aid-extraction-map.md:614 — — deterministic `Ord`/`Hash` for anything used as a map key;
@@ -4206,18 +4206,18 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Ya (1)
 
 ## spike/AGENTS:inv-leaf-seam
-- defined: spike/AGENTS.md:533 — — executable work is a list of individually wrappable leaves
+- defined: spike/AGENTS.md:530 — — executable work is a list of individually wrappable leaves
 - cited: 202 20R 214 216 217 21L 21Xa 224 22E 22W 24O 26B 30L 30Nc (20)
 
 ## Research/notes/28Vc-why-output-strawmen/README:inv-model-offer
 - defined: Research/notes/28Vc-why-output-strawmen/README.md:25 — — a decline explains what the model COULD answer (the
 
 ## spike/AGENTS:inv-must-may
-- defined: spike/AGENTS.md:100 — — only a `Must`-grade fact may license a replacement; `May` blocks
+- defined: spike/AGENTS.md:97 — — only a `Must`-grade fact may license a replacement; `May` blocks
 - cited: 191 19C 19D 20E 218a 22W 231 23O 24O 26C 300 300a 30Nd 30Ne plan/AGENTS (17)
 
 ## spike/AGENTS:inv-no-throw
-- defined: spike/AGENTS.md:574 — — every pipeline stage returns `Carrier<T>` (value + accumulated
+- defined: spike/AGENTS.md:571 — — every pipeline stage returns `Carrier<T>` (value + accumulated
 - cited: 218a 21G 21Xa 21Z 224 22B 22C 22D 22W 22Z 23E 27R 288 289 30Ia 30Nd 30Ne ANALYZER-NEEDS syntax/AGENTS (22)
 
 ## inv-no-throw-here
@@ -4228,7 +4228,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/core/AGENTS.md:148 — — constructors return data, never panic. (`Carrier<T>`, the
 
 ## spike/AGENTS:inv-no-unsafe
-- defined: spike/AGENTS.md:577 — — `unsafe` is `forbid`-den workspace-wide. No FFI. No authored
+- defined: spike/AGENTS.md:574 — — `unsafe` is `forbid`-den workspace-wide. No FFI. No authored
 - cited: 218a 21H 22B 22W 27V 283 (9)
 
 ## inv-no-world-facts-in-engine
@@ -4236,11 +4236,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26M 30T 30Ya (3)
 
 ## spike/AGENTS:inv-one-observable
-- defined: spike/AGENTS.md:313 — — exactly ONE concept of a command's observable: its
+- defined: spike/AGENTS.md:310 — — exactly ONE concept of a command's observable: its
 - cited: 19F 20H 20V 213 214 219 21W 21Xa 22W 231 23D 23H 23L 24C 24J 271 273 275 28R 28Rb (29)
 
 ## spike/AGENTS:inv-probe-sourced-values
-- defined: spike/AGENTS.md:330 — — a replacement stand-in may reproduce ONLY values
+- defined: spike/AGENTS.md:327 — — a replacement stand-in may reproduce ONLY values
 - cited: 201 202 209 20E 20G 20V 218a 219 21N 21W 21Xa 221 22W 230 231 233 236a 236b 239 23A 23H 23K 23L 23O 24A 255 26C 271 27D 27H 27R 30L (44)
 
 ## cli/AGENTS:inv-receipt-collection-never-expands-observation
@@ -4256,7 +4256,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/plan/AGENTS.md:233 — — durable consumers preserve four states:
 
 ## inv-referent-agnostic
-- defined: spike/AGENTS.md:518 — — the engine never decodes an `OpaqueToken`'s or kind's
+- defined: spike/AGENTS.md:515 — — the engine never decodes an `OpaqueToken`'s or kind's
 - defined: spike/crates/core/AGENTS.md:141 — — never decode a token's/kind's text for meaning;
 - cited: 193 19G 19H 1A9 1AA 204 205 20H 20J 20P 218a 22B 22W 231 23E 23H 23O 24A 24O 26C 26G 26O 26Ob 27C 27D 27I 27O 28L 311c oracle/AGENTS (38)
 
@@ -4282,14 +4282,14 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/28Vc-why-output-strawmen/README.md:19 — — inlined oracle arms in a source gutter with locus,
 
 ## spike/AGENTS:inv-site-keyed-results
-- defined: spike/AGENTS.md:529 — — the probe-results lane keys by command-site (the
+- defined: spike/AGENTS.md:526 — — the probe-results lane keys by command-site (the
 - cited: 1A9 202 20C 20P 215 216 219 21Z 22B 22F 22W 234 24E 24L 24O 26B 26C 26G 26H 28Va 308b 30F 30Nc 30Ne core/AGENTS (39)
 
 ## core/AGENTS:inv-superposition-here
 - defined: spike/crates/core/AGENTS.md:143 — — `Grade`/`Verdict`/`Phase` stay phase-/orientation-
 
 ## spike/AGENTS:inv-top-reject
-- defined: spike/AGENTS.md:513 — — anything unmodeled collapses to ⊤ and is rejected loudly
+- defined: spike/AGENTS.md:510 — — anything unmodeled collapses to ⊤ and is rejected loudly
 - cited: 194 196 197 199 1A1 20M 20Q 20U 21D 22C 22W 232 234 23A 24C 24E 24Kc 24O 24P 26C 26G 26H 279f 27D 27H 27K 281 28A 28B 28K 28P 28Q 28Rf 300 30Qc Research/learning-path/gradual-success-typing.ai-pointers (50)
 
 ## cli/AGENTS:inv-unaccounted-output-stays-remote-by-default
@@ -4399,7 +4399,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/23A-guard-tier-pin-set.md:276 — : gate-7 patterns (`guard`, `vouch`, `package`, `refus`) assume disclosure
 
 ## spike/AGENTS:kani-coverage-has-measured-walls
-- defined: spike/AGENTS.md:1083 — (r30) — harnesses declare EXACT concrete
+- defined: spike/AGENTS.md:1080 — (r30) — harnesses declare EXACT concrete
 - cited: 300 (1)
 
 ## core/AGENTS:keep-borrows-out-of-closure-returns
@@ -4434,7 +4434,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/087-kill-criteria-critique-and-scope-down.md:61 — — proven to need running → run. Same behaviour as just running it.
 
 ## spike/AGENTS:known-broken-ack
-- defined: spike/AGENTS.md:1154 — — must commit a tree that will not compile:
+- defined: spike/AGENTS.md:1151 — — must commit a tree that will not compile:
 
 ## 30Vd:label-vocabulary-as-minted
 - defined: Research/notes/30Vd-why-surface-reconstruction-lane-report.md:129
@@ -4823,7 +4823,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30P-emission-planner-and-inclusion.md:730
 
 ## spike/AGENTS:lexical-fences-are-human-ack-instruments
-- defined: spike/AGENTS.md:1374 — (human-typed 2026-08-31; scope
+- defined: spike/AGENTS.md:1371 — (human-typed 2026-08-31; scope
 - cited: 30Va 30Vd 30X 30Xa (5)
 
 ## cli/AGENTS:lib-target-is-a-loom-seam
@@ -4944,7 +4944,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## map-then-execute-split
 - defined: Research/notes/27U-user-aid-build-phase.md:184 — — a big-bang dispatch splits map-and-rule (proposal,
-- defined: spike/AGENTS.md:1464 — (`27U` §4) — big-bang dispatches split map-and-rule
+- defined: spike/AGENTS.md:1461 — (`27U` §4) — big-bang dispatches split map-and-rule
 - cited: 283 28B 28Va 28Vb 30Xa (6)
 
 ## oracle/AGENTS:marker-and-names
@@ -4954,7 +4954,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/syntax/AGENTS.md:44 — — `# dorc-lang/v0.2`, exact-match, stands alone, first
 
 ## spike/AGENTS:marker-gates-syntax-only
-- defined: spike/AGENTS.md:682 — — `# dorc-lang/v0.2` (exact-match, stands alone,
+- defined: spike/AGENTS.md:679 — — `# dorc-lang/v0.2` (exact-match, stands alone,
 - cited: 27D 27E 27R 28A 30Qc (5)
 
 ## mech-cancel-lands-on-guard-by-vouch
@@ -5152,11 +5152,11 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## never-derive-separation
 - defined: Research/notes/277-entity-algebra-design.md:473 — (`272` §4): derivation yields keying, never separation;
-- defined: spike/AGENTS.md:208 — (`272` §4) — derivation yields *keying*, never
+- defined: spike/AGENTS.md:205 — (`272` §4) — derivation yields *keying*, never
 - cited: 24S 26G 26Lb 26M 26Ob 271 272 273 275 279f 27C 27K 28Q 300 30S 311a 311c 312a Research/notes/27x-strawmen-topology/README core/AGENTS (31)
 
 ## spike/AGENTS:never-filter-a-task
-- defined: spike/AGENTS.md:1121 — — if a task is too loud, run its `-quiet` variant; if it has
+- defined: spike/AGENTS.md:1118 — — if a task is too loud, run its `-quiet` variant; if it has
 - cited: 300 30Ia 30Xa (3)
 
 ## analysis/AGENTS:never-live-feeds-the-dialect-fold-only
@@ -5211,7 +5211,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/plan/AGENTS.md:56 — — "converged ⇒ rc 0" was bought false three times; a
 
 ## spike/AGENTS:no-reorder-ever
-- defined: spike/AGENTS.md:88 — — the book's order is sacred: no intra-host apply
+- defined: spike/AGENTS.md:85 — — the book's order is sacred: no intra-host apply
 - cited: 26C 26L 26Ob 28R 28U (5)
 
 ## plan/AGENTS:no-specialized-shell
@@ -5300,7 +5300,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## one-catalog-no-legacy
 - defined: Research/notes/28Va-aid-extraction-map.md:577 — (`27V:rul-kill-legacy-diagnostic`) — the structured `DiagCode`
-- defined: spike/AGENTS.md:776 — (`27V:rul-kill-legacy-diagnostic`) — the structured
+- defined: spike/AGENTS.md:773 — (`27V:rul-kill-legacy-diagnostic`) — the structured
 - defined: spike/crates/aid/AGENTS.md:61 — (`27V:rul-kill-legacy-diagnostic`) — the structured `DiagCode`
 - cited: 289 28Vb 300 (3)
 
@@ -5320,7 +5320,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/analysis/AGENTS.md:191 — (`30I:rul-one-load-account-separate-projections`)
 
 ## spike/AGENTS:one-platform-green-is-not-cross-platform-green
-- defined: spike/AGENTS.md:1290 — (two live bugs, 2026-07-24) —
+- defined: spike/AGENTS.md:1287 — (two live bugs, 2026-07-24) —
 - cited: 289 300 300a (3)
 
 ## cli/AGENTS:one-runner-one-walk
@@ -5331,7 +5331,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Ka 30N 30Nc 30Nd 30Ne (5)
 
 ## spike/AGENTS:one-shell-answer
-- defined: spike/AGENTS.md:1035 — — `dorc_transport::Posix::find()` is the ONLY place that answers
+- defined: spike/AGENTS.md:1032 — — `dorc_transport::Posix::find()` is the ONLY place that answers
 - cited: 28P 28S 30X 30Xa cli/AGENTS (6)
 
 ## plan/AGENTS:only-a-proof-retires-a-wall
@@ -5412,7 +5412,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/311b-index-identity-scope-and-committee-speech-ledger.md:144
 
 ## spike/AGENTS:oracles-may-lie
-- defined: spike/AGENTS.md:94 — — judgments, not facts: the system has coherence checks,
+- defined: spike/AGENTS.md:91 — — judgments, not facts: the system has coherence checks,
 - cited: 26C 271 275 27D (4)
 
 ## ord-instants-before-truth-sentences
@@ -5619,7 +5619,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:251
 
 ## spike/AGENTS:platform-tests-live-in-named-regions
-- defined: spike/AGENTS.md:1303 — (`30Xc:dec-platform-tests-in-named-regions`) — a
+- defined: spike/AGENTS.md:1300 — (`30Xc:dec-platform-tests-in-named-regions`) — a
 - cited: 30Xc (2)
 
 ## analysis/AGENTS:polarity-becomes-transitions
@@ -5637,7 +5637,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Z 315 (2)
 
 ## spike/AGENTS:posix-in-spirit-default
-- defined: spike/AGENTS.md:733 — (`271:rul-posix-in-spirit-defaults`, standing) — for
+- defined: spike/AGENTS.md:730 — (`271:rul-posix-in-spirit-defaults`, standing) — for
 
 ## 28T:post-aid-seam-exists
 - defined: Research/notes/28T-correctness-tooling-synthesis.md:32 — — within the aid machinery there is a cost/value seam: engine
@@ -5687,7 +5687,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 24S 24T 27C (3)
 
 ## spike/AGENTS:preflight-bounds-before-spend
-- defined: spike/AGENTS.md:1235 — (r30, after two incidents: a WSL VM OOM'd twice
+- defined: spike/AGENTS.md:1232 — (r30, after two incidents: a WSL VM OOM'd twice
 - cited: 307 30G 30Ka 30Nd 30Ne 30Nf 30Nh 30Q (9)
 
 ## 313b:preservation-needs-more-than-soundness
@@ -5713,7 +5713,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30P 30Qc analysis/AGENTS (5)
 
 ## spike/AGENTS:probe-composition-walls
-- defined: spike/AGENTS.md:162 — — probes are synthesized CFG scaffolding + oracle
+- defined: spike/AGENTS.md:159 — — probes are synthesized CFG scaffolding + oracle
 - cited: 26B 26Ob 27P 311a (4)
 
 ## cli/AGENTS:probe-projection-second-caller
@@ -5896,7 +5896,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:355
 
 ## spike/AGENTS:pure-predicate-carry
-- defined: spike/AGENTS.md:273 — (`plans/27C` §4(a); `notes/27Xf` Tier-1; human-opted
+- defined: spike/AGENTS.md:270 — (`plans/27C` §4(a); `notes/27Xf` Tier-1; human-opted
 - cited: 27Xf 300 308 312cg 312ch 315 (10)
 
 ## q-entry-economics
@@ -5943,7 +5943,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 19B (1)
 
 ## spike/AGENTS:rc-naming-discipline
-- defined: spike/AGENTS.md:353 — — bare "rc" is banned in design text: qualify as tool-rc /
+- defined: spike/AGENTS.md:350 — — bare "rc" is banned in design text: qualify as tool-rc /
 - cited: 28P 311a (2)
 
 ## oracle/AGENTS:rc-partition-here
@@ -5979,7 +5979,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/311b-index-identity-scope-and-committee-speech-ledger.md:105
 
 ## spike/AGENTS:real-tools-lane-opt-in
-- defined: spike/AGENTS.md:1320 — (human-authorized 2026-07-18) — the ONE sanctioned
+- defined: spike/AGENTS.md:1317 — (human-authorized 2026-07-18) — the ONE sanctioned
 - cited: 27R 27T 28P (3)
 
 ## reason-dedup-is-not-execution-dedup
@@ -6007,7 +6007,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 306c 30I 30M 30N 30Nd (8)
 
 ## spike/AGENTS:receipt-durable-write-only-report-back
-- defined: spike/AGENTS.md:866 — (née whylog-write-only-replay) — the
+- defined: spike/AGENTS.md:863 — (née whylog-write-only-replay) — the
 - aka: whylog-write-only-replay
 - cited: 30Va (1)
 
@@ -6025,7 +6025,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:377
 
 ## spike/AGENTS:receipts-not-a-cache
-- defined: spike/AGENTS.md:600 — (rec-5; née probe-tape-not-a-cache) — receipts are
+- defined: spike/AGENTS.md:597 — (rec-5; née probe-tape-not-a-cache) — receipts are
 - aka: probe-tape-not-a-cache
 - cited: 26Ob 30Va KNOBS (3)
 
@@ -6234,7 +6234,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## render-form-unwelded
 - defined: Research/notes/28Va-aid-extraction-map.md:598 — (`27V:rul-output-form-unwelded`) — wording, numbering,
-- defined: spike/AGENTS.md:770 — (`27V:rul-output-form-unwelded`) — the particulars of
+- defined: spike/AGENTS.md:767 — (`27V:rul-output-form-unwelded`) — the particulars of
 - defined: spike/crates/aid/AGENTS.md:186 — (`27V:rul-output-form-unwelded`) — wording, numbering,
 - cited: 282 288 289 28G 28H 28L 28Vb 301 30Qa 30Vb 30X (17)
 
@@ -6257,11 +6257,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 24I (1)
 
 ## spike/AGENTS:replay-editability-is-provenance
-- defined: spike/AGENTS.md:779 — (`282:rul-replay-editability-is-provenance`)
+- defined: spike/AGENTS.md:776 — (`282:rul-replay-editability-is-provenance`)
 - cited: 28Va (1)
 
 ## spike/AGENTS:replay-executor-ownership
-- defined: spike/AGENTS.md:789 — (`282:rul-generic-executor-consumer-dispatch`) —
+- defined: spike/AGENTS.md:786 — (`282:rul-generic-executor-consumer-dispatch`) —
 - cited: 28Va (1)
 
 ## replay-guard-declarations-byte-identical
@@ -6272,11 +6272,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/30Rk-durable-transition-residue-lane-report.md:9 — : what the three tidy items became
 
 ## spike/AGENTS:report-lane-versioned-entry
-- defined: spike/AGENTS.md:908 — (`27W:rul-versioned-entry`) — the report sink's env
+- defined: spike/AGENTS.md:905 — (`27W:rul-versioned-entry`) — the report sink's env
 - cited: 28Va (1)
 
 ## spike/AGENTS:report-surface-massaging-carve
-- defined: spike/AGENTS.md:911 — (`27W:rul-report-surface-massaging`) — report/why
+- defined: spike/AGENTS.md:908 — (`27W:rul-report-surface-massaging`) — report/why
 - cited: 28Va (1)
 
 ## req-backings-freeze-at-probe-boundary
@@ -6553,7 +6553,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/307-kernel-wave-two-conduct-ledger.md:505 — [TYPED 2026-08-15] — a separate, focused review of
 
 ## spike/AGENTS:rho-claim-ladder
-- defined: spike/AGENTS.md:658 — (`271:rul-env-claim-inversion`) — bare `"$@"` claims NOTHING
+- defined: spike/AGENTS.md:655 — (`271:rul-env-claim-inversion`) — bare `"$@"` claims NOTHING
 - cited: 01 02 30S 311a (4)
 
 ## rider-arrangement-home-anticipates-chains
@@ -6736,7 +6736,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Q 30Qc 30Qf (3)
 
 ## spike/AGENTS:rul-admission-is-a-closed-outcome
-- defined: spike/AGENTS.md:396 — — intake answers `Admitted` /
+- defined: spike/AGENTS.md:393 — — intake answers `Admitted` /
 - cited: 306b 307a 30N 30P 30T (6)
 
 ## rul-advise-verb-deferred
@@ -6760,7 +6760,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30C spike/AGENTS (2)
 
 ## spike/AGENTS:rul-argv-flows-bytes-do-not
-- defined: spike/AGENTS.md:156 — — the admin's argv flows into the shipped probe as
+- defined: spike/AGENTS.md:153 — — the admin's argv flows into the shipped probe as
 - cited: 02 24J 26C 26Ob 271 27C 27F 28Q 30T ORACLE_PROVIDES oracle/AGENTS (12)
 
 ## rul-arrangement-home-is-registry-plus-transcripts
@@ -6792,11 +6792,11 @@ row's `near:` line refreshes only when that row's other lines change.
 ## rul-attention-honesty
 - defined: Research/notes/23O-round-23-closeout.md:228 — — attention is saved ONLY by provable elision; the plan render is the
 - defined: Research/notes/24Kc-language-crosscheck-adjudication.md:49 — ("language-design gold"), silence-licenses-nothing, the bought-
-- defined: spike/AGENTS.md:73 — (welded) — attention is saved ONLY by provable elision.
+- defined: spike/AGENTS.md:70 — (welded) — attention is saved ONLY by provable elision.
 - cited: 239 23A 23D 23Ia 23Ib 23J 23M 24H 255 260 26C 27B 281 289 30G 30Ia 30L 30Mf 30Nc 30Nd 30Nh 30Pd 30Qb AID-NEEDS FORFEITS KNOBS Research/notes/r26-glue-strawmen/k8s-node-standup.note Research/notes/r26-glue-strawmen/nix-machine.note USER_STORY (35)
 
 ## spike/AGENTS:rul-attribution-is-controller-minted
-- defined: spike/AGENTS.md:405 — — host, target, attempt, oracle-source-set,
+- defined: spike/AGENTS.md:402 — — host, target, attempt, oracle-source-set,
 - cited: 26O 26Ob 28L 28Q 28Rf 306b 30P 30Qd Research/notes/r26-glue-strawmen/nix-machine.note Research/notes/r26-glue-strawmen/pivot-vps-standup.note (11)
 
 ## rul-authority-free-probing-mode
@@ -6904,7 +6904,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26Ob 311a (2)
 
 ## spike/AGENTS:rul-chain-is-pull-only
-- defined: spike/AGENTS.md:943 — (`27U` d4a) — the full numbered why-chain renders only
+- defined: spike/AGENTS.md:940 — (`27U` d4a) — the full numbered why-chain renders only
 - cited: 27U 289 28E 28Va 302 (5)
 
 ## rul-checkpoint-does-not-prove-success
@@ -7074,7 +7074,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-divergence-proceed
 - defined: Research/notes/23O-round-23-closeout.md:230 — — apply-time divergence is proceed-and-flag; no abort, no strict
-- defined: spike/AGENTS.md:76 — — apply-time divergence from plan prediction:
+- defined: spike/AGENTS.md:73 — — apply-time divergence from plan prediction:
 - cited: 239 23A 23Ia 23Ib 26B 26C 26Ob 30P 30Vb AID-NEEDS (12)
 
 ## rul-dollar-zero-authority-spelling
@@ -7143,7 +7143,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 309 30E (2)
 
 ## spike/AGENTS:rul-durable-contents-reviewed-before-design
-- defined: spike/AGENTS.md:479 — — Surface: what the receipt durable
+- defined: spike/AGENTS.md:476 — — Surface: what the receipt durable
 - cited: 26Lb 26N 307 307b 309 30E 30Ib 30K 30Mg 30N 30Na 30Ne 30O 30Q 30Qb 30Qd 30V 30Vb 30Xa ROADMAP (25)
 
 ## rul-e2e-stays-in-workspace-suite
@@ -7252,7 +7252,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26N 26O 26Ob ROADMAP Research/LIVING_STATUS (5)
 
 ## spike/AGENTS:rul-every-erased-establish-is-vouched
-- defined: spike/AGENTS.md:170 — — the vouch requirement follows the
+- defined: spike/AGENTS.md:167 — — the vouch requirement follows the
 - cited: 28P 28Q 30K 30Nb 30Qa 30T 30Ta (8)
 
 ## rul-every-property-meets-universally
@@ -7279,7 +7279,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 307 30J 30O (3)
 
 ## spike/AGENTS:rul-fixture-identity-never-production
-- defined: spike/AGENTS.md:449 — (sharpened by
+- defined: spike/AGENTS.md:446 — (sharpened by
 - cited: 28F 309 30E 30Qd 30Va 30X 30Xa cli/AGENTS (9)
 
 ## rul-fixture-records-enriched
@@ -7292,7 +7292,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-flag-is-razor-residue
 - defined: Research/plans/271-block-settle-rulings-ledger.md:663 — (2026-07-12; TYPED — the positive half of
-- defined: spike/AGENTS.md:224 — — claims own what lines can say; the admin flag
+- defined: spike/AGENTS.md:221 — — claims own what lines can say; the admin flag
 - cited: 24S 26M 26N 26Ob 270 272 275 277 279f 27A 27C 27Xf 30W 311b 311c 312ca 312cg 312ch 313c 315 (27)
 
 ## 271:rul-flag-named-risk-faultless-skips
@@ -7394,7 +7394,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 282 (1)
 
 ## spike/AGENTS:rul-happy-path-is-a-closed-set
-- defined: spike/AGENTS.md:557 — (human-typed 2026-08-16) — idiomatic
+- defined: spike/AGENTS.md:554 — (human-typed 2026-08-16) — idiomatic
 - cited: 28Q 307 30A 30I 30Nc 30Ng 30Nh 30P 30Qb plan/AGENTS (11)
 
 ## rul-hardening-h4a-all-h4b-one
@@ -7423,11 +7423,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/28L-loom-final-conduct-ledger.md:97 — (resolves tc-fixture-world-source) — shape (b):
 
 ## spike/AGENTS:rul-host-bytes-bounded-before-admission
-- defined: spike/AGENTS.md:384 — — every byte a managed host produced
+- defined: spike/AGENTS.md:381 — — every byte a managed host produced
 - cited: 306b 30Pd (2)
 
 ## spike/AGENTS:rul-host-evidence-is-not-the-narrative-plane
-- defined: spike/AGENTS.md:463 — — two unrelated planes both reach
+- defined: spike/AGENTS.md:460 — — two unrelated planes both reach
 - cited: 28P 30Nd (2)
 
 ## rul-host-state-changes-only-at-book-actions
@@ -7462,7 +7462,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 28Q 30P (3)
 
 ## spike/AGENTS:rul-integrity-failure-withholds-mutation
-- defined: spike/AGENTS.md:414 — — this does NOT contradict
+- defined: spike/AGENTS.md:411 — — this does NOT contradict
 - cited: 26N 26Ob 28Q 28Rb 302 306b 30P cli/AGENTS (10)
 
 ## rul-interactivity-is-local-books
@@ -7665,12 +7665,12 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 26Lb 26N (2)
 
 ## spike/AGENTS:rul-no-hopeful-transfer
-- defined: spike/AGENTS.md:423 — (human-typed 2026-09-04) — NO admin data transits any
+- defined: spike/AGENTS.md:420 — (human-typed 2026-09-04) — NO admin data transits any
 - cited: 26Ob ANALYZER-NEEDS Research/README (10)
 
 ## rul-no-mutating-guards
 - defined: Research/plans/271-block-settle-rulings-ledger.md:149 — (task 10b; 2026-07-10; TYPED, emphatic)
-- defined: spike/AGENTS.md:130 — — a verdict-function body that fails the non-mutation
+- defined: spike/AGENTS.md:127 — — a verdict-function body that fails the non-mutation
 - cited: ORACLE_PROVIDES oracle/AGENTS plan/AGENTS (3)
 
 ## rul-no-nested-annotation
@@ -7698,7 +7698,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-only-oracle-bytes-ship
 - defined: Research/plans/271-block-settle-rulings-ledger.md:370 — — ratification DEFERRED  (2026-07-11; TYPED:
-- defined: spike/AGENTS.md:145 — (RATIFIED 2026-07-16) — the probe lane ships ONLY
+- defined: spike/AGENTS.md:142 — (RATIFIED 2026-07-16) — the probe lane ships ONLY
 - cited: 24C 24J 24S 26B 26C 26Ob 270 273 279f 27C 27D 27E 27F 27J 27P 27Xf 281 28K 28Q 30T ORACLE_PROVIDES oracle/AGENTS (37)
 
 ## 271:rul-orthogonality-counterexample-test
@@ -7844,11 +7844,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30E (1)
 
 ## spike/AGENTS:rul-probe-mutation-ownership-split
-- defined: spike/AGENTS.md:121 — (WELDED, human-typed 2026-07-17;
+- defined: spike/AGENTS.md:118 — (WELDED, human-typed 2026-07-17;
 - cited: 26C 27C 27D 30P ORACLE_PROVIDES (7)
 
 ## spike/AGENTS:rul-probe-writes-only-what-it-owns
-- defined: spike/AGENTS.md:186 — — controller-generated probe plumbing may
+- defined: spike/AGENTS.md:183 — — controller-generated probe plumbing may
 - cited: 26N 26O 26Ob 30Ne 30T (6)
 
 ## rul-promote-is-one-atomic-act
@@ -7880,7 +7880,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-proven-mutation-fails-fast
 - defined: Research/plans/271-block-settle-rulings-ledger.md:156 — (task 10b; 2026-07-10; TYPED)
-- defined: spike/AGENTS.md:133 — — proven-mutates ⇒ genuine plan-time,
+- defined: spike/AGENTS.md:130 — — proven-mutates ⇒ genuine plan-time,
 - cited: 273 277 (2)
 
 ## 28S:rul-provenance-mint-table
@@ -7902,7 +7902,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-rc-partition
 - defined: Research/notes/23L-interface-rulings.md:33 — (STAMPED)
-- defined: spike/AGENTS.md:345 — + **rul-zero-one-inversion-pair** — a verdict-function's exit
+- defined: spike/AGENTS.md:342 — + **rul-zero-one-inversion-pair** — a verdict-function's exit
 - cited: 23O 24C 24D 252 271 28P 300 311a ORACLE_PROVIDES plan/AGENTS spike/docs/AGENTS (13)
 
 ## 271:rul-rc-partition-stands
@@ -7910,7 +7910,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 270 278 (2)
 
 ## spike/AGENTS:rul-rc-reaches-genkill-only-through-decisions
-- defined: spike/AGENTS.md:361 — (human-typed 2026-08-16) — a
+- defined: spike/AGENTS.md:358 — (human-typed 2026-08-16) — a
 - cited: 28Q 307 30K 30La 30Q 30Qd (9)
 
 ## 28L:rul-reason-enums-not-sibling-codes
@@ -7937,7 +7937,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 307 (1)
 
 ## spike/AGENTS:rul-refusal-takes-the-whole-target-down
-- defined: spike/AGENTS.md:439 — (`309` §3; human-typed 2026-08-23) — a
+- defined: spike/AGENTS.md:436 — (`309` §3; human-typed 2026-08-23) — a
 - cited: 306b 306c 309 30O 30Q (5)
 
 ## 28L:rul-refusals-name-the-next-command
@@ -7976,7 +7976,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 28F weft/AGENTS (2)
 
 ## spike/AGENTS:rul-repeated-probing-reviewed-before-design
-- defined: spike/AGENTS.md:488 — — Surface: any probing that is not
+- defined: spike/AGENTS.md:485 — — Surface: any probing that is not
 - cited: 26Ob 30L 30P 30T 312b 312ca (7)
 
 ## rul-replay-editability-is-provenance
@@ -8203,7 +8203,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-strawman-formats-no-compat
 - defined: Research/notes/28Va-aid-extraction-map.md:659 — — pre-user, EVERY versioned wire/format/env
-- defined: spike/AGENTS.md:695 — — pre-user, EVERY versioned wire/format/env
+- defined: spike/AGENTS.md:692 — — pre-user, EVERY versioned wire/format/env
 - cited: 26K 26N 28K 28L 28O 28P 28Q 28R 28U 301 302 307 30E 30L 30Mg 30Nb 30Ne 30Nh 30Qc 30Rk 30Y 310 ROADMAP aid/AGENTS cli/AGENTS (31)
 
 ## rul-strawman-tool-set
@@ -8231,7 +8231,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-ternary-verdict
 - defined: Research/notes/23O-round-23-closeout.md:221 — — `{elide, guard, run}`; guard = the oracle's own stripped body inserted
-- defined: spike/AGENTS.md:115 — — the per-site verdict set is {elide, guard, run}. A guard
+- defined: spike/AGENTS.md:112 — — the per-site verdict set is {elide, guard, run}. A guard
 - cited: 239 23A 23B 23C 23F 23Ia 23L 24A 24D 26Lb 28K 28U 30L 30Pd 30Qb 311a (25)
 
 ## rul-the-outside-rule-with-the-alias-closure
@@ -8322,7 +8322,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-unprovable-rides-the-vouch
 - defined: Research/plans/271-block-settle-rulings-ledger.md:168 — (task 10b; 2026-07-10; TYPED — "Okay, acked.
-- defined: spike/AGENTS.md:137 — — the unprovable region of a verdict-function
+- defined: spike/AGENTS.md:134 — — the unprovable region of a verdict-function
 - superseded: coverage). The unprovable residual: superseded by rul-unprovable-rides-the-vouch.
 - cited: 274 27R 27S 30T ORACLE_PROVIDES (5)
 
@@ -8339,7 +8339,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 307 30N (2)
 
 ## spike/AGENTS:rul-unsure-falls-toward-sh-parity
-- defined: spike/AGENTS.md:546 — (human-typed 2026-08-16; LOAD-BEARING) —
+- defined: spike/AGENTS.md:543 — (human-typed 2026-08-16; LOAD-BEARING) —
 - cited: 26Ob 307 30A 30G 30M 30N 30Nf 30Pd 30Q 30Qc 312ca oracle/AGENTS (16)
 
 ## rul-untouched-variable-preservation
@@ -8425,7 +8425,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30S-environment-identity-and-vouch-envelopes.md:90 — — the vouch-contract clause: a verdict
 
 ## spike/AGENTS:rul-vouch-is-verdict-authoring
-- defined: spike/AGENTS.md:110 — — authoring `cmd__is_converged()` / IS the
+- defined: spike/AGENTS.md:107 — — authoring `cmd__is_converged()` / IS the
 - cited: 289 28K ORACLE_PROVIDES Research/notes/r26-glue-strawmen/k8s-initcontainer-pv-seed.note Research/notes/r26-glue-strawmen/nix-machine.note (5)
 
 ## oracle/AGENTS:rul-vouch-reaches-own-custody-only
@@ -8849,7 +8849,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/307b-certifier-trip-policy-lane-report.md:15 — — BUILT, all four seats. The two pre-network ones latch at
 
 ## spike/AGENTS:set-lifting-universal-meet
-- defined: spike/AGENTS.md:240 — (`277` §5) — consumers quantify UNIVERSALLY over
+- defined: spike/AGENTS.md:237 — (`277` §5) — consumers quantify UNIVERSALLY over
 - cited: 26Ob 27Xf 28M 28Q 300 300e 30Kb 30T 312c 312ca 312cb 312cc 312ch (13)
 
 ## analysis/AGENTS:shadow-refusal-is-provable-at-both-ends
@@ -8884,14 +8884,14 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 313a (1)
 
 ## spike/AGENTS:sigpipe-flap-class
-- defined: spike/AGENTS.md:356 — (`279f`) — pipefail + early-exit consumers (`| grep -q`)
+- defined: spike/AGENTS.md:353 — (`279f`) — pipefail + early-exit consumers (`| grep -q`)
 - cited: 27F oracle/AGENTS (2)
 
 ## hostsim/AGENTS:sigpipe-race-injection
 - defined: spike/crates/hostsim/AGENTS.md:45 — (`279f` rider) — inject the pipefail/SIGPIPE
 
 ## spike/AGENTS:silence-licenses-nothing
-- defined: spike/AGENTS.md:205 — — an unmodeled command / wrapper / dimension / kind is
+- defined: spike/AGENTS.md:202 — — an unmodeled command / wrapper / dimension / kind is
 - cited: 24D 24Kc 26N 28K 28O 28Q 28R 28Ra 28Rd 300 300e 302 306b 30Ia 30Ne 30Qb 312ca AID-NEEDS (19)
 
 ## sit-redirect-routing
@@ -9053,7 +9053,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/oracle/AGENTS.md:12 — — never execute oracle code; never model a tool by
 
 ## spike/AGENTS:status-consumption-trichotomy
-- defined: spike/AGENTS.md:321 — — consumed Status splits three ways, keyed on
+- defined: spike/AGENTS.md:318 — — consumed Status splits three ways, keyed on
 - cited: 30Ia (1)
 
 ## steer-errorloom-best-to-use
@@ -9171,7 +9171,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/24N-e2e-batch5-survival-topology-audit.md:94 — — flag-OFF mode-gate. Asserts: ran={both}, byte golden
 
 ## strip-is-pure-erasure
-- defined: spike/AGENTS.md:701 — — `dorc strip` erases binds + marks, erases the
+- defined: spike/AGENTS.md:698 — — `dorc strip` erases binds + marks, erases the
 - defined: spike/crates/syntax/AGENTS.md:76 — — binds + marks erased WHOLE-STATEMENT; `dorc:`
 - cited: 27D 27R 27S 28P (6)
 
@@ -9179,7 +9179,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/271-block-settle-rulings-ledger.md:632 — (2026-07-12; human-enforced per
 
 ## spike/AGENTS:structural-vouch-only
-- defined: spike/AGENTS.md:140 — — probe-inertness has exactly ONE source: the structural
+- defined: spike/AGENTS.md:137 — — probe-inertness has exactly ONE source: the structural
 - cited: 30P ORACLE_PROVIDES (2)
 
 ## stw-single-docs-home
@@ -9230,7 +9230,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:386
 
 ## spike/AGENTS:task-bodies-are-shell-free
-- defined: spike/AGENTS.md:1015 — — mise pipes an inline task `run` through `sh -c` on
+- defined: spike/AGENTS.md:1012 — — mise pipes an inline task `run` through `sh -c` on
 - cited: 300 300a 30Xa (3)
 
 ## task-l2-member-precision-strain
@@ -9735,11 +9735,11 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/28M-committee-speech-and-the-custody-price.md:33 — [ACKED as duplicable mechanism] — the `safe-across`
 
 ## spike/AGENTS:tooling-runs-under-its-own-profile
-- defined: spike/AGENTS.md:1025 — — every invocation of the tooling binary carries
+- defined: spike/AGENTS.md:1022 — — every invocation of the tooling binary carries
 - cited: 30Y 30Yg Research/LIVING_STATUS (3)
 
 ## spike/AGENTS:top-identifies-with-nothing
-- defined: spike/AGENTS.md:250 — — ⊤ identifies with nothing, including itself;
+- defined: spike/AGENTS.md:247 — — ⊤ identifies with nothing, including itself;
 - cited: 26Ob 27G 300 300a 300e 312a 315 (7)
 
 ## analysis/AGENTS:top-licenses-nothing
@@ -9759,7 +9759,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## trust-tier-is-syntax
 - defined: Research/notes/28Va-aid-extraction-map.md:594 — (`AID-NEEDS:law-trust-tier-is-syntax`) — the epistemic tier of
-- defined: spike/AGENTS.md:762 — — the epistemic tier of every rendered link (STRAWMAN
+- defined: spike/AGENTS.md:759 — — the epistemic tier of every rendered link (STRAWMAN
 - defined: spike/crates/aid/AGENTS.md:179 — (`AID-NEEDS:law-trust-tier-is-syntax`) — the epistemic tier of
 - cited: 26N 289 28N 300 300c 306b 311a 311c (8)
 
@@ -9768,24 +9768,24 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 313a (1)
 
 ## spike/AGENTS:two-binary-floor
-- defined: spike/AGENTS.md:712 — (`276:rul-spec-two-binary-floor`; `KNOBS:kWHICHSH` WELDED) —
+- defined: spike/AGENTS.md:709 — (`276:rul-spec-two-binary-floor`; `KNOBS:kWHICHSH` WELDED) —
 - cited: 30Ne (1)
 
 ## spike/AGENTS:two-bless-paths-split-by-directory
-- defined: spike/AGENTS.md:1201 — — there are TWO blessing authorities (three, counting
+- defined: spike/AGENTS.md:1198 — — there are TWO blessing authorities (three, counting
 - cited: 28J 30G 30Qb (3)
 
 ## spike/AGENTS:two-phases-opposite-fail-directions
-- defined: spike/AGENTS.md:61 — (inv-kfail, welded) — **probe** = read-only,
+- defined: spike/AGENTS.md:58 — (inv-kfail, welded) — **probe** = read-only,
 
 ## two-plane-aid-law
 - defined: Research/notes/28Va-aid-extraction-map.md:550 — (`26C` §5b, human hard-ack; repeated from root because it is the
-- defined: spike/AGENTS.md:742 — (`26C` §5b, human hard-ack) — the license plane fails toward
+- defined: spike/AGENTS.md:739 — (`26C` §5b, human hard-ack) — the license plane fails toward
 - defined: spike/crates/aid/AGENTS.md:20 — (`26C` §5b, human hard-ack; repeated from root because it is the
 - cited: 283 28P 28Q 28Vb 306b 30E 30F 30Nd 30Q 30Qe core/AGENTS why/AGENTS (13)
 
 ## spike/AGENTS:two-users-never-conflated
-- defined: spike/AGENTS.md:79 — — the **admin** (book author; lazy; firefighting) and
+- defined: spike/AGENTS.md:76 — — the **admin** (book author; lazy; firefighting) and
 
 ## 22B:type-sketch-1
 - defined: Research/notes/22B-diagnostic-structure-first-draft.md:215 — — the catalog enum (exhaustive spine) + typed payloads
@@ -9886,7 +9886,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 311o (1)
 
 ## spike/AGENTS:unused-report-never-reaps
-- defined: spike/AGENTS.md:1272 — — `mise run doctor:unused` is the SOFT hygiene gate: every
+- defined: spike/AGENTS.md:1269 — — `mise run doctor:unused` is the SOFT hygiene gate: every
 
 ## 205:us-standing-rule
 - defined: Research/notes/205-crosscheck-reconciliation-and-rulings.md:121 — : softened in CLAUDE.md — site-keyed stays the default shape (it is
@@ -9964,7 +9964,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:431
 
 ## spike/AGENTS:verify-lane-family
-- defined: spike/AGENTS.md:1063 — (r30) — `verify:check` is routed into builder completion on both legs
+- defined: spike/AGENTS.md:1060 — (r30) — `verify:check` is routed into builder completion on both legs
 - cited: 300b (1)
 
 ## analysis/AGENTS:visibility-is-full-positional
@@ -9982,7 +9982,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: spike/crates/core/AGENTS.md:23 — — a vouch informs a license and never enters the
 
 ## spike/AGENTS:vouch-scope-is-the-body-never-the-tool
-- defined: spike/AGENTS.md:165 — — a body-vouch is a claim about a REGION
+- defined: spike/AGENTS.md:162 — — a body-vouch is a claim about a REGION
 - cited: 271 oracle/AGENTS (2)
 
 ## 28T:w1-discipline-artifacts
@@ -10108,7 +10108,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 28L (1)
 
 ## spike/AGENTS:what-dorc-is
-- defined: spike/AGENTS.md:56 — — Dorc plans and applies host convergence from plain POSIX-ish sh:
+- defined: spike/AGENTS.md:53 — — Dorc plans and applies host convergence from plain POSIX-ish sh:
 
 ## 30Qb:what-landed-before-the-map
 - defined: Research/notes/30Qb-emission-planner-lane-report.md:15 — — three commits
@@ -10124,7 +10124,7 @@ row's `near:` line refreshes only when that row's other lines change.
 - cited: 30Va (1)
 
 ## spike/AGENTS:windows-green-was-always-git-bash
-- defined: spike/AGENTS.md:1045 — (found 2026-07-26) — before this date every
+- defined: spike/AGENTS.md:1042 — (found 2026-07-26) — before this date every
 
 ## wire-records-v1-import
 - defined: Research/notes/24U-round24-closeout.md:117 — (NEW at close, human-acked 2026-07-10): the bare minimum
@@ -10161,7 +10161,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## worktree-file-access-law
 - defined: Research/notes/27U-user-aid-build-phase.md:181 — — worktree agents: every Read/Grep/Edit/cite
-- defined: spike/AGENTS.md:1452 — (`27U` §2 — two incidents, one root cause) — a
+- defined: spike/AGENTS.md:1449 — (`27U` §2 — two incidents, one root cause) — a
 - cited: 300 300b 307 30C 30Va (7)
 
 ## 283:world-as-payload
@@ -10194,21 +10194,21 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:1185 — — the sixth seat joins the regime (LANDED)
 
 ## spike/AGENTS:wsl-cd-not-bash-lc-cd
-- defined: spike/AGENTS.md:1103 — (found live by the spine executor, 2026-08-17) —
+- defined: spike/AGENTS.md:1100 — (found live by the spine executor, 2026-08-17) —
 - cited: 30Q (1)
 
 ## spike/AGENTS:wsl-needs-a-modern-git
-- defined: spike/AGENTS.md:1309 — — the repo enables the `relativeWorktrees` extension
+- defined: spike/AGENTS.md:1306 — — the repo enables the `relativeWorktrees` extension
 - cited: 289 (1)
 
 ## spike/AGENTS:wsl-trust-per-worktree
-- defined: spike/AGENTS.md:1099 — — WSL keeps its own mise trust store; a fresh worktree
+- defined: spike/AGENTS.md:1096 — — WSL keeps its own mise trust store; a fresh worktree
 - cited: 300b 30Ne 30Nf 30Nh (5)
 
 ## spike/AGENTS:wsl-unix-leg-at-fold
-- defined: spike/AGENTS.md:1219 — (conductor practice made durable, 2026-07-26; first run
+- defined: spike/AGENTS.md:1216 — (conductor practice made durable, 2026-07-26; first run
 - cited: 300 (1)
 
 ## spike/AGENTS:xfail-pins-ride-one-seat
-- defined: spike/AGENTS.md:1397 — (`30A` d3; r30) — target behavior the engine does not
+- defined: spike/AGENTS.md:1394 — (`30A` d3; r30) — target behavior the engine does not
 - cited: 30Na 30Qf 30Xa (4)

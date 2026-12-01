@@ -1,8 +1,5 @@
 # spike/ — Dorc implementation spike: working agreement
 
-> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
-> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
-
 This `spike/` tree is a **disposable Rust implementation spike** of Dorc (the
 spec-mining, static-analysis sh-orchestrator the repo-root docs describe). Its job is
 to **surface design problems by building the hard parts** — never to become the
