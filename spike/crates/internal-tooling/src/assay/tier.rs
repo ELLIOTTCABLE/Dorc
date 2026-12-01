@@ -7,7 +7,7 @@ pub(super) enum Tier {
     Official,
 }
 
-pub(super) const CEILING_CPU_S: u64 = 1800;
+pub(super) const CEILING_CPU_S: u64 = 7200;
 pub(super) const CEILING_HEAP_MB: u64 = 4096;
 pub(super) const DEFER_CLAUSES: u64 = 2_000_000;
 /// A conductor's figure, not a measured one: an unattended official pass still ends.

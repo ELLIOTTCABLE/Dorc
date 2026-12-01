@@ -123,7 +123,7 @@ mod tests {
             scope: "4".to_owned(),
             result,
             phase: None,
-            budget: Some(1800),
+            budget: Some(7200),
             heap: None,
             size: None,
             key: Some(format!("key of {name}")),

@@ -919,7 +919,7 @@ pub(super) fn fixture() -> (Vec<Entry>, super::Compiled) {
                 scope: String::new(),
                 result: Outcome::NoCounterexample,
                 phase: None,
-                budget: Some(1800),
+                budget: Some(7200),
                 heap: None,
                 size: Some(alloy_jvm::adapter::Size {
                     primary_vars: 1,
@@ -1029,7 +1029,7 @@ mod tests {
             scope: String::new(),
             result,
             phase: None,
-            budget: Some(1800),
+            budget: Some(7200),
             heap: Some(4096),
             size: clauses.map(|clauses| Size {
                 primary_vars: 1,
@@ -1047,7 +1047,7 @@ mod tests {
         // cause, so the decision is pinned here along with the cause.
         assert_eq!(
             deferral(&row(Outcome::Timeout, None)).as_deref(),
-            Some("deferred: last timeout at 1800s")
+            Some("deferred: last timeout at 7200s")
         );
         assert_eq!(
             deferral(&row(Outcome::OutOfMemory, None)).as_deref(),

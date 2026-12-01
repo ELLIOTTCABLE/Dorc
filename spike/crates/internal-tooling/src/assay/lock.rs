@@ -292,7 +292,7 @@ mod tests {
     fn a_definite_result_needs_its_equal_and_a_budget_never_decides_it() {
         let locked = row("k", Outcome::NoCounterexample, "a");
         let mut again = row("k", Outcome::NoCounterexample, "b");
-        again.budget = Some(1800);
+        again.budget = Some(7200);
         assert_eq!(judge(Some(&locked), &again), Standing::Green);
         assert_eq!(
             judge(Some(&locked), &row("k", Outcome::Counterexample, "a")),
@@ -335,7 +335,7 @@ mod tests {
             Standing::Owed
         );
         let mut full = early.clone();
-        full.budget = Some(1800);
+        full.budget = Some(7200);
         assert_eq!(
             judge(Some(&full), &row("k", Outcome::Timeout, "a")),
             Standing::AcceptedUnmeasured

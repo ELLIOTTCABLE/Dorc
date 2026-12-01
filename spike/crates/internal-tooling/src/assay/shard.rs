@@ -613,7 +613,7 @@ mod tests {
                 scope: "4 but 3 Int".to_owned(),
                 result: Outcome::NoCounterexample,
                 phase: None,
-                budget: Some(1800),
+                budget: Some(7200),
                 heap: None,
                 size: Some(Size {
                     primary_vars: 3,
@@ -775,7 +775,7 @@ mod tests {
             ..command("laws", "timed")
         };
         let capped = Command {
-            capped_s: Some(1800),
+            capped_s: Some(7200),
             ..command("laws", "capped")
         };
         let sized = Command {
@@ -787,8 +787,8 @@ mod tests {
         // The document's own rate is 100 µs per clause, from the one row with both.
         assert_eq!(
             estimates(&commands),
-            [4_000, 1_800_000, 1_000, 4_000, 1_000],
-            "the unknown takes the upper median of 1000, 1000, 4000, and 1800000"
+            [4_000, 7_200_000, 1_000, 4_000, 1_000],
+            "the unknown takes the upper median of 1000, 1000, 4000, and 7200000"
         );
         assert_eq!(
             estimates(&[sized]),
@@ -804,7 +804,7 @@ mod tests {
             .map(|i| sized("laws", &format!("small_{i}"), Some(20_000)))
             .collect();
         commands.extend((0..4).map(|i| Command {
-            capped_s: Some(1800),
+            capped_s: Some(7200),
             ..command("laws", &format!("capped_{i}"))
         }));
         let drawn = plan("w", &commands, 4);

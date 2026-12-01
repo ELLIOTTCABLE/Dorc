@@ -456,7 +456,7 @@ const HELP: &str = "usage: assay <spec.assay.md>... [flags] [-- <caps>]
   --check --write              both: rewrite the lock, and exit with --check's verdict
   --hot                       tier: 120s CPU per command, deferral, 540s batch
   --gate                       tier (default): 600s CPU per command, 540s batch
-  --official                   tier: 1800s CPU per command, 4096 MB, keys ignored, 8h batch
+  --official                   tier: 7200s CPU per command, 4096 MB, keys ignored, 8h batch
   --module <m>                 solve every command of one module; never writes
   --only <[module.]command>    solve one command, its premise twin, and its book's run; never writes
   --shard <i>/<n>              with --official: solve shard i (from 0) of n of the pass and write the
