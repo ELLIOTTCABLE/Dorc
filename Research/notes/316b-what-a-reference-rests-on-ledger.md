@@ -598,3 +598,92 @@ that `311` defines; **[HUMAN]** the spike's engine is divorced from it.
   conflict in a part of the sitting that a rewind removed, and did not review it afterward: both
   documents parse with no lint, no command was solved over the result, and the resolution owes
   a review against both parents.
+
+## § 8-the-second-attempt-resolutions-routed-through-state
+
+2026-12-01, a successor conductor (Fable 5.2), the human present. Hand reasoning over the fences
+of `specs/311-identity.assay.md` (cited as `311`). Nothing here is ruled beyond the typed lines.
+
+### § 8.1-why-the-kill-test-was-a-second-test
+
+- **[TYPED]** "my inspiration and thought was 'these two things are the same, we should unify
+  them.' What got built is a second thing where they're still not unified." And: "we're *always*
+  going to keep reintroducing holes, as long as we continue to *not simply invoke state
+  directly*, because namings *are* state, physically, inescapably."
+- **[CONDUCTOR]** as put, read: the kill test of § 6 is the heir of the three invalidation rules,
+  rewritten in place with parts of the sparing test. Three reasons were found, none a design
+  reason. The model had two instruments from its first draft. The sparing test is a predicate over
+  a verdict fact, and an MResolution is no object in the fences, so the test had nothing to be
+  asked of. The sparing test reads staleness, so "killed is not spared" refers to itself through
+  each name that a lookup read through. § 6.2 records the two parts cut: a killed read kills no
+  reader, and the movement condition reads what is written and not what a write affects. Those
+  two cuts are the two soundness gaps this sitting found, `gap-a-dead-name-read-through-kills-nothing`
+  and `gap-a-read-with-unclosed-dependencies-is-not-unbounded`.
+- **[CONDUCTOR]** earlier positions put beside it, read: for a cell, `311t-cross-root-identity-ledger`
+  § 15 (acked) already parts where a thing is compared from where its state is held ("Identity is
+  minting; freshness is holding"); `312cg-crosscheck-burndown-ledger` § 18 and § 19 hold
+  `hold-catalog-entries-as-referents`, where a traversal member's invalidation role wants the
+  catalog entry as a referent; `312cg` § 17 kept two words on purpose, which § 4.2 here folded.
+- **[TYPED]** on what the merge imports: "my *goal* is that "every open item against state is an
+  open item against naming that we just hadn't noticed yet.""
+
+### § 8.2-the-flag-sits-in-survival
+
+- **[CONDUCTOR]** first put: the flag is factored out to the consumers, and staleness has no flag.
+- **[TYPED]** the strawman against it: "if the flag is required for doing a dangerous thing to
+  some state, why isn't the flag required to doing that dangerous thing for some naming?" And:
+  "maybe, just maybe, the answer is "it was wrong all along and that 'value' was unsoundness all
+  along ...""
+- **[CONDUCTOR]** withdrew it, as put: an MKey that stays not stale past a running MSite rests on
+  two closures that nobody consented to. Three layers: disturbance (whether an MSite's writeset
+  touches a fact's dependencies; no flag; the aid plane reads it), survival (undisturbed and
+  consented; one definition for every fact, a resolution included), and the consumers, which add
+  nothing about the flag. **[TYPED]** "Okay, ack."
+- **[CONDUCTOR]** `fnd-the-blanket-flag-is-a-floor-for-state-too`, read: by the letter of `311`, with
+  the flag off no fact is spared past any MExecution, an assignment included, while the README's
+  example removes lines below two such lines with no flag. No seat in `311` says that an MSite is
+  harmless by the engine's own knowledge of sh. `316-identity-sittings-ledger` § 20.2 holds the
+  human's typed line that the blanket flag is temporary.
+
+### § 8.3-rings-and-a-speaker-seam-as-left
+
+- **[HUMAN]** leans, not rulings: `28M-committee-speech-and-the-custody-price`'s rule that a
+  granting composite needs one speaker grows the suspicion that the specification needs an opaque
+  speaker imported as a seam, as the adjudicator of which rings are accepted and possibly of
+  other things; the speaker closure of `28Q-context-kernel-unification` is out of scope and sits
+  behind that seam. **[TYPED]** on its direction: "isn't what we're doing the same as saying that
+  we're *killing* when we *cannot* establish?"
+- **[CONDUCTOR]** put, with no typed reaction: the seam exposes only "established one speaker" and
+  has rings as its one consumer; a closer signs for the set of MKeys that the closer closed; a
+  wrong merge of two speakers is the dangerous error and a wrong split costs value; the fact that
+  a MCorrespondence's declarer is neither MScheme's owner (`311:2.7`) reads a difference of
+  speakers.
+- None of it is built under the remit of § 8.4.
+
+### § 8.4-the-remit
+
+- **[TYPED]** "discard the experimental branch-tip entirely, and have you build the single, core
+  change, wholesale, from scratch, correctly this time. One, single, remit: "route bindings
+  through state." No exceptions, no carve-outs yet, *full* reuse of the state machinery." And:
+  "Then we take that experiment and see what all the solver can show us; and attempt to turn it
+  back into a usable product, however much value it loses."
+- **[CONDUCTOR]** eight readings of the remit were put. The human's reactions:
+  - On "killed means that the fact is not spared, and no separate test exists": **[TYPED]** "this
+    is true for your build, but not ruled forever." And: "I still suspect we'll end up with
+    bindings being "state++"". And: "for now, strive for parity, let's let the solver instead of
+    our logic show how bad it is."
+  - **[HUMAN]** acked for now: an MResolution that nobody vouched is dead after an unmodeled
+    command; the concrete consequences are walked after the build.
+  - **[TYPED]** "ack perf worse".
+  - On the emitted MTraversal and its closing act staying as they are, for containment only, with
+    a lookup's dependence stated apart: **[HUMAN]** the biggest departure, to be dug into in
+    detail after the build. Beside it, **[TYPED]** "ack that we've discussed, but not ruled into
+    being, some sort of split of the user-speech that would allow 'containment' descriptions to
+    stand alone."
+  - No typed reaction: the blanket flag inside survival (acked in § 8.2); one premise that no
+    party states and no test discharges, that an MKey moves only where a write affects what its
+    MResolutions depended on; the closer's narrowed sentence, the ring rule, and the seam left
+    unbuilt as carve-outs against state; nothing cut for solver cost.
+- **[TYPED]** "Proceed."
+- Applied: "(AI dsn rm) Back out the kill test, to rebuild invalidation as the sparing test asked
+  of a resolution". Both specification documents equal `ai/main`'s, checked by diff.
