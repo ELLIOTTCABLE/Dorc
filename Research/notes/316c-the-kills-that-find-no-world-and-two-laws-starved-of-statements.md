@@ -193,6 +193,11 @@ Not re-derived here. `kill_same_is_sound_root` (`312e` § 6); `kill_same_is_soun
   holds the thing. A spared world needs a MRoot's MWorld (a readset that ends at the MRoute is ⊤)
   and the MRoute that every MVantage has, so the written MKey, its supplied store, the read MKey,
   the second store, and two MWorlds are six levels.
+- The probe at fourteen statements and six levels did not answer: a timeout in solving at
+  17400 CPU seconds on CI, one run. So the suspicion is neither confirmed nor refuted, no scope
+  is changed for it, and the kill stays an accepted red. A cheaper test of the same suspicion,
+  not run: the kill's body at five levels with the conditional supply sentence of § 5, or the
+  kill's world pinned as a book.
 
 ## § 10-what-the-conductor-asks-for
 
