@@ -719,3 +719,29 @@ for it and nothing was run.
   two versions side-by-side?" Applied as `311:3.3.2`: the engine's rule as three changes to the
   fences, each of which withdraws an answer only where the fences do, and the sentence that no
   law reads the engine's rule where the two differ.
+
+### § 10.1-the-widening-leaves-the-fences
+
+- Measured with the widening in the fences (Windows, the official tier, 1800 CPU seconds for each
+  command, each a targeted slice): `law_sparing_is_sound` and its twin, timeout;
+  `law_unstale_key_refers_as_at_the_probe` and its twin, timeout; the kill that removes the order
+  axiom before a removed MSite, timeout. The lock of `ai/main` holds the sparing law and its twin
+  as definite, at the same scope.
+- **[CONDUCTOR]** put before the result was in, on whether a change that times out may land: a
+  timeout says nothing of correctness; what it costs is a definite result that the lock held, and
+  the loop of the next conductor to edit those definitions. Proposed: land what keeps its
+  evidence, and hold what costs evidence until it is measured or encoded more cheaply. The human
+  asked for the opinion and had not answered it when the result came.
+- Done on that proposal, "(AI dsn rm) Take the widening out of the fences: no command that reads
+  it finishes": § 3.3 and § 2.6 of `311` are as they were before § 10's edit. "(AI dsn new) State
+  the stale-lookup rule as ruled, outside the fences": `311:3.3.2-a-writer-whose-own-lookup-is-stale`
+  is now the whole rule in a normative block, with the sentences that the fences do not hold it
+  and that no law reads it. It replaces the block of three changes, which had no fence left to
+  change.
+- `311w:3.6.3-a-book-a-link-repointed-and-then-written-through` pins the world of § 7.1's
+  `fnd-sparing-compares-a-stale-entry-as-fresh`: `ln` re-points a link, `cp` writes through it,
+  and the fact of a removed `cmp` is spared past both while `cp` writes what it depended on. The
+  book states that sparing as the fences give it, and that the world is inside the second hole.
+- Held, with the second hole: an encoding of the rule that a solver finishes. **[CONDUCTOR]** one
+  lead, untried: the layer that reads entries as declared rebuilds a whole writeset for each
+  MSite.
