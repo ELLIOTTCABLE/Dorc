@@ -1,5 +1,8 @@
 # 277 — The entity algebra: coordinate, selector dialect, comparison chokepoint, grammar
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 AI-authored (Fable conductor, 2026-07-12) — the task-12 design note owed by
 `24C:rul24-selector-pre-stdlib` and gating `270:block-rebuild` dispatch
 (`270:adj-entity-algebra`). This note ASSEMBLES the typed rulings of the block-settle

@@ -1,6 +1,9 @@
 Analyzer/engine data-needs
 ==========================
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 The living registry of *what the Dorc analysis-engine must represent, compute, track, or expose* — and
 *which part of Dorc needs it*. This is `ananeed-1` (consumers) × `ananeed-2` (information), the input to
 `ananeed-3` (which algorithms/data-structures satisfy it — see `Research/plans/170`). LLM-generated,

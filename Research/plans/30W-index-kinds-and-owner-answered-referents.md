@@ -1,5 +1,8 @@
 # 30W — Index-kinds, region overlap, and owner-answered referents: the pivot algebra over existing claims
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > AI-authored design-of-record (Fable, the 2026-08-31/09-01 pivot-book sitting; human
 > present and adjudicating; banking human-directed). Ahistorical: mechanics, effects,
 > limitations, UX, and the safety story, as they hold IF BUILT. Ratification status is

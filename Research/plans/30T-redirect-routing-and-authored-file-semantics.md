@@ -1,5 +1,8 @@
 # 30T — Authored file semantics: redirect routing, the filesystem binder, and the ask-the-world discipline
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > Design of record for redirect routing, filesystem binding, and file-identity discipline.
 > Subordinate to the root docs, `spike/AGENTS.md`, `KNOBS.md`, `plans/30I`, and
 > `plans/30P`; read with `plans/30U`, which defines the cross-kind finished-definition

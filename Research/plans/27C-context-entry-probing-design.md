@@ -1,5 +1,8 @@
 # 27C — Context-entry probing and cross-dimension consumption (THE plan)
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 Plan-tier, kept-current: the implementor-facing spec for how Dorc answers wrapped
 sites — probing inside contexts, the two admin flags, the oracle-side vouches, and the
 fallback consumption of facts across dimension boundaries. Authority: root docs,

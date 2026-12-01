@@ -1,5 +1,8 @@
 # 272 — Address-derived context topology: the `kind__state_stored_only_in()` design
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 AI-authored (Fable, the `270:block-settle` rubber-duck sittings, 2026-07-10/11), minted
 at the human's direction as the comprehensive durable of the task-3
 (adj-trichotomy-spelling, né `24S:A3`) arc — the design was judged "large enough to

@@ -1,5 +1,8 @@
 # 30J - Predict-qualified family vocabulary
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > Tier: LLM-authored plan from the 2026-08-19 human design dialogue. The core
 > ruling is **[TYPED/ACKED]** by the human. Supporting mechanics are marked
 > **[ACKED]** where the dialogue settled their substance and **[PROPOSED]** where

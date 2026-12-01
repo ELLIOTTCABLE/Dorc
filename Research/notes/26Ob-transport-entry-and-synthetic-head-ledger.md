@@ -1,5 +1,8 @@
 # 26Ob — Transport entry and the synthetic head: the `28Q:pin-ssh-entry-shape` sitting ledger
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > AI-authored (Fable, design-rubber-duck sitting with the human, 2026-09-04; live and
 > banked mid-sitting because the work outgrew one context window). Notes-tier LEDGER: the
 > sitting's rulings, proposals, open questions, and their triage into work-units, so a

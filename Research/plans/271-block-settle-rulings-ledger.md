@@ -1,5 +1,8 @@
 # 271 — Block-settle rulings ledger (living)
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 AI-scribed, human-adjudicated (design-rubber-duck sessions, begun 2026-07-10). This is
 the **single evolving durable** for the `270:block-settle` design-pass: rulings,
 direction, and arc-pointers, accreted as the human works through the session task list

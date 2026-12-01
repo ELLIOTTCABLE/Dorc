@@ -1,5 +1,8 @@
 # 28Q — The context-kernel unification: frames, closures, availability (THE refactor plan)
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > Tier: LLM-authored plan (Fable conductor, from a human design dialogue, session
 > `r28-megamerge`); subordinate to root docs and `spike/AGENTS.md`. Grades as in
 > `28K`/`28M`: **[TYPED]** human typed it · **[ACKED]** substance confirmed in dialogue ·

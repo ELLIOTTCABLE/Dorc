@@ -1,5 +1,8 @@
 # 311a — Kernel-shape sitting: index-kinds (W-2), the rc law, and the oracle authoring surface
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 <!-- Superseded as prediction design by plans/30D, promoted 2026-09-06. Sections 8–12
 preserve exploration, including withdrawn compiler and record-only-decline proposals;
 section 13 records the final human agreement rule. Implement the plan, not an intermediate

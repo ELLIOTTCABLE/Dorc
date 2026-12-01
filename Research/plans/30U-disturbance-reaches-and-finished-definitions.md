@@ -1,5 +1,8 @@
 # 30U — Finished definitions: `disturbance_reaches` and the `disturbs nothing-else` record
 
+> AI: parts of this document are under re-litigation by `specs/311-identity.assay.md`; its § 4.2
+> lists the passages. Nothing there is ruled. Build nothing new from a listed passage.
+
 > Tier: LLM-authored design-of-record candidate (Fable; the `r30-design-duck-file-paths-and-redirects`
 > sittings, 2026-08-29; human-steered throughout). Grades: **[TYPED]** the human typed it ·
 > **[ACKED]** substance confirmed in dialogue · **[PROPOSED]** conductor synthesis. Ahistorical:
