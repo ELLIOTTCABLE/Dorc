@@ -309,7 +309,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
    dpkg -s nginx
 #} dpkg dash_s nginx
 #= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atSite = this and markedReads = k_status_path and dependsOn = status_inode }
-#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f]
+#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not readsetIsTop[f] and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -333,7 +333,7 @@ run bookScope_stage_five_the_list_file_named {} for 8 but 4 Int
 > That entry's MSort and shape have a finished record.
 > MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
 > At MSite 2, the fact's readset is not ⊤, and MSite 1's writeset against it is not ⊤.
-> MSite 1 invalidates the status path's MResolution and its MToken.
+> MSite 1 invalidates the status path: no level of the status path has a MResolution.
 > The status path is stale at the fact's MSite.
 > At MSite 2, the fact is not spared past MSite 1.
 > This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
@@ -391,7 +391,7 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
    dpkg -s nginx
 #} dpkg dash_s nginx
 #= one sig deb__nginx_is_installed extends VerdictFact {} { speaker = deb and topic = k_status_path and atSite = this and markedReads = k_status_path and dependsOn = status_inode }
-#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and not staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
+#= let f = atSite.this, l = (anna__update_writes_the_list_file).writeSite | tabledCompare[k_list_path, f.topic] = DISJOINT and not writesetIsTop[l, writesetsAgainst[l][f.topic]] and staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -416,7 +416,8 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 > At MSite 1, the MSite's at-most set is closed, and its one entry is the list file's path.
 > That entry's MSort and shape have a finished record.
 > MSite 2, `dpkg -s nginx`, against MSite 1: `compare()` answers DISJOINT for the list file's path against the status file's path.
-> At MSite 2, MSite 1's writeset against the fact is not ⊤, and the status path is not stale at the fact's MSite.
+> At MSite 2, MSite 1's writeset against the fact is not ⊤.
+> The status path is stale at the fact's MSite: no level of the status path has a MResolution.
 > At MSite 2, the fact's readset is ⊤.
 > At MSite 2, the fact is not spared past MSite 1.
 > This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
@@ -427,7 +428,10 @@ run bookScope_stage_five_the_list_file_named_in_the_route {} for 5 but 4 Int
 
 Two MKeys scoped directly in a MRoot's MWorld: volume identifiers that an issuer mints and does
 not repeat. Petra describes the issuer's volumes; Ravi describes the tool. The book writes one
-volume above a fact about the other.
+volume above a fact about the other. Petra also vouches the MResolution of the read volume's id:
+an MKey with a level that has no MResolution is stale after any MSite
+(`311:3.3-invalidation-three-mutator-species`), and without that statement this fact is not
+spared.
 
 ```alloy
 run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
@@ -463,6 +467,7 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 #= one sig petra__a_volume_has_one_id extends DeclaresUniqueName {} { speaker = petra and nameShape = volume_id_shape }
 #= one sig petra__the_volumes_may_read_set_is_closed extends ClosesMayRead {} { speaker = petra and readSort = sm_Volume }
 #= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
+#= one sig petra__the_id_vol_0a1_names_a_volume_by_that_volume_alone extends ResolutionFact {} { speaker = petra and resolutionOf = k_vol_0a1 and markedReads = k_vol_0a1 and dependsOn = volume_a }
 #= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeSite = this and writeEntry = k_vol_0b2 }
 #= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
 #= one sig x_at_the_modify extends MExecution {} { ofSite = this and no executionsBefore and writes = volume_b }
@@ -480,6 +485,8 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > Petra owns the volume.
 > The volume id's MScheme is `:primary-of` the volume, and its one shape is `:root` and carries `:guarantees-unique-name`.
 > Petra closes the volume's may-read set and declares the finished record for a volume written by its id.
+> Petra vouches the MResolution of the first volume's id.
+> That MResolution marks the id itself as its read, and it depended on the first volume.
 > Ravi's `modify-volume` may-writes the one volume it names, not given whole, and writes nothing else.
 > Ravi's `describe-volumes` measures the other volume as a read of its id.
 > Ravi's fact marks that id as its read and depends on the other volume.
@@ -553,8 +560,8 @@ A directory written whole, against a file the placing lookup says is in another 
 describes directories and that a directory `:places` a file; his placing lookup records the
 file's route and closes it. Rick describes `rm -rf`. Tessa's world is thin: the filesystem is
 scoped in the MRoute, so the file's readset is ⊤ and no sparing is reached. The book shows the
-region test's DISJOINT through the placing route, the store-given-whole floor invalidating the
-path's MResolution and the inode's MToken all the same, and that the world sits inside
+region test's DISJOINT through the placing route, the path invalidated all the same, since no
+level of it has a MResolution, and that the world sits inside
 `hole_region_closure_with_unknown_leaf_pair`: the file's inode and the directory's inode are
 MKeys of two MSorts that the walk never separated.
 
@@ -624,7 +631,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
    cmp -s ./golden.conf /srv/a/app.conf
 #} cmp dash_s golden_conf srv_a_app_conf
 #= one sig carl__srv_a_matches_golden extends VerdictFact {} { speaker = carl and topic = k_srv_a_path and atSite = this and markedReads = k_srv_a_path and dependsOn = inode_a }
-#= let f = atSite.this, l = (rick__rm_writes_srv_b).writeSite | regionTest[k_dir_b, f.topic] = DISJOINT and tabledCompare[f.topic, k_dir_b] = KNOWN_UNSPOKEN and hole_region_closure_with_unknown_leaf_pair and routingInvalidatedBy[l, f.topic] and tokenInvalidatedBy[l, f.topic] and staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
+#= let f = atSite.this, l = (rick__rm_writes_srv_b).writeSite | regionTest[k_dir_b, f.topic] = DISJOINT and tabledCompare[f.topic, k_dir_b] = KNOWN_UNSPOKEN and hole_region_closure_with_unknown_leaf_pair and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and readsetIsTop[f] and not spared[l, f]
 ```
 
 <!-- prose-translation -->
@@ -654,7 +661,7 @@ run bookScope_a_directory_removed_beside_a_file {} for 6 but 4 Int
 > MSite 2, `cmp` against `/srv/a/app.conf`, against MSite 1: the region test answers DISJOINT for the directory against the file's path.
 > `compare()` answers KNOWN_UNSPOKEN for the two.
 > This world is inside the held hole for the region test.
-> MSite 1 invalidates the path's MResolution and the inode's MToken.
+> MSite 1 invalidates the path: no level of the path has a MResolution.
 > The path is stale at MSite 2, the fact's readset is ⊤, and the fact is not spared past MSite 1.
 > This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
 > Each MKey MRefers at each instant to the MReferent that the book names for it.
@@ -1399,64 +1406,38 @@ run bookScope_one_configuration_from_two_files_in_two_orders {} for 6 but 4 Int
 ### § 3.3-tests-of-invalidation-three-mutator-species
 
 ```alloy
-run hole_unclosed_traversal_without_a_key_catalog_witness {
+run kill_a_surviving_resolution_is_unaffected_resolution_fact {
    some i: Instant {
-      hole_unclosed_traversal_without_a_key_catalog and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-   }
-} for 6 but 4 Int expect 1
-
-run hole_natural_key_catalog_off_the_route_witness {
-   some i: Instant {
-      hole_natural_key_catalog_off_the_route[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-   }
-} for 6 but 4 Int expect 1
-
-run hole_a_route_off_the_catalog_reaches_the_thing_witness {
-   some i: Instant {
-      hole_a_route_off_the_catalog_reaches_the_thing[i] and axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
-   }
-} for 6 but 4 Int expect 1
-
-run kill_unstale_route_is_untouched_closes_traversal {
-   some i: Instant {
-      noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-      not hole_unclosed_traversal_without_a_key_catalog
-      not hole_natural_key_catalog_off_the_route[i]
-      not hole_a_route_off_the_catalog_reaches_the_thing[i]
-      not hole_region_closure_with_unknown_leaf_pair
-      not hole_composite_keys_with_same_parts_refer_differently[i]
-      axiomaticByDifferentialTest[i]
-      some d: ClosesTraversal & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
-            and some e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+      noStoreIsAmongItsOwnContents and axiomaticByDifferentialTest[i]
+      outsideTheSparingHoles[i]
+      some g: ResolutionFact & InForce | axiomaticByContractExcept[g, i] and not g.isTrue[i]
+         and some e: executionAfter[i] | survives[e.ofSite, g] and some (e.writes).*affects & g.dependsOn
    }
 } for 6 but 4 Int, 9 Claim expect 1
 
-run kill_unstale_route_is_untouched_closes_may_write {
+run kill_a_surviving_resolution_is_unaffected_closes_may_write {
    some i: Instant {
-      noStoreIsAmongItsOwnContents and noRoutePassesThroughItself
-      not hole_unclosed_traversal_without_a_key_catalog
-      not hole_natural_key_catalog_off_the_route[i]
-      not hole_a_route_off_the_catalog_reaches_the_thing[i]
-      not hole_region_closure_with_unknown_leaf_pair
-      not hole_composite_keys_with_same_parts_refer_differently[i]
-      axiomaticByDifferentialTest[i]
+      noStoreIsAmongItsOwnContents and axiomaticByDifferentialTest[i]
+      outsideTheSparingHoles[i]
       some d: ClosesMayWrite & InForce | axiomaticByContractExcept[d, i] and not d.isTrue[i]
-         and some e: executionAfter[i], k: MKey | not routingInvalidatedBy[e.ofSite, k] and atMostClosed[e.ofSite]
-            and some e.writes & passes.(levelsOf[k].mRefersTo[i] + k.mRefersTo[i])
+         and some e: executionAfter[i], g: ResolutionFact & InForce |
+            survives[e.ofSite, g] and some (e.writes).*affects & g.dependsOn
    }
 } for 6 but 4 Int, 9 Claim expect 1
 ```
 
 <!-- prose-translation -->
-> The untouched-route law dies with a statement it rests on.
-> Each kill of the untouched-route law asks outside the law's five holes, with the engine's axioms holding.
-> Each such kill also asks while no store is among its own contents and no route passes through itself.
-> The law dies with one traversal's closing act false and every other statement in force true.
+> The survival law of `311:2.6-may-write-the-writeset` dies, for a MResolution, with a statement it rests on.
+> Each kill of that law asks outside the sparing holes, with the engine's axioms holding.
+> Each such kill also asks while no store is among its own contents.
+> The law dies with one MResolution false and every other statement in force true.
 > The law dies with one completion record false and every other statement in force true.
-> In each such world, the MExecution after the instant writes something that a route to an MKey's MReferents passes through.
-> In each such world, the MSite of that MExecution invalidates no MResolution of that MKey.
-> Each kill and each hole witness in this section asks for a world and one instant, and reads the world at that instant.
+> In each such world, a MResolution in force survives the MSite of the MExecution after the instant.
+> In each such world, that MExecution writes an MReferent of one of two kinds.
+> The first kind is an MReferent that the MResolution depended on.
+> The second kind is an MReferent that affects, directly or through others, an MReferent of the first kind.
+> In the first such world, the false MResolution is the MResolution that survives.
+> Each kill in this section asks for a world and one instant, and reads the world at that instant.
 
 #### § 3.3.2-a-book-a-reboot-between-two-reads
 
@@ -1466,8 +1447,10 @@ MExecution for each MSite, and its world changes at the reboot: before it, the b
 to the boot and each pid MKey to the process; at the second `kill`, none of the three MRefers to
 anything. So the book shows both halves: the engine withdraws authority below the MSite, and the
 withdrawal is needed, since the MKey that the timeless `compare()` reads SAME with the probed one
-no longer MRefers to what the probe measured. The boot's own MKey moves too, and no rule makes it stale: the book's world is inside
-the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe` and inside the second, and its last MSite says so.
+no longer MRefers to what the probe measured. The boot's own MKey moves too, and it is stale as
+the pid MKeys are, since no level of any of the three has a MResolution. The book's world is
+outside the held hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`, and its last MSite
+says so.
 
 ```alloy
 run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
@@ -1526,7 +1509,7 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 #} kill dash_0 pid_4821
 #= one sig pia__web_is_running_again extends VerdictFact {} { speaker = pia and topic = k_pid_at_site_3 and atSite = this and markedReads = k_pid_at_site_3 and dependsOn = proc_web }
 #= one sig x_at_the_second_kill extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_kill + x_at_the_reboot and no writes }
-#= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and lifecycleInvalidatedBy[l, g.topic] and lifecycleInvalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[finalInstant] and not staleAt[this, k_boot] and no k_boot.mRefersTo[finalInstant] and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and hole_an_invalidation_rule_reads_a_key_that_has_moved
+#= let f = atSite.this, g = pia__web_is_running, l = (rob__reboot_writes_the_boot).writeSite | tabledCompare[f.topic, g.topic] = SAME and invalidatedBy[l, g.topic] and invalidatedBy[l, f.topic] and staleAt[this, g.topic] and staleAt[this, f.topic] and compareAt[this, f.topic, g.topic] = UNKNOWN and some g.topic.mRefersTo[ProbeInstant] and no f.topic.mRefersTo[finalInstant] and staleAt[this, k_boot] and no k_boot.mRefersTo[finalInstant] and everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn and not hole_a_site_writes_through_a_key_that_has_moved
 ```
 
 <!-- prose-translation -->
@@ -1553,14 +1536,14 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > The pid's identity is itself, its MParent is the boot's MKey, and its chain ends at the boot's MWorld.
 > MSite 2, `reboot`: the MSite's at-most set is closed, its one entry is the boot's MKey, and that MKey is scoped in a MRoot MWorld.
 > MSite 3, `kill -0 4821` again, against MSite 1: the timeless `compare()` answers SAME.
-> The reboot is a lifecycle write to an MKey on both pids' chains.
+> The reboot invalidates both pid MKeys: no level of either pid MKey has a MResolution.
 > Both pid MKeys are stale at MSite 3.
 > `compare()` at MSite 3 answers UNKNOWN.
 > The pid MKey of MSite 1 MRefers to the process at the probe.
 > The pid MKey of MSite 3 MRefers to nothing at the final instant.
-> The boot's MKey is not stale at MSite 3, and it MRefers to nothing at the final instant.
-> So the world of this book is inside `hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: the reboot writes the boot, and the lookups of the boot's MKey name no MKey.
-> The world of this book is also inside `hole_an_invalidation_rule_reads_a_key_that_has_moved`: before the second `kill`, the boot's MKey, which the lookups of each pid MKey name, MRefers to other than at the probe.
+> The boot's MKey is stale at MSite 3, and it MRefers to nothing at the final instant.
+> Every MKey moves only where a write affects what its MResolutions depended on (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> The world of this book is outside `hole_a_site_writes_through_a_key_that_has_moved`: no may-write entry has moved before the MSite that declares it executes.
 
 ### § 3.4-tests-of-entry-and-lends
 
@@ -1717,77 +1700,84 @@ run bookScope_one_file_across_sudo_without_the_flag {} for 6 but 4 Int
 ### § 3.6-tests-of-a-key-not-stale-refers-as-at-the-probe
 
 ```alloy
-run hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name_witness {
-   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
-   not hole_an_invalidation_rule_reads_a_key_that_has_moved
-   not hole_region_closure_with_unknown_leaf_pair
-   not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
+run hole_a_site_writes_through_a_key_that_has_moved_witness {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   hole_a_site_writes_through_a_key_that_has_moved
+   outsideTheSparingHoles[ProbeInstant]
    some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
-run hole_an_invalidation_rule_reads_a_key_that_has_moved_witness {
-   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and hole_an_invalidation_rule_reads_a_key_that_has_moved
-   not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name
-   not hole_region_closure_with_unknown_leaf_pair
-   not hole_two_separated_things_reach_one_thing_beneath[ProbeInstant]
+run kill_unstale_key_refers_as_at_the_probe_by_a_move_that_no_write_accounts_for {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   not everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
    some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
-run kill_unstale_key_refers_as_at_the_probe_without_the_token_rule {
-   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
-   some i: Instant, s: arrivedAt[i], k: MKey | k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
-      and (no l: sitesThatMayExecuteBefore[s] | routingInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
-} for 5 but 4 Int, 13 Claim expect 1
-
-run kill_unstale_key_refers_as_at_the_probe_without_the_routing_rule {
-   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
-   some i: Instant, s: arrivedAt[i], k: MKey | k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
-      and (no l: sitesThatMayExecuteBefore[s] | tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k])
+run kill_unstale_key_refers_as_at_the_probe_by_a_false_resolution {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
+   some g: ResolutionFact & InForce | axiomaticByContractExcept[g, ProbeInstant] and not g.isTrue[ProbeInstant]
+   some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_by_a_false_completion_record {
-   engineOrderCoversRuntimeOrder and not everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   engineOrderCoversRuntimeOrder and not everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
    some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_by_an_order_that_misses_a_pair_before_a_removed_site {
    not engineOrderCoversRuntimeOrder
-   everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
    some e: MExecution, s: e.skipped, k: MKey | no ofSite.s and e.ofSite in s.sitesBefore
-      and routingInvalidatedBy[e.ofSite, k] and not staleAt[s, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
+      and invalidatedBy[e.ofSite, k] and not staleAt[s, k] and k.mRefersTo[e] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
 run kill_unstale_key_refers_as_at_the_probe_by_an_order_that_misses_a_pair_before_an_executed_site {
    not engineOrderCoversRuntimeOrder
-   everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
+   everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
    some e: MExecution, k: MKey | not staleAt[e.ofSite, k] and k.mRefersTo[instantBefore[e]] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 ```
 
 <!-- prose-translation -->
-> Each command in this section but one asks while every completion record is true where its MSite executes (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
-> Each command but the last two asks while the engine's order covers the runtime order.
-> Each command asks for an MKey that MRefers at an instant to other than what it MRefers to at the probe.
+> Each command in this section asks for an MKey that MRefers at an instant to other than what it MRefers to at the probe.
 > In each command, the shell arrives at an MSite at that instant (`311:1.11.3-instants-and-their-order`).
-> Each of the two hole witnesses asks for a world inside its hole and outside the three other persistence holes.
-> In each of those two witnesses, that MKey is not stale at that MSite.
+> Each command asks under the six premises of the persistence law, less the one premise that a kill removes (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> The hole witness asks for a world inside the held hole and outside the sparing holes, read at the probe.
+> In that witness, that MKey is not stale at that MSite.
 > A satisfiable witness says that the persistence law is false without the exclusion of that hole.
 > Each of the five kills asks outside the persistence holes.
-> In the first kill, no MSite that may execute before that MSite invalidates the MKey by the routing rule or by the lifecycle rule.
-> In the second kill, no such MSite invalidates the MKey by the token rule or by the lifecycle rule.
-> A satisfiable first or second kill says that the persistence law rests on the rule that the kill removes.
+> In the first kill, some MKey moves where no write affects what its MResolutions depended on, and the MKey is not stale at that MSite.
+> A satisfiable first kill says that the persistence law rests on the premise that an MKey moves only where such a write occurs.
+> In the second kill, one MResolution in force is false at the probe, and every other statement in force is true at the probe.
+> In the second kill, the MKey is not stale at that MSite.
+> A satisfiable second kill says that the persistence law rests on the truth of each MResolution.
 > In the third kill, some completion record is false where its MSite executes, and the MKey is not stale at that MSite.
-> A satisfiable third kill says that the persistence law rests on its first premise.
+> A satisfiable third kill says that the persistence law rests on its second premise.
 > In the fourth kill and in the fifth kill, the engine's order does not cover the runtime order.
 > In the fourth kill, the instant is an MExecution, and the shell arrives there at an MSite that it does not execute there.
 > In the fourth kill, that MSite has no MExecution, and the MSite of that MExecution is before it in the book.
-> In the fourth kill, the MSite of that MExecution invalidates the MResolution of the MKey.
+> In the fourth kill, the MSite of that MExecution invalidates the MKey.
 > In the fourth kill, the MKey is not stale at the MSite that has no MExecution.
 > A satisfiable fourth kill says that the persistence law rests on the engine's axiom where Dorc removed a command.
 > In the fifth kill, the instant is the instant before an MExecution, and the MSite is the MSite of that MExecution.
 > In the fifth kill, the MKey is not stale at that MSite.
 > A satisfiable fifth kill says that the persistence law rests on the engine's axiom where the shell executes a command.
-> No kill removes the lifecycle rule, since a law of `311:3.6-a-key-not-stale-refers-as-at-the-probe` says that the token rule invalidates whatever the lifecycle rule invalidates.
 > Each command in this section asks over worlds of five atoms of the model's kinds and thirteen statements.
 
 #### § 3.6.2-a-book-a-link-repointed-in-a-loop
@@ -1798,8 +1788,9 @@ first. Tessa describes files, paths, and link names thinly, as in
 3.2.5-a-book-two-files-scoped-in-the-route; her path lookup emits the link it crosses and closes
 the emission. Tova describes `test` and Lars describes `ln`. The engine's order is the whole loop
 body: each MSite may execute before each, itself included. The book pins two MExecutions of each
-MSite and a world that moves at each re-pointing. Its last MSite says what book order alone would
-miss, and that the world is outside both holes of
+MSite and a world that moves at each re-pointing. Nobody vouches a MResolution in this thin
+world, so each MSite invalidates the configuration path. Its last MSite says what book order
+alone would miss, and that the world is outside the held hole of
 `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
 
 ```alloy
@@ -1855,7 +1846,7 @@ for release in r2 r3; do
 #= one sig lars__ln_writes_nothing_else extends ClosesMayWrite {} { speaker = lars and closedSite = this }
 #= one sig x_at_the_first_link extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_test and writes = link_current }
 #= one sig x_at_the_second_link extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_test + x_at_the_first_link + x_at_the_second_test and writes = link_current }
-#= let f = tova__the_config_is_not_empty, a = f.atSite, k = f.topic | everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and atMostClosed[this] and not siteWritesetIsTop[this] and not siteWritesetIsTop[a] and touchesTraversal[k_link, k] and not routingInvalidatedBy[a, k] and not tokenInvalidatedBy[this, k] and not lifecycleInvalidatedBy[this, k] and a in arrivedAt[x_at_the_first_link] and k.mRefersTo[x_at_the_first_link] != k.mRefersTo[ProbeInstant] and (no l: a.sitesBefore | routingInvalidatedBy[l, k] or tokenInvalidatedBy[l, k] or lifecycleInvalidatedBy[l, k]) and routingInvalidatedBy[this, k] and staleAt[a, k] and finalInstant = x_at_the_second_link and k.mRefersTo[finalInstant] = config_r3 and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and not hole_an_invalidation_rule_reads_a_key_that_has_moved
+#= let f = tova__the_config_is_not_empty, a = f.atSite, k = f.topic | everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and atMostClosed[this] and not siteWritesetIsTop[this] and not siteWritesetIsTop[a] and everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn and no resolutionFacts[levelsOf[k]] and a in arrivedAt[x_at_the_first_link] and k.mRefersTo[x_at_the_first_link] != k.mRefersTo[ProbeInstant] and (no l: a.sitesBefore | invalidatedBy[l, k]) and invalidatedBy[this, k] and staleAt[a, k] and finalInstant = x_at_the_second_link and k.mRefersTo[finalInstant] = config_r3 and not hole_a_site_writes_through_a_key_that_has_moved
 done
 ```
 
@@ -1892,15 +1883,14 @@ done
 > The path's identity is the inode MKey that its lookup emitted, and its one MTraversal member is the link's MKey.
 > MSite 2, `ln`: every completion record is true where its MSite executes, and the engine's order covers the runtime order.
 > The at-most set of MSite 2 is closed, and the writeset of neither MSite is ⊤.
-> The link's MKey, which MSite 2 may-writes, touches the MTraversal of the configuration path.
-> MSite 1 does not invalidate the MResolution of the configuration path.
-> MSite 2 invalidates the configuration path by neither the token rule nor the lifecycle rule.
+> Every MKey moves only where a write affects what its MResolutions depended on (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> No level of the configuration path has a MResolution.
 > The shell arrives at MSite 1 at the first `ln`.
 > The configuration path MRefers there to other than what it MRefers to at the probe.
 > No MSite before MSite 1 in the book invalidates the configuration path.
-> MSite 2 invalidates the MResolution of the configuration path, and the configuration path is stale at MSite 1.
+> MSite 2 invalidates the configuration path, and the configuration path is stale at MSite 1.
 > The final instant is the second `ln`, and the configuration path MRefers there to the third release's file.
-> The world of this book is outside both holes of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+> The world of this book is outside the held hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
 
 #### § 3.6.3-a-book-a-link-repointed-and-then-written-through
 
@@ -1915,7 +1905,9 @@ compare the second MSite's entry as the probe measured it, so the book's last MS
 fact is spared past the second MSite, and that the second MSite writes what the fact depended
 on. That sparing is wrong. The rule that withdraws it is
 `311:3.3.2-a-writer-whose-own-lookup-is-stale`, which the fences do not hold yet; the world is
-inside the second hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+inside the held hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`. Tessa vouches the
+MResolution of the second release's path and of its inode number, so that the fact's MKey is not
+stale and the wrong sparing shows.
 
 ```alloy
 run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
@@ -1958,20 +1950,22 @@ run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
 #= one sig tessa__a_path_yields_an_inode extends DeclaresYields {} { speaker = tessa and fromShape = slash_path_shape and intoScheme = sm_Inode }
 #= one sig tessa__the_current_path_crosses_the_link extends EmitsCrossed {} { speaker = tessa and crossedFor = k_current_config_path and crossedKey = k_link_inode }
 #= one sig tessa__the_current_path_crosses_nothing_else extends ClosesTraversal {} { speaker = tessa and closedFor = k_current_config_path }
+#= one sig tessa__the_r2_path_names_what_its_inode_number_names extends ResolutionFact {} { speaker = tessa and resolutionOf = k_r2_config_path and markedReads = k_r2_inode and no dependsOn }
+#= one sig tessa__the_r2_inode_number_names_its_file extends ResolutionFact {} { speaker = tessa and resolutionOf = k_r2_inode and markedReads = k_r2_inode and no dependsOn }
 #= one sig tessa__writing_a_file_by_its_inode_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = inode_shape }
 #= one sig tessa__writing_a_file_by_its_path_entails_nothing_else extends FinishesEntailment {} { speaker = tessa and finishedSort = sm_File and finishedShape = slash_path_shape }
 #= one sig lars__ln_writes_the_link extends DeclaresMayWrite {} { speaker = lars and writeSite = this and writeEntry = k_link_inode }
 #= one sig lars__ln_writes_nothing_else extends ClosesMayWrite {} { speaker = lars and closedSite = this }
 #= one sig x_at_the_ln extends MExecution {} { ofSite = this and no executionsBefore and writes = link_current }
 #= MExecution = x_at_the_ln + x_at_the_cp
-#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents and everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and atMostClosed[this] and not siteWritesetIsTop[this]
+#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents and everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn and atMostClosed[this] and not siteWritesetIsTop[this]
 
    cp ./new.conf /srv/current/config
 #} cp new_conf srv_current_config
 #= one sig cora__cp_writes_the_current_config extends DeclaresMayWrite {} { speaker = cora and writeSite = this and writeEntry = k_current_config_path }
 #= one sig cora__cp_writes_nothing_else extends ClosesMayWrite {} { speaker = cora and closedSite = this }
 #= one sig x_at_the_cp extends MExecution {} { ofSite = this and executionsBefore = x_at_the_ln and writes = config_r2 }
-#= atMostClosed[this] and not siteWritesetIsTop[this] and staleAt[this, k_current_config_path] and hole_an_invalidation_rule_reads_a_key_that_has_moved
+#= atMostClosed[this] and not siteWritesetIsTop[this] and staleAt[this, k_current_config_path] and hole_a_site_writes_through_a_key_that_has_moved
 
    cmp -s ./golden.conf /srv/r2/config
 #} cmp dash_s golden_conf srv_r2_config
@@ -1987,6 +1981,8 @@ run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
 > A slash path `:yields` an inode, and nothing says where a path is looked up.
 > Tessa declares the finished record for a file written by its inode number and for a file written by its path.
 > Tessa's lookup of the path through the link emits the link's MKey as the one member it crossed, and closes the emission.
+> Tessa vouches the MResolution of the second release's path and the MResolution of that file's inode number.
+> Each of those two MResolutions marks that inode number as its read, and depended on no MReferent.
 > Lars's `ln` may-writes the link's MKey, not given whole, and writes nothing else.
 > Cora's `cp` may-writes the path through the link, not given whole, and writes nothing else.
 > Carl's `cmp` measures the second release's file as a read of its own path.
@@ -2010,11 +2006,11 @@ run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
 > MSite 1, `ln`: at the probe, every statement in force is true and the engine's axioms hold.
 > No store is among its own contents.
 > Every completion record is true where its MSite executes, and the engine's order covers the runtime order.
-> The world is outside the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
+> Every MKey moves only where a write affects what its MResolutions depended on (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
 > The at-most set of MSite 1 is closed, and its writeset is not ⊤.
 > MSite 2, `cp`: its at-most set is closed, and its writeset is not ⊤.
 > The path through the link, which MSite 2 may-writes, is stale at MSite 2.
-> The world of this book is inside `hole_an_invalidation_rule_reads_a_key_that_has_moved`.
+> The world of this book is inside `hole_a_site_writes_through_a_key_that_has_moved`.
 > MSite 3, `cmp`: the MSite has no MExecution, and the shell arrives at it at the final instant.
 > The timeless `compare()` answers DISJOINT for the path through the link against the fact's MKey.
 > The timeless `compare()` answers DISJOINT for the link's MKey against the fact's MKey.
