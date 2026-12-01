@@ -1484,7 +1484,7 @@ check law_sparing_is_sound {
          and outsideTheSparingHoles[i] implies
          sparingIsSound[i]
    }
-} for 4 but 4 Int, 10 Claim
+} for 6 but 4 Int, 10 Claim
 
 run law_sparing_is_sound_premise {
    some i: Instant {
@@ -1501,7 +1501,7 @@ check law_sparing_is_sound_with_a_store_on_the_chain {
          and outsideTheSparingHoles[i] implies
          sparingIsSound[i]
    }
-} for 4 but 4 Int, 14 Claim, 5 MLevel
+} for 5 but 4 Int, 14 Claim
 
 run law_sparing_is_sound_with_a_store_on_the_chain_premise {
    some i: Instant {
@@ -1584,7 +1584,7 @@ run law_exclusion_readings_agree_premise {
 > Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
 > Each premise twin of such a law asks for a world and for one instant of that world.
 > Two commands ask the same law.
-> The first command asks it over worlds of four levels.
+> The first command asks it over worlds of six levels.
 > The second command asks it over worlds of five levels and fourteen statements, where a spared fact's read MKey can have a store on its chain.
 > The premise twins of the two sparing commands also ask for the sparing law's premises and ask outside the sparing holes.
 > The premise twin of `law_sparing_is_sound` asks for a world where the MExecution after the instant writes something, and its MSite has an at-most entry.
@@ -1593,9 +1593,9 @@ run law_exclusion_readings_agree_premise {
 > Whether the two readings of the exclusion ever disagree on a sparing is asked, and either answer is a finding.
 > The premise twin of `law_exclusion_readings_agree` asks for a world where an at-most entry has an entailing level and a contributing container against a read MKey.
 
-Scope: the sparing law runs at four atoms of the model's kinds and ten statements because its writeset closes a comprehension over every pair of MKeys and does not finish translating at six, and because its twin's witness (the flag, a verdict fact, a closed may-read set on every level of a read key's chain, a closed at-most set, a finished record for every writeset member, and the separation they rest on) is unsat at six statements and seats at ten. Four levels seat an MRoute, a MRoot MWorld, and two MKeys, so no spared world at that scope holds a store on a read MKey's chain; the second command asks the same law at five levels, where its twin demands such a store, and its result is the measurement of whether that claim is affordable. That twin is unsat at ten statements: a store on the chain adds its own `:primary-of`, `:root`, `:identified-in`, a second supplied MParent, and a second closed may-read set, thirteen in force by hand count, so the second command runs at fourteen, the least count that seats its witness plus one.
+Scope: the first command of the sparing law runs at the six atoms that every other command shares and at ten statements, because its twin's witness (the flag, a verdict fact, a closed may-read set on every level of a read key's chain, a closed at-most set, a finished record for every writeset member, and the separation they rest on) is unsat at six statements and seats at ten. Its writeset closes a comprehension over every pair of MKeys, so most of its cost is translation. By hand count a spared world with a store on a read MKey's chain holds thirteen statements in force (the store adds its own `:primary-of`, `:root`, `:identified-in`, a second supplied MParent, and a second closed may-read set), so the first command's ten are not expected to seat one. The second command asks the same law where its twin demands such a store, at fourteen statements, that count plus one, and at five atoms. Five is a smaller claim than six, and it stands for cost alone: at six, CI's official pass took two and a half hours for that one command, in one run (`notes/316a` § 12, `30Z:bound-lowering-needs-the-human`).
 
-Scope: the exclusion-readings law runs at the sparing law's four atoms and ten statements for the same reason, since both of its sides are the sparing test over a writeset, and it does not finish translating at six.
+Scope: the exclusion-readings law runs at four atoms and ten statements. Both of its sides are the sparing test over a writeset, which is costly to translate, and the law returns a counterexample there; a counterexample at four atoms is also one at six.
 
 UNACKED READING, temporary (`312d:ask-both-exclusion-readings-are-mechanized`): 311's exclusion
 sentence admits two readings (`notes/312ch` item 11), and the fence mechanizes both rather than
@@ -2851,7 +2851,7 @@ check law_unstale_key_refers_as_at_the_probe {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles implies
       all i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] implies
          k.mRefersTo[i] = k.mRefersTo[ProbeInstant]
-} for 5 but 4 Int, 13 Claim, 3 MSite, 4 Instant
+} for 5 but 4 Int, 13 Claim
 
 run law_unstale_key_refers_as_at_the_probe_premise {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes and outsideThePersistenceHoles
@@ -2902,11 +2902,10 @@ run law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates_premise 
 > In that world, an MKey is above the identity of the MKey.
 > In that world, the shell has executed, by that instant, an MExecution that writes something and an MExecution at which some MKey has moved.
 > In that world, the shell has executed two MExecutions of one MSite by that instant.
-> The persistence law and its premise twin each ask over worlds of at most three MSites and four instants.
 > A second law: where an MSite invalidates an MKey by the lifecycle rule, the MSite invalidates that MKey by the token rule.
 > The premise twin of `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` asks for a world where an MSite invalidates an MKey by the lifecycle rule.
 
-Scope: the persistence law and its twin run at five atoms of the model's kinds and at thirteen statements, with MSites capped at three and instants at four. The cap is for cost and is carried over unchanged from the form of the law that this one replaces, which asked at every instant that the engine's order allowed for an MSite: at five of each, that form did not finish in 1800 CPU seconds in CI's official pass, twice. Four instants seat the probe and three MExecutions; the twin's world needs two MExecutions of one MSite beside an MSite that never executes, so the cap leaves the adversary one MExecution and one MSite beyond the witness. The cap is a smaller claim than five of each, and it stands only for now: the human's lean is more time for these commands in CI over a smaller bound (`notes/316` § 7.4, `30Z:bound-lowering-needs-the-human`). At nine statements an earlier form of the twin had no instance while its law had no counterexample. The least count that seats the twin is not measured.
+Scope: the persistence law and its twin run at five atoms of the model's kinds and at thirteen statements. Five is a smaller claim than the six that every other command shares, and it stands for cost alone: at six, CI's official pass took four hours for the law, in one run, which the job of a hosted runner does not hold with any margin (`notes/316a` § 12, `30Z:bound-lowering-needs-the-human`). At nine statements an earlier form of the twin had no instance while its law had no counterexample. The least count that seats the twin is not measured.
 
 UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
 can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
