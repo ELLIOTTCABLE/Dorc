@@ -203,3 +203,80 @@ All **[CONDUCTOR]**. The human read these and reacted to none singly.
   leans. follow the ledgering practices of 316-era."
 - **[HUMAN]** a document is named in full once in each section, in chat and in a durable, and by
   its number after that.
+
+## § 3-two-relations-no-fixed-outside-and-what-same-means
+
+2026-12-01, the same conductor, the human present. Opinion and hand reasoning; nothing under
+`specs/` was edited and nothing was run. Nothing here is ruled beyond the typed lines.
+
+### § 3.1-the-floor-answered-and-two-relations-of-a-binding
+
+- **[CONDUCTOR]** the answer to the floor of § 2.3, as put: it is correct for "does this name
+  still mean what it meant" and for what a write does to a name; naming is then no sounder than
+  state, and takes the open holes of state with it. **[TYPED]** "naming can be no sounder than
+  state: ack".
+- **[CONDUCTOR]** `fnd-compared-in-and-lives-in-are-two-relations` (~SUSPECT) — where a name is
+  compared (what it is unique relative to) and where its binding lives (the state that decides
+  it) are one place only for a table that the holder keeps. The human's "current" strawman has
+  the name compared in the database and its binding in every log file's mode; an identifier that
+  a thing holds inside itself parts them the other way. The rules of
+  `specs/311-identity.assay.md` (cited as `311`) read the first relation as the second.
+- **[TYPED]** "I smell value in your compared-in/lives-in." The strawman: "all bindings must either
+  *live in* somewhere or *be compared in somewhere*, some bindings will only have one of the two,
+  most bindings will have both, many bindings will have both be the same."
+- **[TYPED]** on the two defaults: "both have ergonomic defaults that fall apart in edge cases /
+  under close consideration, and that's exactly what we've been largely running into - swapping
+  those defaults over and over, trying to cover both relations with one behaviour."
+- **[HUMAN]** where one of the two is absent is where some results that are too aggressive today
+  belong, since there they are true. Binding may have to be subdivided, since no one truth holds
+  of every binding; that is the centre of the second step of § 2.3.
+- **[CONDUCTOR]** conceded to the human's point of § 2.3: "no visible body did the read" is no
+  difference of naming. It is the two ends that state already has: a check's describer marks what
+  a body read, and the owner of a kind says what that kind's state depends on.
+
+### § 3.2-no-fixed-outside
+
+- **[CONDUCTOR]** had put: bytes that a book can neither read nor write (a registrar, a lease
+  server) are outside that book, the horizon.
+- **[TYPED]** "nack "a registrar is outside", by nature. *you may have your own registrar.* *your
+  registrar may be using dorc.*" And: "At the *alloy model* level, the entire universe is inside
+  dorc"; "there's no universal horizon in that dimension".
+- **[TYPED]** the horizon moves, as gradual enhancement does: ""registrars are outside our
+  analysis" is no different than "this bog standard tool on you disk that you use every day that
+  nobody's written an oracle for yet is outside our analysis"; it can come *into* the analysis at
+  any point."
+
+### § 3.3-what-same-means
+
+- **[TYPED]** the challenge, of "do these two names mean one thing now" where a name is held in
+  state with no store to arbitrate: it "*is* the "cloned boot" case, when applied at the root";
+  "we don't know if some organization-accounting-system says which clone is which, or even *what
+  a 'which' is*." And: "Proposition: We're making some sort of fundamentally wrong assumption here
+  that isn't even getting discussed."
+- **[CONDUCTOR]** the opinion as put (~SUSPECT), read:
+  - `op-the-world-is-not-divided-into-things` — the assumption is that the world comes divided
+    into things, so that "the same thing" has an answer before anyone asks what the answer is
+    for. Physics has places that hold bytes, and what a read returns depending on an earlier
+    write. A thing is a region that somebody drew.
+  - `op-same-and-different-are-two-promises` — "same" stands for "every write through this name
+    shows through that one", and "different" for "no write through this name shows through that
+    one". The two have two consumers, and two regions can satisfy neither: a partial overlap, a
+    copy, a cache, a view. Each promise quantifies over every write through every route, which is
+    the frame problem's shape; thing-talk is how a person signs it in one word.
+  - `op-comparison-is-not-beneath-state` — the conductor's layering of the turn before (comparison
+    beneath state) is withdrawn as circular: "same" is defined by how state behaves, and questions
+    of state are asked through comparison. A party's word breaks the circle.
+  - `op-a-self-held-name-names-contents` — a name stored inside a region is part of its contents,
+    and a copy of the region copies the name. Such a name identifies contents or a lineage, never
+    an instance. An instance is told apart by where it is: a slot in a holder, or the reader's own
+    route. Two clones are two regions that do not interfere and that have equal contents at one
+    instant.
+  - The price as put: this inverts `311:0`, which says that the decision is identity. The smaller
+    form keeps "thing", "same", and "different" as what authors say, and changes only what the
+    specification says those words promise.
+- **[TYPED]** "I think I ack each philosophical point I read." And: "not a hard ack, agreed it's a
+  big call, but soft ack at least for this discussion on 'think/same/different are effectively
+  speech'."
+- **[HUMAN]** this recalls where the r26 sittings ended on the identity of a machine, **[TYPED]**
+  "there is no such thing as a machine. period. there's no effective stand-in, there's no
+  90%-good-enough definition", now "generalized ... to "all objects"".
