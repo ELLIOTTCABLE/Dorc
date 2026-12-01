@@ -2502,6 +2502,31 @@ Scope: the untouched-route law runs at nine statements because its twin's witnes
 > Cells whose MFullyQualifiedKeys do not pass through it are untouched.
 > "Keyed by Boot" and "invariant across Boot" are the shape of the MFullyQualifiedKey, not declarations.
 
+#### § 3.3.2-a-writer-whose-own-lookup-is-stale
+
+The fences compare a writing MSite's entries as the probe measured them, also where an earlier
+MSite invalidated the lookup behind an entry. The rule below withdraws the answers that this
+gives wrongly. It is ruled (`notes/316` § 10) and it is not in the fences: one encoding of it was
+tried, and no command that read that encoding finished at the official tier. The worlds that it
+concerns are inside the second hole of 3.6-a-key-not-stale-refers-as-at-the-probe, and
+`311w:3.6.3-a-book-a-link-repointed-and-then-written-through` pins one. The block is residue: the
+checker does not reach it.
+
+<!-- normative -->
+> A looked-up entry of an MSite is a may-write entry of that MSite that is a natural MKey (1.4-key-and-its-two-views).
+> An MSite writes through a stale lookup when an MSite that may execute before it invalidates the MResolution of one of its looked-up entries.
+> For that test, the engine reads the entries of the earlier MSite as this rule widens them.
+> The verb author's statement stays true of that looked-up entry: the MSite writes what the entry MRefers to where the MSite executes.
+> The engine does not know which MReferent that is.
+> The engine reads that entry as one level of the entry's own chain, given whole (2.9-the-traversal-and-the-region-test).
+> That level is the nearest level that is not stale at the MSite.
+> The entry's own chain is its MParent-Catalog, then the MParent of that MKey, and each MParent above (1.6-parent-one-per-key).
+> The engine reads that entry as ⊤ where no level of that chain is an MKey that is not stale at the MSite.
+> The engine widens no other entry.
+> The sparing test and the three invalidation rules read the entries of each MSite with those changes.
+> The fences of this document do not hold this rule.
+> No law of this document reads this rule.
+
 Routing mutations: a mount, a symlink replacement, a rename, a user added, a hostname change, a write to any environment variable, cwd, or configuration a lookup reads. `userdel alice; useradd alice` invalidates every MResolution of the old MKey. Lifecycle mutations: a reboot, a re-provision; the MRoot-adjacent MKey they write is a boot's or a tenure's.
 
 ### § 3.4-entry-and-lends
@@ -2829,7 +2854,9 @@ removes every world in which such an MKey moved and the rules did make its depen
 Outside the second hole, every MKey that a lookup names already MRefers as at the probe before
 each MExecution, so for those MKeys the hole's exclusion grants what the laws conclude. The
 sparing test has the same gap as the rules: it compares a writing MSite's entries as the probe
-knew them, and never asks whether an entry is stale at that MSite.
+knew them, and never asks whether an entry is stale at that MSite. The second question is ruled,
+and 3.3.2-a-writer-whose-own-lookup-is-stale holds the rule; the hole stands until the fences
+hold it.
 
 ## § 4-relation-to-other-documents
 
