@@ -1272,3 +1272,32 @@ measured.
   (`law_disjoint_is_sound_at_unequal_depth`, the region law, the exclusion-readings law, the
   second sparing command, `law_compare_disjoint_is_sound`). Both locks hold text older than
   either arc, and an official pass is owed for every row.
+
+## § 19-one-book-past-the-translator-and-the-fold
+
+2026-11-30, the same conductor, the human present for the rulings.
+
+- `fnd-every-word-of-the-document-is-an-atom-of-every-book` (+SURE of the counts and of the lock's
+  rows) — assay gives each book one `Shword` atom for every literal of the whole tests document.
+  `two_files_one_filesystem` is the one book at ten atoms of each kind, and its universe is those
+  words, its statements, its MSites, the integers, ten kinds at ten atoms, and ten fixed atoms.
+  Alloy refuses a universe of more than 215 atoms where a relation is four wide, and the two
+  answer tables of `311:3.2-compare-one-chokepoint-four-answers` are. The lock that `ai/main`
+  holds records this book green on every row with 67 words, 213 atoms. The book
+  `a_link_repointed_and_then_written_through` then added four words, and the universe is 217.
+  The book's own text is sound: it pins `no MExecution`, and on a scratch copy of the documents of
+  `ai/main` with the instant kind capped at one for this book, every row returned what the lock
+  holds. Withdrawn by the conductor: a first account that the instant kind had broken the book and
+  that it had gone unsolved since.
+- Two repairs were put, with a third set aside as invasive (narrower answer tables): assay gives a
+  book only the words that it uses, which removes the cause for every book; or the instant kind is
+  capped at one for this book. **[TYPED]** "I will probably take your suggestion (assay work) and
+  attempt a CI-cap-lift, as I'd like to avoid shrinking the world, and today's perf work should
+  give us a bit of headroom on CI timeouts, now. failing that, I guess shrinking the world. but,
+  we'll figure that out under the successor." The cap-lift is for
+  `law_disjoint_is_sound_at_unequal_depth` (§ 17, § 18), which does not finish at its written
+  scope. Neither is done here; a successor takes both.
+- **[TYPED]** "fold into ai/main and push, so a new lock can begin generating."
+- **[TYPED]** on the status document: "I don't like churn-y counts"; "please *remove* counts that
+  will simply continue to churn and be out-of-date. Only *important* things new conductors need to
+  know about your work."
