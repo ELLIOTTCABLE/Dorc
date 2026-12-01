@@ -52,25 +52,22 @@ else") is written with a function `outside`, what the statement says does not ex
 when nothing is outside; the two effects closures have that form, and a later sitting gives it
 to each other closure it works, so that a rule which sorts a lost bet from a broken promise
 reads `outside` and edits no statement (`311` Conventions; `notes/316` § 16 and § 17, where
-"promise" and "bet" are vocabulary of the sittings only and the laws name no flag). One thing
-is known broken and a successor takes it (`notes/316` § 19): the book
-`two_files_one_filesystem` errors, since assay gives every book an atom for every word of the
-whole tests document and a newer book's words took this book's universe past what Alloy
-translates. The human's lean is tooling before any smaller scope. Assay's harness field for book order is `sitesBefore`, and a book may hold
+"promise" and "bet" are vocabulary of the sittings only and the laws name no flag). Assay's harness field for book order is `sitesBefore`, and a book may hold
 a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those arcs are closed
 (`notes/316` § 8 and § 11). The cost caps are priced and partly lifted (`notes/316a` § 12): the
 official tier allows a command 7200 CPU seconds, the first sparing command runs at the
 document's six atoms, and two laws still run at five for cost alone, the second sparing command
 and the persistence law (`30Z:bound-lowering-needs-the-human`). The committed locks hold the
-text and the 1800 s ceiling before that, so an official pass is owed for the three raised laws
-and for the three commands that timed out there: the unequal-depth law, and two kills of `311w`
-that, given the time, find no world where each expects one. A law at the shared scope sees at
+raised laws at that ceiling: the unequal-depth law has no counterexample, and seven kills of
+`311w` find no world where each expects one (`notes/316c` says why for each). A law at the shared scope sees at
 most six statements in force, and two laws that the locks hold green have a counterexample at
 five atoms and twelve statements: the region law (`311:2.9`) and the untouched-route law
 (`311:3.3`). `notes/316c` holds both worlds, a probed repair for each, and why each kill that
 finds no world finds none; nothing in `specs/` is changed for them, and each is the human's to
 rule. Assay now gives a book only its own words (`notes/30Y` § 2.3), which moves every book
-row's key and takes `two_files_one_filesystem` back under what Alloy translates. The
+row's key and takes `two_files_one_filesystem` back under what Alloy translates; the committed
+lock of `311w` predates that, holds that book's five rows as errors, and is owed an official
+pass for every book row. The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver

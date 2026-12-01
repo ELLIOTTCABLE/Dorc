@@ -220,5 +220,8 @@ and waits for the human's authorization of that one edit.
   `notes/316a` § 12 expected. Moved: `law_disjoint_is_sound_at_unequal_depth` from a timeout
   to no counterexample; the supplied-parent kill and the alias kill from timeouts to unsat, each
   against `expect 1`. The three raised laws are green at their new scopes. The five rows of the
-  book stay errors. That lock is not committed: the predecessor told the human that the two kills
-  would be reported first, and § 3 and § 8 are that report.
+  book stay errors. **[TYPED]**, the report of § 3 and § 8 read: "commit the most recent lock";
+  "the point of a lock is to move with the tip". Committed; the pass over the assay change of
+  § 7 is the next lock.
+- **[TYPED]** on § 10: "not dispatching any of the design-requiring findings right now, they go
+  in the pile."
