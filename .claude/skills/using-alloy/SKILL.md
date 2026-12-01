@@ -252,26 +252,18 @@ until it goes unsat.
 
 - Default scope is three per top-level signature, applied to top-level signatures only. Subset
   signatures take no scope (bound them with `#S = n` in the command); relations take none.
-- Cost grows faster than linearly in scope, in bitwidth, and steeply in relation arity (a field
-  of arity n may need on the order of two to the n-squared booleans; arity above three is
-  rarely worth it).
-- A `univ`-typed field defeats the type-based bounding and is the first thing to remove from a
-  slow model. A `var` relation carries one hidden extra column, and the encoder refuses outright
-  when a relation's domain size to the power of its arity exceeds a 32-bit integer.
-- The reported primary variables are the honest size readout; vars and clauses follow from them.
-- A timeout is a result about the encoding or the scope. Look for closures taken per pair,
-  higher-arity fields, and integers, and make the encoding cheaper without changing what it says.
+- A timeout is a result about the encoding or the scope, and it says nothing about the claim.
   Never lower a scope, or weaken a claim in any other way, to fit a time or memory limit without
   the human's explicit approval of that one change: a smaller scope is a smaller claim. Report the
   timeout with its size and ask; more time for that command is preferred over a smaller scope.
+- Do not tune for cost before cost blocks the work. Where the time goes, the encodings that keep
+  a claim whole, and the options this repository has tabled are in `performance.md` beside this
+  file. Load it only when a command's cost has become the barrier and the human has said that
+  performance is now the subject (to you, or in the brief you were given), never to prepare.
 - Bounded temporal checking defaults to ten steps and returns the shortest counterexample;
   `for 1.. steps` is unbounded and needs an external complete model checker, which the pinned jar
   does not ship, so it errors here. Check bounded first, then unbounded only when bounded finds
   nothing and a checker exists.
-- Inductive invariant checks run at one and two steps and are two orders faster than trace
-  checks, at the price of refactoring `init` and `next` into predicates.
-- SAT4J is the portable default and rarely the fastest; iterating instances needs an incremental
-  solver; `parallel` decomposition speeds satisfiable runs and can slow unsatisfiable checks.
 
 ## Behavioural models
 
@@ -396,6 +388,8 @@ only reliable reviewer in the loop, and it can only review what is asked of it.
   predicates for record-like signatures, messages as tuples, the inductive-invariant refactor,
   meta-signature frames, memoization instead of recursion, the two macros) are in `examples.md`
   beside this file; load it when a matching task appears, not before.
+- Cost tuning is in `performance.md` beside this file, behind the gate that Scope and cost
+  states.
 - First-party sources, in order of usefulness: Practical Alloy (practicalalloy.github.io), by the
   Alloy 6 designers, with every example in a runnable model repository; the language reference
   (alloytools.org/spec.html); Hillel Wayne's reference (alloy.readthedocs.io). A line-cited
