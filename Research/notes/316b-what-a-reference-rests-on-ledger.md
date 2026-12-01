@@ -341,3 +341,68 @@ edited and nothing was run. Nothing here is ruled.
 - **[HUMAN]** a world object and a model object often both exist for one thing, since the tool
   that the specification models has imperfect knowledge. The S prefix for a world object is the
   proposal of `316-identity-sittings-ledger` § 15.
+
+## § 5-the-words-kept-and-the-edit-acked
+
+2026-12-01, the same conductor, the human present. At this section's commit nothing under
+`specs/` is edited; the edit that it acks follows in the worktree, uncommitted by the human's
+word.
+
+### § 5.1-the-words-kept
+
+- **[CONDUCTOR]** put, against the strawman of § 4.2: the fences of `specs/311-identity.assay.md`
+  (cited as `311`) already hold `mRefersTo` as world stratum, so "MRefers to" is the world fact
+  that the strawman calls by a new name; the engine never holds an MReferent (`311:0.1`), so no
+  model-side "refers to that thing" exists; the model-side twin is the MResolution with whether
+  it is available. That record must cover every level: today a looked-up step has an
+  MResolution, a primary MKey has an MToken, and an MKey scoped in an MWorld has no record.
+- **[TYPED]** "ack SReferring/SRefersTo/SReference, paired with MResolution/MReferredTo/MReference
+  and so on. No need for a third. No additional term, at least in the spec."
+- **[TYPED]** "I'm fine with continuing to discuss this *topic* as a topic of binding, because it
+  evokes the correct prior art; but that word needn't be added in the spec".
+- **[HUMAN]** the last turns change nothing in the specification: they are a long way round to an
+  ack of its existing, more precise terms. The prefix for the world side is the pending review of
+  `316-identity-sittings-ledger` § 15. A ledger keeps "binding" as the word of the topic.
+- **[TYPED]** on where an MResolution is generated: "ack that we don't really have gen
+  *implemented* yet. We can focus on probe-gen, but let's not accidentally write that as law.
+  later-gen is, probably, precisely, the create/rename hole we tabled." The sentence of `311:3.3.1`
+  that the engine never computes a successor is a floor and no ban.
+- **[HUMAN]** suspicious of the conductor's claim that a wrong kill costs value only while a wrong
+  gen licenses an elision: a claimed direction of danger often switches across phase, consumer,
+  or the user's level. Withdrawn by the conductor as unargued; tabled.
+
+### § 5.2-the-edit-acked
+
+- **[TYPED]** the plan: "I free you to do so, it's committed and tested on your branch, and then I
+  proceed to litigate *recovering value* from that new baseline with your successor." Then: "Make
+  the edits, uncommitted". And why this conductor: "My suspicion is that *you* have all of the
+  correct context to do the subtle editing work correctly".
+- **[CONDUCTOR]** the edit as a list, as put:
+  - `edit-every-level-has-an-mresolution` — one record at each level: looked-up, primary, and
+    scoped in an MWorld. Its reads are the members that it emitted, closed by the existing closing
+    act.
+  - `edit-unstated-reads-are-unbounded` — this replaces "the MParent given whole" at every level,
+    and the absent default at an MWorld. An MSite that writes anything then kills an MResolution
+    that no closing act closes.
+  - `edit-the-closing-act-is-true-of-movement` — the MKey moves only at an MExecution that writes
+    what an emitted member MRefers to. This replaces the reading over `passes`.
+  - `edit-killed-means-not-spared` — the three invalidation rules leave. An MSite kills an
+    MResolution when the conditions of the sparing test fail for it. The flag stays with the
+    consumers.
+  - `edit-one-law-is-replaced` — `law_unstale_route_is_untouched` leaves with its three holes and
+    its kills, as replaced by the persistence law of `311:3.6`.
+  - `edit-nothing-new-is-said` — no new statement species and no new seat. `compare()`, the write
+    side, the second hole of `311:3.6`, and `311:3.3.2` stay as they are. Who closes the reads of
+    a primary level is left to the work on value.
+  - Expected: no book of `specs/311w-identity.tests.assay.md` spares after it, the book of two
+    volumes included. The definition is recursive in the model's own terms, and the encoding is
+    the hard part.
+- **[TYPED]** "ack. Unbounded-reads will be one of the first 'value-recovery' explorations, I cannot
+  evaluate it for now. For now, I'm taking your commentary as written. I can always drop this
+  branch if it's somehow too catastrophic even though it's more correct; but that feels
+  unlikely."
+- **[TYPED]** a steer on the law that leaves: "*replacing* a test instead of removing it is usually
+  a good idea: either a regression-test or a tuned-to-the-new-model test that tests something
+  similar in spirit would be appropriate if this were implementation code". Or "the equivalent
+  of an xfail - a red-test that tests some of the value we're *losing* by doing this, which gives
+  the next stage an additional concrete goal."
