@@ -2959,6 +2959,9 @@ that carry the claim are the ones the entry cites.
 > `USER_STORY.md`, the bought-unsoundness section: past the flag the admin trusts named authors' at-most claims, and everywhere else only measurements.
 > Here: past the flag the admin also trusts wrappers' sentinels (3.4-entry-and-lends).
 
+A candidate entry, not yet registered: `plans/28Q` § 3. There, a fact survives a lifecycle boundary
+by its owner's `undivided-by-transit-across` mark, and a fact's context carries an incarnation marker.
+
 ## § 5-the-relations-indexed-two-ways
 
 This section is non-normative. It indexes the statements that § 1 to § 3 define, and it
