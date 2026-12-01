@@ -752,8 +752,7 @@ impl Lexicon<'_> {
     }
 
     /// A module of its own for one book's words: a word may share its name with a sig the book
-    /// declares, which Alloy resolves by type across modules and refuses within one. It opens
-    /// `words` for what `claims` already holds and states the memberships of every word.
+    /// declares, which Alloy resolves by type across modules and refuses within one.
     fn words_module(&self, name: &str, universe: &Universe, opened: &Universe) -> String {
         let mut blocks = self.declare(universe, opened);
         blocks.push(self.class_fact(universe));
