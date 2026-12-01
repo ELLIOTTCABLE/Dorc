@@ -1333,6 +1333,12 @@ otherwise.
 - On the vouch. **[TYPED]** "there *epistemically cannot be* a completeness burden against the
   world. it's impossible."; "that's probably, basically, a hole in 311". The sentence concerned is
   the truth of a verdict fact in `311:2.5-may-read-the-readset`.
+- On what a wrong elision is measured against (`315` § 1.4 found no typed line). **[TYPED]**
+  "__is_converged is *intent*, and Dorc is not in the business of adjudicating intent."; "to the
+  *engine*, we've completely transitioned to only ever speaking about "claims" and "measurement
+  results", never external truths." **[HUMAN]** how much of a command is enough, and which parts
+  of it do not matter, are a human's to decide; the standard library decides them too, and a user
+  can override it.
 - On two cells of one MParent, which cannot separate today
   (`312cg:hold-cells-sparing-or-freshness`). **[TYPED]** "I believe this mostly needs to be sat in
   thorough detail, with/alongside 312f-identity-effects-sittings. This entire category of
