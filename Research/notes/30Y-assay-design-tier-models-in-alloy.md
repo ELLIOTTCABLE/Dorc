@@ -794,7 +794,8 @@ The builder has latitude on everything not marked.
   instance as XML or text; `eval` reads a stored instance and evaluates a command's formula
   conjoined with every reachable fact. A root parses once and stays cached in the child. The
   child emits a tick with its own CPU time every second, since Rust's standard library reads no
-  child's CPU portably, and a `translated` event when translation ends; it halts itself when its
+  child's CPU portably, and a `translated` event when translation ends, at which the Rust client
+  splits a solve's own count into translation and search time; it halts itself when its
   parent is gone, and reports an out-of-memory as its own reply. It is compiled once by the pinned
   `javac` into `<target>/alloy/adapter-<the first 16 hex digits of its source's SHA-256>/`, so an
   edit to the source compiles a fresh class and the key moves with it. Kodkod's native-library
@@ -810,7 +811,10 @@ The builder has latitude on everything not marked.
   daemon outlives the invocation, and there is no socket.
 - **The runner**, `mise run alloy`: a Rust subcommand over one adapter child for all its files,
   keeping the runner's command line, row shape, and exits: it parses each root module, runs each
-  command, and prints one JSON row per command; a module living outside the root's directory is
+  command, and prints one JSON row per command (module, command, kind, scope, result, and
+  `wall_ms`, `translation_ms`, and `search_ms` as a measured row carries them, § 2.7; the
+  solver build under glucose; a message on an error, a timeout, or a command not run; the
+  instance on request); a module living outside the root's directory is
   served with `--open` at the spot Alloy resolves `open` to, rather than copied; `--command`
   refuses a name that matches nothing (exit 2); a command carrying `expect` is judged by
   agreement with it and its row carries the `expect`, never inside `scope`; `--parse-only`
