@@ -989,7 +989,9 @@ mise run alloy -- FILES   # Alloy 6 headless over .als files or a directory: one
 mise run assay -- SPEC.assay.md # compile a specification's fences into Alloy modules under
                           #   target/alloy/<stem>/; `--parse` checks them, `--check`/`--write`
                           #   run them against <stem>.lock.json beside the spec, incrementally by
-                          #   key; `--only`/`--module` for one slice; `--hot|--gate|--official`
+                          #   key; `--only`/`--module` for one slice; `--price CMD [--scope
+                          #   CLAUSE]` prices one command and judges nothing (a pushed
+                          #   `ai/price/` branch prices a request on CI); `--hot|--gate|--official`
                           #   tiers; a solving pass writes its JSON report under .tmp/assay/ and
                           #   prints a summary ending in its path (`--json <path|->` overrides);
                           #   `--write` wants committed text; progress on stderr, so agents and
