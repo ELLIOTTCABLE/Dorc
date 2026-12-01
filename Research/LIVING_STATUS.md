@@ -61,17 +61,14 @@ The human's lean for both is tooling and more CI time before any smaller scope. 
 a `for` head and its `done` as lines that are no MSite (`notes/30Y` § 2.1). Those arcs are closed
 (`notes/316` § 8 and § 11); the persistence law carries a cost cap of three MSites and four instants
 that the human means to review with every other such cap (`notes/316` § 7.4,
-`30Z:bound-lowering-needs-the-human`). The edits of `notes/316` § 9 to § 17 moved
-every key of both identity documents after the locks were last accepted, so the locks hold the
-text before them and an official pass is owed (`notes/316` § 11 and § 18). The
+`30Z:bound-lowering-needs-the-human`). The committed locks and their sidecars hold CI's
+official pass over this text: they record that book's five rows as errors, and three commands
+that time out at the tier's 1800 s (the unequal-depth law and two kills of `311w`). The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
 build, and timings live in a `<stem>.measured.json` sidecar beside each lock, never in it
-(`notes/30Y` § 2.7 and § 3). The committed locks of `specs/311-identity.assay.md` and
-`specs/311w-identity.tests.assay.md` predate all of that and the logical-time text, so every
-row is owed CI's official pass and `--check` is not green until that lock and its sidecar are
-committed. `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
+(`notes/30Y` § 2.7 and § 3). `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
 it, and `notes/312f` § 12 is the path the human acked for it (park, firm the identity half, rule
 the effect world in a time box, else take the floor and freeze). `plans/317` registers the ops
 mechanisms the model leaves out.
