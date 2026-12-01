@@ -374,6 +374,9 @@ the license-contamination map. Cross-references are `docID:slug`.
   source that replaces them, shards, CI's limits, the caps priced and three laws raised, the
   other hardware that was weighed and turned down, and a measurement that translation is now
   most of a solve.
+  **`notes/316b`** is the ledger of one held item of the specification, what an MKey's reference
+  rests on (the first hole of `311:3.6`, with the token item of `312f` § 12): the item, why a
+  triage chose it, and the sittings over it.
   **`notes/316c`** is the ledger of an autonomous diagnosis of the commands the locks hold as other
   than green: a law at the shared scope sees six statements; the region law and the
   untouched-route law each have a counterexample at twelve; why each kill that finds no world

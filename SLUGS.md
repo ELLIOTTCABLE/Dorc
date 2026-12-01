@@ -824,7 +824,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-what-a-reference-rests-on
 - defined: —
-- cited: 311 316 (2)
+- cited: 311 316 316b (3)
 
 ## 28I:ask-why-carries-risk-flag-or-reads-receipt
 - defined: Research/notes/28I-webhost-redline-extraction.md:39 — (--WONDER, needs the human):
@@ -5487,6 +5487,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## ord-the-wrongness-criterion-before-any-licence-result
 - defined: —
 - cited: 311 314 314a (3)
+
+## ord-what-disjoint-means-is-put-with-the-thing-beneath
+- defined: —
+- cited: 314 316b (2)
 
 ## ord-whether-a-facts-dependence-is-a-closure-before-the-flag
 - defined: —
