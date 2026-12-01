@@ -493,3 +493,44 @@ seconds and a heap of 12288 MB, so no figure here says that a command fits the t
   rule that `notes/316` § 10.1 took out of the fences, and the wide hole of `notes/316` § 4.2.
 - The planner reads a re-scoped row's last timing by name, so the first pass after these raises
   is planned from the old, smaller times.
+
+### § 12.3-what-the-kills-that-find-no-world-owe
+
+A kill withdraws the truth of one statement that a law is said to rest on and asks for a world
+where the law's conclusion then fails. A world found says the law needs that statement. No
+world, at the scope asked, says one of three things: the scope cannot seat the world; another
+premise already forces what the statement says, or a hole excludes the world; or the kill's
+text asks for the wrong world. It says nothing against the law's own result.
+
+**[TYPED]** "For each item finding of yours that you suspect is *actually* a bad result, that
+likely signals design-work is needed, ensure that's notated somewhere so it gets addressed."
+**[HUMAN]** analysis goes to the sessions that hold the matter; the human leads each handoff.
+
+All **[CONDUCTOR]**, read from the ledgers named and from the two documents; nothing was run for
+this section, and no item is acked.
+
+- `ask-is-the-supplies-parent-kill-starved-of-statements` (~SUSPECT, a defect of the test and no
+  design matter) — `kill_sparing_is_sound_supplies_parent` asks at ten statements and five
+  levels for a spared world with a store on a read MKey's chain. `312e` § 11.2 found the law's
+  own twin for that world unsat at ten statements, counted thirteen in force by hand, and moved
+  the law to fourteen; the kill stayed at ten and timed out in every pass until § 12.2. If so,
+  it owes fourteen statements, a raise that seats a witness (`plans/30Z` § 2.8). Not measured.
+- `ask-what-the-region-law-owes-aliases-nothing-else` (~SUSPECT a real question) —
+  `kill_region_disjoint_is_sound_alias_nothing_else` finds no world at five atoms or at six.
+  Its sibling over `ClosesLookedUpIn` finds one at five, so the region test's DISJOINT is
+  seated there. Either the kill wants more statements than five or six, or no DISJOINT of the
+  region test rests on the truth of `:aliases-nothing-else` alone. The second reading bears on
+  `316` § 12 to § 14, which replaced the world-scoped-top hole in this law's premise with
+  `:identified-in nothing-else`. No ledger explains this kill; it never answered before.
+- `ask-what-the-disjoint-law-owes-identified-in` (--WONDER) —
+  `kill_disjoint_is_sound_identified_in` is unsat at five, in every lock since `312e` § 17, and
+  at six. `312e` § 11.2 explains the kill of the same statement against SAME (the walk reads
+  `:identified-in` as a sort match only) and gives no account of this one.
+- Held already, each by the ledger named, and unchanged at six atoms:
+  `kill_same_is_sound_identified_in` and `kill_same_is_sound_root`
+  (`312e:fnd-two-truths-are-never-the-sole-support`); `kill_same_is_sound_closes_lends`, which
+  measures the marked reading `312d:enc-one-instance-is-one-atom-for-now`; and
+  `kill_sparing_is_sound_finishes_entailment` (`312e:fnd-the-finished-records-truth-never-bears`:
+  as mechanized, the record's truth follows from the may-read closure outside the
+  one-thing-beneath hole, where `311` prices the premature record as the sparing knife), which
+  did not finish at six atoms in 17400 s.

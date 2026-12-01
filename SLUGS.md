@@ -2242,7 +2242,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## enc-one-instance-is-one-atom-for-now
 - defined: —
-- cited: 311 312d 312e 312f (5)
+- cited: 311 312d 312e 312f 316a (6)
 
 ## enc-primary-owner-is-sort-owner
 - defined: —
@@ -3616,6 +3616,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## 28P:fnd-the-count-gate-cannot-see-a-body-death
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:716
 
+## fnd-the-finished-records-truth-never-bears
+- defined: —
+- cited: 312e 316a (2)
+
 ## 28P:fnd-the-fold-alone-cures-the-binding-and-nothing-else
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:549
 
@@ -3683,6 +3687,10 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 311l:fnd-two-roots-forecloses-warranted-separation
 - defined: Research/notes/311l-identity-crosscheck-fable-neutral.md:172
+
+## fnd-two-truths-are-never-the-sole-support
+- defined: —
+- cited: 312e 316a (3)
 
 ## fnd-typos-fix-rewrites-corpus-docids
 - defined: —
