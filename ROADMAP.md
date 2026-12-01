@@ -40,6 +40,13 @@ is `plans/30W`.
 
 > This is still the old build cut. `notes/26Ob` §15 directionally acks transport out and
 > some single-shot capture in; re-cutting this row and `310` waits for design stabilization.
+>
+> Since 2026-09-07 the round's work is the identity model, in flight under `LIVING_STATUS`.
+> `specs/311-identity.assay.md` § 4.2 registers each statement of `30T`, `30U`, `30W`, `27C`,
+> `277`, and `30J` that the model proposes to replace; nothing there is ruled, so every unit
+> below that builds from one of those passages waits on it. The path acked for the model is
+> `312f` § 12; the held work is indexed at `312f` § 15; what the model leaves out is
+> `plans/317`. `plans/30D` is ruled and is not in that register.
 
 In, by lane (`310` §1):
 
@@ -134,7 +141,8 @@ Human-acked as real; no date. Arcs first, then the sittings the human owes.
   frame; the counterfactual-denial aid). Design RULED; ruled OUT of r31 against `30J` §10's
   trial clause, reasoning at `310` §4d. Trigger: the stdlib revival, a survival-authoring
   trial that evaluates selector-granular sparing, or third-party publication. Still owed
-  inside it: `30J` §6.5 cross-family registration (the human's).
+  inside it: `30J` §6.5 cross-family registration (the human's). Contested, unruled, by
+  `specs/311-identity.assay.md` § 4.2 (the model excludes a selector dialect).
 - **`arc-payload-declaration`** — the heredoc and sibling-file remote forms; the one
   engine core is `notes/26M`'s speech-act (carrier geometry · dialect and fidelity as an
   authored pre-applied normalizer · execution world · custody). Carrier survey ACKED
@@ -157,7 +165,8 @@ Human-acked as real; no date. Arcs first, then the sittings the human owes.
   referent-transparent declaration · `30W` item 6 (store-member decomposition, gated on `rule-only-decomposes-everywhere`) ·
   `30T:comp-channel-relative-speech` · `30T:comp-content-establishment` (the write-if-changed
   idiom's own elision; the FORFEITS captures). None is ruled beyond `proposal`; shares
-  plumbing with `30P:mech-two-standups`.
+  plumbing with `30P:mech-two-standups`. Reshaped, unruled, by `specs/311-identity.assay.md`
+  (its § 4.2: no aspect species, no authored region predicate).
 - **`arc-r26-revival`** (reactive/capture + multi-host) — `26B`/`26C` + `260`–`262`; after
   r31. Entry gates: the un-ruled R2-entry question (freeze-in-artifact vs
   structure-preserving folds) · `26C` §1's stability confirmation · a FRESH `26C` §7
