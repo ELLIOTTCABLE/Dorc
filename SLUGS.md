@@ -715,6 +715,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## 307b:ask-is-a-sibling-code-right-here
 - defined: Research/notes/307b-certifier-trip-policy-lane-report.md:185 — — I minted `solver-consistency-plan-demoted` as a SIBLING of
 
+## ask-is-the-supplies-parent-kill-starved-of-statements
+- defined: —
+- cited: 316a 316c (2)
+
 ## 30Xc:ask-kagi-setup-here
 - defined: Research/notes/30Xc-macos-burn-down-ledger.md:239 — — the human is setting Kagi up (§4).
 
@@ -2242,7 +2246,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## enc-one-instance-is-one-atom-for-now
 - defined: —
-- cited: 311 312d 312e 312f 316a (6)
+- cited: 311 312d 312e 312f 316a 316c (7)
 
 ## enc-primary-owner-is-sort-owner
 - defined: —
@@ -3618,7 +3622,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## fnd-the-finished-records-truth-never-bears
 - defined: —
-- cited: 312e 316a (2)
+- cited: 312e 316a 316c (3)
 
 ## 28P:fnd-the-fold-alone-cures-the-binding-and-nothing-else
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:549
@@ -8189,7 +8193,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 271:rul-sin-ordering
 - defined: Research/plans/271-block-settle-rulings-ledger.md:514 — (2026-07-12; TYPED — the razor's severity scale, sharpening
-- cited: 26H 26I 275 27C 28K 28M 28O 28P 28Rb 300 307c 308b 30C 30E 30Ia 30Ib 30Kb 30Mb 30Ne 30P 30Pd 30Qa 30Qb 30Qf 30S 30T 30Vb 30Xa 310 311c 311p 312ca AID-NEEDS ORACLE_PROVIDES analysis/AGENTS oracle/AGENTS plan/AGENTS spike/AGENTS (45)
+- cited: 26H 26I 275 27C 28K 28M 28O 28P 28Rb 300 307c 308b 30C 30E 30Ia 30Ib 30Kb 30Mb 30Ne 30P 30Pd 30Qa 30Qb 30Qf 30S 30T 30Vb 30Xa 310 311c 311p 312ca 316c AID-NEEDS ORACLE_PROVIDES analysis/AGENTS oracle/AGENTS plan/AGENTS spike/AGENTS (46)
 
 ## rul-single-mark-production-subset
 - defined: —

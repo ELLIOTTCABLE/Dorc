@@ -372,6 +372,10 @@ the license-contamination map. Cross-references are `docID:slug`.
   rulings and the move to glucose, what the locks held, where an official pass spends its time,
   the unoptimized solver libraries Alloy ships for Linux and macOS and the build from pinned
   source that replaces them, shards, and CI's limits.
+  **`notes/316c`** is the ledger of an autonomous diagnosis of the commands the locks hold as other
+  than green: a law at the shared scope sees six statements; the region law and the
+  untouched-route law each have a counterexample at twelve; why each kill that finds no world
+  finds none; nothing in `specs/` edited, every repair a probe and a recommendation.
   The bare `312` is reserved for the phase's synthesis. `Research/GOTCHAS.md` (the design forcing-functions, by slug)
   was minted from these sittings.
 - **r31 (SCHEDULED, not open)** — the second language/kernel round. → **`plans/310`** (the

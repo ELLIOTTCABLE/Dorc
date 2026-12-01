@@ -64,7 +64,13 @@ document's six atoms, and two laws still run at five for cost alone, the second 
 and the persistence law (`30Z:bound-lowering-needs-the-human`). The committed locks hold the
 text and the 1800 s ceiling before that, so an official pass is owed for the three raised laws
 and for the three commands that timed out there: the unequal-depth law, and two kills of `311w`
-that, given the time, find no world where each expects one. The
+that, given the time, find no world where each expects one. A law at the shared scope sees at
+most six statements in force, and two laws that the locks hold green have a counterexample at
+five atoms and twelve statements: the region law (`311:2.9`) and the untouched-route law
+(`311:3.3`). `notes/316c` holds both worlds, a probed repair for each, and why each kill that
+finds no world finds none; nothing in `specs/` is changed for them, and each is the human's to
+rule. Assay now gives a book only its own words (`notes/30Y` § 2.3), which moves every book
+row's key and takes `two_files_one_filesystem` back under what Alloy translates. The
 checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with glucose, built on
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
