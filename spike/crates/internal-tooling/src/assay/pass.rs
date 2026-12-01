@@ -319,9 +319,12 @@ pub(super) fn one(spec: &Path, out: Option<PathBuf>, ask: &Ask) -> u8 {
         }
     };
     let measured_path = spec.with_file_name(format!("{stem}{}", measured::SUFFIX));
-    let measured_before = std::fs::read_to_string(&measured_path)
-        .map(|t| measured::parse(&t))
-        .unwrap_or_default();
+    let measured_before = match ask.mode {
+        Mode::Price(_) => Vec::new(),
+        _ => std::fs::read_to_string(&measured_path)
+            .map(|t| measured::parse(&t))
+            .unwrap_or_default(),
+    };
     let caps = match ask.mode {
         Mode::Price(_) => price::caps(&ask.caps),
         _ => super::tier::with_overrides(ask.tier.caps(), &ask.caps),
