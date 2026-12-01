@@ -1916,8 +1916,12 @@ writes through a path that crosses the link, so its write lands on the file that
 MSite's fact was measured against. Dorc removed the third MSite. Tessa describes files thinly:
 an inode number is a root, and a path yields an inode and is looked up nowhere that the book
 names. Lars describes `ln`, Cora describes `cp`, and Carl describes `cmp`. Every statement is
-true at the probe, and every completion record is true where its MSite executes. The book's last
-MSite says that the fact is not spared past the second MSite.
+true at the probe, and every completion record is true where its MSite executes. The fences
+compare the second MSite's entry as the probe measured it, so the book's last MSite says that the
+fact is spared past the second MSite, and that the second MSite writes what the fact depended
+on. That sparing is wrong. The rule that withdraws it is
+`311:3.3.2-a-writer-whose-own-lookup-is-stale`, which the fences do not hold yet; the world is
+inside the second hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
 
 ```alloy
 run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
@@ -1966,19 +1970,19 @@ run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
 #= one sig lars__ln_writes_nothing_else extends ClosesMayWrite {} { speaker = lars and closedSite = this }
 #= one sig x_at_the_ln extends MExecution {} { ofSite = this and no executionsBefore and writes = link_current }
 #= MExecution = x_at_the_ln + x_at_the_cp
-#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents and everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and atMostClosed[this] and not siteWritesetIsTop[this] and this not in sitesThatWriteThroughAStaleLookup
+#= axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents and everyCompletionRecordIsTrueWhereItsSiteExecutes and engineOrderCoversRuntimeOrder and not hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name and atMostClosed[this] and not siteWritesetIsTop[this]
 
    cp ./new.conf /srv/current/config
 #} cp new_conf srv_current_config
 #= one sig cora__cp_writes_the_current_config extends DeclaresMayWrite {} { speaker = cora and writeSite = this and writeEntry = k_current_config_path }
 #= one sig cora__cp_writes_nothing_else extends ClosesMayWrite {} { speaker = cora and closedSite = this }
 #= one sig x_at_the_cp extends MExecution {} { ofSite = this and executionsBefore = x_at_the_ln and writes = config_r2 }
-#= atMostClosed[this] and lookedUpEntries[this] = k_current_config_path and staleAt[this, k_current_config_path] and this in sitesThatWriteThroughAStaleLookup and no trustedCatalogs[this] and staleLookupReadsAsAnything[this] and siteWritesetIsTop[this] and hole_an_invalidation_rule_reads_a_key_that_has_moved
+#= atMostClosed[this] and not siteWritesetIsTop[this] and staleAt[this, k_current_config_path] and hole_an_invalidation_rule_reads_a_key_that_has_moved
 
    cmp -s ./golden.conf /srv/r2/config
 #} cmp dash_s golden_conf srv_r2_config
 #= one sig carl__r2_config_matches_golden extends VerdictFact {} { speaker = carl and topic = k_r2_config_path and atSite = this and markedReads = k_r2_config_path and dependsOn = config_r2 and skipped = x_at_the_cp -> this }
-#= let f = atSite.this, m = (lars__ln_writes_the_link).writeSite, l = (cora__cp_writes_the_current_config).writeSite | no ofSite.this and this in arrivedAt[finalInstant] and tabledCompare[k_current_config_path, f.topic] = DISJOINT and tabledCompare[k_link_inode, f.topic] = DISJOINT and not readsetIsTop[f] and not staleAt[this, f.topic] and spared[m, f] and not spared[l, f] and f.topic.mRefersTo[finalInstant] = f.topic.mRefersTo[ProbeInstant] and some (ofSite.l).writes & f.dependsOn
+#= let f = atSite.this, m = (lars__ln_writes_the_link).writeSite, l = (cora__cp_writes_the_current_config).writeSite | no ofSite.this and this in arrivedAt[finalInstant] and tabledCompare[k_current_config_path, f.topic] = DISJOINT and tabledCompare[k_link_inode, f.topic] = DISJOINT and not readsetIsTop[f] and not staleAt[this, f.topic] and spared[m, f] and spared[l, f] and f.topic.mRefersTo[finalInstant] = f.topic.mRefersTo[ProbeInstant] and some (ofSite.l).writes & f.dependsOn
 ```
 
 <!-- prose-translation -->
@@ -2013,16 +2017,15 @@ run bookScope_a_link_repointed_and_then_written_through {} for 7 but 4 Int
 > No store is among its own contents.
 > Every completion record is true where its MSite executes, and the engine's order covers the runtime order.
 > The world is outside the first hole of `311:3.6-a-key-not-stale-refers-as-at-the-probe`.
-> The at-most set of MSite 1 is closed, its writeset is not ⊤, and MSite 1 does not write through a stale lookup.
-> MSite 2, `cp`: its at-most set is closed, and its one looked-up entry is the path through the link.
-> That path is stale at MSite 2, and MSite 2 writes through a stale lookup.
-> The path has no trusted MParent-Catalog, so the stale lookup reads as anything, and the writeset of MSite 2 is ⊤.
+> The at-most set of MSite 1 is closed, and its writeset is not ⊤.
+> MSite 2, `cp`: its at-most set is closed, and its writeset is not ⊤.
+> The path through the link, which MSite 2 may-writes, is stale at MSite 2.
 > The world of this book is inside `hole_an_invalidation_rule_reads_a_key_that_has_moved`.
 > MSite 3, `cmp`: the MSite has no MExecution, and the shell arrives at it at the final instant.
 > The timeless `compare()` answers DISJOINT for the path through the link against the fact's MKey.
 > The timeless `compare()` answers DISJOINT for the link's MKey against the fact's MKey.
 > The fact's readset is not ⊤, and the fact's MKey is not stale at MSite 3.
 > The fact is spared past MSite 1.
-> The fact is not spared past MSite 2.
+> The fact is spared past MSite 2.
 > The fact's MKey MRefers at the final instant to what it MRefers to at the probe.
 > The MExecution of MSite 2 writes an MReferent that the fact's answer depended on.
