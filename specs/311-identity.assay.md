@@ -1355,7 +1355,7 @@ fun entryAnswer[m, e: MKey]: one Answer { e in wholeReadEntries implies regionTe
 
 fun rule4[m: MKey]: set MKey { {k: MKey | some e: compositeMayRead[k] | entryAnswer[m, e] != DISJOINT} }
 
-fun seed[l: MSite]: set MKey { entriesAsRead[l] + {k: MKey | some P: wholeEntriesAsRead[l] | k in beneathFor[P]} }
+fun seed[l: MSite]: set MKey { atMostEntries[l] + {k: MKey | some P: wholeWriteEntries[l] | k in beneathFor[P]} }
 
 fun levelKeysOf[m: MKey]: set MKey { m + (identity[m].*mParent & MKey) }
 
@@ -1379,11 +1379,11 @@ fun writesetAtTest[l: MSite, r: MKey]: set MKey {
 }
 
 pred writesetIsTop[l: MSite, ws: set MKey] {
-   not atMostClosed[l] or (some m: ws | not entailmentFinished[m]) or staleLookupReadsAsAnything[l]
+   not atMostClosed[l] or some m: ws | not entailmentFinished[m]
 }
 
 fun memberAnswer[l: MSite, w, r: MKey]: one Answer {
-   w in wholeEntriesAsRead[l] implies regionTest[w, r] else tabledCompare[w, r]
+   w in wholeWriteEntries[l] implies regionTest[w, r] else tabledCompare[w, r]
 }
 
 pred sparedBy[l: MSite, f: VerdictFact, ws: MKey -> MKey] {
@@ -1491,8 +1491,6 @@ run law_exclusion_readings_agree_premise {
 > The writeset is the least set that four rules close.
 > Rule 1: every may-write entry declared for the MSite is in the writeset.
 > The completion record closes those entries.
-> Where the MSite writes through a stale lookup, rule 1 also puts each trusted MParent-Catalog of its looked-up entries in the writeset (3.3-invalidation-three-mutator-species).
-> Such an MParent-Catalog is an entry given whole.
 > Rule 2 applies where an MKey of K is in the writeset, or an MKey identified beneath an MKey of K.
 > Under rule 2, every MKey that K's may-write entailment names is in the writeset.
 > Under rule 2, a container at or above the deepest level that the written MKey shares with the read MKey contributes no entailment.
@@ -1510,7 +1508,6 @@ run law_exclusion_readings_agree_premise {
 > Under the second reading, the writeset is built with every container contributing.
 > Under the second reading, an MKey that only the last step excludes is dropped there.
 > An unclosed at-most set puts ⊤ in the writeset, and so does a member whose MSort and shape have no reached finished record.
-> A stale lookup that reads as anything also puts ⊤ in the writeset (3.3-invalidation-three-mutator-species).
 > ⊤ is DISJOINT from nothing.
 > An elision is spared past an MSite only under `--risk-faultless-skips` (3.2-compare-one-chokepoint-four-answers).
 > An elision is spared past an MSite only when the MSite may execute before the fact's MSite (3.3-invalidation-three-mutator-species).
@@ -2354,16 +2351,7 @@ the fences do not hold, so whether it is open is an uninterpreted relation with 
 as its only axiom (`plans/30Z` § 2.6). What a state mutation invalidates is decided by the sparing test of
 2.6-may-write-the-writeset itself, and a lifecycle write to a MRoot-adjacent MKey is caught by
 that test as a write to a container, since every MKey scoped in it meets it at itself; what the
-fences add is the token that a state mutation to the MParent-Store invalidates. A writing MSite's
-own entry can be stale where the MSite executes. The verb author's statement stays true of it:
-the MSite writes what the entry MRefers to then. What the engine has lost is which MReferent that
-is, where the entry is looked up and an earlier MSite invalidated the lookup. The engine then
-reads the entry as wide as it still knows: the lookup's MParent-Catalog, given whole, where that
-catalog is itself trusted, and ⊤ where it is not. An entry that a store handed out is compared
-by its MToken and needs no widening. The widening only adds entries, so it withdraws answers and
-grants none. It is computed in two layers, since Alloy admits no recursion: which MSites write
-through a stale lookup is read over the entries as declared, and every MSite with a looked-up
-entry that such an MSite may precede is counted with them.
+fences add is the token that a state mutation to the MParent-Store invalidates.
 
 ```alloy
 one sig Engine { lookupReadSetOpen: set MScheme, mayExecuteBefore: MSite -> MSite }
@@ -2390,78 +2378,20 @@ pred touchesTraversal[w: MKey, k: MKey] {
    or some g: (RecordsLookedUpIn & InForce & placedKey.k).inKey | tabledCompare[w, g] != DISJOINT
 }
 
-pred routingInvalidatedThrough[l: MSite, ws: set MKey, tops: set MSite, k: MKey] {
-   (l in tops and hasTraversalMembers[k])
-   or (some w: ws | touchesTraversal[w, k])
-   or ((l in tops or some ws) and some (levelsOf[k] + k).scheme & Engine.lookupReadSetOpen)
-}
-
-pred tokenInvalidatedThrough[l: MSite, ws: set MKey, tops: set MSite, k: MKey] {
-   (l in tops and some identity[k].^mParent & MKey)
-   or (some w: ws, p: identity[k].^mParent & MKey | tabledCompare[w, p] != DISJOINT)
-}
-
-pred lifecycleInvalidatedThrough[l: MSite, ws: set MKey, tops: set MSite, k: MKey] {
-   (l in tops and some w: identity[k].^mParent & MKey | some w.mParent & MRootWorld)
-   or (some w: ws | some w.mParent & MRootWorld and w in identity[k].^mParent)
-}
-
-fun sitesWhoseWritesetIsTop: set MSite { {l: MSite | siteWritesetIsTop[l]} }
-
 pred routingInvalidatedBy[l: MSite, k: MKey] {
-   routingInvalidatedThrough[l, siteWriteset[l], sitesWhoseWritesetIsTop, k]
+   (siteWritesetIsTop[l] and hasTraversalMembers[k])
+   or (some w: siteWriteset[l] | touchesTraversal[w, k])
+   or ((siteWritesetIsTop[l] or some siteWriteset[l]) and some (levelsOf[k] + k).scheme & Engine.lookupReadSetOpen)
 }
 
 pred tokenInvalidatedBy[l: MSite, k: MKey] {
-   tokenInvalidatedThrough[l, siteWriteset[l], sitesWhoseWritesetIsTop, k]
+   (siteWritesetIsTop[l] and some identity[k].^mParent & MKey)
+   or (some w: siteWriteset[l], p: identity[k].^mParent & MKey | tabledCompare[w, p] != DISJOINT)
 }
 
 pred lifecycleInvalidatedBy[l: MSite, k: MKey] {
-   lifecycleInvalidatedThrough[l, siteWriteset[l], sitesWhoseWritesetIsTop, k]
-}
-
-fun declaredSeed[l: MSite]: set MKey { atMostEntries[l] + {k: MKey | some P: wholeWriteEntries[l] | k in beneathFor[P]} }
-
-fun declaredWriteset[l: MSite]: set MKey {
-   declaredSeed[l].*({m, k: MKey | k in entailed[levelKeysOf[m]] + rule4[m]})
-}
-
-fun sitesWhoseDeclaredWritesetIsTop: set MSite {
-   {l: MSite | not atMostClosed[l] or some m: declaredWriteset[l] | not entailmentFinished[m]}
-}
-
-pred staleAsDeclared[s: MSite, k: MKey] {
-   some l: sitesThatMayExecuteBefore[s] |
-      routingInvalidatedThrough[l, declaredWriteset[l], sitesWhoseDeclaredWritesetIsTop, k]
-      or tokenInvalidatedThrough[l, declaredWriteset[l], sitesWhoseDeclaredWritesetIsTop, k]
-      or lifecycleInvalidatedThrough[l, declaredWriteset[l], sitesWhoseDeclaredWritesetIsTop, k]
-}
-
-fun lookedUpEntries[l: MSite]: set MKey { {w: atMostEntries[l] | isNaturalKey[w]} }
-
-fun sitesThatWriteThroughAStaleLookup: set MSite {
-   let first = {l: MSite | some w: lookedUpEntries[l], m: sitesThatMayExecuteBefore[l] |
-                   routingInvalidatedThrough[m, declaredWriteset[m], sitesWhoseDeclaredWritesetIsTop, w]},
-       follows = {m, l: MSite | m in sitesThatMayExecuteBefore[l] and some lookedUpEntries[l]} |
-      first.*follows
-}
-
-fun trustedCatalogs[l: MSite]: set MKey {
-   {c: lookedUpEntries[l].mParent & MKey |
-      no sitesThatWriteThroughAStaleLookup & sitesThatMayExecuteBefore[l] and not staleAsDeclared[l, c]}
-}
-
-fun catalogsStandingIn[l: MSite]: set MKey {
-   l in sitesThatWriteThroughAStaleLookup implies trustedCatalogs[l] else none
-}
-
-fun entriesAsRead[l: MSite]: set MKey { atMostEntries[l] + catalogsStandingIn[l] }
-
-fun wholeEntriesAsRead[l: MSite]: set MKey { wholeWriteEntries[l] + catalogsStandingIn[l] }
-
-pred staleLookupReadsAsAnything[l: MSite] {
-   l in sitesThatWriteThroughAStaleLookup
-   some w: lookedUpEntries[l] | no w.mParent & trustedCatalogs[l]
+   (siteWritesetIsTop[l] and some w: identity[k].^mParent & MKey | some w.mParent & MRootWorld)
+   or (some w: siteWriteset[l] | some w.mParent & MRootWorld and w in identity[k].^mParent)
 }
 
 pred staleAt[s: MSite, k: MKey] {
@@ -2524,22 +2454,6 @@ run law_unstale_route_is_untouched_premise {
 > An MSite whose writeset is ⊤ is a write for a MResolution whose read set is open.
 > A first write can also change an MKey-Primary, so a state mutation whose writeset touches a MParent-Store invalidates the MTokens scoped in it.
 > A lifecycle mutation writes a MRoot-adjacent MKey, and invalidates every MKey whose identity's chain passes through that MKey.
-> A looked-up entry of an MSite is a may-write entry of that MSite that is a natural MKey (1.4-key-and-its-two-views).
-> The declared writeset of an MSite is its writeset with every container contributing, built from only the entries that its authors declared.
-> An MSite writes through a stale lookup in one of two cases.
-> In the first case, an MSite that may execute before it invalidates the MResolution of one of its looked-up entries.
-> The first case reads the declared writeset of that earlier MSite.
-> In the second case, the MSite has a looked-up entry, and an MSite that writes through a stale lookup may execute before it.
-> The engine trusts the MParent-Catalog of a looked-up entry at an MSite when two conditions hold.
-> The first condition is that no MSite that writes through a stale lookup may execute before the MSite.
-> The second condition is that no MSite that may execute before the MSite invalidates the MParent-Catalog.
-> The second condition reads each of the three rules over declared writesets.
-> Where an MSite writes through a stale lookup, the engine reads more entries for it than its authors declared.
-> The added entries are each trusted MParent-Catalog of its looked-up entries, and each is an entry given whole (2.9-the-traversal-and-the-region-test).
-> The engine removes no declared entry.
-> A stale lookup reads as anything where an MSite writes through a stale lookup and one of its looked-up entries has no trusted MParent-Catalog.
-> The writeset of that MSite is then ⊤ (2.6-may-write-the-writeset).
-> The sparing test and the three invalidation rules read the entries of each MSite with those additions.
 > The engine holds, for each MSite, the MSites that may execute before it.
 > An MSite can be among the MSites that may execute before itself.
 > The engine's order covers the runtime order when one condition holds for each instant and each MSite that the shell arrives at there (1.11.3-instants-and-their-order).
@@ -2587,29 +2501,6 @@ Scope: the untouched-route law runs at nine statements because its twin's witnes
 > Cells whose MFullyQualifiedKeys pass through a lifecycle-written MKey are new and unmeasured.
 > Cells whose MFullyQualifiedKeys do not pass through it are untouched.
 > "Keyed by Boot" and "invariant across Boot" are the shape of the MFullyQualifiedKey, not declarations.
-
-#### § 3.3.2-where-the-engine-widens-less-than-the-fences
-
-The fences of 3.3-invalidation-three-mutator-species widen a stale lookup further than the rule
-that was ruled, because the exact rule reads itself and Alloy admits no recursion. The block
-below is that rule, stated as changes to the fences and nowhere else. It is residue: the checker
-reaches the fences only.
-
-<!-- normative -->
-> The engine's rule for an MSite that writes through a stale lookup is the rule of the fences of 3.3-invalidation-three-mutator-species, with three changes.
-> First change: an MSite writes through a stale lookup only in the first case of the fences.
-> In that case, the engine reads the entries of the earlier MSite as this rule widens them.
-> The fences read those entries as their authors declared them, and add the second case in place of that reading.
-> Second change: the engine widens only a looked-up entry whose own MResolution an earlier MSite invalidated.
-> The fences widen every looked-up entry of the MSite.
-> Third change: the engine reads a widened entry as one level of the entry's own chain, given whole.
-> That level is the nearest level that is not stale at the MSite.
-> The entry's own chain is its MParent-Catalog, then the MParent of that MKey, and each MParent above (1.6-parent-one-per-key).
-> The engine reads a widened entry as ⊤ only where no level of that chain is an MKey that is not stale at the MSite.
-> The fences try the MParent-Catalog and no level above it.
-> Under each change, the engine withdraws an answer only where the fences withdraw it.
-> The laws of this document read the fences.
-> Where the engine's rule and the fences differ, no law of this document reads the engine's rule.
 
 Routing mutations: a mount, a symlink replacement, a rename, a user added, a hostname change, a write to any environment variable, cwd, or configuration a lookup reads. `userdel alice; useradd alice` invalidates every MResolution of the old MKey. Lifecycle mutations: a reboot, a re-provision; the MRoot-adjacent MKey they write is a boot's or a tenure's.
 
@@ -2931,13 +2822,14 @@ the instant before it; which instant each truth sentence of § 1 and § 2 speaks
 ruled. Each of
 the two holes is a design question and not a ruling (`notes/316` § 3 and § 4). The first
 asks whether an MKey's reference can rest on anything that its lookups do not name, the MKey's
-own MReferent included, and who says that it cannot. The second asked what the invalidation rules
-and the sparing test owe when an entry that they compare is no longer what the probe measured;
-§ 3.3 now widens such an entry (`notes/316` § 10). The second hole still stands and is still
-excluded, because no command has been solved since: its fence is wider than that gap, since it
-also removes every world in which an MKey that a lookup names moved and the rules did make its
-dependents stale. Outside it, every such MKey already MRefers as at the probe before each
-MExecution, so for those MKeys the hole's exclusion grants what the law concludes.
+own MReferent included, and who says that it cannot. The second asks what the invalidation rules
+owe when an MKey that they compare is itself no longer what the probe measured: the rules read
+`compare()` and never `compareAt`, and the hole's fence is wider than that gap, since it also
+removes every world in which such an MKey moved and the rules did make its dependents stale.
+Outside the second hole, every MKey that a lookup names already MRefers as at the probe before
+each MExecution, so for those MKeys the hole's exclusion grants what the laws conclude. The
+sparing test has the same gap as the rules: it compares a writing MSite's entries as the probe
+knew them, and never asks whether an entry is stale at that MSite.
 
 ## § 4-relation-to-other-documents
 
