@@ -413,3 +413,83 @@ sittings of `notes/316` left (37 commands in 311, 106 in 311w).
   14 to 36 minutes, and the lane 37 minutes from start to the end of the merge.
 - The specification has moved since, so those locks describe earlier text; what the next pass
   owes is `Research/LIVING_STATUS.md`'s to say.
+
+## § 12-the-caps-priced-three-laws-raised-and-the-ceiling-at-two-hours
+
+2026-12-01, a successor conductor (Fable 5.2), the human away for the pricing and present for
+the rulings. Every figure is one run on a hosted Linux runner, on the solver built from pinned
+source, one child.
+
+### § 12.1-rulings
+
+- **[TYPED]** the remit: "Recent perf improvements may make it reasonable to properly clear
+  those up (by extending timeouts to on CI to ensure they solve, now that we have more
+  wiggle-room with a 50-minute sharded run instead of a nearly-six-hour run on a
+  six-hour-limit-runner; and correspondingly, by removing lowered-scope on lowered-scope items
+  so they attempt to find a counterexample at project-standard limits.)"
+- **[TYPED]** "I don't have hard numbers on what would be a dealbreaker, so do such work in a
+  branch; the goal is *pricing* such confidence-raising against our new budget; I'm not sure
+  exactly what I will accept. This part doesn't get merged into main."
+- `rul-raise-what-the-prices-make-sure` **[TYPED]**, having read the table of § 12.2 — "apply the
+  raisings you are most sure in. I note a solid few that at 5 were clear wins, and maybe a
+  couple that deserve raising to 6." And: "raise the timeout globally as appropriate, again,
+  your judgement." And: "All directly on main; push so they begin building a new lock with new
+  sidecar".
+- **[CONDUCTOR]**, under that ruling and acked by no line beyond it:
+  - `law_sparing_is_sound` goes from four atoms to six, the document's ceiling.
+  - `law_sparing_is_sound_with_a_store_on_the_chain` goes from four atoms and five levels to
+    five atoms.
+  - `law_unstale_key_refers_as_at_the_probe` loses its cap of three MSites and four instants and
+    stays at five atoms.
+  - The official tier's ceiling goes from 1800 to 7200 CPU seconds for a command: the slowest
+    command it must admit took 3990 s, and one row has varied by about 1.7 times between
+    runners.
+  - Left as they are: the second sparing command and the persistence law are not raised to six
+    (2.5 h and 4 h), `law_exclusion_readings_agree` stays at four, where it returns its
+    counterexample, and no kill's scope moves.
+- The lock that was accepted before the pricing records one book's five rows as errors
+  (`notes/316` § 19) and three commands as timeouts at 1800 s. **[CONDUCTOR]** accepted it with
+  the human away, since `notes/316` § 18 and § 19 hold each of those rows and the human's typed
+  plan for them; no human line acks that acceptance.
+
+### § 12.2-what-the-pricing-measured
+
+**[CONDUCTOR]**, read first-hand from the reports of the run. The instrument is on a branch
+that is not merged: it writes one command's scope clause into a runner's checkout, solves that
+command and its twin alone at the official tier, and commits nothing. Its caps were 17400 CPU
+seconds and a heap of 12288 MB, so no figure here says that a command fits the tier's 4096 MB.
+
+| command | atoms asked | result | wall | twin |
+| --- | --- | --- | --- | --- |
+| `law_sparing_is_sound` (written at 4) | 5 | no counterexample | 461 s | 386 s |
+| | 6 | no counterexample | 3990 s | 2873 s |
+| `law_sparing_is_sound_with_a_store_on_the_chain` (written at 4) | 5 | no counterexample | 1356 s | 933 s |
+| | 6 | no counterexample | 9055 s | 2586 s |
+| `law_unstale_key_refers_as_at_the_probe` (written at 5, capped) | 5, no cap | no counterexample | 674 s | 144 s |
+| | 6, no cap | no counterexample | 14259 s | 668 s |
+| `law_disjoint_is_sound_at_unequal_depth` | as written | no counterexample | 2985 s | 52 s |
+| `kill_region_disjoint_is_sound_alias_nothing_else` | as written (5) | unsat | 2036 s | |
+| | 6 | unsat | 16791 s | |
+| `kill_sparing_is_sound_supplies_parent` | as written | unsat | 3442 s | |
+| `kill_disjoint_is_sound_identified_in` | 6 | unsat | 7006 s | |
+| `kill_same_is_sound_identified_in` | 6 | unsat | 1657 s | |
+| `kill_same_is_sound_closes_lends` | 6 | unsat | 351 s | |
+| `kill_same_is_sound_root` | 6 | unsat | 219 s | |
+| `kill_sparing_is_sound_finishes_entailment` | 6 | timeout at 17400 s | | |
+
+- `fnd-five-atoms-fits-the-old-ceiling` (+SURE of the figures) — each of the three lowered laws
+  finishes at five atoms inside 1800 s, the persistence law without its cap.
+- `fnd-the-sparing-law-at-six-is-mostly-translation` — of the 3990 s, 2955 s passed before
+  solving began; of the second command's 9055 s at six, 2477 s.
+- `fnd-the-persistence-law-at-six-is-past-a-hosted-job` (~SUSPECT of the conclusion) — 14259 s,
+  where a job is stopped at six hours and a row has varied by 1.7 times.
+- `fnd-the-two-timeout-kills-find-no-world` (+SURE of the result, cause not looked for) — the
+  two kills that every lock since § 2 records as timeouts are unsatisfiable when given the
+  time, and each expects a world. Under the ceiling of § 12.1 the next lock holds them as
+  definite results that disagree with their `expect`. No human line reacts to this yet.
+- `fnd-the-unsat-kills-stay-unsat-at-six` — the four kills that the lock accepts as
+  unsatisfiable at five atoms find no world at six either.
+- Not priced, since neither scope nor time is their question: the book of `notes/316` § 19, the
+  rule that `notes/316` § 10.1 took out of the fences, and the wide hole of `notes/316` § 4.2.
+- The planner reads a re-scoped row's last timing by name, so the first pass after these raises
+  is planned from the old, smaller times.
