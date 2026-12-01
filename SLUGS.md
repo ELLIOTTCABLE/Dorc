@@ -193,6 +193,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 26Ob ROADMAP (5)
 
+## ack-target-not-machine
+- defined: —
+- cited: 26Ob 311 311c (4)
+
 ## 26M:ack-terminology-no-locus
 - defined: Research/notes/26M-pivot-language-surface-sitting.md:50 — — the 'locus' mint is withdrawn (near-content):
 
@@ -547,6 +551,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## an-oracle-ref-sha
 - defined: —
 - cited: 28D ANALYZER-NEEDS (2)
+
+## an-read-set-closure
+- defined: —
+- cited: 27Xf 311 311a AID-NEEDS ANALYZER-NEEDS (7)
 
 ## an-redirection-effect
 - defined: —
@@ -1727,6 +1735,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## def-context-and-link-capabilities-are-distinct
 - defined: —
 - cited: 26O 26Ob (2)
+
+## def-target-is-one-tenure
+- defined: —
+- cited: 26Ob 311 (2)
 
 ## 30R:default-and-guided-policy
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:311
@@ -4005,7 +4017,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-cells-sparing-or-freshness
 - defined: —
-- cited: 312cg 312f 315 (12)
+- cited: 311 312cg 312f 315 (13)
 
 ## hold-cross-world-entry-cost
 - defined: —
@@ -5969,7 +5981,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rationale-vouch-vs-completeness-gate
 - defined: —
-- cited: 27C 27Q 27Xf (4)
+- cited: 27C 27Q 27Xf 311 (5)
 
 ## 19C:rc-as-a-concrete-value
 - defined: Research/notes/19C-wave3-apply-fold-and-value-preserving-substitution.md:16 — (`core`): `Observed { verdict: Verdict, rc: Option<Rc> }` + `Rc(i32)`. The
@@ -6839,6 +6851,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## rul-authority-free-probing-mode
 - defined: —
 - cited: 306b 306c (2)
+
+## rul-availability-is-universal
+- defined: —
+- cited: 28Q 28Rf 311 (5)
 
 ## 271:rul-axis-vocabulary-v1
 - defined: Research/plans/271-block-settle-rulings-ledger.md:106 — (task 4; 2026-07-10; typed)
@@ -7835,7 +7851,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-predict-authorship-qualifies-family-vocabulary
 - defined: —
-- cited: 28Q 30J 311b (4)
+- cited: 28Q 30J 311 311b (5)
 
 ## rul-predict-channel-defaults
 - defined: —

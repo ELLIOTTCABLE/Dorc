@@ -772,6 +772,8 @@ pred isTrue[d: DeclaresCell, i: Instant] {
 
 Example: `active` is held in the service manager's memory in the boot, and a reboot collides with it through its may-read set. `enabled` is held in a symlink in a filesystem, and survives a reboot only where its MParent is not itself scoped in the boot (3.3-invalidation-three-mutator-species).
 
+`DeclaresCell`, two cells of one MParent: `312cg:hold-cells-sparing-or-freshness`, `30J:rul-predict-authorship-qualifies-family-vocabulary`, `28M` § 11.
+
 #### § 1.9.1-a-cell-sort-and-a-scheme
 
 The sentence below is about a well-formed description, and no fence draws a restriction from
@@ -1183,7 +1185,7 @@ replaced (`notes/312d` § 7).
 
 `:root` fails for cloned identifiers. The MParent's type varies per shape: an ext4 filesystem in the MRoute, an NFS filesystem in a host, a tmpfs in a boot.
 
-`DeclaresRoot`: `311a:open-bound-token-same-across-chains`, `316` § 16, `GOTCHAS:identity-tokens-have-clone-horizons`, `28Q:res-host-identity-wants-resolve`, `FORFEITS:forfeit-no-host-merging`.
+`DeclaresRoot`: `311a:open-bound-token-same-across-chains`, `316` § 16, `GOTCHAS:identity-tokens-have-clone-horizons`, `28Q:res-host-identity-wants-resolve`, `FORFEITS:forfeit-no-host-merging`, `26Ob:10e-witness-inventory-and-identity-classes`, `26Ob:ack-target-not-machine`.
 
 ### § 2.3-aliases-nothing-else-the-store-warrant
 
@@ -1336,7 +1338,7 @@ conductor's reading, not acked, not authoritative, held only until acked or repl
 
 A may-read entry above the leaf: a loop-backed filesystem's state lives in a file of the outer filesystem, and `dd` over the image rewrites every inner fact. A shared entry: two observers' writability cells share the file's mode.
 
-`isTrue[VerdictFact]`: `ANALYZER-NEEDS:an-backing-selfframing`, `30T:req-verdict-marks-every-read-cell`, `30T:comp-backing-detector`, `314:ord-whether-a-facts-dependence-is-a-closure-before-the-flag`.
+`isTrue[VerdictFact]`: `ANALYZER-NEEDS:an-backing-selfframing`, `30T:req-verdict-marks-every-read-cell`, `30T:comp-backing-detector`, `314:ord-whether-a-facts-dependence-is-a-closure-before-the-flag`, `27C:rationale-vouch-vs-completeness-gate`, `ANALYZER-NEEDS:an-read-set-closure`.
 
 ### § 2.6-may-write-the-writeset
 
@@ -2920,7 +2922,7 @@ knew them, and never asks whether an entry is stale at that MSite. The second qu
 and 3.3.2-a-writer-whose-own-lookup-is-stale holds the rule; the hole stands until the fences
 hold it.
 
-`hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: `316:ask-what-a-reference-rests-on`, `28Q:res-incarnation-correlation-door`, `GOTCHAS:a-recreated-name-is-a-new-referent`, `GOTCHAS:a-name-is-not-a-target-over-time`.
+`hole_a_key_moves_and_the_site_writes_nothing_its_lookups_name`: `316:ask-what-a-reference-rests-on`, `28Q:res-incarnation-correlation-door`, `GOTCHAS:a-recreated-name-is-a-new-referent`, `GOTCHAS:a-name-is-not-a-target-over-time`, `28Q:rul-availability-is-universal`, `26Ob:def-target-is-one-tenure`.
 
 ## § 4-relation-to-other-documents
 
