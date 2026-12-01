@@ -629,3 +629,46 @@ archived.
   Framework", abstract.
 - [C-schreiber-sanders-scalable-sat-cloud-2022] — arxiv.org, "Scalable SAT Solving in the Cloud",
   one table.
+
+## § 14-where-a-solve-runs-on-the-workstation-and-what-it-is-made-of
+
+2026-12-01, the same conductor. A builder (Opus) measured one workstation under Windows, with the
+jar's own glucose, changing nothing. **[HUMAN]** the measurement was allowed as cheap to check;
+the human read its findings and said that they may be ledgered.
+
+### § 14.1-findings
+
+- `fnd-windows-already-runs-the-solver-on-fast-cores` **[BUILDER]** (+SURE for quiet runs) — the
+  workstation has fast cores and small ones. With no affinity set, the busiest processor was a
+  fast core in 96 to 99 percent of one-second samples. No affinity mask and no priority class
+  beat the default by more than the noise between runs: three quiet default runs took 133.6 to
+  139.3 s, two on the fast cores alone 138.8 and 139.6 s, and two at High priority 132.6 and
+  133.8 s. On the small cores alone, translation took about twice as long (197 s against about
+  100 s). Nothing was changed for it.
+- `fnd-translation-is-most-of-a-solve-now` **[BUILDER]** (+SURE for the law measured, by stack
+  samples and by the runner's own event; ~SUSPECT of the whole specification, from two laws) —
+  `law_unstale_route_is_untouched` spent 95 to 112 s in translation and 35 to 48 s in search.
+  `law_lifecycle_rule_invalidates_only_what_the_token_rule_invalidates` spent all of its 62 s in
+  translation. The "about 20 s of translation" of § 4.1 described an earlier text.
+- `fnd-ci-is-slower-at-translation-than-at-search` (~SUSPECT, one run each) — the law that is all
+  translation took 133 s in CI's sidecar and 62 s on the workstation. The law of § 6.3, measured
+  when search was most of it, took 143 s in CI and 126 to 136 s on the workstation.
+  **[CONDUCTOR]** so the statement of § 13.2 that a hosted runner is near the workstation holds
+  for search and not for translation.
+- **[CONDUCTOR]** what follows for § 13: a solver that searched faster, or in parallel, would
+  touch about a quarter of the first law's time. The remedies that bear on the present text are
+  the ones that make less to translate.
+- **[BUILDER]**, in passing: the heavy-work lock file named a holder that no longer ran, and the
+  runner took it over. Background load on the workstation slowed some runs by 7 to 17 percent,
+  and the solving thread's CPU time rose with the wall time.
+
+### § 14.2-rulings-on-the-conduct-of-this-arc
+
+- **[TYPED]** on moving the one tuning sentence of `plans/30Z` § 2.8 behind the gate of § 13.3:
+  "30Z is fine for now".
+- **[TYPED]** on the pricing workflow's dispatch, which GitHub offers only for a workflow file on
+  the default branch: "I'll handle `main` after your builder lands, inform me when ai/main is
+  prepared".
+- **[TYPED]** "you may push to non-main (or ai/main, for now) branches for this arc; CI is yours
+  to experiment with (but not your builder's, the blanket permission is Fable-only for now,
+  builders continue to get narrow, locked remits as always)".
