@@ -197,7 +197,7 @@ Examples of an MReferent: an inode, a database row, a package record, a kernel p
 
 State is not in the fences, and time is there only as the instants of
 1.11.3-instants-and-their-order, which index what an MKey MRefers to: no fence holds an MState, and the sentences that say what
-an MReferent survives are read by the invalidation rules of 3.3-invalidation-three-mutator-species,
+an MReferent survives are read by the survival test and the invalidation of 3.3-invalidation-three-mutator-species,
 which withdraw authority and never compute a successor. The value plane (`notes/275`) is outside
 this model. What is normative here is normative as prose. The first sentence below is about the
 model's objects, and no fence draws a restriction from it: the checker considers worlds that hold
@@ -490,7 +490,7 @@ scoped in an MParent (1.6-parent-one-per-key). How long a warrant holds is
 2.9-the-traversal-and-the-region-test, and stays prose until that section is mechanized.
 
 <!-- normative -->
-> A warrant holds while that MKey's MResolution or MToken stands (3.3-invalidation-three-mutator-species).
+> A warrant holds while each MResolution of that MKey stands (3.3-invalidation-three-mutator-species).
 > One lookup rests on the engine's own axiom, discharged by differential test and never spoken: the local MRoute under no wrapper (1.10-vantage-route-placeholder-witness).
 > Across a wrapper, the wrapper's author speaks (3.4-entry-and-lends), and everything else is measured and witnessed.
 > It is a statement about one MKey, from the thing's end, made on the path that measured it.
@@ -1803,8 +1803,9 @@ or replaced (`notes/312d` § 7).
 A lookup emits its MTraversal (1.7-resolution-and-its-traversal); it may cross several levels,
 each looked up in a catalog that the previous level named. The engine never reads an MKey's
 syntax: whatever splitting an MKey needs happens inside a lookup's body. A lookup that emits no
-member has its MParent-Catalog, given whole, as its MTraversal, and any touch on that catalog
-then invalidates every MResolution through it: the coarse, safe floor. The walk of
+member has its MParent-Catalog, given whole, as its MTraversal: the coarse, safe floor of
+containment. Invalidation reads no MTraversal; it reads the marked reads of a MResolution
+(1.7-resolution-and-its-traversal, 3.3-invalidation-three-mutator-species). The walk of
 3.2-compare-one-chokepoint-four-answers collides a write to an entry's MReferent with
 everything identified in it; what an entry given whole names beyond that is the region test.
 Only x's MTraversals are walked, and D needs no closure of its own; every level is asked, never
@@ -1813,9 +1814,8 @@ only the leaf, because an alias may sit at any level and a leaf's own closure ca
 (`walkOfKeys`, § 3.2). Unequal MTokens say only that the thing is not the routing MKey itself.
 Arity: per lookup, per matched shape. Declared by: the lookup's owner, through what the lookup
 emits. Default: no emission, so the MTraversal is the MParent-Catalog given whole. Consumer:
-MResolution backings, hence invalidation (3.3-invalidation-three-mutator-species), and the
-region test. Danger: a false closing act keeps a stale MResolution and every conclusion built on
-it; a false `alias nothing-else` is a wrong DISJOINT; an open or coarse emission is safe.
+the region test. Danger: a false closing act or a false `alias nothing-else` is a wrong
+DISJOINT; an open or coarse emission is safe.
 
 ```alloy
 sig GivenWhole in DeclaresMayWrite + DeclaresMayRead {}
@@ -2711,7 +2711,7 @@ Scope: the second command runs at twelve statements for the reason that 2.1-yiel
 #### § 3.3.1-what-invalidation-withdraws
 
 <!-- normative -->
-> In all three species the engine withdraws authority.
+> Where an MSite invalidates an MKey, the engine withdraws authority.
 > The engine never computes the successor identity.
 > Every MKey-Primary scoped in a lifecycle-written MKey names a new MReferent afterward.
 > A routing mutation also touches shell state a `resolve()` read.
@@ -2748,7 +2748,7 @@ checker does not reach it.
 > The entry's own chain is its MParent-Catalog, then the MParent of that MKey, and each MParent above (1.6-parent-one-per-key).
 > The engine reads that entry as ⊤ where no level of that chain is an MKey that is not stale at the MSite.
 > The engine widens no other entry.
-> The sparing test and the three invalidation rules read the entries of each MSite with those changes.
+> The survival test, and so invalidation, reads the entries of each MSite with those changes.
 > The fences of this document do not hold this rule.
 > No law of this document reads this rule.
 
