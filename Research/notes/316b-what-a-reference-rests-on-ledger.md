@@ -78,3 +78,128 @@ item and reacted to no reason singly.
   § 17; central, and the human holds its rulings while the flag's design is open); the
   one-thing-beneath hole (coupled to what a right DISJOINT means,
   `314:ord-what-disjoint-means-is-put-with-the-thing-beneath`).
+
+## § 2-the-first-sitting-a-binding-is-state
+
+2026-12-01, the conductor of the analysis phase (Fable 5.2), the human present. Hand reasoning
+from the fences of `specs/311-identity.assay.md` (cited as `311`); nothing under `specs/` was
+edited and nothing was run. Nothing in this section is ruled beyond the typed lines.
+
+### § 2.1-priority-and-direction
+
+- **[TYPED]** the priority: "I'd lean that 'closing the too little' is priority one, with careful
+  repair (backed by mechanized guardrails) *backwards* towards fixing the 'oh no too much'. I
+  don't want "value loss" and "incorrectness" assigned equal priority in this discussion."
+- **[TYPED]** an intuition: "the correct solution to this will, however, merge the two into one
+  unified concept with a coherent walking-rule that closes both handily"; "i suspect "bindings
+  are state" is going to be the upshot of a lot of this".
+- **[CONDUCTOR]** the first reply defined the missing member as a lookup's closing act with a truth
+  sentence about movement, said per key and per shape by whoever defines the key space. After the
+  human's intuition the conductor set that down as a half step, and put two claims (~SUSPECT):
+  - `fnd-state-machinery-closes-the-too-little-side-unaided` — treat "this MKey names this thing"
+    as an ordinary measured fact. Three rules that the sparing test already has then close the
+    side where the engine withdraws too little: a fact with no described dependency has an
+    unbounded readset; a stale dependency makes its reader stale; an unbounded write spares
+    nothing. The rules of `311:3.3-invalidation-three-mutator-species` have none of the three.
+  - `fnd-state-machinery-repeats-the-too-much-side` — a binding that a store holds reads the
+    store, and a write to any member collides with any fact about that member's container. So the
+    value half becomes the item that the state side already has
+    (`312f-identity-effects-sittings-ledger` § 12: "inside" stands in for "changed by").
+- **[TYPED]** "Yes. Ack on both."
+- **[TYPED]** "hard ack on 'roots lose their free pass.'" And: "A *sound* treatment of a world
+  empty of bets/warrants *cannot possibly ever license a sparing*, it's a fairly trivial proof."
+  Of a chain that stops sparing at its root: "that's us *fixing* rootness. The *correct* repair is
+  stdlib/speech".
+- **[HUMAN]** that speech has two forms. One is a lenient default that some user installs or
+  writes: machines are different things, although in rare cases two are one. The other is a
+  narrower warrant through one chain in one environment: a cluster's own identifiers, or an
+  internal DNS whose owner promises that no name is reused.
+- **[CONDUCTOR]** what the ack covers, as put: an MKey scoped directly in an MWorld is stale after
+  no MSite today (`316-identity-sittings-ledger` § 3.4,
+  `fnd-an-mkey-scoped-in-a-world-is-never-stale`). Closed, such an MKey is stale after any write
+  unless a statement says what its binding rests on. The one book known to keep a fact past a
+  running write, `311w:2.6.5-a-book-two-volumes-of-one-issuer` in
+  `specs/311w-identity.tests.assay.md`, spares only through that gap.
+
+### § 2.2-the-diagnosis-as-read
+
+All **[CONDUCTOR]**. The human read these and reacted to none singly.
+
+- `fnd-nobody-says-where-a-binding-lives` — call the world fact "this MKey names this thing, now"
+  the MKey's binding. A binding is state held somewhere, and an MKey moves only when that state
+  changes. No statement says where it is held, so the engine assumes: for a looked-up MKey, what
+  its lookup emitted, else its catalog given whole; for a primary MKey in a store, the store
+  whole; for a primary MKey in an MWorld, nothing; for the MKey's own MReferent, nothing; for an
+  MKey that MRefers to nothing, nothing. The second assumption withdraws too much and the last
+  three too little: one rule, seen from two kinds of MParent.
+- `fnd-no-statement-is-false-when-a-key-moves` — the prose of `311:3.3.1` gives creation,
+  deletion, and rename to the verb author's at-most claim. The truth sentences of the completion
+  record, the finished record, and the closing act read what an MExecution writes and the
+  timeless `passes`, and never a move. So a wrong answer here has no false statement behind it,
+  which `311:0` names as refutation.
+- `fnd-the-three-rules-answer-as-one-test` — in the fences the lifecycle rule adds nothing to the
+  token rule (a law of `311:3.6`), and the token rule's member-write leg equals the routing
+  default for a primary MKey with no closing act (`312f` § 13.1). A may-write entry carries no
+  species, so a write of content and a replacement look alike.
+- **[HUMAN]** read as separate concerns, acked slightly, and not dug into yet: moves and
+  creations; the route-off-the-catalog hole as an artifact of a law about routes to the thing;
+  and the one sparing book resting on the unsound side, **[TYPED]** "which is utterly
+  unsurprising".
+- Put and not answered: whether "binding" names the hole; what silence from the definer of a key
+  space means (the floor, or a kept token); whether a primary MScheme's owner is the store-level
+  seat of `312f` § 11.1; whether a write to a thing makes that thing's own MKey stale.
+
+### § 2.3-the-base-realities
+
+- **[TYPED]** the method, in two steps. First "the union of physics and epistemics": "*what can
+  be*" and "*who can we expect to tell us what can be*". Then: "The usual valid reason *to have*
+  additional structure ... is ergonomics."
+- **[HUMAN]** a cell is the example of the second step: no physical truth leads to a cell, and a
+  cell stays because folding every cell into an MSort is a net ergonomic loss.
+- **[CONDUCTOR]** the first step as put, in plain words and read:
+  - `fnd-a-binding-is-bytes-or-a-function-of-bytes` — it sits in a table that the holder of the
+    thing keeps; or in the thing itself; or in a bystander; or nowhere as bytes, only as
+    arrangement or search. A lookup is a read of those bytes, and a re-pointing is a write to
+    them.
+  - `fnd-naming-is-a-role-of-a-read` — the same bytes are content to one reader and a table of
+    names to another. A read is a lookup when its answer is used as the address of the next read
+    or write. What the role changes is where an error lands: a stale address sends the next read
+    or write to another thing, and that read succeeds.
+  - `fnd-the-chain-starts-where-the-command-runs` — each address is relative to another, down to
+    the process that runs the command. That start is state, and no name addresses it.
+  - `fnd-no-knower-is-unique-to-naming` — for "does this name still mean what it meant", each
+    piece of knowledge has the same kind of knower as its twin for state: what a lookup consults
+    (what a check read); that a command creates, removes, or renames (what a command writes);
+    that a write re-keys as a side effect (the holder's describer, as for an index); that a
+    bystander re-points (the describer of the dependent thing); a change from outside the book
+    (nobody).
+  - Four differences were put: "do these two names mean one thing now" has no twin in state,
+    while "does this name still mean what it meant" is state; often no visible body did the read;
+    a name with no thing still has a binding; every other fact is written in names.
+- **[TYPED]** on the sentence that a read is a lookup when its answer is used as an address:
+  "deserves to be written in blood on the wall." And, put to the conductor as a question: "this
+  establishes a floor: any/all 'naming'/resolution/binding behaviour must *start* with a full
+  accounting of the *state* behaviour (a stronger restatement of my earlier lean), then introduce
+  any new mechanisms or logic on top - if it's weaker than default state, there must be a reason;
+  if it's stronger than default state behaviour, again, there must be a reason."
+- **[TYPED]** "our domain is *all of ops*. all machines, all the chips, all the bytes. there *is*
+  nowhere outside our dataflow-domain for naming to be"; "it's recursive
+  names-inside-dataflow-that-is-itself-named, all the way down to the roots." **[HUMAN]** the two
+  exceptions, a name on a note and a name in a head, take part in no effect.
+- **[HUMAN]** the read that no visible body did is no outlier. Knowers stand at both ends and are
+  spread unevenly: what only a store's describer can know, what only one consumer's describer can
+  know, and what both can know while one knows it more cheaply. **[TYPED]** "the
+  kernel-PID-namespace describer is more equipped to answer than the `kill` describer."
+- **[TYPED]** "ack your 'binding cannot in general be a state of the thing named'". And: "both
+  ends are locked out as 'the only option'; any concept of namings/bindings must handle *both*
+  cases - a store where the concrete 'naming' exists *with no thing at all to be associated
+  with*, and a thing that holds its own name internally *with no store to hold it*."
+- **[HUMAN]** a strawman for the second case: a database in which the key "current" names
+  whichever log file is mode-writable. A `chmod` is then a write to a name, and no store sees it.
+
+### § 2.4-conduct
+
+- **[TYPED]** on this ledger: "if there's any novel findings, or if I make any rulings or state any
+  leans. follow the ledgering practices of 316-era."
+- **[HUMAN]** a document is named in full once in each section, in chat and in a durable, and by
+  its number after that.
