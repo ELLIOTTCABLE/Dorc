@@ -1616,6 +1616,8 @@ conductor's readings, not acked, not authoritative, held only until acked or rep
 
 Without the exclusion of containers at or above the shared level, a filesystem's entailment, which names its disk, would make two files in one filesystem collide through it. Examples of the entailment: a package's postinst enabling its unit, a restart killing a main process.
 
+`sparingIsSound`, what a wrong elision is measured against: `314:ord-the-wrongness-criterion-before-any-licence-result`, `ANALYZER-NEEDS:an-adequacy-bite`, `24A` § 1e, `23O` § 1.7.
+
 `sparedBy`, the flag: `313e` § 1, `314:ord-whether-a-facts-dependence-is-a-closure-before-the-flag`, `316` § 16, `USER_STORY.md` (the bought unsoundness).
 
 ### § 2.7-corresponds-across-a-transition

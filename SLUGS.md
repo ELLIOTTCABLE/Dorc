@@ -471,7 +471,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-adequacy-bite
 - defined: —
-- cited: 311t 311v ANALYZER-NEEDS ORACLE_PROVIDES (6)
+- cited: 311 311t 311v ANALYZER-NEEDS ORACLE_PROVIDES (7)
 
 ## cli/AGENTS:an-artifact-set-runs-from-its-own-generation
 - defined: spike/crates/cli/AGENTS.md:396 — (`30Nf` §4) — an artifact-producing block carrying
@@ -5474,7 +5474,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ord-the-wrongness-criterion-before-any-licence-result
 - defined: —
-- cited: 314 314a (2)
+- cited: 311 314 314a (3)
 
 ## ord-whether-a-facts-dependence-is-a-closure-before-the-flag
 - defined: —
