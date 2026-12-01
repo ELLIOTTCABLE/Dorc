@@ -554,7 +554,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-read-set-closure
 - defined: —
-- cited: 27Xf 311 311a AID-NEEDS ANALYZER-NEEDS (7)
+- cited: 27Xf 311 311a AID-NEEDS ANALYZER-NEEDS (8)
 
 ## an-redirection-effect
 - defined: —
@@ -6512,6 +6512,10 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## 28P:res-the-command-v-divergence-is-pinned-with-its-consistency
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:1291
+
+## res-the-destination-denotes-a-resolution-cell
+- defined: —
+- cited: 26Ob 311 (2)
 
 ## 28P:res-the-file-test-head-reads-program-text
 - defined: Research/notes/28P-oracle-loading-resume-conduct-ledger.md:622
