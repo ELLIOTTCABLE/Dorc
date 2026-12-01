@@ -4053,7 +4053,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-stdlib-key-space-over-the-boots-children
 - defined: —
-- cited: 312cg 312ch 312f 315 (17)
+- cited: 312cg 312ch 312f 315 316b (18)
 
 ## hold-within-sort-finished-record-gloss
 - defined: —

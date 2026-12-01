@@ -117,7 +117,7 @@ edited and nothing was run. Nothing in this section is ruled beyond the typed li
 - **[CONDUCTOR]** what the ack covers, as put: an MKey scoped directly in an MWorld is stale after
   no MSite today (`316-identity-sittings-ledger` § 3.4,
   `fnd-an-mkey-scoped-in-a-world-is-never-stale`). Closed, such an MKey is stale after any write
-  unless a statement says what its binding rests on. The one book known to keep a fact past a
+  unless a statement says what its binding reads. The one book known to keep a fact past a
   running write, `311w:2.6.5-a-book-two-volumes-of-one-issuer` in
   `specs/311w-identity.tests.assay.md`, spares only through that gap.
 
@@ -280,3 +280,64 @@ All **[CONDUCTOR]**. The human read these and reacted to none singly.
 - **[HUMAN]** this recalls where the r26 sittings ended on the identity of a machine, **[TYPED]**
   "there is no such thing as a machine. period. there's no effective stand-in, there's no
   90%-good-enough definition", now "generalized ... to "all objects"".
+
+## § 4-the-picture-as-one-test-and-the-words-for-it
+
+2026-12-01, the same conductor, the human present. Hand reasoning; nothing under `specs/` was
+edited and nothing was run. Nothing here is ruled.
+
+### § 4.1-the-synthesis-as-put
+
+- **[TYPED]** the request: "try and return to narrowing and synthesis", toward "a 'simplified' and
+  'corrected', but not necessarily ergonomic, adjustment to the specified model".
+- **[CONDUCTOR]** as put (~SUSPECT). The human has reacted to its words (§ 4.2) and not yet to its
+  content.
+  - `syn-a-binding-is-one-kind-of-fact` — that an MKey MRefers to a thing, or to nothing, is a
+    measured fact like any other. It is scoped in other bindings: its MParent, and the MKey that
+    it was yielded from; `compare()` reads that relation and nothing else does. It reads state,
+    which is stated as entries and a closure by whoever knows. With no statement, its reads are
+    unbounded.
+  - `syn-one-test-kills-a-binding` — an MSite kills a binding when the sparing test of
+    `311:2.6-may-write-the-writeset` (`specs/311-identity.assay.md`) does not spare that fact past
+    the MSite, or when the MSite kills a binding that it is scoped in or reads through. A binding
+    that is still good past an MSite that ran is then a survival, under the flag.
+  - `syn-the-closure-is-true-of-movement` — the closure over a binding's reads is true when the
+    MKey moves only at an MExecution that writes a thing an entry names.
+  - What leaves: the three invalidation rules; the MParent given whole as the engine's assumption
+    of where a binding is held; the MTraversal as a species of its own; the closing act's truth
+    over `passes`; the exemption of an MKey scoped in an MWorld. ~SUSPECT four of the eight holes
+    leave with them.
+  - The side that withdraws too little closes in each shape listed in § 2.2. The side that
+    withdraws too much is not improved by the model and is wider by default, since unstated reads
+    are killed by any write. It is recovered by speech from the definer of a key space. By hand,
+    USER_STORY stage 5 then needs the stdlib to key the boot's children in one MScheme
+    (`312cg-crosscheck-burndown-ledger`, `hold-stdlib-key-space-over-the-boots-children`).
+  - The two absences of § 3.1: reads unstated, the binding is killed by any write; no scope, the
+    MKey never reads SAME or DISJOINT.
+
+### § 4.2-words
+
+- **[HUMAN]** a probable nack of the two words that the conductor first gave the two relations of
+  § 3.1: they draw no distinction from depends-on, writes, and reads. **[TYPED]** "We need more
+  normal terminology."
+- **[TYPED]** "let's try to avoid mixing "name"/"naming"/etc and stick to one specific
+  word-family"; "this is very specifically about "bindings", and gen/kill."
+- **[CONDUCTOR]** acked, and put with no new coinage: a binding is "scoped in" another binding and
+  "reads" state, both words of `311` already; it is generated, killed, and available, and "stale"
+  and "invalidated" both become "killed", which folds the split of `312cg` § 17. The anchor is an
+  available expression: `*p` is killed by an assignment to its operand `p`, and by a store that
+  may alias the memory it loads. Collisions put: a "bind" in `311` is the statement that mints an
+  MKey; `311` § 6 allows one concept no third name.
+- **[TYPED]** on the anchor: "'Scope is the operand, reads are the loaded memory' matches our own
+  direct-operands/environment pairing."
+- **[TYPED]** on the conductor's sentence that the probe is the only place a binding is
+  generated: "Motivate and prove to me that a binding can only come from the probe? That sounds
+  suspicious to me."
+- **[TYPED]** a strawman, "Not ruling this": MRefers to and MResolution are "*how a binding is
+  implemented in the spec*, whereas I mean the world-concept"; "SBinding is the world-fact that,
+  indeed, this string *is* that object at that instant. it only MRefersTo that object, though, if
+  the engine *knows that because it was told so*; and an MResolution is the chain that got it
+  there."
+- **[HUMAN]** a world object and a model object often both exist for one thing, since the tool
+  that the specification models has imperfect knowledge. The S prefix for a world object is the
+  proposal of `316-identity-sittings-ledger` § 15.
