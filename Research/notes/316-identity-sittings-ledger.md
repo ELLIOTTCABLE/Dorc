@@ -745,3 +745,28 @@ for it and nothing was run.
 - Held, with the second hole: an encoding of the rule that a solver finishes. **[CONDUCTOR]** one
   lead, untried: the layer that reads entries as declared rebuilds a whole writeset for each
   MSite.
+
+## § 11-the-two-runs-arc-as-closed
+
+2026-11-30, the same conductor.
+
+- **[TYPED]** on the merge: "you (assuming you run into no new catastrophic issues in the solver's
+  results) are green to merge your fixes into ai/main on top of the lock, and clean up after
+  yourself". And: "Then *you* may pass the torch on to @r31-ternary-for-bets".
+- The fences as left, over the lock that `ai/main` accepted for the text before this arc: § 9.1's
+  edit stands; § 10's edit to the fences is withdrawn (§ 10.1); `311:3.3.2` and `311w:3.6.3` are
+  new. `311` holds ten holes, the third of `311:3.6` being gone.
+- Measured at the branch's tip, with the widening out (Windows, glucose, the gate tier, each a
+  targeted slice solved fresh):
+  - `law_unstale_key_refers_as_at_the_probe`, at its cap: no counterexample; its twin: satisfiable.
+  - `law_sparing_is_sound`: no counterexample; its twin: satisfiable. Under two minutes for the
+    two, as before § 10.
+  - Both hole witnesses of `311w` § 3.6 and its five kills: satisfiable, the two kills that remove
+    the order axiom among them.
+  - The loop book, the reboot book, and the new book: every MSite has no counterexample, and
+    each book's run is satisfiable.
+- Not measured: every other command of both documents, none of whose definitions this arc
+  changed. No lock holds this text: each key of both documents has moved, and the rows that are
+  new or gone read as mismatches until an official pass is accepted.
+- Not run: the arc gate. Its specification step compares against the lock, which this text
+  cannot match before that pass.
