@@ -440,6 +440,7 @@ fn is_generated_module(name: &str) -> bool {
         name,
         "assay" | "shared" | "species" | "words" | "claims" | "laws"
     ) || name.starts_with("book_")
+        || name.starts_with("words_")
 }
 
 const LOCK_SUFFIX: &str = ".lock.json";
@@ -690,14 +691,111 @@ struct Book<'a> {
     rows: Vec<Row<'a>>,
 }
 
-/// What every book module shares: the document's name, the words, and the default scope.
+/// What every book module shares: the document's name and the default scope.
 #[derive(Debug)]
 struct Ctx<'a> {
     file: &'a str,
     default_scope: Option<&'a str>,
-    words: usize,
-    classes: usize,
     doc_claims: usize,
+}
+
+/// The document's words and classes, each at the line that first names it, and the class
+/// memberships its map lines state (`30Y` § 2.3).
+#[derive(Debug)]
+struct Lexicon<'a> {
+    file: &'a str,
+    words: Vec<(String, usize)>,
+    classes: Vec<(String, usize)>,
+    members: Vec<(String, String)>,
+}
+
+/// The words and classes one module's commands range over.
+#[derive(Debug, Clone, Default)]
+struct Universe {
+    words: BTreeSet<String>,
+    classes: BTreeSet<String>,
+}
+
+impl Lexicon<'_> {
+    fn whole(&self) -> Universe {
+        Universe {
+            words: self.words.iter().map(|(w, _)| w.clone()).collect(),
+            classes: self.classes.iter().map(|(c, _)| c.clone()).collect(),
+        }
+    }
+
+    /// `base`, the words in `names`, every word and class `texts` spell, and every class those
+    /// words carry anywhere in the document. A spelling counts even where a binder shadows it:
+    /// an extra atom costs only scope, while a missing one fails to resolve.
+    fn needed_by<'t>(
+        &self,
+        base: &Universe,
+        names: impl IntoIterator<Item = &'t str>,
+        texts: impl IntoIterator<Item = &'t str>,
+    ) -> Universe {
+        let mut out = base.clone();
+        let spelled: Vec<&str> = texts.into_iter().flat_map(alloy::identifiers).collect();
+        for name in names.into_iter().chain(spelled) {
+            if self.words.iter().any(|(w, _)| w == name) {
+                out.words.insert(name.to_owned());
+            }
+            if self.classes.iter().any(|(c, _)| c == name) {
+                out.classes.insert(name.to_owned());
+            }
+        }
+        for (word, class) in &self.members {
+            if out.words.contains(word) {
+                out.classes.insert(class.clone());
+            }
+        }
+        out
+    }
+
+    /// A module of its own for one book's words: a word may share its name with a sig the book
+    /// declares, which Alloy resolves by type across modules and refuses within one. It opens
+    /// `words` for what `claims` already holds and states the memberships of every word.
+    fn words_module(&self, name: &str, universe: &Universe, opened: &Universe) -> String {
+        let mut blocks = self.declare(universe, opened);
+        blocks.push(self.class_fact(universe));
+        module(name, &["words"], &blocks)
+    }
+
+    /// One `one sig` for each word and class of `universe` that `opened` does not hold already.
+    fn declare(&self, universe: &Universe, opened: &Universe) -> Vec<String> {
+        let words = self
+            .words
+            .iter()
+            .filter(|(w, _)| universe.words.contains(w) && !opened.words.contains(w))
+            .map(|(w, line)| (*line, format!("one sig {w} extends Shword {{}}")));
+        let classes = self
+            .classes
+            .iter()
+            .filter(|(c, _)| universe.classes.contains(c) && !opened.classes.contains(c))
+            .map(|(c, line)| (*line, format!("one sig {c} extends Class {{}}")));
+        words
+            .chain(classes)
+            .map(|(line, decl)| match line {
+                0 => block("assay", 0, &decl),
+                _ => block(self.file, line, &decl),
+            })
+            .collect()
+    }
+
+    /// Every membership of `universe`'s words, as the one fact over the whole relation.
+    fn class_fact(&self, universe: &Universe) -> String {
+        let pairs: Vec<String> = self
+            .members
+            .iter()
+            .filter(|(w, _)| universe.words.contains(w))
+            .map(|(w, c)| format!("{w}->{c}"))
+            .collect();
+        let fact = if pairs.is_empty() {
+            "fact { no class }".to_owned()
+        } else {
+            format!("fact {{ class = {} }}", pairs.join(" + "))
+        };
+        block("assay", 0, &fact)
+    }
 }
 
 /// Compile, or refuse with every lint finding at once.
@@ -1076,12 +1174,42 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         .filter(|(_, w)| minted.insert(w.clone()))
         .map(|(l, w)| (w, l))
         .collect();
-    words.push((NULL_WORD.to_owned(), 0));
-    let class_rows: Vec<(String, String)> = classes_of
+    if minted.insert(NULL_WORD.to_owned()) {
+        words.push((NULL_WORD.to_owned(), 0));
+    }
+    let lexicon = Lexicon {
+        file,
+        words,
+        classes: class_seen.into_iter().collect(),
+        members: classes_of
+            .iter()
+            .flat_map(|(literal, classes)| classes.iter().map(|c| (word_for(literal), c.clone())))
+            .collect(),
+    };
+    let load_funs: Vec<(usize, String)> = fences
         .iter()
-        .flat_map(|(literal, classes)| classes.iter().map(|c| (word_for(literal), c.clone())))
+        .filter_map(|fence| match fence {
+            Fence::Load { name, line, stems } => {
+                let members: Vec<&str> = stems.iter().map(|(s, _)| s.as_str()).collect();
+                let set = if members.is_empty() {
+                    "none".to_owned()
+                } else {
+                    members.join(" + ")
+                };
+                Some((*line, format!("fun {name}: set Claim {{ {set} }}")))
+            }
+            Fence::Book { .. } => None,
+        })
         .collect();
-    let classes: Vec<(String, usize)> = class_seen.into_iter().collect();
+    // Every module that opens `claims` holds what `claims` names; each book adds its own words.
+    let shared = lexicon.needed_by(
+        &Universe::default(),
+        [],
+        claim_items
+            .iter()
+            .map(|item| item.text.as_str())
+            .chain(load_funs.iter().map(|(_, f)| f.as_str())),
+    );
 
     let mut modules = Vec::new();
     let mut conjunctions: Vec<(String, Vec<String>)> = Vec::new();
@@ -1094,55 +1222,20 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         module("species", &["assay", "shared"], &species),
     );
 
-    let mut word_blocks: Vec<String> = words
-        .iter()
-        .map(|(w, line)| {
-            let decl = format!("one sig {w} extends Shword {{}}");
-            match line {
-                0 => block("assay", 0, &decl),
-                _ => block(file, *line, &decl),
-            }
-        })
-        .collect();
-    word_blocks.extend(
-        classes
-            .iter()
-            .map(|(c, line)| block(file, *line, &format!("one sig {c} extends Class {{}}"))),
+    add(
+        "words.als",
+        module(
+            "words",
+            &["shared"],
+            &lexicon.declare(&shared, &Universe::default()),
+        ),
     );
-    word_blocks.push(block(
-        "assay",
-        0,
-        &if class_rows.is_empty() {
-            "fact { no class }".to_owned()
-        } else {
-            let pairs: Vec<String> = class_rows
-                .iter()
-                .map(|(n, c)| format!("{n}->{c}"))
-                .collect();
-            format!("fact {{ class = {} }}", pairs.join(" + "))
-        },
-    ));
-    add("words.als", module("words", &["shared"], &word_blocks));
 
-    let mut claim_blocks: Vec<String> = claim_items
+    let claim_blocks: Vec<String> = claim_items
         .iter()
         .map(|item| block(file, item.line, &item.text))
+        .chain(load_funs.iter().map(|(line, f)| block(file, *line, f)))
         .collect();
-    for fence in &fences {
-        if let Fence::Load { name, line, stems } = fence {
-            let members: Vec<&str> = stems.iter().map(|(s, _)| s.as_str()).collect();
-            let set = if members.is_empty() {
-                "none".to_owned()
-            } else {
-                members.join(" + ")
-            };
-            claim_blocks.push(block(
-                file,
-                *line,
-                &format!("fun {name}: set Claim {{ {set} }}"),
-            ));
-        }
-    }
     add(
         "claims.als",
         module("claims", &["species", "words"], &claim_blocks),
@@ -1158,11 +1251,15 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
     let ctx = Ctx {
         file,
         default_scope: carriers.get("bookScope").map(String::as_str),
-        words: words.len(),
-        classes: classes.len(),
         doc_claims: claim_atoms.len(),
     };
-    let corpus_bounds = ctx.bounds(1, 0);
+    // The corpus keeps every word of the document, as its checks always have.
+    let whole = lexicon.whole();
+    add(
+        "words_corpus.als",
+        lexicon.words_module("words_corpus", &whole, &shared),
+    );
+    let corpus_bounds = ctx.bounds(&whole, 1, 0);
     let mut corpus_blocks = vec![block(
         "assay",
         0,
@@ -1200,7 +1297,7 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
     ));
     add(
         "book_corpus.als",
-        module("book_corpus", &["claims"], &corpus_blocks),
+        module("book_corpus", &["claims", "words_corpus"], &corpus_blocks),
     );
 
     let mut book_rows = Vec::new();
@@ -1208,7 +1305,21 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         let own = carriers
             .get(&format!("bookScope_{}", book.name))
             .map(String::as_str);
-        let (text, row, conjoined) = emit_book(book, &ctx, own);
+        let universe = lexicon.needed_by(
+            &shared,
+            book.rows
+                .iter()
+                .flat_map(|r| r.names.iter().map(String::as_str)),
+            book.rows
+                .iter()
+                .flat_map(|r| r.cmd.stmts.iter().map(|(_, text)| text.as_str())),
+        );
+        let words = format!("words_{}", book.name);
+        add(
+            &format!("{words}{MODULE_SUFFIX}"),
+            lexicon.words_module(&words, &universe, &shared),
+        );
+        let (text, row, conjoined) = emit_book(book, &ctx, own, &universe, &words);
         add(&format!("book_{}.als", book.name), text);
         book_rows.push(row);
         if !conjoined.is_empty() {
@@ -1232,7 +1343,8 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         (
             "words",
             Json::Arr(
-                words
+                lexicon
+                    .words
                     .iter()
                     .map(|(w, _)| Json::obj([("name", Json::str(w)), ("literal", literal_of(w))]))
                     .collect(),
@@ -1241,13 +1353,15 @@ fn compile_in(inputs: &Inputs<'_>, above: &[String]) -> Result<Compiled, Vec<Fin
         (
             "classes",
             Json::Obj(
-                classes
+                lexicon
+                    .classes
                     .iter()
                     .map(|(c, _)| {
                         (
                             c.clone(),
                             Json::Arr(
-                                class_rows
+                                lexicon
+                                    .members
                                     .iter()
                                     .filter(|(_, k)| k == c)
                                     .map(|(n, _)| Json::str(n))
@@ -1395,10 +1509,10 @@ struct Bounds {
 }
 
 impl Ctx<'_> {
-    fn bounds(&self, lines: usize, book_claims: usize) -> Bounds {
+    fn bounds(&self, universe: &Universe, lines: usize, book_claims: usize) -> Bounds {
         Bounds {
-            words: self.words,
-            classes: self.classes,
+            words: universe.words.len(),
+            classes: universe.classes.len(),
             lines,
             claims: self.doc_claims.saturating_add(book_claims),
         }
@@ -1447,6 +1561,8 @@ fn emit_book(
     book: &Book<'_>,
     ctx: &Ctx<'_>,
     own_scope: Option<&str>,
+    universe: &Universe,
+    words_module: &str,
 ) -> (String, Json, Vec<String>) {
     let file = ctx.file;
     let base = own_scope.or(ctx.default_scope);
@@ -1462,6 +1578,7 @@ fn emit_book(
         })
         .sum();
     let bounds = ctx.bounds(
+        universe,
         book.rows.iter().filter(|r| r.is_atom()).count(),
         declared_claims,
     );
@@ -1615,7 +1732,11 @@ fn emit_book(
         Vec::new()
     };
     (
-        module(&format!("book_{}", book.name), &["claims"], &blocks),
+        module(
+            &format!("book_{}", book.name),
+            &["claims", words_module],
+            &blocks,
+        ),
         row,
         members,
     )

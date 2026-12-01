@@ -1,5 +1,6 @@
 module book_corpus
 open claims
+open words_corpus
 one sig site_1 extends MSite {}
 fact { site_1.cmd = assay_colon and no site_1.argv and no site_1.sitesBefore }
 fact { site_1.speech = alice__twiddle_gizmos }

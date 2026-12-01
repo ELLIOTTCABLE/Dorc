@@ -622,6 +622,15 @@ pub(super) fn introduced(
         .collect()
 }
 
+/// Every identifier token of `src`, keywords and bound names included, in order.
+pub(super) fn identifiers(src: &str) -> Vec<&str> {
+    tokenize(src, 0)
+        .iter()
+        .filter(|t| t.kind == Tok::Ident)
+        .map(|t| text(src, t))
+        .collect()
+}
+
 /// Does `src` mention the identifier `this`?
 pub(super) fn mentions_this(src: &str) -> bool {
     tokenize(src, 0)
