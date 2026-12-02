@@ -212,7 +212,6 @@ be safe under (the ruling of `notes/312d` § 21 for the sentence of 1.3.1-a-prim
 > An MReferent may have parts.
 > Every part is an ordinary MReferent of an ordinary MSort identified in it (1.9-cell-a-singleton-sort).
 > An MReferent does not survive destruction and recreation under its old MKey.
-> An MReferent does not survive a lifecycle write to what it is scoped in (3.3-invalidation-three-mutator-species).
 > Before a lookup binds an MKey, that MKey names a may-set of MReferents (1.5-token-and-the-two-warrants).
 > At the probe, and at each MExecution, an MKey MRefers to no more than one MReferent.
 > An MState is the condition of one MReferent at one instant: what a write changes and what a read observes.
@@ -490,7 +489,7 @@ scoped in an MParent (1.6-parent-one-per-key). How long a warrant holds is
 2.9-the-traversal-and-the-region-test, and stays prose until that section is mechanized.
 
 <!-- normative -->
-> A warrant holds while each MResolution of that MKey stands (3.3-invalidation-three-mutator-species).
+> At an MSite, a warrant licenses an answer only for MKeys that are not stale at that MSite (3.3-invalidation-three-mutator-species).
 > One lookup rests on the engine's own axiom, discharged by differential test and never spoken: the local MRoute under no wrapper (1.10-vantage-route-placeholder-witness).
 > Across a wrapper, the wrapper's author speaks (3.4-entry-and-lends), and everything else is measured and witnessed.
 > It is a statement about one MKey, from the thing's end, made on the path that measured it.
@@ -582,7 +581,8 @@ pred isTrue[s: SuppliesParent, i: Instant] {
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A supplied MParent-Catalog instance claims nothing at any instant in this model.
-> That the catalog is on the route to the MKey's MReferent is a held hole (3.3-invalidation-three-mutator-species).
+
+No fence says that a supplied MParent-Catalog is on the route to the MKey's MReferent. A name that is not stale past a write to its catalog is a pinned world of the hole of 3.6-a-key-not-stale-refers-as-at-the-probe (`311w` § 3.6).
 
 UNACKED READING, temporary (`312d:ask-route-for-any-path-without-identified-in`,
 `312d:ask-mismatched-supply-reads-unknown`): the fence scopes every shape with neither
@@ -653,7 +653,6 @@ pred isTrue[d: ClosesTraversal, i: Instant] {
 > Each resolution fact is the MResolution of one MKey.
 > The lookup's owner vouches the MResolution of an MKey that has an MScheme.
 > The owner of a cell's MSort vouches the MResolution of that cell's MKey (1.9-cell-a-singleton-sort).
-> The marked reads of a MResolution are the MKeys whose MReferents the lookup read.
 > The MResolutions of an MKey are the resolution facts in force for that MKey.
 > The MTraversal is the chain of routing MKeys the lookup crossed.
 > The lookup emits that chain, one member per routing MKey (2.9-the-traversal-and-the-region-test), as the lookup owner's speech.
@@ -674,7 +673,7 @@ The read set of a lookup body is not in the fences.
 > The lookup emits the chain in the order it crossed the members, and the chain is ordered.
 > A mutator invalidates a MResolution when the MResolution does not survive the MSite of the mutator (2.6-may-write-the-writeset).
 > The mutator invalidates the MResolution at each MSite that the shell can execute after the mutator.
-> A MResolution's target object is not its backing.
+> The MReferent that an MKey MRefers to is not necessarily an MReferent that its MResolution depended on.
 > An MKey can cease to MRefer to an object without the object changing.
 > An object can change without its MKey changing.
 > A MResolution also depends on the read set of the lookup body that produced it.
@@ -1375,9 +1374,9 @@ pred isTrue[f: VouchedFact, i: Instant] {
 > The four kinds are the MKey's MReferent itself, something it holds, something that holds it, and an MReferent that one of the MKey's entries MRefers to.
 > A closed may-read set is true when no MReferent is outside it for any MKey of K.
 > A fact's readset is the marked reads of the body that answered it.
-> For a vouched fact, the vouch closes the marked reads (`KNOBS:kCONTRACT-RUNGS`).
 > The readset of a MResolution is also ⊤ where the lookup read set of its MKey's MScheme is open (3.3-invalidation-three-mutator-species).
-> The vouch is true when the measured answer depended on no MReferent outside what the marked reads MRefer to.
+> A vouched fact that marks one read or more is true when its answer depended on no MReferent outside what its marked reads MRefer to.
+> A vouched fact that marks no read is true.
 > Each sentence in this section that says when a statement is true reads the world at one instant.
 > Where such a sentence says that an MKey MRefers to an MReferent, the MKey MRefers to that MReferent at that instant.
 > A body that marks no read has readset ⊤.
@@ -1996,7 +1995,7 @@ replaced (`notes/312d` § 7).
 > That answer holds whatever 3.2-compare-one-chokepoint-four-answers answers of the two as siblings.
 > That UNKNOWN is the floor, which the region test refines.
 
-Lookups that cross several levels: a path yields a directory entry looked up in a shorter path. A hostname yields a resolver step from a MVantage. A dotted unit name yields an entry in its instance table. Lookups that cross one level: an inode number, a uid. An indexical routing MKey: `/proc/self`. A path prefix is not a store. A mutator that touches a directory needs to know nothing about files. An alias above the leaf: a bind mount of a directory above a file, or an alias entry above a leaf. A positional catalog: the resolution of position N depends on every position at or before it, and `ufw insert 1` gives every later rule a new number. The lookup emits positions 1 to N as its MTraversal, one MSite per member. A rowid table renumbered after ten thousand rows makes that emission large. A single emission that describes the set, spelled as sh, is work for the 312 series.
+Lookups that cross several levels: a path yields a directory entry looked up in a shorter path. A hostname yields a resolver step from a MVantage. A dotted unit name yields an entry in its instance table. Lookups that cross one level: an inode number, a uid. An indexical routing MKey: `/proc/self`. A path prefix is not a store. A mutator that touches a directory needs to know nothing about files. An alias above the leaf: a bind mount of a directory above a file, or an alias entry above a leaf. A positional catalog: the resolution of position N depends on every position at or before it, and `ufw insert 1` gives every later rule a new number. The MResolution of position N marks positions 1 to N as its reads (1.7-resolution-and-its-traversal). A rowid table renumbered after ten thousand rows makes that list large. A single statement that describes the set, spelled as sh, is work for the 312 series.
 
 ### § 2.10-places-the-upward-lookup
 
@@ -2004,14 +2003,13 @@ G's owner publishes a lookup that is invoked with the MValue of an MKey of T, it
 shapes deciding which spellings of T it answers; membership is a relation between two
 MReferents, never a spelling of one, so the placing lookup is not an MScheme of T. The route
 so recorded is a MTraversal of the MKey for the region test
-(2.9-the-traversal-and-the-region-test), invalidated as any MResolution is
+(2.9-the-traversal-and-the-region-test), read by no rule of invalidation
 (3.3-invalidation-three-mutator-species), and never the MKey's MParent, which is the route the
 MKey's own lookup supplied (1.6-parent-one-per-key). When the engine invokes the lookup, and
 what it refuses when two invocations disagree, are 2.10.1-invocation-and-refusal. Arity: per
 (G, T). Declared by: G's owner. Default: absent; T's MKeys then have no route of MSort G, and
 the pair reads as 3.2-compare-one-chokepoint-four-answers decides it. Consumer: the region
-test, and invalidation. Danger: a false `looked-up-in nothing-else` is G's owner's wrong
-DISJOINT.
+test. Danger: a false `looked-up-in nothing-else` is G's owner's wrong DISJOINT.
 
 ```alloy
 sig DeclaresPlaces extends Spoken { placingSort: one MSort, placedSort: one MSort }
@@ -2710,6 +2708,7 @@ run law_a_surviving_resolution_is_unaffected_among_twelve_statements_premise {
 ```
 
 <!-- prose-translation -->
+> The engine holds, for each MScheme, whether the read set of its lookup body is open (1.7-resolution-and-its-traversal).
 > The engine holds, for each MSite, the MSites that may execute before it.
 > An MSite can be among the MSites that may execute before itself.
 > The engine's order covers the runtime order when one condition holds for each instant and each MSite that the shell arrives at there (1.11.3-instants-and-their-order).
@@ -2718,11 +2717,14 @@ run law_a_surviving_resolution_is_unaffected_among_twelve_statements_premise {
 > It is apart from the engine's axioms that hold at an instant (3.2-compare-one-chokepoint-four-answers), and only a law that names it has it as a premise.
 > The writeset of an MSite alone is its writeset with every container contributing, there being no read MKey to exclude against.
 > That writeset is ⊤ where the at-most set of the MSite is unclosed or a member has no reached finished record (2.6-may-write-the-writeset).
+> The levels of an MKey are of three kinds (2.9-the-traversal-and-the-region-test).
+> The three kinds are the MKey, each MKey that the lookups emitted in turn from the MKey, and each MKey above its identity.
 > An MSite invalidates an MKey in two cases.
-> In the first case, a level of the MKey has no MResolution (1.7-resolution-and-its-traversal, 2.9-the-traversal-and-the-region-test).
+> In the first case, a level of the MKey has no MResolution (1.7-resolution-and-its-traversal).
 > In the second case, a MResolution of a level of the MKey does not survive the MSite (2.6-may-write-the-writeset).
 > An MKey is stale at an MSite when an MSite that may execute before it invalidates the MKey.
-> Every MFullyQualifiedKey built on a stale MKey reads unknown at that MSite.
+> `compare()` at an MSite answers UNKNOWN for a pair of MKeys where either MKey is stale at that MSite.
+> For each other pair, `compare()` at an MSite answers as `compare()` answers.
 > Two commands ask the survival law of 2.6-may-write-the-writeset again, where a MResolution survives.
 > Each law in this section that reads what an MKey MRefers to concerns every instant, and it reads the world at that one instant.
 > Each premise twin of such a law asks for a world and for one instant of that world.
@@ -2743,19 +2745,17 @@ Scope: the second command runs at twelve statements for the reason that 2.1-yiel
 <!-- normative -->
 > Where an MSite invalidates an MKey, the engine withdraws authority.
 > The engine never computes the successor identity.
-> Every MKey-Primary scoped in a lifecycle-written MKey names a new MReferent afterward.
-> A routing mutation also touches shell state a `resolve()` read.
-> A write invalidates a MResolution when a writeset entry `compare()`s other than DISJOINT with a member of the lookup body's read set.
-> That lookup body is the one that produced the MResolution (1.7-resolution-and-its-traversal).
+> An MSite invalidates an MKey only in the two cases of 3.3-invalidation-three-mutator-species.
+> A routing mutation, a state mutation, and a lifecycle mutation are descriptions of a write, and neither case reads them.
+> A first MKey can be above a second MKey on the chain of the second.
+> A write to the first MKey invalidates the second MKey only through those two cases.
+> A routing mutation touches shell state that a `resolve()` read.
 > Dependent SAME conclusions lose authority, dependent elisions demote to guards, and dependent DISJOINT conclusions collide.
 > The touched object itself is untouched.
 > Creation, deletion, and rename of an MKey are routing writes.
 > They change what the MKey MRefers to.
 > The MKeys they write are the verb author's at-most claim.
 > A writeset that omits them is the ordinary at-most omission knife, which now visibly covers routing MKeys.
-> Cells whose MFullyQualifiedKeys pass through a lifecycle-written MKey are new and unmeasured.
-> Cells whose MFullyQualifiedKeys do not pass through it are untouched.
-> "Keyed by Boot" and "invariant across Boot" are the shape of the MFullyQualifiedKey, not declarations.
 
 #### § 3.3.2-a-writer-whose-own-lookup-is-stale
 
@@ -2974,6 +2974,7 @@ definitions and no check can state.
 > Every positive step is one author's statement.
 > The positive steps are these: a `:yields` and its lookup warrants, a shape's `:identified-in` and its warrants, and a may-read set and its sentinel.
 > The positive steps are also a may-write entailment and its finished record, a MCorrespondence, an `:observer-independence`, and a `:lends`.
+> A MResolution is a positive step also: the statement of the one party that vouches it (1.7-resolution-and-its-traversal).
 > So the speech needed grows with the number of authors, never with the number of pairs of them.
 > The engine only chains and meets.
 > Every statement an answer rests on is something one party can know about their own tool, store, or machine.
@@ -2984,8 +2985,12 @@ definitions and no check can state.
 > Every survival names the `:aliases-nothing-else` and `:guarantees-unique-name` declarations it rested on.
 > Every survival names the route closures it rested on (1.5-token-and-the-two-warrants, 2.10-places-the-upward-lookup).
 > Every survival names the closed may-read sets its writeset rested on.
+> Every survival names each MResolution that the surviving fact read through (2.6-may-write-the-writeset).
 > Every SAME names the `resolve()` calls, the declarations, the sentinels and route claims that made instances one, and the MCorrespondences.
-> Every invalidated conclusion names the writeset that invalidated it.
+> Every invalidated conclusion names the case of 3.3-invalidation-three-mutator-species that invalidated it.
+> In the first case, the conclusion names the level that has no MResolution.
+> In the second case, the conclusion names the MResolution and the MSite that the MResolution did not survive.
+> The fences of this document hold no support function for a survival or for an invalidated conclusion.
 
 A granting composite: "these two accounts are one". A withholding composite: a mount invalidating an account's MResolution.
 
@@ -3224,15 +3229,16 @@ that carry the claim are the ones the entry cites.
 > `plans/30W` §2 to §4, `26Ob:res-cell-level-relation-is-the-filtered-meet` and `26Ob:10f-the-target-pin`, `plans/27C` §4(A), `ANALYZER-NEEDS:an-invariance-speech-act`, and `271:rul-invariance-speech-act` [TYPED]: the kind owner's invariance statement (`undivided-by-transit-across`, `invariant:<axis>`, `: user-invariant`) licenses transport across an index or an axis.
 > The same passages say that the store member yields invariant, keyed, or ⊤ per (kind, selector, index-kind).
 > Here: there is no invariance statement and no per-kind table against axes (4.1-boundary-of-this-model).
-> The shape of a cell's MFullyQualifiedKey decides whether a lifecycle write collides with the cell, and no declaration decides it (3.3-invalidation-three-mutator-species).
-> The same shape decides whether a lent instance applies to the cell (3.4-entry-and-lends).
+> Where the identity of a written MKey is above a cell's MKey on the cell's MFullyQualifiedKey, the walk reads the two MKeys UNKNOWN (3.2-compare-one-chokepoint-four-answers).
+> A write invalidates a cell's MKey only in the two cases of 3.3-invalidation-three-mutator-species, and those cases read each MResolution on the cell's chain.
+> The shape of a cell's MFullyQualifiedKey decides whether a lent instance applies to the cell (3.4-entry-and-lends).
 > Leaf MKeys inherit across a wrapper with no further speech, under the flag (§3.4).
 > The observer half of that statement is `:observer-independence` of O, declared per MSort and absent by default (2.8-observer-dependence-and-independence).
 > The store half is displaced by `:aliases-nothing-else` and measured MTokens (2.3-aliases-nothing-else-the-store-warrant, 3.2-compare-one-chokepoint-four-answers).
 > `notes/272` §3 (the carried-by table and emission-set non-interference) and `plans/27C` §4 (the who-am-I derivation as contradiction-checker) make one claim.
 > An engine-owned substrate-by-axis table and a taint over who-am-I ingredients derive keying and check declarations.
 > Here: the engine holds no table that generates SAME (4.1-boundary-of-this-model).
-> Keying is the MFullyQualifiedKey's shape (3.3-invalidation-three-mutator-species).
+> Keying is the MFullyQualifiedKey's shape (1.8-fully-qualified-key-topic-and-derivation, 3.1-identity-of-a-key).
 > No `resolve()` can measure observer-dependence, so it remains speech (2.8-observer-dependence-and-independence).
 > The contradictions the engine refuses are three.
 > The first is two seats that disagree on an MParent instance (1.6-parent-one-per-key).
@@ -3262,14 +3268,18 @@ that carry the claim are the ones the entry cites.
 > `spike/AGENTS.md` compare-consumer-map and `311a:note-transport-single-consented-sparing-double`: every SAME is vouch-tier and unflagged.
 > Here: the engine consumes a SAME that rests on a wrapper's sentinel under `--risk-faultless-skips` (3.4-entry-and-lends, 3.2-compare-one-chokepoint-four-answers).
 > Every other SAME generator is vouch-tier.
+> `compare()` at an MSite answers UNKNOWN where either MKey is stale at that MSite (3.3-invalidation-three-mutator-species).
+> An MKey stays not stale past an MSite only under the flag (2.6-may-write-the-writeset).
 > `KNOBS:kSURVIVAL` and `ANALYZER-NEEDS:an-mode-gate`: the flag gates the survival tier's sparing.
 > Here: the flag also gates a SAME that rests on a wrapper's sentinel (3.4-entry-and-lends).
+> The flag also gates the survival of each MResolution, and so whether an MKey is stale (3.3-invalidation-three-mutator-species).
 > `USER_STORY.md`, the bought-unsoundness section: past the flag the admin trusts named authors' at-most claims, and everywhere else only measurements.
 > Here: past the flag the admin also trusts wrappers' sentinels (3.4-entry-and-lends).
 > `plans/28Q` §0 and §3: a fact survives a lifecycle boundary only where the owner of its kind marked `undivided-by-transit-across` for that axis.
 > The same passages say that a fact carries an incarnation marker in its context.
 > Here: there is no invariance statement (4.1-boundary-of-this-model).
-> The shape of a cell's MFullyQualifiedKey decides whether a lifecycle write collides with the cell (3.3-invalidation-three-mutator-species).
+> Where the identity of a written MKey is above a cell's MKey on the cell's MFullyQualifiedKey, the walk reads the two MKeys UNKNOWN (3.2-compare-one-chokepoint-four-answers).
+> A write invalidates a cell's MKey only in the two cases of 3.3-invalidation-three-mutator-species.
 > The context slot is a MVantage and nothing else (1.10-vantage-route-placeholder-witness).
 
 ## § 5-the-relations-indexed-two-ways
@@ -3329,11 +3339,11 @@ OPEN marks a cell with no statement in the model. TABLED marks a row that the le
 | ADDR   | KEY   | T    | `alias k'` [key]                                                 | `alias nothing-else` [key, level]                                        | DISJ         | 1.5, 2.9      |
 | ADDR   | STORE | P    | `:corresponds`[^corr]                                            | `:aliases-nothing-else` [store]                                          | DISJ         | 2.3, 2.7, 3.2 |
 | ADDR   | STORE | T    | `:identified-in` [shape] · `:corresponds`[^corr]                 | `:identified-in nothing-else` [shape] · `:root` [shape]                  | DISJ · SAME  | 1.6, 2.2, 3.2 |
-| WRITE  | —     | T    | `may-read` [sort] · the marked reads [body]                      | `may-read nothing-else` [sort] · the vouch [body]                        | SPARE        | 2.5           |
+| WRITE  | —     | T    | `may-read` [sort] · the marked reads [body]                      | `may-read nothing-else` [sort] · the vouch [body]                        | SPARE · INVAL | 1.7, 2.5     |
 | WRITE  | —     | P    | the entailment [sort, shape] · the at-most set [verb, shape]     | the finished record [sort, shape] · the completion record [verb, path]   | SPARE        | 2.6           |
-| ROUTE  | CAT   | T    | the emitted MTraversal [lookup, shape]                           | the closing act[^act] · `alias nothing-else` [level]                     | INVAL · DISJ | 1.7, 2.9      |
+| ROUTE  | CAT   | T    | the emitted MTraversal [lookup, shape]                           | the closing act[^act] · `alias nothing-else` [level]                     | DISJ         | 1.7, 2.9      |
 | ROUTE  | CAT   | P    | —                                                                | —[^floor]                                                                | —            | 2.9           |
-| ROUTE  | XCAT  | T    | `looked-up-in G:key` [key][^placing]                             | `looked-up-in nothing-else` [key, route-sort]                            | DISJ · INVAL | 2.10          |
+| ROUTE  | XCAT  | T    | `looked-up-in G:key` [key][^placing]                             | `looked-up-in nothing-else` [key, route-sort]                            | DISJ         | 2.10          |
 | ROUTE  | XCAT  | P    | `:places` [G, T] · the finished entailment's members[^shared]    | the finished record[^shared]                                             | SPARE        | 2.10          |
 | VANT   | —     | T    | —[^dep]                                                          | `:observer-independence` of O [sort, O]                                  | SAME         | 2.8           |
 | VANT   | —     | W    | `:lends` [wrapper, sort] · `:corresponds` [lent catalogs]        | the completion sentinel [wrapper]                                        | SAME         | 3.4           |
@@ -3351,7 +3361,7 @@ OPEN marks a cell with no statement in the model. TABLED marks a row that the le
 
 [^floor]:
     A catalog makes no statement about its own entries. A writeset entry that names the catalog
-    whole covers every MResolution through it (2.9-the-traversal-and-the-region-test).
+    whole covers each MKey that its region covers (2.9-the-traversal-and-the-region-test).
 
 [^placing]:
     G's owner publishes the placing lookup (2.10-places-the-upward-lookup). The record it emits
@@ -3418,14 +3428,15 @@ consumer, the unflagged rows come first.
 | `:aliases-nothing-else`                | warrant  | the store's describer | store          | decl       | DISJ         | wDISJ           | yes      | 2.3, 3.2      |
 | `:identified-in nothing-else`          | sentinel | T's owner            | shape           | decl, eval | DISJ         | wDISJ           | yes      | 2.2, 3.2      |
 | `alias nothing-else`                   | closure  | the lookup           | key, level      | eval       | DISJ         | wDISJ           | yes      | 1.5, 2.9      |
-| `looked-up-in nothing-else`            | closure  | G's placing lookup   | key, route-sort | eval       | DISJ · INVAL | wDISJ · stale   | yes · no | 2.10          |
+| `looked-up-in nothing-else`            | closure  | G's placing lookup   | key, route-sort | eval       | DISJ         | wDISJ           | yes      | 2.10          |
 | `may-read nothing-else`                | sentinel | T's owner            | sort            | decl       | SPARE        | wSPARE          | yes      | 2.5           |
 | the vouch over the marked reads        | vouch    | the oracle's author  | body            | decl       | SPARE[^vouch] | wSPARE         | yes      | 2.5           |
+| the vouch over a MResolution's marked reads | vouch | the lookup's owner; a cell's MSort owner | key | eval | INVAL · SPARE | stale · wSPARE | yes | 1.7, 2.5, 3.3 |
 | the completion record                  | record   | the verb's author    | path            | eval       | SPARE        | wSPARE          | yes      | 2.6           |
 | the finished record                    | record   | the written sort's owner | sort, shape | decl, eval | SPARE        | wSPARE          | yes      | 2.6, 2.10     |
 | the deep mark on an entry              | —        | the entry's author   | entry           | decl       | SPARE        | omitted: wSPARE | yes      | 2.9           |
-| the traversal's closing act            | closure  | the lookup's owner   | lookup, shape   | eval       | INVAL · DISJ | stale · wDISJ   | no · yes | 1.7, 2.9      |
-| a command's read-set closure           | closure  | the command's describer | command      | decl       | INVAL        | stale           | no       | 1.7, 3.3      |
+| the traversal's closing act            | closure  | the lookup's owner   | lookup, shape   | eval       | DISJ         | wDISJ           | yes      | 1.7, 2.9      |
+| a command's read-set closure           | closure  | the command's describer | command      | decl       | INVAL        | stale           | yes      | 1.7, 3.3      |
 
 [^vouch]:
     The vouch licenses the vouched MSite's own elision at the verdict tier, with no flag

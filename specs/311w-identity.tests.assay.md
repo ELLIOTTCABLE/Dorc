@@ -123,9 +123,11 @@ run kill_sparing_is_sound_supplies_parent {
 USER_STORY stage 5's stale-index morning, with the index given whole: Anna's apt describer
 names the package index, an MKey of her own MSort identified in the boot, finishes its
 entailment, and closes the MSite's at-most set; Tessa and the stdlib close every may-read set on
-the status file's chain; the flag is set. So every reason for a collision but one is removed,
-and the answer isolates that one: the index and the status file meet at the boot as MKeys of
-two MSorts with no shared key space, the acked cost of `311t` § 14. The book is self-contained
+the status file's chain; the flag is set. Two reasons for a collision stand. The book's last MSite
+records the first: the index and the status file meet at the boot as MKeys of two MSorts with no
+shared key space, the acked cost of `311t` § 14. The second is that nobody vouches a MResolution,
+so each MSite invalidates the status path (`311:3.3-invalidation-three-mutator-species`); the book
+does not assert it. The book is self-contained
 and pinned as the books of 3.2.2-a-book-two-files-in-one-filesystem are; the book in which
 Anna names a list file instead is 2.6.3-a-book-stage-five-the-list-file-named.
 
