@@ -516,9 +516,9 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 
 The world of 2.6.5-a-book-two-volumes-of-one-issuer with Petra's MResolution withheld, and one
 more MSite before the write: a `describe-volumes` that writes nothing. Each of the two earlier
-MSites leaves the fact itself undisturbed, and each invalidates the read id, since no level of
-that id has a MResolution. So the fact is spared past neither, the MSite that writes nothing
-included.
+MSites leaves the fact itself undisturbed, and the writing MSite invalidates the read id, since
+no level of that id has a MResolution. So the fact is not spared past the write. What the MSite
+that writes nothing does to the read id is not pinned here: nobody has ruled it.
 
 ```alloy
 run bookScope_two_volumes_and_nobody_vouches_the_id {} for 4 but 4 Int
@@ -570,7 +570,7 @@ run bookScope_two_volumes_and_nobody_vouches_the_id {} for 4 but 4 Int
    aws ec2 describe-volumes --volume-ids vol-0a1
 #} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
 #= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atSite = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
-#= let f = atSite.this, d = (ravi__the_first_describe_writes_nothing).closedSite, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and d -> f in undisturbed and l -> f in undisturbed and no resolutionFacts[levelsOf[f.topic]] and invalidatedBy[d, f.topic] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[d, f] and not spared[l, f] and no (ofSite.l).writes.*affects & f.dependsOn
+#= let f = atSite.this, d = (ravi__the_first_describe_writes_nothing).closedSite, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and d -> f in undisturbed and l -> f in undisturbed and no resolutionFacts[levelsOf[f.topic]] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f] and no (ofSite.l).writes.*affects & f.dependsOn
 ```
 
 <!-- prose-translation -->
@@ -597,9 +597,9 @@ run bookScope_two_volumes_and_nobody_vouches_the_id {} for 4 but 4 Int
 > MSite 3, `describe-volumes` on `vol-0a1`: `compare()` answers DISJOINT for the two ids, and the fact's readset is not ⊤.
 > MSite 1 does not disturb the fact, and MSite 2 does not disturb the fact.
 > No level of the read id has a MResolution.
-> MSite 1 invalidates the read id, and MSite 2 invalidates the read id.
+> MSite 2 invalidates the read id.
 > The read id is stale at the fact's MSite.
-> The fact is spared past neither MSite 1 nor MSite 2.
+> The fact is not spared past MSite 2.
 > No MReferent that MSite 2 writes affects, directly or through others, an MReferent the fact's answer depended on.
 > This book holds two MExecutions, so its instants are the probe and those two MExecutions.
 > Each MKey MRefers at each instant to the MReferent that the book names for it.
