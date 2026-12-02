@@ -2271,15 +2271,13 @@ fun compare[x, y: MKey]: one Answer {
    else tabledWalk[x, y]
 }
 
-one sig Tables { walkTable: MKey -> MKey -> Answer, compareTable: MKey -> MKey -> Answer }
+fun walkTable: MKey -> MKey -> Answer { {x, y: MKey, a: Answer | a = walkOfKeys[x, y]} }
 
-fact { all x, y: MKey | Tables.walkTable[x][y] = walkOfKeys[x, y] }
+fun compareTable: MKey -> MKey -> Answer { {x, y: MKey, a: Answer | a = compare[x, y]} }
 
-fact { all x, y: MKey | Tables.compareTable[x][y] = compare[x, y] }
+fun tabledWalk[x, y: MKey]: one Answer { y.(x.walkTable) }
 
-fun tabledWalk[x, y: MKey]: one Answer { Tables.walkTable[x][y] }
-
-fun tabledCompare[x, y: MKey]: one Answer { Tables.compareTable[x][y] }
+fun tabledCompare[x, y: MKey]: one Answer { y.(x.compareTable) }
 
 pred hole_composite_keys_with_same_parts_refer_differently[i: Instant] {
    some disj a, b: CompositeKey | compositeSame[a, b] and a.mRefersTo[i] != b.mRefersTo[i]
@@ -2531,6 +2529,7 @@ run law_different_sorts_never_same_premise {
 > A warranted SAME and a warranted DISJOINT on one pair is a contradiction: the pair reads UNKNOWN, and the refusal with its attribution is 3.5-committee-law-and-attribution's.
 > Otherwise the strongest warranted answer stands: SAME, else DISJOINT, else what the walk answers.
 > The two tables hold the engine's walk answer and `compare()` answer over every pair of MKeys, and equal those functions pair by pair.
+> Each table is a definition and no fact: it is the set of the answers of its function.
 > The tables are plumbing the other definitions read, not objects of the model.
 > SAME then DISJOINT composes to DISJOINT.
 > DISJOINT then DISJOINT never chains.
