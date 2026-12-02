@@ -381,6 +381,11 @@ the license-contamination map. Cross-references are `docID:slug`.
   than green: a law at the shared scope sees six statements; the region law and the
   untouched-route law each have a counterexample at twelve; why each kill that finds no world
   finds none; nothing in `specs/` edited, every repair a probe and a recommendation.
+  **`notes/316d`** is the adjudication of a crosscheck over the build of `notes/316b` § 9
+  (a MResolution as a vouched fact): where four lanes agree, the one finding that matters most (a
+  vouch can leave out the catalog that the engine itself scoped a name in), and what is the
+  human's to rule; its reports, as delivered, are `notes/316da`–`316dd` (Fable and Astra,
+  neutral and adversarial).
   The bare `312` is reserved for the phase's synthesis. `Research/GOTCHAS.md` (the design forcing-functions, by slug)
   was minted from these sittings.
 - **r31 (SCHEDULED, not open)** — the second language/kernel round. → **`plans/310`** (the

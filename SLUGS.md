@@ -4037,7 +4037,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-catalog-entries-as-referents
 - defined: —
-- cited: 312cg 316b 316da (12)
+- cited: 312cg 316b 316d 316da (13)
 
 ## hold-cells-sparing-or-freshness
 - defined: —
@@ -4057,7 +4057,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-stdlib-key-space-over-the-boots-children
 - defined: —
-- cited: 312cg 312ch 312f 315 316b (18)
+- cited: 312cg 312ch 312f 315 316b 316d (19)
 
 ## hold-within-sort-finished-record-gloss
 - defined: —
