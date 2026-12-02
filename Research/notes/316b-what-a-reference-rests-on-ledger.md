@@ -934,3 +934,72 @@ Chat reasoning; nothing was run or edited for this subsection, and nothing in it
 - **[CONDUCTOR]** offered and not taken up: the persistence law stated under the horizon alone, as
   a law that is red until a repair; and a line of praxis that each premise of a law is one of
   the three foundations or a named `hole_`.
+
+## § 11-the-prose-brought-to-the-fences
+
+2026-12-02, the conductor of `316a-alloy-checking-speed-ledger` § 15 and of
+`316d-resolutions-through-state-crosscheck-adjudication`, after a rewind, the human present.
+`316d` § 4 lists normative sentences of `specs/311-identity.assay.md` (cited as `311`) that the
+fences stopped carrying when invalidation became survival.
+
+### § 11.1-the-standard
+
+- **[TYPED]** "thoroughly review the match between normative-mechanism, and prose-translation. They
+  *may not* mismatch, even temporarily. A spec is not a "product design wishlist" or "goals
+  document", its first priority is internal consistency." And: "where we lose intent, the intent
+  will return through design-work and careful internally-consistent engineering."
+- **[TYPED]** the scope: "I'm speaking of the sections you already called out; do this work
+  yourself."
+- **[CONDUCTOR]** the rule applied, sentence by sentence: a normative sentence stays where the
+  fences carry it, or where it describes the world and no fence contradicts it. A sentence that
+  says the engine does a thing that the fences do another way is rewritten to what the fences
+  do, or removed where the section's own translation already says it. No fence was edited.
+
+### § 11.2-what-was-changed
+
+Commit "(AI dsn fix) Bring the prose to what the fences hold now that invalidation is survival:
+no rule reads a mutator species, a chain's shape, a traversal, or a writeset alone". All
+**[CONDUCTOR]**; the human has not read the edits.
+
+- Removed, each an intent that no fence holds now, so that a later design sitting can find it:
+  - `311:3.3.1` and `311:1.1.1`: that each MKey-Primary scoped in a lifecycle-written MKey names a
+    new MReferent afterward; that an MReferent does not survive a lifecycle write to what it is
+    scoped in; that a cell whose chain passes through such an MKey is new and unmeasured, and a
+    cell whose chain does not is untouched; that "keyed by Boot" is the shape of the chain and
+    no declaration.
+  - `311:3.3.1`: that a write invalidates a MResolution by comparison with a member of the lookup
+    body's read set. The fences read the marked reads of a MResolution and hold the body's read
+    set only as open or not.
+  - `311:1.6`: the sentence that named a held hole for the catalog on the route. That predicate
+    left with the old route law; the world is now a pinned witness of the hole of `311:3.6`, and
+    a line of commentary says so.
+  - `311:1.7`: that the marked reads of a MResolution are the MKeys whose MReferents the lookup
+    read. No fence says what the marks are.
+  - `311:2.5`: that the vouch closes the marked reads (§ 10.1 here).
+- Rewritten to the fences:
+  - `311:3.3.1`: an MSite invalidates an MKey only in the two cases; neither case reads a mutator
+    species; a write above an MKey on its chain invalidates it only through those cases.
+  - `311:3.3`'s translation: what the levels of an MKey are; that the engine holds whether a
+    lookup body's read set is open; `compare()` at an MSite, as the fence `compareAt` has it.
+  - `311:1.5.1`: at an MSite, a warrant licenses an answer only for MKeys not stale there.
+  - `311:1.7.1`: what an MKey MRefers to is not necessarily what its MResolution depended on;
+    the sentence before forbade what `311w:2.6.5` vouches.
+  - `311:2.5`: a vouched fact that marks a read is true when its answer depended on nothing
+    outside the marks, and one that marks no read is true, as the fence has it.
+  - `311:3.5.1`: a MResolution is a positive step; a survival names each MResolution read
+    through; an invalidated conclusion names its case, with the level or the MResolution and
+    MSite; and that the fences hold no support function for a survival or an invalidation.
+  - `311:4.2`, three entries: the walk reads a written MKey above a cell UNKNOWN, and a write
+    invalidates a cell's MKey only in the two cases; keying cites the chain's own sections;
+    `compare()` at an MSite and the flag's hold on staleness beside "every other SAME generator
+    is vouch-tier".
+  - Non-normative: `311:2.10`'s and `311:2.9`'s commentary (no rule of invalidation reads a
+    route; a positional lookup marks its positions as reads), the two indexes of `311` § 5 (the
+    closing act and `looked-up-in nothing-else` license DISJOINT only; a row for the vouch over a
+    MResolution's marked reads; the read-set closure under the flag), and the commentary of
+    `311w:2.6.2`, which said one reason for its collision stood where two do.
+- Checked: both documents parse with no lint and no Alloy warning; each added normative sentence
+  has no finding of the STE linter; no fence line is in the diff, so no command's text moved.
+- Seen in passing and left, since no lane and no earlier report called it out: `311:1.11`'s
+  translation says that the tool-oracle author vouches a verdict fact, and no fence gives a
+  verdict fact a speaker.
