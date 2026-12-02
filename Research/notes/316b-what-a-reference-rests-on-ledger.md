@@ -847,3 +847,42 @@ reacted to it as a whole.
   the engine's own entries until a closure removes them. And: the word "vouch" kept for the
   judgment alone.
 - Not done for it: no survey of which statements of `311` close themselves today.
+
+### § 10.4-the-survey-and-two-holes-held
+
+- **[CONDUCTOR]** a survey by reading, put with the best case for each and read: six places where
+  a list is read as complete with no closure stated. A check's marked reads (the case holds if
+  the closure means the body's own visible reads, which the engine can derive, with the cost on
+  the author's own line). A MResolution's marked reads (no case: its readers are other authors'
+  lines, one dependence is the engine's choice, and a primary MScheme or a cell has no body). A
+  cell declaration (holds: no speech could tell two apart, and `316` § 1 gave it a truth
+  sentence). A composite declaration (holds as the cell's does, and owes the truth sentence that
+  its held hole stands for). The finished record read as the list of what is beneath an entry
+  (no case: two truths, `316c` § 4). A matched shape against its MScheme's other shapes (holds:
+  one value takes one path of one body). One default is ~SUSPECT of the same kind and not
+  probed: a fact's observers are the instances that a wrapper lent.
+- **[CONDUCTOR]** a spitball, read: neither of the two with no case needs a new row. The finished
+  record borrows the store's end of the ROUTE row across catalogs, which `311t` § 15 acked as a
+  list of members with its own closure. A MResolution's reads are the thing's end of the ROUTE
+  row inside a catalog, which has an explicit pair already and was kept for containment only;
+  the store's end of that row is the empty cell, and `312f` § 11.1 seats that knowledge there.
+- **[TYPED]** "This sounds like a hole, potentially two, for your two doesn't-holds. Can you encode
+  those holes in Alloy such that they won't get forgotten, and can't be exacerbated by further
+  handling of the other concerns above?"
+- Applied, "(AI dsn new) Hold two lists that close themselves as holes, each with a witness":
+  - `hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on`
+    (`311:3.6`). The third premise of the persistence law is that hole's exclusion and one part
+    more, that a fully vouched MKey moves only at an MExecution that writes something; a new law
+    says that the premise is exactly those two, and it has no counterexample at the persistence
+    law's scope. The persistence law's own text is untouched. Two witnesses in `311w` § 3.6: the
+    hole under the other five premises, and a name not stale past a write to the ambient
+    instance that it was scoped in, with every statement true at each instant.
+  - `hole_a_finished_record_stands_in_for_what_a_whole_entry_covers` (`311:2.10`), with a
+    witness in `311w` § 2.10. No law names it: ~SUSPECT by hand that each world in which it
+    would cost a sparing is inside `hole_two_separated_things_reach_one_thing_beneath`.
+  - Measured on the workstation, the gate tier, each solved fresh: the new law has no
+    counterexample and its twin is satisfiable; the three witnesses are satisfiable.
+  - What each does and does not hold. A witness goes red when a repair closes its hole, so the
+    hole cannot be forgotten. The law ties the persistence law's premise to the named hole, so a
+    change that widens the premise moves a result. Nothing here stops a new statement from being
+    read as complete; that is the rule of § 10.3, which no check can state.
