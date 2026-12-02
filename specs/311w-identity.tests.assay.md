@@ -512,6 +512,176 @@ run bookScope_two_volumes_of_one_issuer {} for 4 but 4 Int
 > Each MKey MRefers at each instant to the MReferent that the book names for it.
 > Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
+#### § 2.6.6-a-book-two-volumes-and-nobody-vouches-the-id
+
+The world of 2.6.5-a-book-two-volumes-of-one-issuer with Petra's MResolution withheld, and one
+more MSite before the write: a `describe-volumes` that writes nothing. Each of the two earlier
+MSites leaves the fact itself undisturbed, and each invalidates the read id, since no level of
+that id has a MResolution. So the fact is spared past neither, the MSite that writes nothing
+included.
+
+```alloy
+run bookScope_two_volumes_and_nobody_vouches_the_id {} for 4 but 4 Int
+```
+
+```sh
+# two_volumes_and_nobody_vouches_the_id.sh
+   aws ec2 describe-volumes --volume-ids vol-0b2
+#} aws ec2 describe_volumes dash_dash_volume_ids vol_0b2
+#= one sig petra, ravi extends Speaker {}
+#= one sig sm_Volume extends MSort {} { sortOwner = petra }
+#= one sig sm_VolumeId extends MScheme {} { schemeOwner = petra }
+#= one sig volume_id_shape extends MShape {} { ofScheme = sm_VolumeId }
+#= one sig volume_a, volume_b extends MReferent {}
+#= one sig r0 extends MRoute {}
+#= one sig w_volumes extends MRootWorld {} { rootShape = volume_id_shape }
+#= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= MExecution = x_at_the_first_describe + x_at_the_modify
+#= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_a }
+#= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_b }
+#= Speaker = petra + ravi
+#= MSort = sm_Volume
+#= MScheme = sm_VolumeId
+#= MShape = volume_id_shape
+#= MReferent = volume_a + volume_b
+#= MKey = k_vol_0a1 + k_vol_0b2
+#= MVantage = v0 and MRoute = r0 and MRootWorld = w_volumes
+#= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
+#= no skipped
+#= no holds and no owns and no passes and no affects
+#= no ResolutionFact
+#= one sig petra__the_volume_id_is_primary_of_the_volume extends DeclaresPrimaryOf {} { speaker = petra and primaryScheme = sm_VolumeId and ofSort = sm_Volume }
+#= one sig petra__a_volume_id_is_a_root extends DeclaresRoot {} { speaker = petra and rootedShape = volume_id_shape }
+#= one sig petra__a_volume_has_one_id extends DeclaresUniqueName {} { speaker = petra and nameShape = volume_id_shape }
+#= one sig petra__the_volumes_may_read_set_is_closed extends ClosesMayRead {} { speaker = petra and readSort = sm_Volume }
+#= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
+#= one sig ravi__the_first_describe_writes_nothing extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
+#= one sig x_at_the_first_describe extends MExecution {} { ofSite = this and no executionsBefore and no writes }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and no atMostEntries[this] and no siteWriteset[this] and not siteWritesetIsTop[this]
+
+   aws ec2 modify-volume --volume-id vol-0b2 --iops 4000
+#} aws ec2 modify_volume dash_dash_volume_id vol_0b2 dash_dash_iops iops_4000
+#= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeSite = this and writeEntry = k_vol_0b2 }
+#= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
+#= one sig x_at_the_modify extends MExecution {} { ofSite = this and executionsBefore = x_at_the_first_describe and writes = volume_b }
+#= atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and not siteWritesetIsTop[this]
+
+   aws ec2 describe-volumes --volume-ids vol-0a1
+#} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
+#= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atSite = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
+#= let f = atSite.this, d = (ravi__the_first_describe_writes_nothing).closedSite, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and d -> f in undisturbed and l -> f in undisturbed and no resolutionFacts[levelsOf[f.topic]] and invalidatedBy[d, f.topic] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[d, f] and not spared[l, f] and no (ofSite.l).writes.*affects & f.dependsOn
+```
+
+<!-- prose-translation -->
+> This book's ceiling is four atoms of every kind the specification owns and integers of four bits.
+> Petra and Ravi speak as in 2.6.5-a-book-two-volumes-of-one-issuer, with two differences.
+> The first difference is that nobody vouches a MResolution.
+> The second difference is that Ravi's first `describe-volumes` may-writes nothing, and its at-most set is closed.
+> The book holds no world object besides those its MSites name.
+> The world holds two volumes.
+> No store holds them, nothing passes, and no write affects another MReferent.
+> The first MSite and the second MSite each have one MExecution, in book order, and the third MSite has none.
+> The MExecution of the first MSite writes nothing, and the MExecution of the second MSite writes the second volume.
+> At no instant does the shell arrive at an MSite that it does not execute there.
+> Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
+> Each volume's MKey is scoped in the volume id's MWorld.
+> The book holds no composite MKey and no role.
+> No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
+> MSite 1, `describe-volumes` on `vol-0b2`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed and has no entry.
+> At MSite 1, the writeset of the MSite alone is empty, and it is not ⊤.
+> MSite 2, `modify-volume` on `vol-0b2`: the MSite's at-most set is closed, and its one entry is that volume's id.
+> That entry's MSort and shape have a finished record, and the writeset of MSite 2 alone is not ⊤.
+> MSite 3, `describe-volumes` on `vol-0a1`: `compare()` answers DISJOINT for the two ids, and the fact's readset is not ⊤.
+> MSite 1 does not disturb the fact, and MSite 2 does not disturb the fact.
+> No level of the read id has a MResolution.
+> MSite 1 invalidates the read id, and MSite 2 invalidates the read id.
+> The read id is stale at the fact's MSite.
+> The fact is spared past neither MSite 1 nor MSite 2.
+> No MReferent that MSite 2 writes affects, directly or through others, an MReferent the fact's answer depended on.
+> This book holds two MExecutions, so its instants are the probe and those two MExecutions.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
+
+#### § 2.6.7-a-book-two-volumes-without-the-flag
+
+The world of 2.6.5-a-book-two-volumes-of-one-issuer with the flag withheld. Petra's MResolution
+is in force and the write disturbs neither it nor the fact, and still nothing survives the
+write: survival is under the flag for a MResolution as for any vouched fact
+(`311:2.6-may-write-the-writeset`).
+
+```alloy
+run bookScope_two_volumes_without_the_flag {} for 4 but 4 Int
+```
+
+```sh
+# two_volumes_without_the_flag.sh
+   aws ec2 modify-volume --volume-id vol-0b2 --iops 4000
+#} aws ec2 modify_volume dash_dash_volume_id vol_0b2 dash_dash_iops iops_4000
+#= one sig petra, ravi extends Speaker {}
+#= one sig sm_Volume extends MSort {} { sortOwner = petra }
+#= one sig sm_VolumeId extends MScheme {} { schemeOwner = petra }
+#= one sig volume_id_shape extends MShape {} { ofScheme = sm_VolumeId }
+#= one sig volume_a, volume_b extends MReferent {}
+#= one sig r0 extends MRoute {}
+#= one sig w_volumes extends MRootWorld {} { rootShape = volume_id_shape }
+#= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= MExecution = x_at_the_modify
+#= one sig k_vol_0a1 extends MKey {} { mValue = vol_0a1 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_a }
+#= one sig k_vol_0b2 extends MKey {} { mValue = vol_0b2 and scheme = sm_VolumeId and no cellSort and shape = volume_id_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_b }
+#= Speaker = petra + ravi
+#= MSort = sm_Volume
+#= MScheme = sm_VolumeId
+#= MShape = volume_id_shape
+#= MReferent = volume_a + volume_b
+#= MKey = k_vol_0a1 + k_vol_0b2
+#= MVantage = v0 and MRoute = r0 and MRootWorld = w_volumes
+#= no Wrapper and no CompositeKey and no Role and no RiskFaultlessSkips
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
+#= no holds and no owns and no passes and no affects
+#= one sig petra__the_volume_id_is_primary_of_the_volume extends DeclaresPrimaryOf {} { speaker = petra and primaryScheme = sm_VolumeId and ofSort = sm_Volume }
+#= one sig petra__a_volume_id_is_a_root extends DeclaresRoot {} { speaker = petra and rootedShape = volume_id_shape }
+#= one sig petra__a_volume_has_one_id extends DeclaresUniqueName {} { speaker = petra and nameShape = volume_id_shape }
+#= one sig petra__the_volumes_may_read_set_is_closed extends ClosesMayRead {} { speaker = petra and readSort = sm_Volume }
+#= one sig petra__writing_a_volume_entails_nothing_else extends FinishesEntailment {} { speaker = petra and finishedSort = sm_Volume and finishedShape = volume_id_shape }
+#= one sig petra__the_id_vol_0a1_names_a_volume_by_that_volume_alone extends ResolutionFact {} { speaker = petra and resolutionOf = k_vol_0a1 and markedReads = k_vol_0a1 and dependsOn = volume_a }
+#= one sig ravi__modify_writes_the_volume extends DeclaresMayWrite {} { speaker = ravi and writeSite = this and writeEntry = k_vol_0b2 }
+#= one sig ravi__modify_writes_nothing_else extends ClosesMayWrite {} { speaker = ravi and closedSite = this }
+#= one sig x_at_the_modify extends MExecution {} { ofSite = this and no executionsBefore and writes = volume_b }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_vol_0b2 and entailmentFinished[k_vol_0b2] and not flagged
+
+   aws ec2 describe-volumes --volume-ids vol-0a1
+#} aws ec2 describe_volumes dash_dash_volume_ids vol_0a1
+#= one sig ravi__the_volume_is_in_use extends VerdictFact {} { speaker = ravi and topic = k_vol_0a1 and atSite = this and markedReads = k_vol_0a1 and dependsOn = volume_a }
+#= let f = atSite.this, g = petra__the_id_vol_0a1_names_a_volume_by_that_volume_alone, l = (ravi__modify_writes_the_volume).writeSite | tabledCompare[k_vol_0b2, f.topic] = DISJOINT and not readsetIsTop[f] and not readsetIsTop[g] and l -> f in undisturbed and l -> g in undisturbed and everyLevelReadThroughIsVouched[f] and not survives[l, g] and not survives[l, f] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f]
+```
+
+<!-- prose-translation -->
+> This book's ceiling is four atoms of every kind the specification owns and integers of four bits.
+> Petra and Ravi speak as in 2.6.5-a-book-two-volumes-of-one-issuer, and Petra vouches the MResolution of the first volume's id.
+> The world, the MVantage, and the one MExecution are those of that book.
+> The flag is not set.
+> The book holds no world object besides those its MSites name.
+> The book holds no composite MKey and no role.
+> No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
+> MSite 1, `modify-volume` on `vol-0b2`: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed, and its one entry is that volume's id.
+> That entry's MSort and shape have a finished record.
+> At MSite 1, the flag is not set.
+> MSite 2, `describe-volumes` on `vol-0a1`, against MSite 1: `compare()` answers DISJOINT for the two ids.
+> At MSite 2, neither the fact's readset nor the readset of the MResolution is ⊤.
+> MSite 1 disturbs neither the fact nor the MResolution.
+> Each level that the fact reads through has a MResolution.
+> The MResolution does not survive MSite 1, and the fact does not survive MSite 1.
+> MSite 1 invalidates the read id, and the read id is stale at the fact's MSite.
+> At MSite 2, the fact is not spared past MSite 1.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
+
 ### § 2.9-tests-of-the-traversal-and-the-region-test
 
 ```alloy
@@ -1544,6 +1714,120 @@ run bookScope_a_reboot_between_two_reads {} for 5 but 4 Int
 > The boot's MKey is stale at MSite 3, and it MRefers to nothing at the final instant.
 > Every MKey moves only where a write affects what its MResolutions depended on (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
 > The world of this book is outside `hole_a_site_writes_through_a_key_that_has_moved`: no may-write entry has moved before the MSite that declares it executes.
+
+#### § 3.3.3-a-book-a-name-stale-through-a-second-lookup
+
+A MResolution that a MResolution reads through is disturbed, and the first is not. Blair keys the
+block layer of one host in one flat scheme: a logical volume, its volume group, the partition
+that carries the group's label, and a second partition. The volume's name is looked up in the
+group, so its MResolution marks the group's name; the group's name is looked up by the label on
+the first partition, so its MResolution marks that partition. Wes describes `wipefs`, which
+writes the first partition, and Bea describes `blockdev`. The write is DISJOINT from the
+volume's name and from the one MKey that the volume's own MResolution marks, and it still
+invalidates the volume's name, through the group's MResolution. The fact about the second
+partition is spared. In this run no MKey moves: the engine withdraws authority where a move is
+possible, and the book does not need one.
+
+```alloy
+run bookScope_a_name_stale_through_a_second_lookup {} for 6 but 4 Int
+```
+
+```sh
+# a_name_stale_through_a_second_lookup.sh
+   wipefs --all /dev/sdb1
+#} wipefs dash_dash_all dev_sdb1
+#= one sig blair, wes, bea extends Speaker {}
+#= one sig sm_Block extends MSort {} { sortOwner = blair }
+#= one sig sm_BlockName extends MScheme {} { schemeOwner = blair }
+#= one sig block_name_shape extends MShape {} { ofScheme = sm_BlockName }
+#= one sig volume_data, group_vg0, partition_sdb1, partition_sdc1 extends MReferent {}
+#= one sig r0 extends MRoute {}
+#= one sig w_blocks extends MRootWorld {} { rootShape = block_name_shape }
+#= one sig v0 extends MVantage {} { route = r0 and no enteredFrom and no through and no ambient }
+#= MExecution = x_at_the_wipefs
+#= one sig k_volume extends MKey {} { mValue = dev_mapper_vg0_data and scheme = sm_BlockName and no cellSort and shape = block_name_shape and no yielded and at = v0 and mRefersTo = Instant -> volume_data }
+#= one sig k_group extends MKey {} { mValue = vg0 and scheme = sm_BlockName and no cellSort and shape = block_name_shape and no yielded and at = v0 and mRefersTo = Instant -> group_vg0 }
+#= one sig k_sdb1 extends MKey {} { mValue = dev_sdb1 and scheme = sm_BlockName and no cellSort and shape = block_name_shape and no yielded and at = v0 and mRefersTo = Instant -> partition_sdb1 }
+#= one sig k_sdc1 extends MKey {} { mValue = dev_sdc1 and scheme = sm_BlockName and no cellSort and shape = block_name_shape and no yielded and at = v0 and mRefersTo = Instant -> partition_sdc1 }
+#= Speaker = blair + wes + bea
+#= MSort = sm_Block
+#= MScheme = sm_BlockName
+#= MShape = block_name_shape
+#= MReferent = volume_data + group_vg0 + partition_sdb1 + partition_sdc1
+#= MKey = k_volume + k_group + k_sdb1 + k_sdc1
+#= MVantage = v0 and MRoute = r0 and MRootWorld = w_blocks
+#= no Wrapper and no CompositeKey and no Role and some RiskFaultlessSkips
+#= no Engine.lookupReadSetOpen and Engine.mayExecuteBefore = sitesBefore and no GivenWhole
+#= no holds and no owns and no passes and no affects
+#= one sig blair__the_block_name_is_primary_of_the_block_object extends DeclaresPrimaryOf {} { speaker = blair and primaryScheme = sm_BlockName and ofSort = sm_Block }
+#= one sig blair__a_block_name_is_a_root extends DeclaresRoot {} { speaker = blair and rootedShape = block_name_shape }
+#= one sig blair__a_block_object_has_one_name extends DeclaresUniqueName {} { speaker = blair and nameShape = block_name_shape }
+#= one sig blair__the_block_objects_may_read_set_is_closed extends ClosesMayRead {} { speaker = blair and readSort = sm_Block }
+#= one sig blair__writing_a_block_object_entails_nothing_else extends FinishesEntailment {} { speaker = blair and finishedSort = sm_Block and finishedShape = block_name_shape }
+#= one sig blair__the_volumes_name_is_looked_up_in_the_group extends ResolutionFact {} { speaker = blair and resolutionOf = k_volume and markedReads = k_group and dependsOn = group_vg0 }
+#= one sig blair__the_groups_name_is_looked_up_by_the_label_on_sdb1 extends ResolutionFact {} { speaker = blair and resolutionOf = k_group and markedReads = k_sdb1 and dependsOn = partition_sdb1 }
+#= one sig blair__the_name_sdb1_names_a_partition_by_that_partition_alone extends ResolutionFact {} { speaker = blair and resolutionOf = k_sdb1 and markedReads = k_sdb1 and dependsOn = partition_sdb1 }
+#= one sig blair__the_name_sdc1_names_a_partition_by_that_partition_alone extends ResolutionFact {} { speaker = blair and resolutionOf = k_sdc1 and markedReads = k_sdc1 and dependsOn = partition_sdc1 }
+#= one sig wes__wipefs_writes_the_partition extends DeclaresMayWrite {} { speaker = wes and writeSite = this and writeEntry = k_sdb1 }
+#= one sig wes__wipefs_writes_nothing_else extends ClosesMayWrite {} { speaker = wes and closedSite = this }
+#= one sig x_at_the_wipefs extends MExecution {} { ofSite = this and no executionsBefore and writes = partition_sdb1 }
+#= (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and atMostClosed[this] and atMostEntries[this] = k_sdb1 and entailmentFinished[k_sdb1] and not siteWritesetIsTop[this] and everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+
+   blockdev --getsize64 /dev/mapper/vg0-data
+#} blockdev dash_dash_getsize64 dev_mapper_vg0_data
+#= one sig bea__the_first_blockdev_writes_nothing extends ClosesMayWrite {} { speaker = bea and closedSite = this }
+#= one sig bea__the_volume_has_its_size extends VerdictFact {} { speaker = bea and topic = k_volume and atSite = this and markedReads = k_volume and dependsOn = volume_data }
+#= let f = atSite.this, l = (wes__wipefs_writes_the_partition).writeSite, own = blair__the_volumes_name_is_looked_up_in_the_group, through = blair__the_groups_name_is_looked_up_by_the_label_on_sdb1 | tabledCompare[k_sdb1, f.topic] = DISJOINT and tabledCompare[k_sdb1, k_group] = DISJOINT and not readsetIsTop[f] and l -> f in undisturbed and l -> own in undisturbed and through in dependencyFacts[own] and l -> through not in undisturbed and not survives[l, own] and invalidatedBy[l, f.topic] and staleAt[this, f.topic] and not spared[l, f] and no (ofSite.l).writes.*affects & f.dependsOn
+
+   blockdev --getsize64 /dev/sdc1
+#} blockdev dash_dash_getsize64 dev_sdc1
+#= one sig bea__the_second_partition_has_its_size extends VerdictFact {} { speaker = bea and topic = k_sdc1 and atSite = this and markedReads = k_sdc1 and dependsOn = partition_sdc1 }
+#= let f = atSite.this, l = (wes__wipefs_writes_the_partition).writeSite, m = (bea__the_first_blockdev_writes_nothing).closedSite | tabledCompare[k_sdb1, f.topic] = DISJOINT and not invalidatedBy[l, f.topic] and not invalidatedBy[m, f.topic] and not staleAt[this, f.topic] and spared[l, f] and spared[m, f] and no (ofSite.l).writes.*affects & f.dependsOn
+```
+
+<!-- prose-translation -->
+> This book's ceiling is six atoms of every kind the specification owns and integers of four bits.
+> Blair owns the block object.
+> The block name's MScheme is `:primary-of` the block object, and its one shape is `:root` and carries `:guarantees-unique-name`.
+> Blair closes the block object's may-read set and declares the finished record for a block object written by its name.
+> Blair vouches four MResolutions, one for each name.
+> The MResolution of the volume's name marks the group's name as its read, and it depended on the group.
+> The MResolution of the group's name marks the first partition's name as its read, and it depended on the first partition.
+> The MResolution of each partition's name marks that name as its read, and it depended on that partition.
+> Wes's `wipefs` may-writes the first partition's name, not given whole, and writes nothing else.
+> Bea's first `blockdev` may-writes nothing, and its at-most set is closed.
+> Bea's first `blockdev` measures the volume as a read of its name, marks that name as its read, and depends on the volume.
+> Bea's second `blockdev` measures the second partition as a read of its name, marks that name as its read, and depends on that partition.
+> The book holds no world object besides those its MSites name.
+> The world holds one volume, one group, and two partitions.
+> No store holds them, nothing passes, and no write affects another MReferent.
+> The first MSite has one MExecution, which writes the first partition, and the other two MSites have none.
+> Every MKey is resolved from one MVantage on one MRoute, which holds no ambient instance, under no wrapper and with `--risk-faultless-skips` set.
+> Each of the four MKeys is scoped in the block name's MWorld.
+> The book holds no composite MKey and no role.
+> No lookup's read set is open, and no entry is given whole.
+> The MSites that may execute before an MSite of this book are the MSites before it in the book.
+> MSite 1, `wipefs` on the first partition: every statement in force is true and the engine's axioms hold.
+> At MSite 1, the MSite's at-most set is closed, and its one entry is the first partition's name.
+> That entry's MSort and shape have a finished record, and the writeset of MSite 1 alone is not ⊤.
+> Every MKey moves only where a write affects what its MResolutions depended on (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> MSite 2, `blockdev` on the volume, against MSite 1: `compare()` answers DISJOINT for the first partition's name against the volume's name.
+> `compare()` also answers DISJOINT for the first partition's name against the group's name.
+> The fact's readset is not ⊤.
+> MSite 1 disturbs neither the fact nor the MResolution of the volume's name.
+> The MResolution of the group's name is a dependency fact of the MResolution of the volume's name.
+> MSite 1 disturbs the MResolution of the group's name.
+> The MResolution of the volume's name does not survive MSite 1.
+> MSite 1 invalidates the volume's name, and the volume's name is stale at the fact's MSite.
+> At MSite 2, the fact is not spared past MSite 1.
+> No MReferent that MSite 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
+> MSite 3, `blockdev` on the second partition: `compare()` answers DISJOINT for the first partition's name against the second partition's name.
+> Neither MSite 1 nor MSite 2 invalidates the second partition's name, and that name is not stale at the fact's MSite.
+> At MSite 3, the fact is spared past MSite 1 and past MSite 2.
+> No MReferent that MSite 1 writes affects, directly or through others, an MReferent the fact's answer depended on.
+> This book holds one MExecution, of MSite 1, so its instants are the probe and that MExecution.
+> Each MKey MRefers at each instant to the MReferent that the book names for it.
+> Where an MSite of this book says that every statement in force is true and the engine's axioms hold, it says so of each instant.
 
 ### § 3.4-tests-of-entry-and-lends
 
