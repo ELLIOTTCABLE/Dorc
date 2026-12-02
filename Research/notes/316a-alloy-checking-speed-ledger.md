@@ -672,3 +672,148 @@ the human read its findings and said that they may be ledgered.
 - **[TYPED]** "you may push to non-main (or ai/main, for now) branches for this arc; CI is yours
   to experiment with (but not your builder's, the blanket permission is Fable-only for now,
   builders continue to get narrow, locked remits as always)".
+
+## § 15-the-resolutions-through-state-build-made-to-solve
+
+2026-12-01 to 12-02, a Fable 5.2 conductor on `ai/r31-identity-resolution-as-state`, the human
+away after setting the remit. The build is the one that `notes/316b` § 8 and § 9 record: a
+MResolution is a vouched fact, and invalidation is that fact not surviving. At the start of this
+section no command of that build had a result. Everything below is **[CONDUCTOR]** unless marked,
+and none of it is acked. Each timing is one run.
+
+### § 15.1-the-remit
+
+- **[TYPED]** "it doesn't sound like a good idea to stack any more *design-intent* changes on top of
+  a base that isn't solving. I'm tuning your remit a bit: focus on the items that are *shaky* due
+  to performance, encoding, and so on."
+- **[TYPED]** "Your first and only priority is correctness. Do your very best not to bend *design
+  intent* in your work". **[HUMAN]** each re-encoding is checked twice and three times for a
+  change that weakens or strengthens the meaning while it looks like no change.
+- **[TYPED]** "You have both the local machine, as well as CI via the new tooling, to experiment and
+  time things." And: "there are many fewer ways to make it faster while retaining all the
+  important properties."
+- **[TYPED]**, a stretch goal: "some of my recent rulings may be implemented, but not fully
+  falsified"; "try not to mint infinite new performance-work by also then introducing new tests
+  that don't solve".
+- **[TYPED]** on where this is ledgered: "you may use the alloy-perf ledger instead of the current
+  design-work ledger, if most of your improvements remain design-work-noop."
+
+### § 15.2-what-was-wrong-and-what-was-changed
+
+- `fnd-the-build-was-bound-by-translation` (+SURE) — at the committed text,
+  `law_a_surviving_resolution_is_unaffected` at six atoms and nine statements was still
+  translating at 600 CPU seconds on the workstation, and took 1204 s of translation on CI
+  against 162 s of search. The five kills of the persistence law took 300 to 480 s on CI, each
+  nearly all translation.
+- `fnd-a-function-of-no-argument-is-translated-once` (+SURE of the measurement; ~SUSPECT of the
+  mechanism, read from the names of two fields in the pinned jar and not from its source) —
+  Alloy keeps the translation of a function that takes no argument and reuses it at each call;
+  a function with an argument is translated again at each call. So `312d` § 10's "the only
+  sharing device is a table field defined by a fact" does not hold for the pinned jar. A
+  relation that tabulates a function for every argument, read back by a join, is therefore a
+  sharing device that adds no fact, no signature, and no free relation.
+- The first change, "(AI dsn re) Tabulate the spread, the writesets, and the region answers once,
+  so that the survival laws translate; ask the exclusion readings at twelve statements": six
+  functions of no argument in `311:2.6` and `311:2.9` (the spread of rule 2 and rule 4 with and
+  without the exclusion, the two writesets, the region test's answers), and five call sites that
+  read them. No definition's body changed otherwise.
+- The second change, "(AI dsn re) Define the walk and compare tables as functions, so that a
+  command which reads neither does not translate them": the signature `Tables`, its two fields,
+  and its two defining facts become two functions of no argument with the same names. `312d`
+  § 9 priced those facts at about 17 s for every command.
+- How each change was held to its meaning. The old bodies were kept under other names in a
+  scratch copy of the compiled modules, and a check asked that old and new agree for every
+  MSite, every vouched fact, and every pair of MKeys: the answers, the spread, both writesets,
+  and both undisturbed relations at four atoms and nine statements; the writesets again at
+  five; the two tables against the fact-defined fields at five. No counterexample in any. Seven
+  runs at five atoms show that the worlds those checks matter for exist there (a spread beyond
+  the seed; the exclusion biting; the region test deciding a write and a read against
+  `compare()`; a fact undisturbed past a real writeset; a fact disturbed with no ⊤; the two
+  readings differing). The compiled specification was then compared with the scratch modules
+  line for line. The argument that does not rest on scope: each table is the set of the answers
+  of a total function, read back by a join on the same arguments, so the two forms are one
+  expression.
+- `fnd-nothing-reads-the-universe` (+SURE, by search of the compiled modules) — removing the atom
+  of `Tables` changes no command, since no definition reads `univ` or `iden` and every count is
+  over levels.
+
+### § 15.3-a-result-that-the-build-had-moved-for-want-of-room
+
+- `fnd-the-exclusion-readings-law-was-starved` (+SURE) — `law_exclusion_readings_agree` is a
+  question whose recorded answer is its counterexample (`312ch` item 11). On the build as
+  committed it returned none at its ten statements, on CI and on the workstation, under the old
+  encoding and the new. A spared fact now needs a MResolution for each level of each marked
+  read, so a world where the two readings disagree no longer fits in ten. The counterexample
+  returns at eleven, twelve, fourteen, and sixteen. The law is now asked at twelve, and its
+  Scope paragraph says why. A raise; nothing lowered.
+- What this says of method: a build that makes every world cost more statements can turn a
+  recorded red green by starvation, and a premise twin does not catch it where the twin asks
+  for less than the counterexample needs.
+
+### § 15.4-measured-on-ci-after-the-changes
+
+Each row is CI's pricing lane over the committed text, the official tier's caps, one run.
+
+- Every command of both documents but two has a definite result, and each of those finished in
+  under an hour; before the changes several took twenty to eighty minutes or did not finish.
+- Every result agrees with what the lock of `ai/main` accepts for the same command, or with what
+  `notes/316b` § 9 expects of a command that the build added or restated: twenty-one laws with
+  no counterexample; the two counterexamples that the lock accepts (the exclusion readings, and
+  the region law at twelve statements); each premise twin satisfiable; each kill and hole
+  witness satisfiable but the five that `notes/316c` explains and the finished-record kill of
+  `312e` § 16.
+- The slow ones, as translation then search: `law_sparing_is_sound` 70 s and 448 s;
+  `law_sparing_is_sound_with_a_store_on_the_chain` 51 s and 2748 s;
+  `law_disjoint_is_sound_at_unequal_depth` 5 s and 1821 s;
+  `law_a_surviving_resolution_is_unaffected_among_twelve_statements` 34 s and 509 s; the alias
+  kill 8 s and 2067 s. A law that reads no table translates in about 2 s.
+- The sixteen books of `311w` were solved on the workstation at the gate tier, each MSite and
+  each book's run: all as the lock has them.
+- Not definite, both bound by search:
+  - `law_unstale_key_refers_as_at_the_probe`, five atoms and thirteen statements: translated in
+    30 s, no answer in 7200 CPU seconds. Its twin is satisfiable in 6 s.
+  - `kill_sparing_is_sound_supplies_parent`: translated in 15 s, no answer in 7200 CPU seconds.
+    The lock of `ai/main` holds it as finding no world.
+
+### § 15.5-how-the-persistence-law-costs
+
+- At five atoms, the search time by statements: nine, 118 s (and the twin has no world); eleven,
+  2996 s (the twin satisfiable); thirteen, more than 7200 s. At thirteen statements with one
+  kind capped: three instants, 4547 s; four instants, more than 7200 s; three MSites, more than
+  7200 s; three MKeys, 2334 s. At six atoms and thirteen statements, more than 7200 s with 93 s
+  of translation. Each capped run is a measurement of growth and no command of the
+  specification.
+- `fnd-a-one-step-form-is-no-cheaper` (one run, the workstation) — the law restated for one
+  MExecution, with the conclusion at the instant before as its hypothesis, translated in 22 s
+  and had no answer in 560 s, as the whole law had none. The restatement of
+  `performance.md` for a recursive law is therefore not tried further here.
+- Applied, "(AI dsn new) Ask the persistence law a second time at eleven statements, where it
+  finishes; the command at thirteen stands": a second command and twin at five atoms and eleven
+  statements. Each world of eleven statements is a world of thirteen, so the second command
+  claims nothing new and lowers nothing; it gives the law one definite row. The first command
+  is as written and is owed a result.
+- Open, for the human: the law at thirteen statements needs more than the official tier's
+  budget, or a ruling that eleven is its scope. Asked of CI and not yet answered when this was
+  written: the same command under 17500 CPU seconds.
+
+### § 15.6-three-books-for-rulings-that-had-no-falsifier
+
+"(AI dsn new) Pin three worlds that no book held: a root id nobody vouched, the flag withheld
+from a vouched name, and a name stale through a second lookup". Each is a pinned book of `311w`,
+solved on the workstation in under a minute, every MSite with no counterexample and the book's
+run satisfiable. Each was then killed by hand in a scratch copy: one definition changed, and the
+book's last or middle MSite returned a counterexample.
+
+- `311w:2.6.6-a-book-two-volumes-and-nobody-vouches-the-id` — for `316b` § 2.1 ("roots lose their
+  free pass") and for what `316b` § 8.4 acked for now, that an unvouched MResolution is dead
+  after a command. An MSite that writes nothing invalidates the id too. Killed by removing the
+  first case of invalidation.
+- `311w:2.6.7-a-book-two-volumes-without-the-flag` — for `316b` § 8.2 (the flag sits in
+  survival). Killed by removing the flag from survival.
+- `311w:3.3.3-a-book-a-name-stale-through-a-second-lookup` — for `316b` § 7.2 (the chain through
+  reads). The write is DISJOINT from the name and from what the name's own MResolution marks,
+  and the name is stale through the MResolution that it reads through; a sibling's fact is
+  spared. Killed by making a fact read through nothing.
+- Not written, since each would pin a design that nobody ruled: a book for a ring of two
+  MResolutions, and a book for a writer whose own entry is stale beyond the one `311w:3.6.3`
+  holds.
