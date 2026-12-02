@@ -486,7 +486,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-backing-selfframing
 - defined: —
-- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch ANALYZER-NEEDS (14)
+- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch 316b ANALYZER-NEEDS (15)
 
 ## an-claim-tier
 - defined: —

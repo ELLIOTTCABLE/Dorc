@@ -762,3 +762,88 @@ All **[CONDUCTOR]**, each a choice that the remit did not fix.
 - **[HUMAN]** conduct, restated in this sitting: edits go through the harness's editing tool. The
   first commit of this section was spliced by script, against that rule; the later edits were
   not.
+
+## § 10-a-list-that-closes-itself-and-what-a-vouch-is
+
+2026-12-02, a successor conductor (Fable 5.2), the human present. It follows the performance arc
+of `316a-alloy-checking-speed-ledger` § 15 and the crosscheck that
+`316d-resolutions-through-state-crosscheck-adjudication` adjudicates. Chat reasoning over the
+fences of `specs/311-identity.assay.md` (cited as `311`); nothing under `specs/` was edited for
+this section. Nothing here is ruled beyond the typed lines, and the human typed of the whole
+exchange: "I'm not ruling any change of anything wider".
+
+### § 10.1-the-corner-as-the-human-read-it
+
+- **[CONDUCTOR]** as put, from `316d` § 3: a name is looked up in a place (a resolver, a
+  directory); an earlier command writes that place; the lookup's author marked only the thing
+  that the name names; the name stays not stale, and no statement is false. In sh:
+  `echo "10.0.0.7 db" >> /etc/hosts; pg_isready --host db || systemctl restart app`. The engine
+  itself scoped the name in that place and says nothing of it. The conductor first put this as
+  "less speech buys more elision".
+- **[TYPED]** the objection: "Everywhere else, positive speech only buys positive surety about
+  those items; never negative surety about other items, until you explicitly type a closure."
+- **[CONDUCTOR]** answered that a closure is typed there, fused into the statement, citing the
+  sentence of `311:2.5` that "the vouch closes the marked reads". **[HUMAN]** the two halves of
+  that answer exclude each other by the plain meaning of the word. Withdrawn by the conductor:
+  in the fences a vouched fact holds a speaker and a list of marked reads, the engine reads a
+  list that is not empty as complete, and no statement closes it. The objection stands as typed.
+- **[TYPED]** the human's read: "this may be an old corner of the design that is simply missing
+  its explicit-closure construction; not that it's something newly wrong in the binding spec".
+  **[CONDUCTOR]** agreed, with what is new: on `ai/main` a verdict fact has the same shape, and
+  the build of § 9 gave a MResolution that shape; the gap then reaches every level of every
+  name, and the closing act that names had, with a truth sentence that could fail, is no longer
+  read for invalidation.
+
+### § 10.2-what-the-word-meant-and-where-it-was-stretched
+
+A Sonnet scout extracted the passages; the reading of them is the conductor's, and the human
+reacted to it as a whole.
+
+- **[TYPED]** what a vouch is: ""I know bob, dick, and sarah" isn't a 'vouch' for bob. "I know bob,
+  dick, and sarah, and they are good people" is a vouch." And: "The whole point is that it's
+  explicit".
+- `fnd-the-corpus-has-three-senses-under-one-word` **[CONDUCTOR]**, read:
+  - `DESIGN.md`, "an oracle vouches for *itself*": no statement at all. **[TYPED]** "an oracle
+    *contains no "I'm safe to run at probe-time" statement*. It's meaningless, because an
+    unsafe-to-run-at-probe-time oracle would never get used." And: "That's the "self-vouch", which
+    in retrospect, was a terrible name." **[HUMAN]** the sense there is a contracted affirmation:
+    by typing the thing at all, the author has accepted what the documents say of every such
+    thing, and a second promise would be boilerplate.
+  - `plans/233`, the converged-vouch: an explicit, fallible judgment that a converged site is
+    skippable, scoped to its author's own command. `USER_STORY.md` prices it there: a wrong one
+    "endangers *its own tool's line*".
+  - `311:2.5`, "the vouch closes the marked reads": a closure of a list. By the scout's extract
+    this sentence entered at the crosscheck burndown (`312cg-crosscheck-burndown-ledger`), citing
+    `KNOBS:kCONTRACT-RUNGS`, which is about the licence that authoring a check carries and says
+    nothing of a read list (~SUSPECT of the origin; the conductor did not read that passage).
+- `fnd-completeness-of-marked-reads-was-ruled-the-other-way` **[CONDUCTOR]**, read —
+  `ANALYZER-NEEDS:an-backing-selfframing` holds a fact's marked reads as "a DECLARATION carrying
+  NO completeness burden"; `plans/27C` names the claim "this body's *answer* depends on nothing
+  beyond the cells I marked" apart from the vouch, as marks plus an "and nothing else" rider, and
+  gives it to the flag. `316-identity-sittings-ledger` § 20.2 has the human's typed line that such
+  a burden against the world "epistemically cannot be", and `314` measured what counting the
+  vouch as a closing negative costs.
+- `fnd-the-index-files-the-vouch-as-a-closure` **[CONDUCTOR]**, read — `311:5.1` puts "the vouch"
+  in the closure cell of the WRITE row, beside `may-read nothing-else`. The row "an answer about
+  T is A's word" is TABLED and empty.
+- `fnd-a-check-could-go-without-a-closure-and-a-name-cannot` **[CONDUCTOR]**, read — a check's
+  marks needed no closure while a wrong judgment cost only its author's own line. A MResolution
+  is read by every other author's fact through that name, so the reason does not carry over.
+- **[HUMAN]** the sense of `DESIGN.md` is nearly the inverse of this item. **[TYPED]** of a list of
+  marked reads: "That gives an explicit closure purpose." **[HUMAN]** such a list is useful
+  without a promise of completeness: it has an at-least reading and an at-most reading that Dorc
+  consumes in different ways.
+
+### § 10.3-the-lean-for-the-next-step
+
+- **[TYPED]** "On *this item*, I strongly suspect our next step is to round out the set of
+  explicit-closure-statements in that table, to ensure no statement in the spec self-closes
+  **unless** an explicit, clear, localized proof-statement can explain *why* closure is inherent
+  in that location and the non-closed form of that item has no value to Dorc (i.e. the closure
+  would be boilerplate, as in the "oracles are safe to run" one would be.)"
+- **[CONDUCTOR]** put before that lean, with no typed reaction to any singly: a MResolution's
+  marked reads as entries that only add collisions, with a separate `nothing-else`; a truth
+  sentence for that closure that can fail; the place a name was looked up in, and its chain, as
+  the engine's own entries until a closure removes them. And: the word "vouch" kept for the
+  judgment alone.
+- Not done for it: no survey of which statements of `311` close themselves today.
