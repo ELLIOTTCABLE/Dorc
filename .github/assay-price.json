@@ -1,0 +1,10 @@
+[
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","caps":{"cpu":17500,"timeout":17900,"heap":8192}},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 13 Claim, 3 Instant"},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 13 Claim, 4 Instant"},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 13 Claim, 3 MSite"},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 13 Claim, 3 MKey"},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 11 Claim"},
+   {"spec":"specs/311-identity.assay.md","command":"law_unstale_key_refers_as_at_the_probe","scope":"5 but 4 Int, 9 Claim"},
+   {"spec":"specs/311w-identity.tests.assay.md","command":"laws.kill_sparing_is_sound_supplies_parent","caps":{"cpu":17500,"timeout":17900,"heap":8192}}
+]
