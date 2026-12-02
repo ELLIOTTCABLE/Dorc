@@ -3044,6 +3044,27 @@ run law_unstale_key_refers_as_at_the_probe_premise {
       and (some e: executedBy[i] | some movedAcross[e])
       and (some disj a, b: executedBy[i] | a.ofSite = b.ofSite)
 }
+
+check law_unstale_key_refers_as_at_the_probe_among_eleven_statements {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+      and everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+      and axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+      and outsideThePersistenceHoles implies
+      all i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] implies
+         k.mRefersTo[i] = k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 11 Claim
+
+run law_unstale_key_refers_as_at_the_probe_among_eleven_statements_premise {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   outsideThePersistenceHoles
+   some i: Instant, s: i.skipped, k: MKey | not staleAt[s, k] and some k.mRefersTo[i]
+      and no ofSite.s and some identity[k].^mParent & MKey
+      and (some e: executedBy[i] | some e.writes)
+      and (some e: executedBy[i] | some movedAcross[e])
+      and (some disj a, b: executedBy[i] | a.ofSite = b.ofSite)
+}
 ```
 
 <!-- prose-translation -->
@@ -3080,8 +3101,12 @@ run law_unstale_key_refers_as_at_the_probe_premise {
 > In that world, an MKey is above the identity of the MKey.
 > In that world, the shell has executed, by that instant, an MExecution that writes something and an MExecution at which some MKey has moved.
 > In that world, the shell has executed two MExecutions of one MSite by that instant.
+> A second command asks the persistence law over worlds of five atoms of each kind and eleven statements.
+> The premise twin of the second command asks for the world of the first twin.
 
-Scope: the persistence law and its twin run at five atoms of the model's kinds and at thirteen statements. Five is a smaller claim than the six that every other command shares, and it stands for cost alone: at six, CI's official pass took four hours for the law, in one run, which the job of a hosted runner does not hold with any margin (`notes/316a` § 12, `30Z:bound-lowering-needs-the-human`). The least count of statements that seats the twin is not measured.
+Scope: the persistence law and its twin run at five atoms of the model's kinds and at thirteen statements. Five is a smaller claim than the six that every other command shares, and it stands for cost alone: at six, CI's official pass took four hours for the law, in one run, which the job of a hosted runner does not hold with any margin (`notes/316a` § 12, `30Z:bound-lowering-needs-the-human`). The twin is satisfiable at eleven statements and has no world at nine.
+
+Scope: the second command runs at eleven statements, and it claims nothing that the first does not, since each world of eleven statements is a world of thirteen. It stands beside the first for cost alone: with a MResolution as a vouched fact, the law at thirteen statements did not finish in the official tier's 7200 CPU seconds, in one run on CI, and at eleven it took about fifty minutes (`notes/316a` § 15).
 
 UNACKED READING, temporary: the readings in this section are the conductor's, made so that the law
 can be asked at all, and none is acked or authoritative. Only what an MKey MRefers to is indexed
