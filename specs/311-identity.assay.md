@@ -1448,7 +1448,7 @@ fun wholeWriteEntries[l: MSite]: set MKey { (DeclaresMayWrite & GivenWhole & InF
 
 fun wholeReadEntries: set MKey { (DeclaresMayRead & GivenWhole & InForce).readEntry }
 
-fun entryAnswer[m, e: MKey]: one Answer { e in wholeReadEntries implies regionTest[e, m] else tabledCompare[m, e] }
+fun entryAnswer[m, e: MKey]: one Answer { e in wholeReadEntries implies tabledRegionTest[e, m] else tabledCompare[m, e] }
 
 fun rule4[m: MKey]: set MKey { {k: MKey | some e: compositeMayRead[k] | entryAnswer[m, e] != DISJOINT} }
 
@@ -1463,16 +1463,20 @@ fun contributingContainers[m, r: MKey]: set MKey {
 
 fun spreadsTo[m, r: MKey]: set MKey { entailed[contributingContainers[m, r]] + rule4[m] }
 
+fun spreadTable: MKey -> MKey -> MKey { {r, m, k: MKey | k in spreadsTo[m, r]} }
+
+fun unexcludedSpreadTable: MKey -> MKey { {m, k: MKey | k in entailed[levelKeysOf[m]] + rule4[m]} }
+
 fun writesetAgainst[l: MSite, r: MKey]: set MKey {
-   seed[l].*({m, k: MKey | k in spreadsTo[m, r]})
+   seed[l].*(r.spreadTable)
 }
 
 fun writesetUnexcluded[l: MSite]: set MKey {
-   seed[l].*({m, k: MKey | k in entailed[levelKeysOf[m]] + rule4[m]})
+   seed[l].*unexcludedSpreadTable
 }
 
 fun writesetAtTest[l: MSite, r: MKey]: set MKey {
-   seed[l] + {k: MKey | some m: writesetUnexcluded[l] | k in spreadsTo[m, r]}
+   seed[l] + writesetUnexcluded[l].(r.spreadTable)
 }
 
 pred writesetIsTop[l: MSite, ws: set MKey] {
@@ -1480,7 +1484,7 @@ pred writesetIsTop[l: MSite, ws: set MKey] {
 }
 
 fun memberAnswer[l: MSite, w, r: MKey]: one Answer {
-   w in wholeWriteEntries[l] implies regionTest[w, r] else tabledCompare[w, r]
+   w in wholeWriteEntries[l] implies tabledRegionTest[w, r] else tabledCompare[w, r]
 }
 
 fun readsThrough: VouchedFact -> ResolutionFact {
@@ -1523,9 +1527,13 @@ pred sparedBy[l: MSite, f: VerdictFact, u: MSite -> VouchedFact] {
    no r: readset[f] | staleAt[f.atSite, r]
 }
 
-fun writesetsAgainst[l: MSite]: MKey -> MKey { {r, w: MKey | w in writesetAgainst[l, r]} }
+fun writesetTable: MSite -> MKey -> MKey { {l: MSite, r, w: MKey | w in writesetAgainst[l, r]} }
 
-fun writesetsAtTest[l: MSite]: MKey -> MKey { {r, w: MKey | w in writesetAtTest[l, r]} }
+fun writesetAtTestTable: MSite -> MKey -> MKey { {l: MSite, r, w: MKey | w in writesetAtTest[l, r]} }
+
+fun writesetsAgainst[l: MSite]: MKey -> MKey { l.writesetTable }
+
+fun writesetsAtTest[l: MSite]: MKey -> MKey { l.writesetAtTestTable }
 
 pred spared[l: MSite, f: VerdictFact] { sparedBy[l, f, undisturbed] }
 
@@ -1602,7 +1610,7 @@ run law_sparing_is_sound_with_a_store_on_the_chain_premise {
 
 check law_exclusion_readings_agree {
    all l: MSite, f: VerdictFact & InForce | spared[l, f] iff sparedAtTest[l, f]
-} for 4 but 4 Int, 10 Claim
+} for 4 but 4 Int, 12 Claim
 
 run law_exclusion_readings_agree_premise {
    some l: MSite, f: VerdictFact & InForce, m: atMostEntries[l], r: readset[f] |
@@ -1633,6 +1641,11 @@ run law_exclusion_readings_agree_premise {
 > Under the second reading, an MKey that only the last step excludes is dropped there.
 > An unclosed at-most set puts ⊤ in the writeset, and so does a member whose MSort and shape have no reached finished record.
 > ⊤ is DISJOINT from nothing.
+> Four tables hold what the rules of this section give for every MSite and every pair of MKeys.
+> Two tables hold the MKeys that rule 2 and rule 4 add for a written MKey, with the exclusion and without it.
+> Two tables hold the writeset against each read MKey, under the first reading and under the second reading.
+> Each table equals its definition for every MSite and every pair of MKeys.
+> The four tables are plumbing that the other definitions read, and they are not objects of the model.
 > A vouched fact reads through the MResolutions of each level of each of its marked reads (1.7-resolution-and-its-traversal, 2.9-the-traversal-and-the-region-test).
 > The dependency facts of a vouched fact are the fact itself and each MResolution that it reads through, directly or through other MResolutions.
 > An MSite does not disturb a vouched fact when two conditions hold.
@@ -1690,7 +1703,7 @@ run law_exclusion_readings_agree_premise {
 
 Scope: the first command of the sparing law runs at the six atoms that every other command shares and at ten statements, because its twin's witness (the flag, a verdict fact, a closed may-read set on every level of a read key's chain, a closed at-most set, a finished record for every writeset member, and the separation they rest on) is unsat at six statements and seats at ten. Its writeset closes a comprehension over every pair of MKeys, so most of its cost is translation. By hand count a spared world with a store on a read MKey's chain holds sixteen statements in force (the store adds its own `:primary-of`, `:root`, `:identified-in`, a supplied MParent, and a second closed may-read set; each of the two levels of the read MKey adds a MResolution; and a write that is DISJOINT from the store is outside the store, which adds a store warrant and an `:identified-in nothing-else`), so the first command's ten are not expected to seat one. The second command asks the same law where its twin demands such a store, at seventeen statements, that count plus one, and at five atoms. Five is a smaller claim than six, and it stands for cost alone: at six, CI's official pass took two and a half hours for that one command, in one run (`notes/316a` § 12, `30Z:bound-lowering-needs-the-human`).
 
-Scope: the exclusion-readings law runs at four atoms and ten statements. Both of its sides are the sparing test over a writeset, which is costly to translate, and the law returns a counterexample there; a counterexample at four atoms is also one at six.
+Scope: the exclusion-readings law runs at four atoms and twelve statements. Both of its sides are the sparing test over a writeset, and the law returns a counterexample there; a counterexample at four atoms is also one at six. At ten statements it returns none, for want of room: a spared fact needs a MResolution for each level of each marked read, and the least count that seats a world where the two readings disagree is eleven.
 
 UNACKED READING, temporary (`312d:ask-both-exclusion-readings-are-mechanized`): 311's exclusion
 sentence admits two readings (`notes/312ch` item 11), and the fence mechanizes both rather than
@@ -1868,6 +1881,10 @@ fun regionTest[D, x: MKey]: one Answer {
    else UNKNOWN
 }
 
+fun regionTable: MKey -> MKey -> Answer { {D, x: MKey, a: Answer | a = regionTest[D, x]} }
+
+fun tabledRegionTest[D, x: MKey]: one Answer { x.(D.regionTable) }
+
 fun beneath[D: MKey]: set MKey { {x: MKey | coveredBy[D, x]} }
 
 pred hole_region_closure_with_unknown_leaf_pair {
@@ -1939,6 +1956,8 @@ run law_region_disjoint_is_sound_among_twelve_statements_premise {
 > Second form: the placing lookup of D's MSort emitted `looked-up-in nothing-else` for x with no `looked-up-in` record.
 > In the second form, x is in no region of that MSort.
 > Step 4: otherwise UNKNOWN.
+> One table holds the answer of the region test for every pair of MKeys, and it equals the region test pair by pair.
+> That table is plumbing that the definitions of 2.6-may-write-the-writeset read, and it is not an object of the model.
 > An entry given whole names more than the MReferent of its MKey.
 > The entry given whole also names every MReferent beneath that MKey, through the MScheme's lookups or through a placing route.
 > An entry given whole names every MKey the region covers.
