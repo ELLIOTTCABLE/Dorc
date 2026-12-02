@@ -371,11 +371,21 @@ the license-contamination map. Cross-references are `docID:slug`.
   **`notes/316a`** is the ledger of the checking-speed arc that ran beside it: the solver
   rulings and the move to glucose, what the locks held, where an official pass spends its time,
   the unoptimized solver libraries Alloy ships for Linux and macOS and the build from pinned
-  source that replaces them, shards, and CI's limits.
+  source that replaces them, shards, CI's limits, the caps priced and three laws raised, the
+  other hardware that was weighed and turned down, and a measurement that translation is now
+  most of a solve.
+  **`notes/316b`** is the ledger of one held item of the specification, what an MKey's reference
+  rests on (the first hole of `311:3.6`, with the token item of `312f` § 12): the item, why a
+  triage chose it, and the sittings over it.
   **`notes/316c`** is the ledger of an autonomous diagnosis of the commands the locks hold as other
   than green: a law at the shared scope sees six statements; the region law and the
   untouched-route law each have a counterexample at twelve; why each kill that finds no world
   finds none; nothing in `specs/` edited, every repair a probe and a recommendation.
+  **`notes/316d`** is the adjudication of a crosscheck over the build of `notes/316b` § 9
+  (a MResolution as a vouched fact): where four lanes agree, the one finding that matters most (a
+  vouch can leave out the catalog that the engine itself scoped a name in), and what is the
+  human's to rule; its reports, as delivered, are `notes/316da`–`316dd` (Fable and Astra,
+  neutral and adversarial).
   The bare `312` is reserved for the phase's synthesis. `Research/GOTCHAS.md` (the design forcing-functions, by slug)
   was minted from these sittings.
 - **r31 (SCHEDULED, not open)** — the second language/kernel round. → **`plans/310`** (the

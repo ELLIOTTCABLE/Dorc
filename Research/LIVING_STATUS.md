@@ -71,7 +71,13 @@ checking-speed arc (`notes/316a`) is folded into `ai/main`: assay solves with gl
 Linux and macOS from pinned source by a pinned zig because the jar's libraries there are
 unoptimized; CI runs the official tier as shard jobs and a merge job; and platform, solver
 build, and timings live in a `<stem>.measured.json` sidecar beside each lock, never in it
-(`notes/30Y` § 2.7 and § 3). `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
+(`notes/30Y` § 2.7 and § 3). A command can be priced without a lock, as written or at another
+scope: `mise run assay -- --price` on a machine, or a request on a pushed `ai/price/` branch,
+measured on CI's own runner (`notes/30Y` § 2.5). Every measured row records translation and
+search time apart, and translation is now most of a solve (`notes/316a` § 14); the committed
+sidecars carry that pair once an official pass over this tooling is accepted. Tuning praxis is
+the `using-alloy` skill's `performance.md`, read only when cost blocks the work and the human
+has said so; other hardware was weighed and turned down (`notes/316a` § 13). `notes/312f` § 15 indexes the rest of the held work by the ruling likely to close
 it, and `notes/312f` § 12 is the path the human acked for it (park, firm the identity half, rule
 the effect world in a time box, else take the floor and freeze). `plans/317` registers the ops
 mechanisms the model leaves out.

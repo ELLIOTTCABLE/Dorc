@@ -486,7 +486,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## an-backing-selfframing
 - defined: —
-- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch ANALYZER-NEEDS (14)
+- cited: 30Mb 30Q 30T 311 311c 311t 312cg 312ch 316b ANALYZER-NEEDS (15)
 
 ## an-claim-tier
 - defined: —
@@ -824,7 +824,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## ask-what-a-reference-rests-on
 - defined: —
-- cited: 311 316 (2)
+- cited: 311 316 316b (3)
 
 ## 28I:ask-why-carries-risk-flag-or-reads-receipt
 - defined: Research/notes/28I-webhost-redline-extraction.md:39 — (--WONDER, needs the human):
@@ -4035,6 +4035,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## spike/AGENTS:hk-drives-the-hooks
 - defined: spike/AGENTS.md:1184 — — `hk.pkl` is the one home for every hook step; `mise run
 
+## hold-catalog-entries-as-referents
+- defined: —
+- cited: 312cg 316b 316d 316da (13)
+
 ## hold-cells-sparing-or-freshness
 - defined: —
 - cited: 311 312cg 312f 315 316 (14)
@@ -4053,7 +4057,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## hold-stdlib-key-space-over-the-boots-children
 - defined: —
-- cited: 312cg 312ch 312f 315 (17)
+- cited: 312cg 312ch 312f 315 316b 316d (19)
 
 ## hold-within-sort-finished-record-gloss
 - defined: —
@@ -4932,6 +4936,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 30Y 30Yf (2)
 
+## lock-is-the-ratchet
+- defined: —
+- cited: 30Z 316da (2)
+
 ## lock-oom-and-error-rows
 - defined: —
 - cited: 30Y 30Yf (2)
@@ -4986,7 +4994,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## loop-refuted-shapes-stay-as-checks
 - defined: —
-- cited: 30Z 312d (2)
+- cited: 30Z 312d 316db (3)
 
 ## loop-unit-not-sentence
 - defined: —
@@ -5488,6 +5496,10 @@ row's `near:` line refreshes only when that row's other lines change.
 - defined: —
 - cited: 311 314 314a (3)
 
+## ord-what-disjoint-means-is-put-with-the-thing-beneath
+- defined: —
+- cited: 314 316b (2)
+
 ## ord-whether-a-facts-dependence-is-a-closure-before-the-flag
 - defined: —
 - cited: 311 314 (3)
@@ -5699,7 +5711,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## pos-mechanical-trumps-prose
 - defined: —
-- cited: 30Z 315 (2)
+- cited: 30Z 315 316db (3)
 
 ## spike/AGENTS:posix-in-spirit-default
 - defined: spike/AGENTS.md:730 — (`271:rul-posix-in-spirit-defaults`, standing) — for
@@ -6017,6 +6029,14 @@ row's `near:` line refreshes only when that row's other lines change.
 ## rc-vs-genkill-permanent-law
 - defined: —
 - cited: 30Q 30Qd ROADMAP spike/AGENTS (5)
+
+## rdg-a-root-level-id-marks-itself
+- defined: —
+- cited: 316b 316da (2)
+
+## rdg-every-resolution-of-a-level-must-survive
+- defined: —
+- cited: 316b 316da (2)
 
 ## 30R:read-and-write-state-machines
 - defined: Research/plans/30R-durable-whylog-and-reingestion.md:331
@@ -7509,7 +7529,7 @@ row's `near:` line refreshes only when that row's other lines change.
 
 ## rul-host-state-changes-only-at-book-actions
 - defined: —
-- cited: 311 314a 316 317 (5)
+- cited: 311 314a 316 316b 316da 316db 317 (9)
 
 ## 28S:rul-human-census-hook-gated
 - defined: Research/notes/28S-authorship-arc-close-ledger.md:32 — — `.githooks/commit-msg` refuses an `AI`/`AIa`-labelled
@@ -9289,6 +9309,10 @@ row's `near:` line refreshes only when that row's other lines change.
 ## surviving-narrow-design-core
 - defined: —
 - cited: 30Ta (1)
+
+## sus-a-contained-write-touches-its-store
+- defined: —
+- cited: 311w 312d 312e 316da (7)
 
 ## 26M:suspicion-transit-reach-subsumption
 - defined: Research/notes/26M-pivot-language-surface-sitting.md:54 — — the conductor claim "a fired
