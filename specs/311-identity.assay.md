@@ -2036,6 +2036,11 @@ pred lookedUpInClosed[x: MKey, G: MSort] { some ClosesLookedUpIn & InForce & clo
 
 fun beneathFor[P: MKey]: set MKey { entailmentFinished[P] implies entailed[P] else entailed[P] + beneath[P] }
 
+pred hole_a_finished_record_stands_in_for_what_a_whole_entry_covers[i: Instant] {
+   some e: executionAfter[i], P: wholeWriteEntries[e.ofSite], x: beneath[P] |
+      some x.mRefersTo[i] and x.mRefersTo[i] in e.writes and x not in siteWriteset[e.ofSite]
+}
+
 pred isTrue[d: DeclaresPlaces, i: Instant] {}
 
 pred isTrue[d: RecordsLookedUpIn, i: Instant] {
@@ -2062,6 +2067,11 @@ pred isTrue[d: ClosesLookedUpIn, i: Instant] {
 > The may-write entailment of 2.6-may-write-the-writeset carries that enumeration into the writeset.
 > In the test of 2.6-may-write-the-writeset, when that entailment is finished for P, its emitted members stand in for the MKeys beneath P (rule 3).
 > An unfinished entailment widens the writeset only.
+> A held hole concerns an MSite with an entry given whole, and an MKey that the region of that entry covers.
+> In that hole, the MExecution after the instant is an MExecution of that MSite and writes the MReferent of that MKey.
+> In that hole, that MKey is not in the writeset of the MSite alone.
+> That hole reads the world at one instant.
+> No law of this document names that hole.
 
 #### § 2.10.1-invocation-and-refusal
 
@@ -2077,6 +2087,8 @@ Invocations are not in the fences; a record either is in force or is not.
 > The engine then refuses both answers and attributes the refusal to G's owner.
 
 Matched shapes of a placing lookup: a path-shaped MValue answered, an inode number declined.
+
+`hole_a_finished_record_stands_in_for_what_a_whole_entry_covers`: `notes/316c` § 4, `notes/316b` § 10. The finished record is the closure of what a write affects, and rule 3 also reads it as the closure of what is beneath an entry, which nobody stated; `311w` pins a world.
 
 ### § 2.11-composite-sorts-and-roles
 
@@ -3015,6 +3027,26 @@ pred everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn {
       some (e.writes).*affects & resolutionsBehind[k].dependsOn
 }
 
+pred everyVouchedKeyMovesOnlyWhereSomethingIsWritten {
+   all e: MExecution, k: movedAcross[e] | everyLevelBehindIsVouched[k] implies some e.writes
+}
+
+pred hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on {
+   some e: MExecution, k: movedAcross[e] | everyLevelBehindIsVouched[k] and some e.writes
+      and no (e.writes).*affects & resolutionsBehind[k].dependsOn
+}
+
+check law_the_movement_premise_is_the_ruled_horizon_outside_one_hole {
+   everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn iff
+      (everyVouchedKeyMovesOnlyWhereSomethingIsWritten
+       and not hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on)
+} for 5 but 4 Int, 13 Claim
+
+run law_the_movement_premise_is_the_ruled_horizon_outside_one_hole_premise {
+   everyVouchedKeyMovesOnlyWhereSomethingIsWritten
+   hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on
+}
+
 pred hole_a_site_writes_through_a_key_that_has_moved {
    some e: MExecution, m: atMostEntries[e.ofSite] | m.mRefersTo[instantBefore[e]] != m.mRefersTo[ProbeInstant]
 }
@@ -3081,6 +3113,15 @@ run law_unstale_key_refers_as_at_the_probe_among_eleven_statements_premise {
 > The first kind is an MReferent that a MResolution behind the MKey depended on.
 > The second kind is an MReferent that affects, directly or through others, an MReferent of the first kind.
 > That premise says that every MKey moves only where a write affects what its MResolutions depended on.
+> That premise has two parts.
+> Each part concerns an MKey that has moved at an MExecution, where every level behind the MKey has a MResolution.
+> The first part is that the MExecution writes an MReferent.
+> A held hole: such an MKey has moved at an MExecution that writes an MReferent.
+> In that hole, no MReferent that the MExecution writes is of the two kinds that the premise names.
+> The second part is that the world is outside that hole.
+> One law says that the premise holds in a world exactly when both parts hold in that world.
+> The premise twin of that law asks for a world where the first part holds and that is inside that hole.
+> So the persistence law is asked outside that hole, by its third premise.
 > A held hole: at the instant before an MExecution, a may-write entry declared for the MSite of that MExecution MRefers to other than what it MRefers to at the probe.
 > A world is outside the persistence holes when it is outside that hole and outside the sparing holes, read at the probe (2.6-may-write-the-writeset).
 > The persistence law has six premises.
@@ -3120,6 +3161,8 @@ survival test compares a writing MSite's entries as the probe knew them, and nev
 an entry is stale at that MSite. That question is ruled, and
 3.3.2-a-writer-whose-own-lookup-is-stale holds the rule; the hole stands until the fences hold
 it.
+
+`hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on`: `notes/316b` § 10, `notes/316d` § 3. A vouched fact's marked reads are read as complete with no closure stated, so a MResolution that marks too little is true in the fences; a name written at the place it was looked up in is one such world, and `311w` pins it.
 
 `everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn`: `316:ask-what-a-reference-rests-on`, `28Q:res-incarnation-correlation-door`, `GOTCHAS:a-recreated-name-is-a-new-referent`, `GOTCHAS:a-name-is-not-a-target-over-time`, `28Q:rul-availability-is-universal`, `26Ob:def-target-is-one-tenure`.
 

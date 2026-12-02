@@ -724,6 +724,21 @@ run kill_region_disjoint_is_sound_alias_nothing_else {
 
 ### § 2.10-tests-of-places-the-upward-lookup
 
+```alloy
+run hole_a_finished_record_stands_in_for_what_a_whole_entry_covers_witness {
+   some i: Instant {
+      axiomaticByContract[i] and axiomaticByDifferentialTest[i] and noStoreIsAmongItsOwnContents
+      hole_a_finished_record_stands_in_for_what_a_whole_entry_covers[i]
+   }
+} for 5 but 4 Int, 9 Claim expect 1
+```
+
+<!-- prose-translation -->
+> The witness asks for a world and one instant, with every statement in force true and the engine's axioms holding at that instant.
+> In that world, no store is among its own contents.
+> That world is inside `hole_a_finished_record_stands_in_for_what_a_whole_entry_covers` at that instant (`311:2.10-places-the-upward-lookup`).
+> A satisfiable witness says that a true finished record can remove from a writeset an MKey whose MReferent the MExecution writes.
+
 #### § 2.10.2-a-book-a-directory-removed-beside-a-file
 
 A directory written whole, against a file the placing lookup says is in another directory. Dan
@@ -1993,6 +2008,28 @@ run hole_a_site_writes_through_a_key_that_has_moved_witness {
    some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
 } for 5 but 4 Int, 13 Claim expect 1
 
+run hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on_witness {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyVouchedKeyMovesOnlyWhereSomethingIsWritten
+   hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on
+   axiomaticByContract[ProbeInstant] and axiomaticByDifferentialTest[ProbeInstant] and noStoreIsAmongItsOwnContents
+   not hole_a_site_writes_through_a_key_that_has_moved
+   outsideTheSparingHoles[ProbeInstant]
+   some i: Instant, s: arrivedAt[i], k: MKey | not staleAt[s, k] and k.mRefersTo[i] != k.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+
+run hole_a_key_moves_at_a_write_that_touches_nothing_its_resolutions_depended_on_witness_at_the_catalog_of_a_name {
+   engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
+   everyVouchedKeyMovesOnlyWhereSomethingIsWritten
+   (all i: Instant | axiomaticByContract[i] and axiomaticByDifferentialTest[i]) and noStoreIsAmongItsOwnContents
+   not hole_a_site_writes_through_a_key_that_has_moved
+   outsideTheSparingHoles[ProbeInstant]
+   some e: MExecution, s: arrivedAt[e], n: MKey, c: n.mParent & MKey |
+      isNaturalKey[n] and c in n.at.ambient[MSort] and c in atMostEntries[e.ofSite] and atMostClosed[e.ofSite]
+         and some c.mRefersTo[ProbeInstant] and c.mRefersTo[ProbeInstant] in e.writes
+         and not staleAt[s, n] and n.mRefersTo[e] != n.mRefersTo[ProbeInstant]
+} for 5 but 4 Int, 13 Claim expect 1
+
 run kill_unstale_key_refers_as_at_the_probe_by_a_move_that_no_write_accounts_for {
    engineOrderCoversRuntimeOrder and everyCompletionRecordIsTrueWhereItsSiteExecutes
    not everyKeyMovesOnlyWhereAWriteAffectsWhatItsResolutionsDependedOn
@@ -2045,6 +2082,21 @@ run kill_unstale_key_refers_as_at_the_probe_by_an_order_that_misses_a_pair_befor
 > The hole witness asks for a world inside the held hole and outside the sparing holes, read at the probe.
 > In that witness, that MKey is not stale at that MSite.
 > A satisfiable witness says that the persistence law is false without the exclusion of that hole.
+> A second witness asks for a world inside the hole that the third premise of the persistence law excludes (`311:3.6-a-key-not-stale-refers-as-at-the-probe`).
+> In that world, the first part of that premise holds, and the other five premises of the persistence law hold.
+> That world is outside the hole of a writer's moved entry and outside the sparing holes, read at the probe.
+> In that world, that MKey is not stale at that MSite.
+> A third witness asks for a world in which every statement in force is true at each instant.
+> In that world, the engine's axioms hold at each instant.
+> In that world, the first part of the third premise holds, and the engine's order covers the runtime order.
+> In that world, each completion record is true where its MSite executes.
+> That world is outside the hole of a writer's moved entry and outside the sparing holes, read at the probe.
+> In that world, a natural MKey is scoped in the ambient instance of its MVantage.
+> In that world, the closed at-most set of an MSite holds the MKey of that instance.
+> In that world, an MExecution of that MSite writes the MReferent of that instance, and the shell arrives at an MSite there.
+> In that world, the natural MKey is not stale at the MSite that the shell arrives at.
+> In that world, the natural MKey MRefers there to other than what it MRefers to at the probe.
+> A satisfiable second or third witness says that a MResolution which marks too little is true in the fences.
 > Each of the five kills asks outside the persistence holes.
 > In the first kill, some MKey moves where no write affects what its MResolutions depended on, and the MKey is not stale at that MSite.
 > A satisfiable first kill says that the persistence law rests on the premise that an MKey moves only where such a write occurs.
