@@ -795,6 +795,11 @@ Each row is CI's pricing lane over the committed text, the official tier's caps,
 - Open, for the human: the law at thirteen statements needs more than the official tier's
   budget, or a ruling that eleven is its scope. Asked of CI and not yet answered when this was
   written: the same command under 17500 CPU seconds.
+- Answered since, one run on CI under 17500 CPU seconds and an 8192 MB heap: the law at five
+  atoms and thirteen statements has no counterexample, after 41 s of translation and 15473 s of
+  search, and its twin is satisfiable. So the law holds at its written scope, and the official
+  tier's 7200 CPU seconds is what it does not fit; a hosted job's 18000 s holds it with little
+  margin. `kill_sparing_is_sound_supplies_parent` had no answer under the same 17500 s.
 
 ### § 15.6-three-books-for-rulings-that-had-no-falsifier
 
