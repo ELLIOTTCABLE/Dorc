@@ -886,3 +886,51 @@ reacted to it as a whole.
     hole cannot be forgotten. The law ties the persistence law's premise to the named hole, so a
     change that widens the premise moves a result. Nothing here stops a new statement from being
     read as complete; that is the rule of § 10.3, which no check can state.
+
+### § 10.5-a-premise-that-nobody-signs-is-a-hole-of-unknown-size
+
+Chat reasoning; nothing was run or edited for this subsection, and nothing in it is ruled.
+
+- **[TYPED]** "It concerns me that at least one of those holes was just typed *into* existing
+  hole-ness." And: "that means the existing-hole is dangerously flexible/large."
+- **[CONDUCTOR]** as put, read: yes, with one correction. What hid the hole of § 10.4 was the third
+  premise of the persistence law, which is too strong and not too loose: it removes from the
+  law each world in which a name moves for a reason that no MResolution listed. Its size floats,
+  since it is written over "what the answer depended on", which no other world relation pins,
+  and the solver may set that to nothing. It read as settled because it was a premise with a
+  plain name and no `hole_`. What an MExecution writes is not the wide part: a completion record
+  bounds it, and that record can be false.
+- `fnd-three-premises-are-no-foundation-of-the-three` **[CONDUCTOR]**, read — `311:0.1` gives an
+  answer three kinds of foundation: a statement, an engine's axiom that differential test
+  discharges, a measurement. A law's premise that is none of those removes worlds on nobody's
+  word. Found by reading: the movement premise, now split (§ 10.4); "no store is among its own
+  contents", on most soundness laws; and that `holds`, `owns`, `affects`, `passes`, and "depended
+  on" have one value for the whole book, which is no premise at all, since the solver cannot
+  build the other worlds.
+- `hole-a-store-is-among-its-own-contents` — the conductor called the second of those benign.
+  **[TYPED]** "A store can absolutely be among its own contents, trivially. "The store of all files
+  that are user-writable": a user-writable cache file." Conceded: the premise removes ordinary
+  worlds from each law that carries it, the DISJOINT laws and the sparing law among them, and no
+  `hole_` names it. Not encoded in this sitting; it is owed a `hole_` predicate and a witness,
+  or a ruling of what the one-top way owes where a store holds itself.
+- **[TYPED]** what the human would assume of a thing that can change while a book runs, in place of
+  "it cannot": "no file moved between directories"; "a file moved between directories, and
+  somebody said it would move"; "a file moved between directories, and somebody incorrectly said
+  it would not move, and they are attributed"; "a file moved between directories, because of
+  some outside force, that is horizon."
+- **[CONDUCTOR]** the mapping as put, read: the first is the worlds where a law's conclusion must
+  hold; the second is an entry in force, after which the engine has withdrawn; the third is a
+  closure whose truth sentence is false, which the premise "every statement in force is true"
+  removes and a kill attributes; the fourth is a named premise, the horizon. A fifth is implied:
+  it moved, nobody spoke either way, and no outside force did it; there the engine must have
+  been conservative, and that is where a check can go red. To build any world but the first, the
+  relation that changes must be indexed by instant. Only what an MKey MRefers to is. So for
+  containment, routes, and effects the solver builds the first case alone, and each law is
+  silent, and not false, about the others.
+- **[HUMAN]** time is owed to the whole model and not to naming alone, and the cost of solving is
+  what bounds it. On that cost the human recalled translation as the larger part.
+  **[CONDUCTOR]** that held before `316a` § 15; since the re-encoding, the heavy laws are bound
+  by search (the persistence law: 41 s of translation, 15473 s of search).
+- **[CONDUCTOR]** offered and not taken up: the persistence law stated under the horizon alone, as
+  a law that is red until a repair; and a line of praxis that each premise of a law is one of
+  the three foundations or a named `hole_`.
